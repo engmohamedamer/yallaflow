@@ -1,0 +1,45 @@
+{
+  "id": "PF-0189",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Visual design research and three interactive redesign prototypes for the Console, isolated under research/ui-ux-next/ (gallery, research.md, comparison.md, concept-a/b/c, screenshots, tokens); exploration only, no production changes",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-26T13:43:26.558Z",
+  "updatedAt": "2026-11-26T14:54:37.601Z",
+  "title": "Visual design research and three interactive redesign prototypes for the Console, isolated under research/ui-ux-next/ (gallery, research.md, comparison.md, concept-a/b/c, screenshots, tokens); exploration only, no production changes",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-11-26T13:43:26.643Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-26T14:54:37.601Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

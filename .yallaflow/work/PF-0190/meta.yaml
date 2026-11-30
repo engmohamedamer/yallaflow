@@ -1,0 +1,52 @@
+{
+  "id": "PF-0190",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Build one combined Console prototype that mixes the strongest point of each concept (Control Room look and agent visibility, Ledger's simple list+detail structure and command palette, Companion's guidance and decision cards), simple and pleasant for every type of user; isolated under research/ui-ux-next/concept-mix/; no production console changes",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-27T12:04:57.050Z",
+  "updatedAt": "2026-11-27T12:38:04.233Z",
+  "title": "Prepare the chosen Control Room direction (concept B) as a refined prototype with minor UX enhancements, isolated under research/ui-ux-next/control-room/; no production console changes",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-11-27T12:04:57.121Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "requestHistory": [
+    {
+      "previousRequest": "Prepare the chosen Control Room direction (concept B) as a refined prototype with minor UX enhancements, isolated under research/ui-ux-next/control-room/; no production console changes",
+      "reason": "Owner: each concept has one point of power; keep a simple, nice view for all user types and mix the best points of each",
+      "revisedAt": "2026-11-27T12:09:43.853Z"
+    }
+  ],
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-27T12:38:04.233Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

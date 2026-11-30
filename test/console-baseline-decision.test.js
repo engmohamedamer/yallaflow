@@ -236,3 +236,24 @@ test('the page sends the digest it showed, and never decides in a read-only cons
   assert.match(app, /const decide = waiting && !readOnly \? baselineDecision\(it, b\) : '';/);
   assert.match(app, /gates\/baseline\/decision`, JSON\.stringify\(\{ decision, note: st\.note, confirmed: true, acknowledgedGaps: st\.ack, digest: form\.dataset\.digest, requestId: st\.requestId \}\)/);
 });
+
+// PF-0193: a click inside a decision form must reach its own input/change handlers. A global
+// click selector that names one of the form's attributes (the event digest's old bare
+// [data-digest]) re-rendered the page first, so the ticks never registered and Approve stayed
+// disabled. No click delegation may name an attribute the decision forms carry.
+test('no click selector matches the decision forms, so their checkboxes keep their ticks', () => {
+  const openTag = (marker) => { const at = app.indexOf(marker); assert.ok(at >= 0, marker); return app.slice(app.lastIndexOf('<form', at), app.indexOf('>', at)); };
+  const formAttrs = new Set();
+  for (const tag of [openTag('data-baseline-form data-baseline-item'), openTag('data-gate-form data-gate-item')]) {
+    for (const [, name] of tag.matchAll(/\s(data-[a-z-]+)/g)) if (name !== 'data-baseline-form' && name !== 'data-gate-form') formAttrs.add(name);
+  }
+  assert.ok(formAttrs.has('data-digest'), 'the forms still carry the digest they show');
+  const clickBlocks = [...app.matchAll(/document\.addEventListener\('click',[\s\S]*?\n {2}\}(?:, true)?\);/g)].map((m) => m[0]);
+  assert.ok(clickBlocks.length > 5, 'click delegation found');
+  for (const block of clickBlocks) {
+    for (const [, selector] of block.matchAll(/closest\??\.?\('([^']+)'\)/g)) {
+      for (const name of selector.match(/data-[a-z-]+/g) ?? []) assert.ok(!formAttrs.has(name), `click selector ${selector} matches the decision forms' ${name}`);
+    }
+  }
+  assert.match(app, /data-digest-ack>\$\{A\('حسنًا', 'Got it'\)\}/, 'the event digest button has its own attribute');
+});

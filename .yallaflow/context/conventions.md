@@ -439,4 +439,32 @@
   - .github/workflows/release.yml (repository @ 632a068)
   - test "$(npm view yallaflow dist-tags.latest)" = 1.5.5 && test "$(npm view yallaflow@1.5.5 dist.shasum)" = 99b4ff0659c93cc02013cefad8071909dd38ac4f && test "$(npm view yallaflow@1.5.5 gitHead)" = 632a068fd7725c962b33195c4d8b587e1a3953a5 && npm view yallaflow@1.5.5 dist.attestations.provenance.predicateType (passed) (runtime, PF-0185 V-003)
 
+<!-- yallaflow-fact:CTX-0196 -->
+### CTX-0196 — Console Arabic copy is written in a middle register (not Egyptian colloquial, not stiff formal) with one term per concept (glossary in docs/ux/05-design-system-proposal.md section 7.1); test/console-copy-a11y.test.js fails on colloquial markers (ده/دي/بتاع/عشان/إيه/لسه) in the Arabic argument of A(). Server-sent Arabic in src/execution/arabic.js is not yet converted. The console uses self-hosted OFL fonts IBM Plex Sans / Sans Arabic / Mono and Noto Naskh Arabic for Arabic h1/h2 (resources/console/fonts, whitelisted in UI_FILES); theme follows prefers-color-scheme unless the user chose one.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0191
+- **Knowledge ID:** K-002
+- **Promoted at:** 2026-11-27T19:10:22.532Z
+- **Verified:** 2026-11-27T19:10:22.532Z (commit 5b9190c)
+- **Evidence:**
+  - test/console-copy-a11y.test.js (repository @ 5b9190c)
+
+<!-- yallaflow-fact:CTX-0197 -->
+### CTX-0197 — Console click delegation (document-level click handlers in resources/console/app.js) must match dedicated action attributes only, never data attributes that forms carry as data (for example data-digest on the baseline and gate decision forms). A handler that calls render() on such a match replaces the form before its change/input events reach the document, losing checkbox state. test/console-baseline-decision.test.js enforces this for the decision forms.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0193
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-11-28T11:43:01.019Z
+- **Verified:** 2026-11-28T11:43:01.019Z (commit 5b9190c)
+- **Evidence:**
+  - resources/console/app.js:6834 (repository @ 5b9190c)
+  - test/console-baseline-decision.test.js (repository @ 5b9190c)
+  - cd /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/583b50f0-51fb-4c17-9bca-abda3a71ef5e/scratchpad/repro && playwright-cli -s=repro --raw run-code --filename=check.js (passed) (runtime, PF-0193 V-001)
+
 <!-- yallaflow-context:end -->

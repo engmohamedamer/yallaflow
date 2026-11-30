@@ -1,0 +1,888 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-11-28T13:06:47.333Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+        "verificationRunIds": [
+          "V-001",
+          "V-005"
+        ]
+      },
+      "summary": "Assessed after V-005 (full suite) and the live Codex run.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "An exact rule allows the identical command again; a different command or the same text in another folder asks.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "classify",
+              "contentHash": "sha256:d1fe48a2ea66cf302bfe8c082da06b4c5b705d777228fae6d60325d37fbe2fde",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "addRuleFromRequest",
+              "contentHash": "sha256:c77f3aacefd04e566f710c884d3a09afc371772511516429ac3cc24287a2e13d",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "yallaflow commands (also as one quoted command line) are allowed; verify and piped commands ask; Run to finish allows argv-form verify and asks for --shell.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "commandArgv",
+              "contentHash": "sha256:d1fe48a2ea66cf302bfe8c082da06b4c5b705d777228fae6d60325d37fbe2fde",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Read-only commands inside the project and temp folders are allowed; ~/.ssh, /etc, find -delete, rm, git, rg --pre, ./cat and home files ask.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "isReadOnlyArgv",
+              "contentHash": "sha256:d1fe48a2ea66cf302bfe8c082da06b4c5b705d777228fae6d60325d37fbe2fde",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Run to finish allows edits inside project/temp, yallaflow and read-only commands; other requests ask; it ends at DONE and on another scope. Live run reached DONE with one prompt (a read outside the project).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "startRunToFinish",
+              "contentHash": "sha256:c77f3aacefd04e566f710c884d3a09afc371772511516429ac3cc24287a2e13d",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "live Codex run on todo-mini PF-0001, 11 by-rule decisions and 1 prompt after the fix"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Each rule-allowed request emits permission.resolved by rule with the command and a decisions.jsonl line with the rule id; Stop and a new session end rules; rules.changed is broadcast but never saved.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "rulesChanged",
+              "contentHash": "sha256:c77f3aacefd04e566f710c884d3a09afc371772511516429ac3cc24287a2e13d",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "permOutcome",
+              "contentHash": "sha256:080feb9df20e62937ab5acfa9edb0ac7b5eff861e9512bd9981a6b07c386696f",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "No rule answers requests without a one-time allow, fetch or other-kind requests; rule kinds are fixed and need a session; a restarted console has no rules; the agent routes never reach gates.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "SessionRules",
+              "contentHash": "sha256:d1fe48a2ea66cf302bfe8c082da06b4c5b705d777228fae6d60325d37fbe2fde",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-actions.test.js",
+              "contentHash": "sha256:784ff9eac326e607d4522134ea2d42262dc77fc269536dea8533d52592bca6d6",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "Claude Code requests match only with a complete JSON preview; Read/Edit follow project/temp folders; a shortened preview asks.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "classify",
+              "contentHash": "sha256:d1fe48a2ea66cf302bfe8c082da06b4c5b705d777228fae6d60325d37fbe2fde",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/agents/claude.js",
+              "contentHash": "sha256:16b62f9a8cfd1698bc9d1708bf8df35cde1b28edaef67d65c0211716364bd3d2",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "Run to finish may also start on a work item not routed yet, and ends at once if it is routed to a scope other than bounded (ruling recorded).",
+          "reason": "A new item has no scope until routing; REQ-004 already ends the rule on another scope; recorded as a ruling in the work item.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "runToFinishOpen",
+              "contentHash": "sha256:c77f3aacefd04e566f710c884d3a09afc371772511516429ac3cc24287a2e13d",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43940d4aaf96d3232c9299581f264a1a8a886833cc58a3b461bfcc5fda7d19d8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "id": "UR-002",
+          "disposition": "accepted",
+          "summary": "git is not in the read-only list (narrower than the specification).",
+          "reason": "Owner approved the plan that removed it: repository Git config can make git run programs.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "isReadOnlyArgv",
+              "contentHash": "sha256:d1fe48a2ea66cf302bfe8c082da06b4c5b705d777228fae6d60325d37fbe2fde",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "docs/agents.md",
+              "contentHash": "sha256:57913cea39892d98432c1a1d3041303d2cd6ea3cb6718fa8bd772499d1e39a8f",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CV-002",
+      "recordedAt": "2026-11-28T13:34:01.240Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+        "verificationRunIds": [
+          "V-001",
+          "V-008"
+        ]
+      },
+      "summary": "Re-assessed after the security-review fixes (V-008, V-009) and the live Codex run.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "An exact rule allows the identical command again; a different command or the same text in another folder asks.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "classify",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "addRuleFromRequest",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "yallaflow commands (also as one quoted command line) are allowed; verify and piped commands ask; Run to finish allows argv-form verify and asks for --shell.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "commandArgv",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Read-only commands inside the project and temp folders are allowed; ~/.ssh, /etc, find -delete, rm, git, rg --pre, ./cat and home files ask.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "isReadOnlyArgv",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Run to finish allows edits inside project/temp, yallaflow and read-only commands; other requests ask; it ends at DONE and on another scope. Live run reached DONE with one prompt (a read outside the project).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "startRunToFinish",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "live Codex run on todo-mini PF-0001, 11 by-rule decisions and 1 prompt after the fix"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Each rule-allowed request emits permission.resolved by rule with the command and a decisions.jsonl line with the rule id; Stop and a new session end rules; rules.changed is broadcast but never saved.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "rulesChanged",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "permOutcome",
+              "contentHash": "sha256:cc1c84b6d5fa255a04fae1b7cec10fb6130de878e4ce96815d8f55476d70afa5",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "No rule answers requests without a one-time allow, fetch or other-kind requests; rule kinds are fixed and need a session; a restarted console has no rules; the agent routes never reach gates.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "SessionRules",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-actions.test.js",
+              "contentHash": "sha256:784ff9eac326e607d4522134ea2d42262dc77fc269536dea8533d52592bca6d6",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test \"--test-skip-pattern=Queue end to end\" (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-008"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "Claude Code requests match only with a complete JSON preview; Read/Edit follow project/temp folders; a shortened preview asks.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "classify",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/agents/claude.js",
+              "contentHash": "sha256:e9c4791c9b15eb60aa54fcf62af1c0016a67ae92c417a330ddcc633352db35ef",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-003",
+          "disposition": "accepted",
+          "summary": "Run to finish may also start on a work item not routed yet, and ends at once if it is routed to a scope other than bounded (ruling recorded).",
+          "reason": "A new item has no scope until routing; REQ-004 already ends the rule on another scope; recorded as a ruling in the work item.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "runToFinishOpen",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "id": "UR-004",
+          "disposition": "accepted",
+          "summary": "git is not in the read-only list (narrower than the specification).",
+          "reason": "Owner approved the plan that removed it: repository Git config can make git run programs.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "isReadOnlyArgv",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "docs/agents.md",
+              "contentHash": "sha256:677e82ccad2e6774bf7fa68fea3490b1dd408673221ea4958d3010f8d94c8504",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CV-003",
+      "recordedAt": "2026-11-28T13:34:07.983Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+        "verificationRunIds": [
+          "V-010",
+          "V-008"
+        ]
+      },
+      "summary": "Re-assessed after the security-review fixes (V-008, V-009) and the live Codex run.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "An exact rule allows the identical command again; a different command or the same text in another folder asks.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "classify",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "addRuleFromRequest",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-010"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "yallaflow commands (also as one quoted command line) are allowed; verify and piped commands ask; Run to finish allows argv-form verify and asks for --shell.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "commandArgv",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-010"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Read-only commands inside the project and temp folders are allowed; ~/.ssh, /etc, find -delete, rm, git, rg --pre, ./cat and home files ask.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "isReadOnlyArgv",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-010"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Run to finish allows edits inside project/temp, yallaflow and read-only commands; other requests ask; it ends at DONE and on another scope. Live run reached DONE with one prompt (a read outside the project).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "startRunToFinish",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-010"
+            },
+            {
+              "type": "runtime",
+              "description": "live Codex run on todo-mini PF-0001, 11 by-rule decisions and 1 prompt after the fix"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Each rule-allowed request emits permission.resolved by rule with the command and a decisions.jsonl line with the rule id; Stop and a new session end rules; rules.changed is broadcast but never saved.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "rulesChanged",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "permOutcome",
+              "contentHash": "sha256:cc1c84b6d5fa255a04fae1b7cec10fb6130de878e4ce96815d8f55476d70afa5",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-010"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "No rule answers requests without a one-time allow, fetch or other-kind requests; rule kinds are fixed and need a session; a restarted console has no rules; the agent routes never reach gates.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "SessionRules",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-actions.test.js",
+              "contentHash": "sha256:784ff9eac326e607d4522134ea2d42262dc77fc269536dea8533d52592bca6d6",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test \"--test-skip-pattern=Queue end to end\" (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-008"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "Claude Code requests match only with a complete JSON preview; Read/Edit follow project/temp folders; a shortened preview asks.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "classify",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/agents/claude.js",
+              "contentHash": "sha256:e9c4791c9b15eb60aa54fcf62af1c0016a67ae92c417a330ddcc633352db35ef",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/session-rules.test.js (passed)",
+              "workId": "PF-0195",
+              "verificationRunId": "V-010"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-005",
+          "disposition": "accepted",
+          "summary": "Run to finish may also start on a work item not routed yet, and ends at once if it is routed to a scope other than bounded (ruling recorded).",
+          "reason": "A new item has no scope until routing; REQ-004 already ends the rule on another scope; recorded as a ruling in the work item.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "runToFinishOpen",
+              "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "id": "UR-006",
+          "disposition": "accepted",
+          "summary": "git is not in the read-only list (narrower than the specification).",
+          "reason": "Owner approved the plan that removed it: repository Git config can make git run programs.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "isReadOnlyArgv",
+              "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "docs/agents.md",
+              "contentHash": "sha256:677e82ccad2e6774bf7fa68fea3490b1dd408673221ea4958d3010f8d94c8504",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-28T13:34:07.983Z"
+}

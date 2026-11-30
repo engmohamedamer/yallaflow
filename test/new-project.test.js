@@ -93,7 +93,7 @@ test('create: hash confirmation, staging, promotion, Core init with provenance â
   assert.equal(meta.routingStatus, 'pending', 'the first work item is left for the developer to route');
   // PF-0058: a short human title; the full request stays separate and invents nothing.
   assert.equal(meta.titleHint, 'Set up storefront');
-  assert.match(meta.rawRequest, /^Project: storefront, Fake fake-ok \(generated with fake-gen@1\.0\.0; the generated code is not reviewed yet\)\.\nNext: define the first product requirements/);
+  assert.match(meta.rawRequest, /^Setup notes for the agent \(from the New Project wizard\):\nProject: storefront, Fake fake-ok \(generated with fake-gen@1\.0\.0; the generated code is not reviewed yet\)\.\nNext: define the first product requirements/);
   assert.match(meta.rawRequest, /propose the chosen stack, the development environment and the product goal as project knowledge/);
   const snap = json(run(root, ['snapshot', '--json']));
   assert.equal(snap.items.find((item) => item.id === result.workId).title, 'Set up storefront', 'the board shows the short title');

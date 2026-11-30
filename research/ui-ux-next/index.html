@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YallaFlow · Next console — design review</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="YallaFlow design review">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-1 0 0 1 64 0)"><path d="M28.5 15.5 12.5 32 28.5 48.5" stroke="#0fae9d"/><path d="M50.5 15.5 34.5 32 50.5 48.5" stroke="#5961e8"/></g></svg>
+      <span>YallaFlow <em>next console</em></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#concepts">Concepts</a><a href="#compare">Compare screens</a><a href="#mobile">Mobile</a><a href="#identity">Palette &amp; type</a><a href="#verdict">Recommendation</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch gallery theme">☾</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="eyebrow">Design research · PF-0189 / PF-0190 · not approved for production</p>
+    <h1>The next YallaFlow console: three directions and the combined Control Room+</h1>
+    <p class="lede">The same product, the same fixture data and the same 13 screens, built three different ways, plus the Mix that combines the best of each on a Control Room base. Open each prototype to click through it in English or Arabic, in light or dark, on desktop, tablet or mobile.</p>
+    <div class="facts">
+      <div><b>13</b><span>connected screens each</span></div>
+      <div><b>10</b><span>representative states</span></div>
+      <div><b>AR · EN</b><span>RTL and LTR</span></div>
+      <div><b>☀ ☾</b><span>light and dark</span></div>
+      <div><b>3</b><span>device sizes</span></div>
+    </div>
+  </section>
+
+  <section id="concepts" class="wrap">
+    <h2 class="sec">The concepts</h2>
+    <div class="concepts" id="concept-cards"></div>
+  </section>
+
+  <section id="compare" class="band">
+    <div class="wrap">
+      <div class="sec-row"><h2 class="sec">Compare a screen across concepts</h2>
+        <div class="controls">
+          <label>Screen <select id="cmp-screen"></select></label>
+          <div class="seg" role="group" aria-label="Theme of the screenshots"><button data-cmp-theme="light" aria-pressed="true">Light</button><button data-cmp-theme="dark" aria-pressed="false">Dark</button></div>
+        </div>
+      </div>
+      <p class="note" id="cmp-note"></p>
+      <div class="cmp" id="cmp"></div>
+    </div>
+  </section>
+
+  <section id="states" class="wrap">
+    <h2 class="sec">Key states</h2>
+    <div class="controls"><label>State <select id="st-pick"></select></label></div>
+    <div class="cmp" id="st-cmp"></div>
+  </section>
+
+  <section id="mobile" class="band">
+    <div class="wrap">
+      <h2 class="sec">On a phone (390 px)</h2>
+      <div class="mob" id="mob"></div>
+    </div>
+  </section>
+
+  <section id="identity" class="wrap">
+    <h2 class="sec">Palette and typography</h2>
+    <div class="ident" id="ident"></div>
+  </section>
+
+  <section id="verdict" class="band">
+    <div class="wrap">
+      <h2 class="sec">Strengths, weaknesses and recommendation</h2>
+      <div class="sw" id="sw"></div>
+      <div class="rec" id="rec"></div>
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <h2 class="sec">How to open locally</h2>
+    <ol>
+      <li>Open <code>research/ui-ux-next/index.html</code> in Chrome, Edge, Firefox or Safari. No server, install or network connection is needed.</li>
+      <li>Each concept: <code>concept-a/index.html</code>, <code>concept-b/index.html</code>, <code>concept-c/index.html</code>, and the Mix: <code>concept-mix/index.html</code>. The dark <b>prototype bar</b> at the bottom switches screen, state, language, theme and device. Hide it with “–”.</li>
+      <li>Every view has its own link, for example <code>concept-b/index.html?screen=merge&amp;state=conflict&amp;lang=ar&amp;theme=dark&amp;device=mobile</code>.</li>
+    </ol>
+    <p class="note">All data is fictional fixture data (<code>assets/fixtures.js</code>). Nothing here talks to YallaFlow, starts an agent or touches a project. The fonts are self-hosted and licensed under SIL OFL 1.1 (<code>assets/fonts/LICENSES.md</code>). Research sources: <a href="research.md">research.md</a> · comparison: <a href="comparison.md">comparison.md</a>.</p>
+  </section>
+</main>
+
+<dialog id="zoom" aria-label="Screenshot"><form method="dialog"><button class="close" aria-label="Close">✕</button></form><img alt=""><p class="cap"></p></dialog>
+<script src="review.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

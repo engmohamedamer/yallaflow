@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Session rules (PF-0195, planned 1.6.0): the console may answer an agent permission request on the developer's behalf only through a rule the developer made in that session — 'this exact command', 'YallaFlow work commands' (an allowlist without approve/feedback/answer/resolve/hold/close/reopen/intake/shared/new/init and without verify), 'read-only commands' (cat/head/tail/wc/ls/stat/file/grep/rg/find with per-program option allowlists, --version for known programs, paths inside the project or temp folder resolved component by component), or 'Run to finish' for one bounded or not-yet-routed item (adds edits inside project/temp except Git, YallaFlow, agent, CI, editor and shell/package config, and yallaflow verify argv form without shells, inline scripts or download-and-run). Classification is in src/agents/grants.js and uses the provider's argument list, never the display string; only plain commands (no operators, expansions, globs, escapes or env assignments) match. Rules are in memory only (SessionRules on the bridge project), keyed to the Codex session slot or the Claude Code channel stream plus its bound session, cleared on disconnect, answered with the provider's one-time allow, recorded in decisions.jsonl as by: rule with the rule id, and never answer gates or questions.",
+      "evidence": [
+        "src/agents/grants.js",
+        "src/agents/bridge.js",
+        "test/session-rules.test.js",
+        "docs/agents.md",
+        "verification:V-010"
+      ],
+      "confidence": "confirmed",
+      "status": "promoted",
+      "createdAt": "2026-11-28T13:34:33.857Z",
+      "factId": "CTX-0199",
+      "promotedAt": "2026-11-28T13:34:34.157Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-11-28T13:34:34.157Z",
+  "reviewedAt": "2026-11-28T13:34:34.157Z"
+}

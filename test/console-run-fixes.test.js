@@ -118,13 +118,13 @@ test('a taken port: the owner by name, a free port, one consistent change, and w
     assert.match(html, lang === 'en' ? /Port 4200 is in use<\/b> by <span dir="auto">the service &quot;FrontApp&quot; of this project/ : /المنفذ 4200 مستخدم<\/b> من <span dir="auto">الخدمة «FrontApp» في هذا المشروع/);
     assert.match(html, lang === 'en' ? /YallaFlow will not stop the other one/ : /لن يوقف YallaFlow الخدمة الأخرى/);
     assert.match(html, /name="to" min="1" max="65535" required value="4202"/);
-    assert.match(html, lang === 'en' ? /Changed together: the start command, the port, the readiness check and the open links/ : /يتغيّر معاً: أمر التشغيل، المنفذ، فحص الجاهزية، وروابط الفتح/);
+    assert.match(html, lang === 'en' ? /Changed together: the start command, the port, the readiness check and the open links/ : /يتغيّر معًا: أمر التشغيل، المنفذ، فحص الجاهزية، وروابط الفتح/);
     assert.match(html, /name="scope" value="local" checked>[\s\S]*name="scope" value="shared">/, 'this machine is the default; shared is a choice');
-    assert.match(html, lang === 'en' ? /only after you commit and push it yourself\. Saving uploads nothing/ : /بعد أن تعمل commit و push بنفسك\. الحفظ لا يرفع شيئاً/);
+    assert.match(html, lang === 'en' ? /only after you commit and push it yourself\. Saving uploads nothing/ : /بعد أن تعمل commit و push بنفسك\. الحفظ لا يرفع شيئًا/);
     fx.fix['landing-start'] = { port: 4200, owner: 'process node (pid 9)', ownerService: null, declaredBy: { id: 'front', name: 'FrontApp' }, suggestion: null, error: 'cannot tell', cannot: true };
     const stuck = fx.port(sv({ source: 'local' }));
     assert.match(stuck, /process node \(pid 9\)/);
-    assert.match(stuck, lang === 'en' ? /also defined for the service &quot;FrontApp&quot;/ : /معرّف أيضاً للخدمة «FrontApp»/);
+    assert.match(stuck, lang === 'en' ? /also defined for the service &quot;FrontApp&quot;/ : /معرّف أيضًا للخدمة «FrontApp»/);
     assert.match(stuck, /role="alert"[^>]*>cannot tell<\/p><button type="button" class="btn sm" data-svc-edit="landing-start">/, 'a command it cannot change leads to editing it yourself');
     assert.match(stuck, /data-scope-only="local"[\s\S]*type="hidden" name="scope" value="local"/, 'a service of this machine has no shared choice');
   }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YallaFlow Control Room+</title>
+<meta name="description" content="Concept Mix — Control Room+: Control Room's identity and agent visibility, Ledger's labelled sidebar and command palette, Companion's next best action, decision cards and guided welcome (research prototype, fixture data only).">
+<script>
+  /* Follow the system theme when the URL does not choose one (must run before proto.js reads the URL). */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (!q.get('theme')) {
+        q.set('theme', window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        history.replaceState(null, '', location.pathname + '?' + q.toString());
+      }
+      document.documentElement.dataset.theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+    } catch (e) { /* file:// without history support: proto.js falls back to light */ }
+  })();
+</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../design-tokens/concept-mix.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="../assets/fixtures.js"></script>
+<script src="../assets/proto.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="screens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

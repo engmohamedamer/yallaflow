@@ -1,0 +1,46 @@
+{
+  "id": "PF-0194",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Console UX polish from the first-use trial: hide agent instructions from the request, render chat Markdown, clearer states and copy, bidi, layout overlaps, folder picker and wizard cleanups",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-28T11:36:31.599Z",
+  "updatedAt": "2026-11-28T12:03:50.626Z",
+  "title": "Console UX polish from the first-use trial: hide agent instructions from the request, render chat Markdown, clearer states and copy, bidi, layout overlaps, folder picker and wizard cleanups",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-11-28T11:36:31.728Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-28T12:03:50.626Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    }
+  ]
+}

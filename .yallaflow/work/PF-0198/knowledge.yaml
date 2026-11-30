@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); empty stations fold via --cols; a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
+      "evidence": [
+        "resources/console/app.js",
+        "test/console-command-center.test.js",
+        "verification:V-004"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0195"
+      },
+      "status": "promoted",
+      "createdAt": "2026-11-30T20:16:49.213Z",
+      "factId": "CTX-0200",
+      "promotedAt": "2026-11-30T20:16:58.123Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console information architecture after the board fix (PF-0198 reopen): unchanged from the promoted fact; the station board gives columns with work minmax(0, 320px) and an empty station a 72px strip with its name and count (stationBoard --cols).",
+      "evidence": [
+        "resources/console/app.js",
+        "verification:V-007"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0200"
+      },
+      "status": "promoted",
+      "createdAt": "2026-11-30T20:39:34.771Z",
+      "factId": "CTX-0200",
+      "promotedAt": "2026-11-30T20:39:34.966Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-003",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Station board layout (PF-0198): stations with work share the width as minmax(220px, Nfr) by their load (at most 3 shares; Done one), cards form a grid inside a wide station, and an empty station is a 72px strip with its name and count (stationBoard --cols).",
+      "evidence": [
+        "resources/console/app.js",
+        "verification:V-012"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0200"
+      },
+      "status": "promoted",
+      "createdAt": "2026-11-30T21:13:58.989Z",
+      "factId": "CTX-0200",
+      "promotedAt": "2026-11-30T21:13:59.275Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-11-30T21:13:59.275Z",
+  "reviewedAt": "2026-11-30T21:13:59.275Z"
+}

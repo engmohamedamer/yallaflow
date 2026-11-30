@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-27T14:39:54.333Z",
+      "completedAt": "2026-11-27T14:39:54.333Z",
+      "summary": "Mapped console structure (render model, views, topbar, 33 test files/~2,280 assertions) and the data available for each Control Room+ element; gaps: no stage-time history, no diff line counts, no guide endpoint, runtime approvals outside needs().",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-27T14:39:54.796Z",
+      "completedAt": "2026-11-27T14:39:54.796Z",
+      "summary": "Owner approved Control Room+ and asked to apply it. Constraints carried: preserve all functionality and trust boundaries, AR/EN/RTL, no runtime deps, strict CSP, no build step, subscription-only agents, middle-register Arabic. Open owner decisions: release packaging, branch.",
+      "evidence": [
+        "user:approve the last change and apply it i like control room +"
+      ]
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-11-27T14:40:17.193Z",
+      "completedAt": "2026-11-27T14:40:17.193Z",
+      "summary": "Chose staged in-place evolution of app.js/app.css (keep data layer, routes, data-* hooks, trust gates); rejected full rewrite and any framework/build step. Data-honest timeline (status spans), receipts without line counts, runtime approvals joined into Needs you; only server change is whitelisting font files.",
+      "evidence": [
+        "research/ui-ux-next/concept-mix/index.html"
+      ]
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-11-27T14:40:17.627Z",
+      "completedAt": "2026-11-27T14:40:17.627Z",
+      "summary": "Specification in work.md: 7 stages, REQ-001..006 / AC-001..010, unresolved owner decisions (release packaging, branch).",
+      "evidence": [
+        ".yallaflow/work/PF-0191/work.md"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-11-27T14:43:10.710Z",
+      "completedAt": "2026-11-27T14:43:10.710Z",
+      "summary": "Plan in work.md: 7 ordered stages with files, per-stage tests + rendered checks on a scratch fixture project, release as 1.6.0 on feature/control-room-plus.",
+      "evidence": [
+        ".yallaflow/work/PF-0191/work.md"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-27T19:09:22.755Z",
+      "completedAt": "2026-11-27T19:09:22.755Z",
+      "summary": "All 7 stages implemented in resources/console/app.js and app.css (Control Room+ tokens/fonts, sidebar + status bar + palette + phone tabs, Home/Workspace decisions and next step, work item trace/receipts/list pane, Agents page/event log/review & merge, Run/Verification/Overview/Settings/Insights/welcome, middle-register Arabic, a11y, docs/console.md, CHANGELOG). server.js only whitelists the new OFL fonts. Review fixes applied: openReview shadowed why, verify loading on navigation, scroll keep for new panes, palette runs drawn entries, double-escaped service name.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-27T19:09:23.225Z",
+      "completedAt": "2026-11-27T19:09:23.225Z",
+      "summary": "V-002: full npm test 1,511 pass / 0 fail / 2 skipped after review fixes (V-001 1,510 pass before). Per-stage headless Chrome renders AR/EN light/dark 1440/834/390 and Playwright flow checks on scratch projects with browser-mocked agents; rendered contrast min 5.11 light / 4.68 dark; tw utilities unchanged.",
+      "evidence": [
+        "verification:V-002"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-11-27T19:09:58.747Z",
+      "completedAt": "2026-11-27T19:09:58.747Z",
+      "summary": "CV-001: 8/8 acceptance criteria satisfied; 3 unrequested behaviours accepted (read-only hides lane/merge controls, inert Rescan removed in read-only, client-side Arabic for review readiness lines).",
+      "evidence": [
+        "verification:V-002"
+      ]
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-11-27T19:09:58.966Z",
+      "completedAt": "2026-11-27T19:09:58.966Z",
+      "summary": "Independent review of the full diff: no XSS (all new interpolations escaped), no weakened trust gate (gate note+tick, exact-command trust, permission hooks, merge tick/no push/conflict disabled, queue ticks, read-only). Fixed 4 confirmed bugs (openReview shadowed why hung the dialog on error; #/verify not loaded on in-app navigation; .ilist/.side-scroll scroll reset; double-escaped service name) and the palette index race; regression test added; V-002 green. Left as minor: home permission cards no longer show time left before auto-deny; xPermCard is dead code.",
+      "evidence": [
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Release the Control Room+ redesign as one 1.6.0 release after all 7 stages, on branch feature/control-room-plus",
+      "reason": "Owner decision in the agent session",
+      "costIfWrong": "A later choice to ship per stage would need the stages split into separate releases",
+      "createdAt": "2026-11-27T14:42:59.646Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-11-27T19:09:58.966Z"
+}

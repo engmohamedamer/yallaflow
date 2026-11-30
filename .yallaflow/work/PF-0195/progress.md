@@ -1,0 +1,16 @@
+# Work Ledger — PF-0195
+
+Created: 2026-11-28T11:40:01.366Z
+
+- 2026-11-28T11:40:01.366Z Routing: pending
+- 2026-11-28T11:40:01.366Z Not made the active work item: PF-0194 stays active in this checkout (yallaflow activate PF-0195 makes it active)
+- 2026-11-28T11:40:08.072Z Routing: routed as feature + architectural (high)
+- 2026-11-28T12:03:57.947Z Activated: now the active work item
+- 2026-11-28T12:05:09.898Z Stage: INTAKE → DISCOVERY
+- 2026-11-28T12:05:22.166Z Stage: DISCOVERY → CLARIFICATION
+- 2026-11-28T12:13:16.825Z Stage: CLARIFICATION → DESIGN
+- 2026-11-28T12:13:17.270Z Stage: DESIGN → SPECIFICATION
+- 2026-11-28T12:13:28.587Z Stage: SPECIFICATION → PLAN
+- 2026-11-28T12:17:22.017Z Stage: PLAN → IMPLEMENTATION
+- 2026-11-28T12:48:15.353Z Stage: IMPLEMENTATION → VERIFICATION
+- 2026-11-28T13:34:34.597Z Stage: VERIFICATION → DONE

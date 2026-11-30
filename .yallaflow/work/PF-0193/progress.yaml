@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:34:29.207Z",
+      "completedAt": "2026-11-28T11:34:29.207Z",
+      "summary": "Console decision forms carry data-digest (baseline form app.js:946, gate form app.js:2324). The global click handler at app.js:6834 matches [data-digest] (meant for the event-digest 'Got it' button at app.js:2635) on ANY click inside those forms, stores the digest as seen and calls render(). For the baseline form (inside #app) the re-render replaces the checkbox before its change/input event reaches the document listeners (app.js:6869-6870), so bdecide.confirmed/ack never update and Approve stays disabled. The gate form lives in a <dialog> outside #app, so it survives, but each click still marks the digest seen and re-renders. Same code in released 1.5.5 (HEAD app.js:5713/706). Existing tests (test/console-baseline-decision.test.js) render the form in vm, with no real click path.",
+      "evidence": [
+        "resources/console/app.js:6834",
+        "resources/console/app.js:946",
+        "resources/console/app.js:2324",
+        "resources/console/app.js:2635"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:35:17.050Z",
+      "completedAt": "2026-11-28T11:35:17.050Z",
+      "summary": "Reproduced with real mouse clicks (playwright-cli against a console on a fresh brownfield project with a gapped baseline draft): after ticking both boxes they read [false,true] and Approve stays disabled. Prediction test: removing data-digest from the form in the page, the same clicks give [true,true] and Approve enabled. Root cause confirmed: the global click selector [data-digest] at app.js:6834 also matches the decision forms' digest attribute, so any click inside them marks the event digest seen and calls render() before the checkbox change reaches baselineInput. Fix direction: give the event-digest button its own attribute (data-digest-ack) and match only that; add a regression test that no click selector names a decision-form attribute.",
+      "evidence": [
+        "resources/console/app.js:6834",
+        "runtime:playwright real-click repro failed [false,true]/approve disabled; passes after removing data-digest"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:36:06.005Z",
+      "completedAt": "2026-11-28T11:36:06.005Z",
+      "summary": "The event-digest 'Got it' button now uses its own data-digest-ack attribute, and the global click handler matches only that (app.js:2635, 6834, 6841), so clicks inside the baseline and gate decision forms no longer re-render the page. Regression test added in test/console-baseline-decision.test.js: no click-delegation selector may name an attribute the decision forms carry; it fails on the pre-fix app.js and passes now.",
+      "evidence": [
+        "resources/console/app.js:6834",
+        "test/console-baseline-decision.test.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:43:10.911Z",
+      "completedAt": "2026-11-28T11:43:10.911Z",
+      "summary": "V-001: real-click playwright check — both decision checkboxes stay ticked and Approve enables. V-002: Approve clicked in the console records the baseline as approved. V-003: full npm test 1513 pass, 0 fail. The new regression test fails against the pre-fix app.js (checked in a scratch copy).",
+      "evidence": [
+        "verification:V-001",
+        "verification:V-002",
+        "verification:V-003"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-11-28T11:43:10.911Z"
+}

@@ -1,0 +1,117 @@
+/* =====================================================================
+ * YallaFlow — Concept B "Control Room" design tokens (research only, PF-0189)
+ * Dark-first graphite console with a cool "paper" light theme.
+ * Text tokens are checked for >= 4.5:1 on --panel and --bg in both themes.
+ * Signal colours always travel with a glyph + text label (never colour alone).
+ * ===================================================================== */
+
+:root {
+  /* ---- Typography ------------------------------------------------- */
+  --font-ui: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-ui-ar: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  /* compact scale; Arabic bumps one step via :lang(ar) in styles.css */
+  --fs-micro: 10.5px;   /* Latin micro-labels (uppercase, tracked) */
+  --fs-xs: 11.5px;      /* metadata, mono data cells */
+  --fs-sm: 12.5px;      /* table cells, chips */
+  --fs-md: 13.5px;      /* body */
+  --fs-lg: 15px;        /* panel titles */
+  --fs-xl: 19px;        /* page titles */
+  --fs-2xl: 26px;       /* first-run headline */
+  --lh: 1.45;
+  --lh-ar: 1.7;
+  --track-micro: .08em; /* Latin only — never applied to Arabic */
+
+  /* ---- Spacing: 4 / 8 px grid -------------------------------------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  /* density (compact default; .density-comfortable on <html> overrides) */
+  --row-h: 32px;        /* table row */
+  --pad-panel: 12px;    /* panel inner padding */
+  --ctl-h: 28px;        /* button / input height */
+
+  /* ---- Shape ------------------------------------------------------- */
+  --radius: 4px;        /* the only radius; pills are not used */
+  --hair: 1px;          /* panels are separated by hairlines, not shadows */
+  --rail-w: 56px;
+  --bar-h: 44px;
+
+  /* ---- Motion ------------------------------------------------------ */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: 140ms;
+}
+
+/* ---- Dark (default identity) -------------------------------------- */
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0D10;          /* app background / gutters */
+  --panel: #11141A;       /* panels */
+  --panel-2: #151922;     /* raised rows, headers, inputs */
+  --panel-3: #1A1F2A;     /* hover */
+  --line: #1F2430;        /* hairlines */
+  --line-2: #2B3242;      /* stronger rules, control borders */
+  --text: #E6E9EF;        /* 14.9:1 on --panel */
+  --text-2: #A7B0C0;      /* 8.1:1 */
+  --text-3: #808A9C;      /* 5.0:1 — minimum for small text */
+  --accent: #7AA7FF;      /* focus + links (neutral steel blue, not a signal) */
+  --accent-ink: #0B0D10;  /* text on accent fill */
+  --focus: #7AA7FF;
+
+  /* signals: -ink for text, -fill for bars/dots, -soft for tinted bg */
+  --you: #F2B33D;   --you-soft: rgba(242,179,61,.12);   --you-line: rgba(242,179,61,.45);   /* amber: needs you */
+  --work: #46CDE8;  --work-soft: rgba(70,205,232,.10);  --work-line: rgba(70,205,232,.40);  /* cyan: working */
+  --fail: #FF7A7A;  --fail-soft: rgba(255,107,107,.11); --fail-line: rgba(255,107,107,.45); /* red: failed */
+  --ok: #56D68F;    --ok-soft: rgba(79,209,139,.10);    --ok-line: rgba(79,209,139,.40);    /* green: verified */
+  --queue: #B39BFF; --queue-soft: rgba(167,139,250,.12);--queue-line: rgba(167,139,250,.42);/* violet: queued */
+  --mute: #808A9C;  --mute-soft: rgba(128,138,156,.12); --mute-line: rgba(128,138,156,.35);
+
+  /* station ramp (timeline segments): one steel hue, five steps — labelled in place */
+  --st-1: #2E3E5C; --st-2: #36507A; --st-3: #3F6497; --st-4: #4A79B0; --st-5: #5C8FC4;
+  --st-text: #EAF1FF;
+
+  --code-add: rgba(79,209,139,.13);
+  --code-del: rgba(255,107,107,.13);
+  --shadow-pop: 0 12px 32px rgba(0,0,0,.55), 0 0 0 1px var(--line-2);
+  --scrim: rgba(5,6,8,.66);
+}
+
+/* ---- Light "paper" ------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F5F7;
+  --panel: #FFFFFF;
+  --panel-2: #F8F9FB;
+  --panel-3: #EEF1F5;
+  --line: #DFE3E9;
+  --line-2: #C9CFD9;
+  --text: #12161D;        /* 17.6:1 on white */
+  --text-2: #434C5B;      /* 8.7:1 */
+  --text-3: #5D6676;      /* 5.8:1 */
+  --accent: #2456C7;
+  --accent-ink: #FFFFFF;
+  --focus: #2456C7;
+
+  --you: #8A5600;   --you-soft: #FFF4DE;   --you-line: #E7B85C;   /* 6.0:1 on soft */
+  --work: #006A80;  --work-soft: #E3F6FA;  --work-line: #7FCBDC;
+  --fail: #B4232B;  --fail-soft: #FDECEC;  --fail-line: #EFA1A1;
+  --ok: #17703E;    --ok-soft: #E6F5EC;    --ok-line: #8FD0AA;
+  --queue: #5F3DC4; --queue-soft: #F0ECFD; --queue-line: #BCA9F2;
+  --mute: #5D6676;  --mute-soft: #EEF0F3;  --mute-line: #C9CFD9;
+
+  /* darker ramp in light: every bar >= 3:1 vs white panel, white labels >= 5:1 on every bar */
+  --st-1: #5A6E8C; --st-2: #4F6B97; --st-3: #3F64A3; --st-4: #2F5AA8; --st-5: #224C9A;
+  --st-text: #FFFFFF;
+
+  --code-add: #E4F5EA;
+  --code-del: #FBE7E7;
+  --shadow-pop: 0 12px 32px rgba(20,28,40,.16), 0 0 0 1px var(--line-2);
+  --scrim: rgba(18,22,29,.38);
+}
+
+/* ---- Density: comfortable ----------------------------------------- */
+:root.density-comfortable {
+  --row-h: 40px;
+  --pad-panel: 16px;
+  --ctl-h: 32px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+}

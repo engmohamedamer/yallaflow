@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "A command permission card offers 'Allow this command for this session'; identical later requests (same argv, same folder) are allowed without asking until the session ends.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "For a yallaflow command the card offers 'Allow YallaFlow commands for this session', covering every yallaflow command except yallaflow verify.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "For a command on the fixed read-only list (and Claude Code Read/Grep/Glob) whose paths resolve inside the project or temporary folder, the card offers 'Allow read-only commands for this session'.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        },
+        {
+          "type": "question",
+          "question": "Q-002"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "For a bounded work item, 'Run to finish' with one confirmation allows edits inside the project and temporary folders, yallaflow commands, yallaflow verify in argv form only, and read-only commands, until the item is DONE, the session ends, or the developer stops it.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        },
+        {
+          "type": "question",
+          "question": "Q-001"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "Every request a rule answers appears in the chat as one line and is recorded with by: grant; active rules are listed with Stop; ending a rule or the session ends it at once; nothing is persisted.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "The rules apply to Codex and to Claude Code channel requests; a Claude Code request matches only when its input preview is complete, parseable JSON naming the command or path.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Data and Integrations"
+        },
+        {
+          "type": "question",
+          "question": "Q-003"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "After 'Allow this command for this session', the identical command is allowed without a card; a different command still shows a card.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "After 'Allow YallaFlow commands', yallaflow status and yallaflow checkpoint are allowed; yallaflow verify and 'yallaflow status | cat' still ask; under Run to finish 'yallaflow verify PF-0001 -- node --test' is allowed and the --shell form still asks.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "After 'Allow read-only commands', cat of a project file is allowed; cat ~/.ssh/id_rsa, find . -delete and rm still ask.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-004",
+      "statement": "Run to finish on a bounded item lets the agent edit inside the project, run yallaflow commands and read-only commands without cards; any other request still asks.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-005",
+      "statement": "Each auto-allowed request shows a chat line and is recorded with by: grant; Stop ends the rule and the next matching request asks; ending the session ends all rules.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-005",
+      "statement": "No rule answers a review gate, a question, a network or MCP request, or a request without a one-time allow option; nothing is persisted across sessions.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-006",
+      "statement": "Claude Code: a complete Bash preview of an allowed command is answered allow; a truncated or unparseable preview asks; Read/Grep/Glob inside the project are allowed by a read-only rule, outside it they ask.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-28T12:13:09.915Z",
+      "updatedAt": "2026-11-28T12:13:09.915Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-006",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-11-28T12:13:09.915Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-11-28T12:13:09.915Z"
+}

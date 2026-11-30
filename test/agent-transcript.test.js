@@ -142,7 +142,7 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 
 function page({ agent = null, status = null, lang = 'en', failWith = null } = {}) {
   const calls = { api: [], renders: 0 };
-  const context = vm.createContext({
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), 
     A: (ar, en) => (lang === 'ar' ? ar : en), esc, JSON, Object, Boolean, Number, String, Set, Infinity,
     pid: 'p', agentsOn: true, agent, agentError: null, chatCtx: () => ({ id: 'PF-0001' }), switchWanted: null, route: () => ({ v: 'item' }),
     api: async (url) => { calls.api.push(url); if (failWith) throw new Error(failWith); return typeof status === 'function' ? status(url) : status; },
@@ -194,7 +194,7 @@ test('the page loads older messages before its earliest one; a failure is said a
 });
 
 function panelKit({ lang = 'en' } = {}) {
-  const context = vm.createContext({ A: (ar, en) => (lang === 'ar' ? ar : en), L: (v) => v.en, esc, JSON, Object, Boolean, Number, String, Set, Array, agent: null, richText: (t) => `<p>${esc(t)}</p>`, messageState: () => '', readOnly: false });
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''),  A: (ar, en) => (lang === 'ar' ? ar : en), L: (v) => v.en, esc, JSON, Object, Boolean, Number, String, Set, Array, agent: null, richText: (t) => `<p>${esc(t)}</p>`, messageState: () => '', readOnly: false });
   vm.runInContext(`${cut('  function agentEntries(events) {', '  // The agent chat as a floating window')}
     ${cut('  function groupSteps(entries) {', '  // PF-0105: the message that starts or continues')}
     ${cut('  let chatOlder = { busy: false, error: null }; // loading older messages', '  function agentPanel(it) {')}

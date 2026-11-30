@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Console click delegation (document-level click handlers in resources/console/app.js) must match dedicated action attributes only, never data attributes that forms carry as data (for example data-digest on the baseline and gate decision forms). A handler that calls render() on such a match replaces the form before its change/input events reach the document, losing checkbox state. test/console-baseline-decision.test.js enforces this for the decision forms.",
+      "evidence": [
+        "resources/console/app.js:6834",
+        "test/console-baseline-decision.test.js",
+        "verification:V-001"
+      ],
+      "confidence": "confirmed",
+      "status": "promoted",
+      "createdAt": "2026-11-28T11:42:57.660Z",
+      "factId": "CTX-0197",
+      "promotedAt": "2026-11-28T11:43:01.019Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-11-28T11:43:01.019Z",
+  "reviewedAt": "2026-11-28T11:43:01.019Z"
+}

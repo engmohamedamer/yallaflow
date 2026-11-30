@@ -1,0 +1,45 @@
+{
+  "id": "PF-0196",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Console sidebar rethink: project card with switcher at the top, Needs you under it, merge Workspace and Work into one Work page (board/list), rename Overview to Project understanding, Settings and All projects in the footer; same for phone tabs, sheet and palette",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-30T17:52:37.025Z",
+  "updatedAt": "2026-11-30T18:10:56.985Z",
+  "title": "Console sidebar rethink: project card with switcher at the top, Needs you under it, merge Workspace and Work into one Work page (board/list), rename Overview to Project understanding, Settings and All projects in the footer; same for phone tabs, sheet and palette",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-11-30T17:52:37.104Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-30T18:10:56.985Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

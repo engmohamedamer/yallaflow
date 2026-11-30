@@ -21,13 +21,20 @@ function routes(hash) {
   return { context, replaced };
 }
 
-test('AC-002/AC-007: header tabs are exactly Workspace · Project · More; no Agents or Setup & run tab', () => {
-  const nav = /<nav class="tabs"[^\n]*<\/nav>/.exec(topbar)[0];
-  const tabs = [...nav.matchAll(/\$\{tab\(([^,]+),/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ['workspaceHref()', "'#/overview'"], 'two tab links, then the More menu');
-  assert.match(nav, /\$\{more\}<\/nav>/);
-  assert.match(nav, /A\('المشروع', 'Project'\), \[\.\.\.PROJECT_TABS, 'setup'\]\.includes\(r\.v\)/, 'Project is active on Overview, Run and Settings');
-  assert.doesNotMatch(app, /tab\('#\/agents'|tab\('#\/setup'|'Setup & run'\)/);
+// PF-0191 (Control Room+): the header's Workspace · Project · More tabs became a labelled sidebar.
+// Every destination the tabs and the More menu reached is still one link away, and still no Agents
+// or Setup & run tab (#/agents and #/setup only land through canonicalHash).
+test('AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More entry; no Agents or Setup & run tab', () => {
+  const links = [...topbar.matchAll(/navLink\('([^']+)'/g)].map((m) => m[1]);
+  for (const href of ['#/projects', '#/map', '#/team', '#/run', '#/verify', '#/overview', '#/insights', '#/settings', '#/new']) assert.ok(links.includes(href), href);
+  assert.match(topbar, /<nav class="side \$\{sideRail \? 'is-rail' : ''\}" aria-label=/, 'one labelled navigation landmark');
+  assert.match(topbar, /navLink\('#\/run', 'run', A\('التشغيل والخدمات', 'Runtime & services'\), \['run', 'setup'\]\.includes\(r\.v\), runBadge\)/, 'Run is current on the old Setup route too');
+  assert.match(topbar, /<button type="button" class="nv nv-you \$\{count \? 'has' : ''\}" data-bell aria-haspopup="dialog" aria-expanded="\$\{bellOpen\}"/, 'Needs you opens the existing panel');
+  assert.ok(links.indexOf('#/map') < links.indexOf('#/team') && links.indexOf('#/team') < links.indexOf('#/run') && links.indexOf('#/run') < links.indexOf('#/verify') && links.indexOf('#/insights') < links.indexOf('#/settings'), 'PF-0198: Workspace, Agent Control Center, Runtime & services, then the supporting pages');
+  assert.match(topbar, /navLink\('#\/map', 'workspace', A\('مساحة العمل', 'Workspace'\), \['map', 'lines', 'item'\]\.includes\(r\.v\)/, 'PF-0198: one Workspace entry covers the board, the full list and an open item');
+  assert.match(app, /<a class="btn" href="#\/lines">\$\{ic\('menu'\)\}\$\{A\('كل المهام', 'All work'\)\}<\/a>/, 'PF-0196: the full list stays one click away from Work');
+  assert.match(topbar, /<div class="side-proj"><details class="projmenu" data-popmenu>/, 'PF-0196: the project card switches projects from the sidebar');
+  assert.doesNotMatch(app, /tab\('#\/agents'|tab\('#\/setup'|'Setup & run'\)|navLink\('#\/(?:agents|setup)'/);
   assert.match(topbar, /\$\{teamIndicator\(\)\}/, 'the team indicator sits beside the project switcher');
   assert.match(topbar, /href="#\/projects">[^\n]*'All projects & agents'/, 'the switcher leads to Projects');
 });
@@ -41,7 +48,7 @@ test('AC-002/AC-003: old routes and in-page anchors land on their new home', () 
     assert.deepEqual(replaced, want ? [`/${want}`] : [], hash);
   }
   assert.match(app, /const views = \{[^}]*run: viewRun, settings: viewSettings, setup: viewRun,[^}]*agents: viewProjects,/);
-  assert.match(app, /const SECTION_ID = \{ agents: 'setup-agents', team: 'set-team', services: 'set-services', project: 'set-project', inbox: 'inbox' \};/);
+  assert.match(app, /const SECTION_ID = \{ agents: 'setup-agents', team: 'set-team', services: 'set-services', project: 'set-project', inbox: 'inbox', appearance: 'set-appearance', machine: 'set-machine' \};/); // PF-0191 (stage 6): two new Settings groups
   assert.match(app, /normalizeRoute\(\);\n {4}closeDrawer\(\);/, 'every hash change is normalized first');
   assert.match(app, /scrollTo\(0, 0\); landOnSection\(\);/);
   assert.doesNotMatch(app, /location\.hash = '#\/agents'|href="#\/agents"|href="#\/setup"/, 'nothing links to the old pages any more');
@@ -55,7 +62,7 @@ test('AC-002: the bell still counts agent requests and leads to the Projects inb
 
 function projects({ agentsOn = true, execView = null } = {}) {
   const context = vm.createContext({ ...base(), agentsOn, execView, execError: null, xPermCard: (p) => `<div class="xperm" data-x-perm="${p.requestId}"></div>` });
-  vm.runInContext(`${cut('  function limitNotices() {', '  // Worktrees: this project')}\nthis.inbox = inboxSection; this.card = cardAgents;`, context);
+  vm.runInContext(`${cut('  function limitNotices() {', '  // Worktrees: this project')}\nthis.card = cardAgents;`, context);
   return context;
 }
 
@@ -71,9 +78,7 @@ test('AC-001: Projects shows the Needs-you inbox above the cards and each card l
     ]
   };
   const on = projects({ execView });
-  const inbox = on.inbox();
-  assert.match(inbox, /id="inbox"/);
-  assert.match(inbox, /data-x-perm="r1"/, 'the existing permission cards (approve/deny) are reused');
+  // PF-0191: the inbox itself (id="inbox", the data-x-perm approve/deny path) is checked in console-control-room.test.js.
   const card = on.card({ id: 'p1' });
   assert.match(card, /PF-0007/);
   assert.match(card, /PF-0008/, 'a child lane of the project is listed');
@@ -83,9 +88,8 @@ test('AC-001: Projects shows the Needs-you inbox above the cards and each card l
   assert.match(card, /data-open-view="team"/, 'queues and merges stay on Worktrees');
   assert.equal(on.card({ id: 'p3' }), '', 'PF-0169: no agents panel when no lane is live');
   const off = projects({ agentsOn: false, execView });
-  assert.equal(off.inbox(), '');
   assert.equal(off.card({ id: 'p1' }), '');
-  assert.match(app, /\$\{overview\.length \? inboxSection\(\) : ''\}/, 'the inbox comes before the cards');
+  assert.match(app, /\$\{needsSection\('home'\)\}\$\{agentsSec\('home'\)\}\$\{list\}/, 'the Needs-you inbox comes before the cards');
   assert.match(app, /\$\{cardAgents\(project, f\.closed\)\}/);
   assert.match(app, /if \(agentsOn && \(\['projects', 'team'\]\.includes\(v\) \|\| !execView\)\) await loadExecution\(\);/);
   assert.doesNotMatch(app, /function viewAgents\(/);
@@ -93,24 +97,17 @@ test('AC-001: Projects shows the Needs-you inbox above the cards and each card l
 
 function shell(over = {}) {
   const context = vm.createContext({ ...base(), pid: 'p1', projects: [{ id: 'p1', name: 'Shop', root: '/home/u/code/shop' }], readiness: { pid: 'p1', data: { level: 'ready' } }, snap: null, runtime: null, setupInfo: null, readOnly: false, setupPending: () => true, sharedHint: () => '<div class="awarn">hint</div>', projectOverview: null, ...over });
-  vm.runInContext(`${cut('  // PF-0132: Team or Solo', '  // Three different failures')}${cut('  // ---------- the Project destination (PF-0132)', '  // ---------- new-project Overview')}\nthis.tabs = projTabs; this.page = projectPage; this.team = teamIndicator; this.banner = branchBanner;`, context);
+  vm.runInContext(`${cut('  // PF-0132: Team or Solo', '  // Three different failures')}${cut('  // ---------- the Project destination (PF-0132)', '  // ---------- new-project Overview')}\nthis.page = projectPage; this.team = teamIndicator; this.banner = branchBanner;`, context);
   return context;
 }
 
-test('AC-003: one Project page with an accessible tab bar and badges', () => {
+test('AC-003 (PF-0198): a Project page has its head and body, and no tab bar that repeats the sidebar', () => {
   const c = shell({ projectOverview: { pid: 'p1', data: { project: { name: 'Shop' }, memory: { available: true, mayBeStale: 2, staleEvidence: 0, disputed: 1, unresolved: 0 } } }, runtime: { pid: 'p1', data: { services: [{ state: 'failed' }, { state: 'running' }] } }, setupInfo: { pid: 'p1', record: null } });
   const html = c.page('run', '<p>body</p>');
-  assert.match(html, /<h1>Shop<\/h1><span class="chip done"><i><\/i>Ready<\/span>/);
-  assert.match(html, /role="tablist"/);
-  assert.equal((html.match(/role="tab"/g) ?? []).length, 3);
-  assert.match(html, /id="ptab-run" href="#\/run" aria-selected="true" aria-controls="ptab-panel" tabindex="0"/);
-  assert.match(html, /id="ptab-overview" href="#\/overview" aria-selected="false" aria-controls="ptab-panel" tabindex="-1"/);
-  assert.match(html, /Overview<span class="pbadge wait"[^>]*>3<\/span>/, 'needs-care count');
-  assert.match(html, /Run<span class="pbadge fail"[^>]*>✕ 1<\/span>/, 'failed services');
-  assert.match(html, /role="tabpanel" id="ptab-panel" aria-labelledby="ptab-run"><p>body<\/p>/);
-  assert.match(app, /const tabEl = e\.target\.closest\?\.\('\.ptabs \[role="tab"\]'\);/);
-  assert.match(app, /\['ArrowLeft', 'ArrowRight', 'Home', 'End'\]/, 'arrow keys, Home and End move between the tabs');
-  assert.match(app, /A\('نظرة عامة', 'Overview'\)/); assert.match(app, /A\('التشغيل', 'Run'\)/); assert.match(app, /A\('الإعدادات', 'Settings'\)/);
+  assert.match(html, /<a href="#\/map"><bdi>Shop<\/bdi><\/a>[\s\S]*<h1 id="page-h">Runtime & services<\/h1>[\s\S]*<span class="chip done"><i><\/i>Ready<\/span>/);
+  assert.doesNotMatch(html, /role="tablist"|role="tab"/);
+  assert.match(html, /<div class="ppanel" id="ptab-panel"><p>body<\/p><\/div>/);
+  assert.doesNotMatch(app, /\.ptabs \[role="tab"\]|function projTabs/, 'the project tab bar and its key handler are gone');
 });
 
 test('AC-004: Overview is summary, needs care, areas and stack in two columns, one on phones', () => {
@@ -146,7 +143,8 @@ test('AC-005: a failed service is one line with View log, Ask the agent to fix a
   assert.match(card, /data-rt-logs-hide=/);
   const run = cut('  function viewRun() {', '  // Settings: a section menu');
   assert.match(run, /<details class="panel sidecard how" data-sx="how" \$\{sxOpen\('how'\)\}>/, 'the setup analysis is folded in the side column');
-  assert.match(run, /runSection\(r, rows, \{ opens: false, approving: [^}]+\}\)/);
+  assert.match(run, /runSection\(r, body, \{ opens: false, approving: [^}]+\}\)/);
+  assert.match(run, /const body = `<div class="run-viewbar">\$\{runSwitch\(\)\}<\/div>\$\{runCanvasOn\(\) \? `<div class="gwrap">\$\{runCanvas\(r\)\}\$\{runInspector\(r\)\}<\/div>` : rows\}`;/, 'PF-0198: Canvas | List; List is the health table');
   for (const action of ['data-rt="start"', 'data-rt="stop"', 'data-rt-review=', 'data-rt-all="start"', 'data-rt-all="stop"', 'data-rt="trust"', 'data-rt-suggest=', 'data-rt-form', 'data-plan-save', 'data-rt-analyze', 'data-rt-ask-agent']) assert.ok(app.includes(action), action);
 });
 
@@ -173,7 +171,8 @@ test('AC-006: the header shows Team or Solo with the branch, amber when Solo off
   // Settings: the Team mode section with the existing confirmed flow.
   const settings = cut('  function viewSettings() {', '  // The add-service form is never redrawn');
   assert.match(settings, /<section class="setsec" id="set-team">[^\n]*gitLine\(g\)/);
-  assert.match(settings, /\['setup-agents', A\('الوكلاء', 'Agents'\)\], \['set-services', A\('تعريف الخدمات يدويًا', 'Define services manually'\)\], \['set-team', A\('وضع الفريق', 'Team mode'\)\], \['set-project', A\('المشروع', 'Project'\)\]/);
+  // PF-0191 (stage 6): grouped — Appearance, Agents, Project, Team mode, This machine, Advanced (services by hand).
+  assert.match(settings, /\['set-appearance', A\('المظهر', 'Appearance'\)\], \['setup-agents', A\('الوكلاء', 'Agents'\)\], \['set-project', A\('المشروع', 'Project'\)\], \['set-team', A\('وضع الفريق', 'Team mode'\)\], \['set-machine', A\('هذا الجهاز', 'This machine'\)\], \['set-services', A\('متقدم: تعريف الخدمات يدويًا', 'Advanced: define services manually'\)\]/);
   assert.match(settings, /agentsSection\(\)/);
 });
 
@@ -199,7 +198,7 @@ test('AC-006: the New Project success step offers team mode as optional, with th
 });
 
 test('AC-007: every new label has Arabic and English; light and dark use the shared tokens', () => {
-  for (const [ar, en] of [['محتاجك', 'Needs you'], ['مفيش وكيل شغّال.', 'No agent running.'], ['اعرض السجل', 'View log'], ['شغّلها تاني', 'Start again'], ['اتجهّز إزاي', 'How this was set up'], ['فردي', 'Solo'], ['فريق', 'Team'], ['شغل الفريق', 'Team mode']]) {
+  for (const [ar, en] of [['بانتظارك', 'Needs you'], ['لا يوجد وكيل يعمل.', 'No agent running.'], ['اعرض السجل', 'View log'], ['شغّلها مرة أخرى', 'Start again'], ['كيف جرى الإعداد', 'How this was set up'], ['فردي', 'Solo'], ['فريق', 'Team'], ['وضع الفريق', 'Team mode']]) {
     assert.ok(app.includes(`A('${ar}', '${en}')`), en);
   }
   const block = css.slice(css.indexOf('PF-0132: information architecture'));

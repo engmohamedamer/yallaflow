@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-11-27T19:09:49.421Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "summary": "Assessed after V-002 passed (all 7 stages plus review fixes).",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Sidebar (collapsible rail), Ctrl/Cmd+K palette and phone tabs + More sheet reach every route incl. new #/verify; rendered per stage in AR/EN light/dark at 1440/834/390 with no horizontal page overflow (stage 7 Playwright).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:49f35c49d7550b38439a2091463c465ad2fe4ba65396bb22f21ac61e11ccb3f8",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "stage7 renders and overflow checks on scratch consoles"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Status bar shows Needs you, Agents running and Last check, each linking to its screen (Last check -> #/verify); palette searches screens, projects, items and actions with arrows/Enter/Esc and returns focus.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-copy-a11y.test.js",
+              "contentHash": "sha256:c846b0163bd902493facfd5b7e5e738f595c2f41756c74ef07c645d140b0cf25",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "decisions() builds Needs you from review gates, questions, baseline drafts, agent and execution permission requests (exact command) and runtime services awaiting trust (open project; linked to #/run, never approved inline), each reusing the existing decision hooks.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-control-room.test.js",
+              "contentHash": "sha256:726d7a2740a1c988bf76fc301e05ce2980743fe230809d0317a76c3a9b83322a",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "nextStep derives the single next action from recorded state in order (oldest decision, failed check, readiness step, current item nextAction) and links to where it is taken; calm empty state otherwise.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-control-room.test.js",
+              "contentHash": "sha256:726d7a2740a1c988bf76fc301e05ce2980743fe230809d0317a76c3a9b83322a",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Checkpoint trace uses only recorded checkpoints, gates, verification runs and history (no actor; untimed rows get no bar); receipts group tool steps by kind with no invented line counts.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-control-room.test.js",
+              "contentHash": "sha256:726d7a2740a1c988bf76fc301e05ce2980743fe230809d0317a76c3a9b83322a",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "Agents timeline draws session/task spans from startedAt/endedAt (or now) coloured by status only with a legend and now line; no stage spans are invented.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-control-room.test.js",
+              "contentHash": "sha256:726d7a2740a1c988bf76fc301e05ce2980743fe230809d0317a76c3a9b83322a",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "WRITE_ROUTE/AGENT_ROUTE unchanged (server.js diff only whitelists font files); full suite 1,511 pass / 0 fail; only intentionally changed markup/copy assertions updated, no test deleted.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/console/server.js",
+              "contentHash": "sha256:fa7383e23f4a6ca11b27aeb99e94d36a777cca05ac4ce250c144ff08129b6e31",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "package.json unchanged; PAGE_CSP unchanged; fonts self-hosted OFL; rendered contrast measured on 11 screens x 2 languages (min 5.11:1 light, 4.68:1 dark; focus ring >= 5.49:1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "package.json",
+              "contentHash": "sha256:47dabda14bdc68a1f0aa2e6a106d7e23483af10cfe2d1a5cf7ce9b36be896696",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "head"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/fonts/LICENSES.md",
+              "contentHash": "sha256:2b9f019b3ee069d39ffa4173aa1dc01f5b287926d96bed4fdfa352e5e73cd84b",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-copy-a11y.test.js",
+              "contentHash": "sha256:c846b0163bd902493facfd5b7e5e738f595c2f41756c74ef07c645d140b0cf25",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0191",
+              "verificationRunId": "V-002"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "Lane, queue-run and merge controls are hidden when the console or project is read-only (they were visible before).",
+          "reason": "Aligns those controls with the read-only rule every other screen already follows; server write routes are unchanged.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "id": "UR-002",
+          "disposition": "accepted",
+          "summary": "Settings no longer shows the inert Rescan action in read-only.",
+          "reason": "The button did nothing in read-only; removing it avoids a dead control.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "id": "UR-003",
+          "disposition": "accepted",
+          "summary": "Review & merge readiness lines from the server are shown in Arabic through a client-side mapping (SERVER_AR).",
+          "reason": "Keeps the Arabic UI in one language without changing server output; unknown messages fall back to the server text.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-copy-a11y.test.js",
+              "contentHash": "sha256:c846b0163bd902493facfd5b7e5e738f595c2f41756c74ef07c645d140b0cf25",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-27T19:09:49.421Z"
+}

@@ -38,7 +38,11 @@ export function toolScope(toolCall = {}) {
     else if (typeof input.command === 'string') command = input.command;
     for (const key of ['path', 'file_path', 'filePath']) if (typeof input[key] === 'string') paths.push(input[key]);
   }
-  return { ...(paths.length ? { paths } : {}), ...(command ? { command } : {}) };
+  // PF-0195: for session rules only (never shown): the folder a command runs in, and the
+  // command's own argument list — rules classify that, never the display string above.
+  const cwd = input && typeof input === 'object' && typeof input.cwd === 'string' && input.cwd ? input.cwd : null;
+  const argv = input && typeof input === 'object' && Array.isArray(input.command) ? input.command.filter((part) => typeof part === 'string') : null;
+  return { ...(paths.length ? { paths } : {}), ...(command ? { command } : {}), ...(cwd ? { cwd } : {}), ...(argv?.length ? { argv } : {}) };
 }
 
 export function adapterEnvironment(env, codexPath) {

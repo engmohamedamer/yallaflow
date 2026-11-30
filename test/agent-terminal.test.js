@@ -63,7 +63,7 @@ test('the server builds the command itself and needs Claude Code on for the proj
 
 test('the chat opens on the chosen agent, shows no account warning and connects through a terminal', () => {
   assert.match(app, /const listed = chosenHere && provider\(chosenHere\) && !agentProvider \? agent\.providers\.filter\(\(x\) => x\.id === chosenHere\) : agent\.providers;/);
-  assert.match(app, /data-agent-choose="\$\{other\}">\$\{A\(`استخدم \$\{PROVIDER\[other\]\} بداله`, `Use \$\{PROVIDER\[other\]\} instead`\)\}/);
+  assert.match(app, /data-agent-choose="\$\{other\}">\$\{A\(`استخدم \$\{PROVIDER\[other\]\} بدلًا منه`, `Use \$\{PROVIDER\[other\]\} instead`\)\}/);
   assert.doesNotMatch(app, /awarn-compact" role="note"/, 'PF-0145: the connection state says it; no standing warning');
   assert.match(app, /agentAction\('connect', \{ provider: 'claude', workId \}, openClaudeTerminal\)/);
   assert.match(app, /post\(`\/api\/p\/\$\{pid\}\/agents\/open-terminal`, '\{\}'/);

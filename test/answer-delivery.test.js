@@ -74,10 +74,10 @@ test('console: the toast says what happened to the answer; verification says why
     const context = vm.createContext({ A: (ar, en) => (lang === 'ar' ? ar : en), esc });
     vm.runInContext(`${cut('  const answerDeliverText =', '  async function submitAction(form) {')}; globalThis.fx = { answerToast, verifyEmptyText, answerDeliverText };`, context);
     const { fx } = context;
-    assert.match(fx.answerToast('PF-0001', { state: 'sent' }), lang === 'en' ? /delivered — the agent is working again/ : /وصلت للوكيل/);
-    assert.doesNotMatch(fx.answerToast('PF-0001', null), lang === 'en' ? /delivered/ : /وصلت للوكيل/, 'no session: never "delivered"');
+    assert.match(fx.answerToast('PF-0001', { state: 'sent' }), lang === 'en' ? /delivered — the agent is working again/ : /ووصلت إلى الوكيل/);
+    assert.doesNotMatch(fx.answerToast('PF-0001', null), lang === 'en' ? /delivered/ : /ووصلت إلى الوكيل/, 'no session: never "delivered"');
     assert.match(fx.answerToast('PF-0001', { state: 'busy' }), lang === 'en' ? /still busy/ : /مشغول/);
-    assert.match(fx.verifyEmptyText({ stage: 'IMPLEMENTATION', waitingFor: { kind: 'question' } }), lang === 'en' ? /Not started — waiting for your answer/ : /مستني إجابتك/);
+    assert.match(fx.verifyEmptyText({ stage: 'IMPLEMENTATION', waitingFor: { kind: 'question' } }), lang === 'en' ? /Not started — waiting for your answer/ : /بانتظار إجابتك/);
     assert.match(fx.verifyEmptyText({ stage: 'PLAN' }), lang === 'en' ? /Not started — verification comes after implementation\. Current stage: PLAN/ : /المرحلة الحالية: PLAN/);
     assert.match(fx.verifyEmptyText({ stage: 'VERIFY' }), lang === 'en' ? /current step/ : /الخطوة الحالية/);
     assert.match(fx.answerDeliverText('PF-0001', 'Q-001', 'x'), /PF-0001/);

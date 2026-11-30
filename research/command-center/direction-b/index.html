@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YallaFlow Canvas</title>
+<meta name="description" content="Direction B — Canvas: a spatial, relational Command Center. Agents, sessions, work and worktrees as a connected map; services as a dependency graph (research prototype, fixture data only, PF-0197).">
+<script>
+  /* Follow the system theme when the URL does not choose one (must run before proto.js reads the URL). */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (!q.get('theme')) {
+        q.set('theme', window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        history.replaceState(null, '', location.pathname + '?' + q.toString());
+      }
+      document.documentElement.dataset.theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+    } catch (e) { /* file:// without history support: proto.js falls back to light */ }
+  })();
+</script>
+<link rel="stylesheet" href="../../ui-ux-next/assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script src="../assets/data.js"></script>
+<script src="../assets/proto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

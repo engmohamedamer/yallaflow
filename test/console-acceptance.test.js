@@ -161,5 +161,5 @@ test('console UI: the theme button is matched by its own attribute, never by <ht
   for (const [, list] of app.matchAll(/closest\('([^']+)'\)/g)) {
     assert.ok(!list.split(',').includes('[data-theme]'), `click selector list matches <html data-theme>: ${list}`);
   }
-  assert.match(app, /data-theme-toggle aria-label="theme"/);
+  assert.match(app, /role="menuitem" class="projmenu-item" data-theme-toggle>/);
 });

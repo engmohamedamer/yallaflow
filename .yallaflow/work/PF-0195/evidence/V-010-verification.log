@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: the command parser refuses anything that is not one plain command
+ok 1 - the command parser refuses anything that is not one plain command
+  ---
+  duration_ms: 3.29236
+  type: 'test'
+  ...
+# Subtest: AC-001: "this command for this session" allows the identical command again; a different one still asks
+ok 2 - AC-001: "this command for this session" allows the identical command again; a different one still asks
+  ---
+  duration_ms: 30.521442
+  type: 'test'
+  ...
+# Subtest: AC-002: YallaFlow commands are allowed, verify and piped commands ask; Run to finish adds argv-form verify only
+ok 3 - AC-002: YallaFlow commands are allowed, verify and piped commands ask; Run to finish adds argv-form verify only
+  ---
+  duration_ms: 15.980534
+  type: 'test'
+  ...
+# Subtest: AC-003: read-only commands inside the project are allowed; secrets, deletes and writes ask
+ok 4 - AC-003: read-only commands inside the project are allowed; secrets, deletes and writes ask
+  ---
+  duration_ms: 33.201292
+  type: 'test'
+  ...
+# Subtest: AC-004: Run to finish covers edits inside the project and temp folders, YallaFlow and read-only commands; anything else asks; it ends at DONE
+ok 5 - AC-004: Run to finish covers edits inside the project and temp folders, YallaFlow and read-only commands; anything else asks; it ends at DONE
+  ---
+  duration_ms: 72.015671
+  type: 'test'
+  ...
+# Subtest: AC-005: each rule-allowed request is said and recorded by its rule; Stop and a new session end rules
+ok 6 - AC-005: each rule-allowed request is said and recorded by its rule; Stop and a new session end rules
+  ---
+  duration_ms: 40.613275
+  type: 'test'
+  ...
+# Subtest: AC-006: no rule answers a request without a one-time allow, network or MCP requests, and nothing outlives the console
+ok 7 - AC-006: no rule answers a request without a one-time allow, network or MCP requests, and nothing outlives the console
+  ---
+  duration_ms: 12.486235
+  type: 'test'
+  ...
+# Subtest: AC-007: Claude Code requests match only on a complete JSON preview; its file tools follow the same folders
+ok 8 - AC-007: Claude Code requests match only on a complete JSON preview; its file tools follow the same folders
+  ---
+  duration_ms: 14.777717
+  type: 'test'
+  ...
+# Subtest: review: expansions, newlines, risky options, gate-deciding yallaflow commands and protected files never match
+ok 9 - review: expansions, newlines, risky options, gate-deciding yallaflow commands and protected files never match
+  ---
+  duration_ms: 18.865191
+  type: 'test'
+  ...
+# Subtest: review: rules never carry over to a resumed Codex session or another Claude Code stream, and on-hold work ends Run to finish
+ok 10 - review: rules never carry over to a resumed Codex session or another Claude Code stream, and on-hold work ends Run to finish
+  ---
+  duration_ms: 13.043051
+  type: 'test'
+  ...
+# Subtest: the page offers the card's rules, lists active rules with Stop, and confirms Run to finish with its exact scope
+ok 11 - the page offers the card's rules, lists active rules with Stop, and confirms Run to finish with its exact scope
+  ---
+  duration_ms: 5.114304
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 461.049696

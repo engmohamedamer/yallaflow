@@ -204,13 +204,13 @@ test('the page: the banner names the mode and its limits, in both languages; the
     const banner = fx.monitorBanner();
     assert.match(banner, /data-monitor-banner/);
     assert.match(banner, lang === 'en' ? /Monitor only/ : /متابعة فقط/);
-    assert.match(banner, lang === 'en' ? /creates no work, records no decisions/ : /لا تنشئ مهاماً/);
-    assert.match(banner, lang === 'en' ? /runs no agent/ : /لا تشغّل وكيلاً/);
+    assert.match(banner, lang === 'en' ? /creates no work, records no decisions/ : /لا تنشئ مهامًا/);
+    assert.match(banner, lang === 'en' ? /runs no agent/ : /لا تشغّل وكيلًا/);
     assert.match(banner, /data-mode-switch="manage"/);
     assert.ok(!/data-mode-confirm/.test(banner), 'nothing is switched by the first click');
     fx.ask('manage');
     assert.match(fx.monitorBanner(), /data-mode-ask="manage"[\s\S]*data-mode-confirm="manage"/);
-    assert.match(fx.monitorBanner(), lang === 'en' ? /needs an agent you choose for this project/ : /تحتاج وكيلاً تختاره لهذا المشروع/);
+    assert.match(fx.monitorBanner(), lang === 'en' ? /needs an agent you choose for this project/ : /تحتاج وكيلًا تختاره لهذا المشروع/);
   }
   const { fx, calls } = page({ projects: [{ id: 'a', mode: 'monitor' }], pid: 'a' });
   await fx.switchMode('admin');

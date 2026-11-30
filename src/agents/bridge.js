@@ -15,6 +15,15 @@ import { CAPABILITIES, agentEvent, isForbiddenMode } from './events.js';
 import { detectProviders } from './detect.js';
 import { acquireCheckoutLock, lockedError, readCheckoutLock } from './checkout-lock.js';
 import { Transcript } from './transcript.js';
+import { readFileSync } from 'node:fs';
+import { SessionRules, classify, offeredRules } from './grants.js';
+
+// PF-0195: a stable id per session slot object, so rules never carry over to a new slot.
+const SLOT_IDS = new WeakMap();
+function slotId(slot) {
+  if (!SLOT_IDS.has(slot)) SLOT_IDS.set(slot, randomBytes(6).toString('hex'));
+  return SLOT_IDS.get(slot);
+}
 
 const RECORD_ID = /^[0-9a-f]{12}$/;
 // PF-0143 (B4): providers word it differently (usage_limit_reached, "hit your usage limit").
@@ -124,6 +133,7 @@ export class AgentBridge {
       ...project,
       session: null, // { provider, record, impl }
       pending: new Map(),
+      rules: new SessionRules(), // PF-0195: this checkout's session rules (memory only)
       transcript,
       events: transcript.events, // the same list: merged, newest last
       claude: null,
@@ -429,6 +439,7 @@ export class AgentBridge {
     return {
       session,
       pending: [...project.pending.values()].map((entry) => entry.request),
+      rules: this.rulesView(project),
       lockedBy: project.holder && !project.owner ? lockedError(project.holder).message : null,
       userSessions: Boolean(project.claudeOn), // Claude Code (a user-started session) is on for this project
       lastStep,
@@ -442,9 +453,23 @@ export class AgentBridge {
     // Only what the provider offers; "allow_session" only where the provider scopes it to
     // the running session (see codex.js). YallaFlow keeps no decision for later reuse.
     const decisions = [...(request.allow ?? ['allow']).filter((decision) => ['allow', 'allow_session'].includes(decision)), 'deny'];
+    const provider = request.provider ?? project.session?.provider ?? null;
+    // PF-0195: a request one of this session's rules covers is answered with a one-time allow,
+    // said in the chat and recorded as decided by that rule. Only when a one-time allow exists.
+    const facts = classify({ ...request, provider }, { root: project.root });
+    const sessionKey = this.ruleSessionKey(project);
+    const rule = decisions.includes('allow') ? this.liveRule(project, sessionKey, facts) : null;
+    if (rule) {
+      const resolved = { requestId, title: request.title, kind: request.kind, provider, ...permissionScope(request, project.root) };
+      this.recordDecision(project, resolved, 'allow', 'rule', rule.id);
+      this.emit(project, agentEvent('permission.resolved', { requestId, decision: 'allow', by: 'rule', rule: { id: rule.id, kind: rule.kind }, title: request.title ?? null, ...(resolved.command ? { command: resolved.command.slice(0, 300) } : {}) }));
+      return Promise.resolve('allow');
+    }
+    const rules = decisions.includes('allow') && sessionKey ? offeredRules(facts) : [];
     return new Promise((resolve) => {
       const entry = {
-        request: { requestId, title: request.title, detail: request.detail ?? null, kind: request.kind, decisions, provider: request.provider ?? project.session?.provider ?? null, ...permissionScope(request, project.root) },
+        facts,
+        request: { requestId, title: request.title, detail: request.detail ?? null, kind: request.kind, decisions, provider, ...(rules.length ? { rules } : {}), ...permissionScope(request, project.root) },
         externalKey: request.externalKey ?? null,
         decide: (decision, by) => {
           if (!project.pending.has(requestId)) return false;
@@ -456,7 +481,8 @@ export class AgentBridge {
           this.emit(project, agentEvent('permission.resolved', { requestId, decision, by, title: entry.request.title ?? null }));
           resolve(decision);
           return true;
-        }
+        },
+        resolve
       };
       // A request that reaches its wait is DENIED, never approved (D15).
       const waitMs = this.timeoutFor(project);
@@ -481,6 +507,99 @@ export class AgentBridge {
     for (const entry of [...project.pending.values()]) if (!provider || entry.request.provider === provider) entry.decide('deny', by);
   }
 
+  // ----- PF-0195: session rules -----
+  // The session a rule belongs to: the managed or connected session of this checkout. A rule of
+  // any other (earlier) session no longer applies.
+  // Codex: this session slot (a resume is a new slot, so no rule comes back). Claude Code: this
+  // channel stream and the Claude Code session its hooks bound; until hooks bind, no rule.
+  ruleSessionKey(project) {
+    const session = project.session;
+    if (session?.provider === 'codex') return !session.starting && session.record?.id ? `codex:${session.record.id}:${slotId(session)}` : null;
+    const link = project.claude;
+    if (!link?.connected || !link.streamId || !link.boundSession) return null;
+    return `claude:${session?.provider === 'claude' ? `${session.record?.id}:${slotId(session)}` : 'link'}:${link.streamId}:${link.boundSession}`;
+  }
+
+  // Run to finish ends when its work item is DONE (or closed, or routed to another scope).
+  runToFinishOpen(project, workId) {
+    try {
+      const meta = JSON.parse(readFileSync(path.join(project.root, '.yallaflow', 'work', workId, 'meta.yaml'), 'utf8'));
+      // An item not routed yet may start it; once routed to anything but bounded, it ends.
+      const scopeOk = meta.scope === 'bounded' || (!meta.scope && meta.routingStatus === 'pending');
+      return scopeOk && meta.status !== 'DONE' && !['closed', 'on_hold'].includes(meta.lifecycle?.state);
+    } catch {
+      return false;
+    }
+  }
+
+  liveRule(project, sessionKey, facts) {
+    if (!sessionKey) { project.rules.clear(); return null; }
+    for (const rule of project.rules.current(sessionKey).filter((entry) => entry.kind === 'run-to-finish')) {
+      if (!this.runToFinishOpen(project, rule.workId)) { project.rules.remove(rule.id); this.rulesChanged(project); }
+    }
+    return project.rules.match(sessionKey, facts);
+  }
+
+  // A Run to finish whose item is now DONE (or routed elsewhere) is gone from the list at once.
+  rulesView(project) {
+    const sessionKey = this.ruleSessionKey(project);
+    for (const rule of project.rules.current(sessionKey).filter((entry) => entry.kind === 'run-to-finish')) if (!this.runToFinishOpen(project, rule.workId)) project.rules.remove(rule.id);
+    return project.rules.view(sessionKey);
+  }
+
+  // Said to open pages only; rules are never saved, so they are not part of the transcript.
+  rulesChanged(project) {
+    this.broadcast(project.id, agentEvent('rules.changed', { rules: this.rulesView(project) }));
+  }
+
+  // From an open request's card: the developer makes a rule the request offered, and the request
+  // itself is allowed once. Other open requests the new rule covers are answered too.
+  addRuleFromRequest(projectId, requestId, kind) {
+    const project = this.project(projectId);
+    const entry = project.pending.get(String(requestId));
+    if (!entry) throw Object.assign(new Error('This permission request is no longer open.'), { status: 409, code: 'NOT_PENDING' });
+    if (!(entry.request.rules ?? []).includes(kind)) throw Object.assign(new Error(`This request does not offer the rule ${kind}.`), { status: 400, code: 'BAD_RULE' });
+    const sessionKey = this.ruleSessionKey(project);
+    const label = kind === 'exact' ? (entry.request.command ?? entry.request.title ?? '').slice(0, 200) : null;
+    const rule = project.rules.add(sessionKey, { kind, key: kind === 'exact' ? entry.facts.exactKey : null, label });
+    entry.decide('allow', 'user');
+    this.answerCovered(project, sessionKey);
+    this.rulesChanged(project);
+    return { ok: true, rule: { id: rule.id, kind: rule.kind }, rules: this.rulesView(project) };
+  }
+
+  // Run to finish for a bounded work item that is not DONE, while a session is running.
+  startRunToFinish(projectId, workId) {
+    const project = this.project(projectId);
+    const sessionKey = this.ruleSessionKey(project);
+    if (!sessionKey) throw Object.assign(new Error('Start or connect an agent session first.'), { status: 409, code: 'NO_SESSION' });
+    if (!this.runToFinishOpen(project, workId)) throw Object.assign(new Error('Run to finish is only for a bounded (or not yet routed) work item that is not done.'), { status: 409, code: 'NOT_BOUNDED' });
+    const rule = project.rules.add(sessionKey, { kind: 'run-to-finish', workId });
+    this.answerCovered(project, sessionKey);
+    this.rulesChanged(project);
+    return { ok: true, rule: { id: rule.id, kind: rule.kind }, rules: this.rulesView(project) };
+  }
+
+  stopRule(projectId, ruleId) {
+    const project = this.project(projectId);
+    const removed = project.rules.remove(String(ruleId));
+    this.rulesChanged(project);
+    return { ok: removed, rules: this.rulesView(project) };
+  }
+
+  answerCovered(project, sessionKey) {
+    for (const entry of [...project.pending.values()]) {
+      if (!entry.request.decisions.includes('allow')) continue;
+      const rule = project.rules.match(sessionKey, entry.facts ?? {});
+      if (!rule) continue;
+      project.pending.delete(entry.request.requestId);
+      clearTimeout(entry.timer);
+      this.recordDecision(project, entry.request, 'allow', 'rule', rule.id);
+      this.emit(project, agentEvent('permission.resolved', { requestId: entry.request.requestId, decision: 'allow', by: 'rule', rule: { id: rule.id, kind: rule.kind }, title: entry.request.title ?? null }));
+      entry.resolve('allow');
+    }
+  }
+
   answerPermission(projectId, requestId, decision) {
     const project = this.project(projectId);
     const entry = project.pending.get(String(requestId));
@@ -501,10 +620,10 @@ export class AgentBridge {
     await safeWriteFile(await this.recordsDir(project), `${record.id}.json`, JSON.stringify(record, null, 1));
   }
 
-  async recordDecision(project, request, decision, by) {
+  async recordDecision(project, request, decision, by, rule = null) {
     try {
       const dir = await this.recordsDir(project);
-      const line = { at: new Date().toISOString(), session: project.session?.record?.id ?? null, provider: request.provider, title: request.title, decision, by };
+      const line = { at: new Date().toISOString(), session: project.session?.record?.id ?? null, provider: request.provider, title: request.title, decision, by, ...(rule ? { rule } : {}) };
       await safeAppendFile(dir, 'decisions.jsonl', `${JSON.stringify(line)}\n`);
     } catch {
       // the decision itself still applies; the log is best-effort
@@ -552,6 +671,7 @@ export class AgentBridge {
       providers,
       session: this.sessionSummary(project),
       pending: [...project.pending.values()].map((entry) => entry.request),
+      rules: this.rulesView(project),
       resumable: records.filter((record) => record.provider === 'codex' && record.resumable && record.status !== 'running').slice(0, 5).map((record) => ({ id: record.id, workId: record.workId, startedAt: record.startedAt, endedAt: record.endedAt })),
       // Which agent worked on which item and how each session stopped (PF-0066).
       history: records.slice(0, 30).map((record) => ({ id: record.id, provider: record.provider, workId: record.workId ?? null, startedAt: record.startedAt, endedAt: record.endedAt ?? null, status: record.status, lastStop: record.lastStop ?? null })),
@@ -882,6 +1002,8 @@ export class AgentBridge {
       // A dropped channel can't deliver a verdict: its open requests are denied in the console.
       onDisconnect: () => {
         this.denyPending(project, 'claude', 'channel disconnected');
+        project.rules.clear(); // PF-0195: a dropped channel ends its session rules
+        this.rulesChanged(project);
         if (project.session?.provider === 'claude') this.noteStop(project, stopFrom('disconnected'));
       }
     });

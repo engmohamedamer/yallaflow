@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "specification": {
+      "status": "approved",
+      "respondedAt": "2026-11-27T14:42:59.418Z",
+      "note": "Approved by the owner in the agent session: 'Approve (Recommended)' for the 7-stage specification; release as one 1.6.0; branch feature/control-room-plus",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-11-27T14:40:17.846Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-11-27T14:42:59.418Z",
+          "note": "Approved by the owner in the agent session: 'Approve (Recommended)' for the 7-stage specification; release as one 1.6.0; branch feature/control-room-plus"
+        }
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "respondedAt": "2026-11-27T14:43:29.618Z",
+      "note": "Approved by the owner in the agent session: 'Approve and start (Recommended)'",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-11-27T14:43:11.007Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-11-27T14:43:29.618Z",
+          "note": "Approved by the owner in the agent session: 'Approve and start (Recommended)'"
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-27T14:43:29.618Z"
+}

@@ -11,7 +11,7 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 
 function actionHarness({ post }) {
   const code = cut('  async function loadAgent()', '  function onAgentEvent(') + cut('  async function agentAction(', '  // The one thing to do next');
-  const context = vm.createContext({
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '', 
     readiness: null, // PF-0133: agentPanel reads the readiness agent step
     planAwaitAgent: null, // PF-0143: the project chat says where a run setup request went
     agentsOn: true, pid: 'p', agent: null, agentBusy: false, agentError: null,
@@ -39,7 +39,7 @@ test('a successful send reports success and leaves no error', async () => {
 
 function panel(session, lang = 'en', events = []) {
   const code = [cut('  function richInline(', '  const overviewExpanded'), cut('  const PROVIDER =', '  const isForbidden ='), cut('  const isForbidden =', '  async function agentPost('), cut('  function agentEntries(', '  function toggleChat('), cut('  // ---------- continuing a stopped work item', '  function agentPanel('), cut('  function agentPanel(', '  // Returns false when the action failed.')].join('\n');
-  const context = vm.createContext({
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '', 
     readiness: null, // PF-0133: agentPanel reads the readiness agent step
     planAwaitAgent: null, // PF-0143: the project chat says where a run setup request went
     agentsOn: true, pid: 'p', snap: { project: { activeWork: 'PF-0001' } }, agentError: null, agentBusy: false, agentDraft: '', agentLaunch: null, agentProvider: null, agentMode: 'read-only', readOnly: false,
@@ -87,9 +87,9 @@ test('once the connection check is acknowledged the panel offers Send', () => {
 test('the Arabic panel says the same states', () => {
   assert.match(panel({ provider: 'claude', connected: true, status: 'connected', mode: null, channel: 'checking' }, 'ar'), /جارٍ التحقق من الاتصال…/);
   const ar = panel({ provider: 'claude', connected: true, status: 'connected', mode: 'default', channel: 'unverified' }, 'ar');
-  assert.match(ar, /وضع الترمينال/);
-  assert.match(ar, />انسخ للترمينال<\/button>/);
-  assert.match(panel({ provider: 'claude', connected: true, status: 'connected', mode: 'default', channel: 'verified' }, 'ar'), />ابعت<\/button>/);
+  assert.match(ar, /وضع نافذة الأوامر/);
+  assert.match(ar, />انسخ لنافذة الأوامر<\/button>/);
+  assert.match(panel({ provider: 'claude', connected: true, status: 'connected', mode: 'default', channel: 'verified' }, 'ar'), />أرسل<\/button>/);
 });
 
 test('each message shows its own state, by chat id, in both languages', () => {

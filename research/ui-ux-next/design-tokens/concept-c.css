@@ -1,0 +1,159 @@
+/* =====================================================================
+ * YallaFlow console research — Concept C "Companion" design tokens
+ * Research only (PF-0189). Not used by the production console.
+ *
+ * Character: warm paper (light) and deep ink-aubergine (dark); one
+ * terracotta/saffron accent for "your move", a Nile teal for "an agent is
+ * working". Status is never colour alone: every token pair below is used
+ * with a glyph and a text label in the UI.
+ *
+ * Contrast notes (WCAG 2.x, measured against --c-bg and --c-surface):
+ *   light  ink #1E1B18 on #FBF8F3 ≈ 16:1 · muted #675E55 ≈ 6.0:1
+ *          accent #A9461F as text ≈ 5.4:1 · white on accent ≈ 5.8:1
+ *          teal #1D6964 ≈ 6.1:1 · fail #B42318 ≈ 5.9:1 · done #2C6636 ≈ 6.3:1
+ *   dark   ink #F2ECE6 on #16131A ≈ 15:1 · muted #B7ADBB ≈ 8.1:1
+ *          accent #F08A5E ≈ 7.0:1 · teal #67C8C0 ≈ 9.3:1
+ * ===================================================================== */
+
+:root {
+  /* ---- Type families -------------------------------------------------
+   * Display: Fraunces (Latin) / Noto Naskh Arabic (Arabic). UI: Readex Pro
+   * for both scripts. Mono: JetBrains Mono for IDs, paths and commands.  */
+  --f-display: "Fraunces", "Noto Naskh Arabic", Georgia, serif;
+  --f-ui: "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ---- Type scale (px; 8px grid friendly line heights) --------------- */
+  --t-xs: 12px;   /* meta, timestamps */
+  --t-sm: 13px;   /* secondary text, chips */
+  --t-md: 14px;   /* UI default */
+  --t-lg: 15.5px; /* thread reading text */
+  --t-xl: 18px;   /* card titles */
+  --t-2xl: 23px;  /* space titles (display) */
+  --t-3xl: 30px;  /* home greeting (display) */
+  --lh-tight: 1.25;
+  --lh-ui: 1.5;
+  --lh-read: 1.62;
+
+  /* ---- Spacing (8px grid, with 4px half steps) ---------------------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px;
+
+  /* ---- Radius ------------------------------------------------------- */
+  --r-sm: 8px;    /* inputs, small buttons */
+  --r-md: 10px;   /* buttons */
+  --r-card: 14px; /* cards, panels */
+  --r-lg: 20px;   /* dialogs, composer */
+  --r-pill: 999px;/* chips */
+
+  /* ---- Layout ------------------------------------------------------- */
+  --rail-w: 244px;
+  --rail-w-collapsed: 72px;
+  --ctx-w: 320px;
+  --read-w: 760px;   /* thread / readable column */
+  --wide-w: 1120px;  /* board and tables */
+  --topbar-h: 60px;
+
+  /* ---- Motion ------------------------------------------------------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: 160ms;
+}
+
+/* ---------------------------- LIGHT (warm paper) -------------------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-bg: #FBF8F3;          /* paper */
+  --c-bg-sunk: #F4EEE5;     /* rails */
+  --c-surface: #FFFFFF;     /* cards */
+  --c-surface-2: #F7F2EA;   /* nested blocks, code */
+  --c-line: #E6DDD0;        /* hairlines */
+  --c-line-strong: #CFC2B1;
+  --c-ink: #1E1B18;
+  --c-ink-2: #3D3630;
+  --c-muted: #675E55;
+  --c-faint: #8A7F74;       /* decorative only, never body text */
+
+  --c-accent: #A9461F;      /* terracotta, text + fills */
+  --c-accent-hover: #933A17;
+  --c-accent-ink: #FFFFFF;
+  --c-accent-soft: #F7E3D7;
+  --c-accent-line: #E8B9A0;
+
+  --c-saffron: #8A5600;     /* "waiting for you" text */
+  --c-saffron-soft: #FBEBC9;
+  --c-saffron-line: #EBC97E;
+
+  --c-teal: #1D6964;        /* agent working */
+  --c-teal-soft: #DCEFEC;
+  --c-teal-line: #9CCFC8;
+
+  --c-fail: #B42318;
+  --c-fail-soft: #FBE4E0;
+  --c-fail-line: #EFB1A8;
+
+  --c-done: #2C6636;
+  --c-done-soft: #E1EFDF;
+  --c-done-line: #A8CFA6;
+
+  --c-wait: #5A5370;        /* queued / interrupted */
+  --c-wait-soft: #ECE8F2;
+  --c-wait-line: #C9C1D8;
+
+  --c-focus: #1D6964;
+  --c-scrim: rgba(30, 27, 24, .42);
+  --c-diff-add: #E3F1E1;
+  --c-diff-del: #FBE6E2;
+  --c-diff-conf: #FCEFD2;
+
+  --e-composer: 0 1px 0 rgba(30,27,24,.04), 0 10px 30px -12px rgba(73,48,24,.28);
+  --e-dialog: 0 30px 80px -20px rgba(40,25,10,.45), 0 0 0 1px rgba(30,27,24,.06);
+  --e-menu: 0 16px 40px -14px rgba(40,25,10,.35), 0 0 0 1px rgba(30,27,24,.07);
+}
+
+/* ---------------------------- DARK (ink aubergine) ------------------ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --c-bg: #16131A; --c-bg-sunk: #121016; --c-surface: #1F1B24; --c-surface-2: #27222E;
+    --c-line: #342D3B; --c-line-strong: #4A4153;
+    --c-ink: #F2ECE6; --c-ink-2: #DDD5D0; --c-muted: #B7ADBB; --c-faint: #8C8293;
+    --c-accent: #F08A5E; --c-accent-hover: #F7A07A; --c-accent-ink: #1B0E08; --c-accent-soft: #3A2320; --c-accent-line: #6E3A2A;
+    --c-saffron: #F2C46B; --c-saffron-soft: #352A17; --c-saffron-line: #6A5326;
+    --c-teal: #67C8C0; --c-teal-soft: #15302F; --c-teal-line: #2C5D59;
+    --c-fail: #FF8F80; --c-fail-soft: #3A1C1C; --c-fail-line: #6E302C;
+    --c-done: #8FD39A; --c-done-soft: #1A2E1E; --c-done-line: #33573A;
+    --c-wait: #C4B8E0; --c-wait-soft: #282338; --c-wait-line: #463E5E;
+    --c-focus: #67C8C0; --c-scrim: rgba(5, 3, 8, .62);
+    --c-diff-add: #1C2E20; --c-diff-del: #3A1F1E; --c-diff-conf: #3A2E16;
+    --e-composer: 0 0 0 1px rgba(255,255,255,.04), 0 14px 36px -14px rgba(0,0,0,.7);
+    --e-dialog: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.07);
+    --e-menu: 0 16px 40px -14px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #16131A; --c-bg-sunk: #121016; --c-surface: #1F1B24; --c-surface-2: #27222E;
+  --c-line: #342D3B; --c-line-strong: #4A4153;
+  --c-ink: #F2ECE6; --c-ink-2: #DDD5D0; --c-muted: #B7ADBB; --c-faint: #8C8293;
+  --c-accent: #F08A5E; --c-accent-hover: #F7A07A; --c-accent-ink: #1B0E08; --c-accent-soft: #3A2320; --c-accent-line: #6E3A2A;
+  --c-saffron: #F2C46B; --c-saffron-soft: #352A17; --c-saffron-line: #6A5326;
+  --c-teal: #67C8C0; --c-teal-soft: #15302F; --c-teal-line: #2C5D59;
+  --c-fail: #FF8F80; --c-fail-soft: #3A1C1C; --c-fail-line: #6E302C;
+  --c-done: #8FD39A; --c-done-soft: #1A2E1E; --c-done-line: #33573A;
+  --c-wait: #C4B8E0; --c-wait-soft: #282338; --c-wait-line: #463E5E;
+  --c-focus: #67C8C0; --c-scrim: rgba(5, 3, 8, .62);
+  --c-diff-add: #1C2E20; --c-diff-del: #3A1F1E; --c-diff-conf: #3A2E16;
+  --e-composer: 0 0 0 1px rgba(255,255,255,.04), 0 14px 36px -14px rgba(0,0,0,.7);
+  --e-dialog: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.07);
+  --e-menu: 0 16px 40px -14px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08);
+}
+
+/* Arabic: Naskh for display, slightly larger reading size and taller lines.
+ * Never letter-spacing or text-transform on Arabic. */
+:root[lang="ar"] {
+  --f-display: "Noto Naskh Arabic", "Fraunces", serif;
+  --t-lg: 16px;
+  --lh-read: 1.8;
+  --lh-ui: 1.6;
+}

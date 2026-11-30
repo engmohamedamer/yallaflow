@@ -94,7 +94,7 @@ test('project cards carry Open project, and a menu with Open folder, Copy path a
   assert.match(menu, /readOnly \? '' : `<button type="button" role="menuitem" class="projmenu-item" data-open-folder=/);
   assert.match(menu, /data-copy="\$\{esc\(project\.root \?\? ''\)\}" data-copy-what="path"/);
   assert.match(menu, /readOnly \? '' : `<div class="projmenu-sep" role="separator"><\/div><button type="button" role="menuitem" class="projmenu-item danger" data-remove-project=/);
-  assert.match(app, /what === 'path' \? A\('اتنسخ المسار ✓', 'Path copied ✓'\)/);
+  assert.match(app, /what === 'path' \? A\('تم نسخ المسار ✓', 'Path copied ✓'\)/);
   for (const selector of ['.pcard {', '.pcard-foot {', '.pcard-path {']) assert.ok(css.includes(selector), selector);
 });
 
@@ -130,7 +130,7 @@ test('PF-0130: the "since you were last here" notice shows each item as its ID a
 
 test('PF-0131: the live move toast names the item by its linked ID, the title only in the tooltip', () => {
   assert.match(app, /const ref = `<a class="toast-id ltr" href="#\/item\/\$\{encodeURIComponent\(first\.id\)\}" title="\$\{esc\(title\)\}"/);
-  assert.match(app, /`\$\{ref\} اتسلّم من «\$\{stName\(first\.from\)\}» لـ«\$\{stName\(first\.to\)\}»`/);
+  assert.match(app, /`\$\{ref\} سُلِّم من «\$\{stName\(first\.from\)\}» إلى «\$\{stName\(first\.to\)\}»`/);
   assert.doesNotMatch(app, /«\$\{esc\(title\)\}» (?:دخل|رجع|اتسلّم)/, 'no full title in the toast text');
   assert.ok(css.includes('.toast a.toast-id {'));
 });
@@ -158,6 +158,6 @@ test('PF-0137: the all-done box is slim, with the filter chips and a small New w
   assert.match(hero, /if \(!open\) return `<section class="hero calm slim"><span class="hico done xs" aria-hidden="true">✓<\/span>/);
   assert.match(hero, /<\/p><\/div>\$\{createButton\(true\)\}\$\{chips\}<\/section>`;/);
   assert.doesNotMatch(hero, /class="stats"/, 'no large stat tiles');
-  assert.match(appSource, /more \? `<button class="btn go sm" data-create>＋ \$\{A\('شغل جديد', 'New work'\)\}<\/button>`/);
+  assert.match(appSource, /more \? `<button class="btn go sm" data-create>＋ \$\{A\('مهمة جديدة', 'New work'\)\}<\/button>`/);
   assert.match(cssSource, /\.hico\.xs \{ width: 56px; height: 56px; font-size: 26px; \}/);
 });

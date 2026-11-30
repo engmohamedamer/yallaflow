@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console information architecture (PF-0191, Control Room+, planned 1.6.0): topbar(r) in resources/console/app.js renders a labelled left sidebar (inline-start; Home, Needs you, then the project group Workspace #/map, Work #/lines, Agents & worktrees #/team (Worktrees while agents are off, teamLabel()), Overview, Run & services, Verification #/verify, Insights, Settings) that folds to an icon rail ([ key, stored), a status bar with three instruments (Needs you = needs().length, Agents running, Last check -> #/verify), a Ctrl/Cmd+K palette rendered as #yf-palette outside #app, and phone bottom tabs with a More sheet. Home (#/projects) and Workspace lead with a next-step card (oldest decision, failed check, readiness step, current item) and Needs-you decision cards from decisions(), which reuse the existing gate/answer/permission hooks and link runtime commands to #/run; the work item has a list pane, now banner, checkpoint trace from recorded data and receipts; the event log lives only on #/team. #/setup and old anchors still normalize via canonicalHash/normalizeRoute; save, trust, merge and start stay human decisions.",
+      "evidence": [
+        "resources/console/app.js"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0150"
+      },
+      "status": "promoted",
+      "createdAt": "2026-11-27T19:10:18.778Z",
+      "factId": "CTX-0195",
+      "promotedAt": "2026-11-27T19:10:22.074Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Console Arabic copy is written in a middle register (not Egyptian colloquial, not stiff formal) with one term per concept (glossary in docs/ux/05-design-system-proposal.md section 7.1); test/console-copy-a11y.test.js fails on colloquial markers (ده/دي/بتاع/عشان/إيه/لسه) in the Arabic argument of A(). Server-sent Arabic in src/execution/arabic.js is not yet converted. The console uses self-hosted OFL fonts IBM Plex Sans / Sans Arabic / Mono and Noto Naskh Arabic for Arabic h1/h2 (resources/console/fonts, whitelisted in UI_FILES); theme follows prefers-color-scheme unless the user chose one.",
+      "evidence": [
+        "test/console-copy-a11y.test.js"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-11-27T19:10:18.968Z",
+      "factId": "CTX-0196",
+      "promotedAt": "2026-11-27T19:10:22.532Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-11-27T19:10:22.532Z",
+  "reviewedAt": "2026-11-27T19:10:22.532Z"
+}

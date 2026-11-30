@@ -1,0 +1,63 @@
+{
+  "id": "PF-0195",
+  "type": "feature",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "Console agent sessions: cut permission friction with developer-granted session rules (allow a command or yallaflow commands for this session), and a run-to-finish mode for bounded work where the developer approves the scope once",
+  "status": "DONE",
+  "readOnly": false,
+  "activation": {
+    "deferred": false,
+    "keptActive": "PF-0194",
+    "at": "2026-11-28T11:40:01.367Z",
+    "activatedAt": "2026-11-28T12:03:57.947Z"
+  },
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-28T11:40:01.366Z",
+  "updatedAt": "2026-11-28T13:34:34.597Z",
+  "title": "Session permission grants and run-to-finish for bounded work",
+  "routingConfidence": "high",
+  "routingReason": "The console would answer agent permission requests on the developer's behalf from rules the developer grants (session-scoped command grants, and a run-to-finish scope for bounded work). That changes the authorization boundary between the developer, the console and the agent, so it needs a specification and the owner's review before any code.",
+  "routedAt": "2026-11-28T11:40:08.072Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "brainstorm",
+    "specify",
+    "plan",
+    "implement",
+    "verify",
+    "converge",
+    "review"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "design-exploration",
+      "specification",
+      "implementation-planning",
+      "implementation",
+      "verification",
+      "delivery-convergence",
+      "code-review"
+    ]
+  },
+  "lastInvalidationAt": "2026-11-28T13:22:01.883Z",
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-28T13:34:34.597Z",
+      "verificationRunIds": [
+        "V-007",
+        "V-008",
+        "V-009",
+        "V-010"
+      ]
+    }
+  ]
+}

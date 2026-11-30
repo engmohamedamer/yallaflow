@@ -57,13 +57,21 @@ The pins are `TESTED_CODEX` in `src/agents/detect.js`.
 **In the panel:**
 1. **Choose permissions and start.** Codex runs in the project folder. The options:
    - **Read-only:** every change asks first;
-   - **Edits project files without asking:** Codex's workspace-write mode.
+   - **Edits project files; asks before anything beyond them:** Codex's workspace-write mode. Codex still asks before anything outside the project folder, and sometimes before a command it judges needs more access.
 2. **Start Codex session.** YallaFlow checks that Codex reports a ChatGPT account login and refuses to start otherwise. API-key variables (`OPENAI_API_KEY`, `CODEX_API_KEY`) are removed from the adapter's environment, so nothing can fall back to API billing.
 3. **Write a message.** Replies stream in, and tool activity shows as compact lines.
 4. **Permission requests** show what Codex wants to run, with **Allow once**, **Allow for session** or **Deny**. Unanswered requests are **denied automatically** after 5 minutes (`YALLAFLOW_AGENT_PERMISSION_TIMEOUT_MS`), including when the browser is closed. A denial ends Codex's current turn.
    - **Allow for session** picks only the option Codex scopes to the running session, such as "don't ask again for this command in this session". It is offered only when Codex offers such an option.
    - Codex's persistent options are never chosen: rules for a command prefix, rules for a host in the future, or MCP "Always allow". **Deny** is always a one-time refusal, never a rule for the future.
-   - YallaFlow stores no permission decision for reuse. A new or resumed session asks again.
+   - YallaFlow stores no permission decision on disk. A new or resumed session asks again.
+   - **Session rules (1.6.0).** A card can also offer a rule for the rest of this session only:
+     - **This exact command**: the same plain command in the same folder.
+     - **YallaFlow commands**: the commands an agent uses to do and record its work (`status`, `guide`, `checkpoint`, `advance`, `finish`, `route`, `start`, `limitation`, `knowledge`, `requirement`/`convergence` record, `question add`, `baseline start|draft|show`, …). Never `verify`, and never a command that decides for you: `approve`, `feedback`, `question answer|resolve`, `work hold|close`, `reopen`, `baseline approve`, `intake`, `shared`, `new`, `init`. A `--file` must be inside the project or the temporary folder.
+     - **Read-only commands**: `cat`, `head`, `tail`, `wc`, `ls`, `stat`, `file`, `grep`, `rg` and `find` with a short list of safe options each, and `--version` for well-known programs (node, npm, python, php, docker, codex, claude, …). Every path must be inside the project folder or the temporary folder, links followed.
+   - The request is allowed now, and later requests the rule covers are allowed once each, with a line in the chat ("Allowed … by your session rule"). The chat lists the active rules, each with **Stop**.
+   - **Run to finish (1.6.0).** For a bounded work item (or one not routed yet; it stops if the item is routed to another scope), one confirmation lets the agent edit files inside the project and temporary folders, run YallaFlow commands and read-only commands, and `yallaflow verify <id> -- <program> …`, which runs the project's tests (the project's own code). It stops when the item is done or on hold, the session ends, or you stop it. Edits to `.git/`, `.yallaflow/`, `.claude/`, `.codex/`, `.github/`, editor and hook folders, `CLAUDE.md`, `AGENTS.md`, `.mcp.json`, `.envrc` and package-manager config still ask; so does `verify` with `--shell`, a shell, an inline script (`node -e`, `python -c`) or a download-and-run tool (`npx`, `npm exec`, `uvx`).
+   - A rule never covers a command that is not plain: shell operators (`|`, `;`, `&&`, `>`), expansions (`$VAR`, `~user`, `{a,b}`, globs, `$(…)`), backslashes or an environment assignment in front. It never covers `git` (a repository's Git config can make it run programs), a network or MCP request, or a request with no one-time allow, and it never answers a review gate or a question. Rules live in the console's memory: they end with the session (a resumed Codex session or a new Claude Code channel starts with none) and are never saved. Each request a rule allows is recorded in the local decision log as decided by that rule.
+   - **Claude Code:** the same rules apply once its hooks have linked the session, and only when Claude Code sends the request's whole input as JSON. A shortened or unreadable preview is always asked. Because its shell keeps its own working folder, only absolute paths count for read-only commands.
 5. **Session controls:**
    - **Stop** interrupts the current turn;
    - **End session** closes it;

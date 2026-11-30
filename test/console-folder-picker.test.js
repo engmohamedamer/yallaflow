@@ -27,17 +27,17 @@ const listing = (over = {}) => ({
   ...over
 });
 
-function picker({ mode = 'existing', data = listing(), lang = 'en', posts = {} } = {}) {
-  const calls = { api: [], post: [], opened: [], toasts: [], switched: [], stored: [] };
+function picker({ mode = 'existing', data = listing(), lang = 'en', posts = {}, readOnly = false, usual = null } = {}) {
+  const calls = { api: [], post: [], opened: [], toasts: [], switched: [], stored: [], agent: [] };
   const dialog = { innerHTML: '', open: true, close() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] };
-  const context = vm.createContext({
+  const context = vm.createContext({ readOnly, consoleReadOnly: false, agentsClaudeAvailable: false, preferredAgentId: () => usual, 
     A: (ar, en) => (lang === 'ar' ? ar : en), esc, lang, encodeURIComponent, JSON, Object, Set, String, Boolean, Math, Promise,
     store: { get: (_key, dflt) => dflt, set(key, value) { calls.stored.push([key, value]); } }, firstRequestKey: (id) => `first-request:${id}`, projects: [], wizForm: () => ({ name: 'newapp', parent: '' }), why: (e) => e.message,
     document: { getElementById: (id) => (id === 'folderdlg' ? dialog : null), querySelector: () => null, querySelectorAll: () => [] },
     api: async (url) => { calls.api.push(url); return { path: `${HOME}/clinic`, name: 'clinic', kind: 'existing-code', action: 'init', git: false, gitAbove: false, stack: ['Laravel 13'], sourceFiles: 108, plan: [{ path: '.yallaflow/', op: 'create' }], problems: [], planHash: 'h1' }; },
     post: async (url, body) => { calls.post.push({ url, body: JSON.parse(body) }); if (posts[url]) throw new Error(posts[url]); return { id: 'p9' }; },
     savePrefs: async () => null, // PF-0159: the last folder is also saved to the user's preferences
-    reloadProjects: async () => {}, switchProject: async (id, view) => { calls.switched.push([id, view]); }, toast: (html) => { calls.toasts.push(html); }, render() {}
+    chooseAgent: async (provider) => { calls.agent.push([provider, calls.switched.length]); }, reloadProjects: async () => {}, switchProject: async (id, view) => { calls.switched.push([id, view]); }, toast: (html) => { calls.toasts.push(html); }, render() {}
   });
   vm.runInContext(`${code}\nfolder = { mode: ${JSON.stringify(mode)}, data: ${JSON.stringify(data)}, error: null, busy: false, preview: null, previewError: null, previewBusy: false, ack: false, creating: false, sel: null, editPath: false, gitInit: false };
     openFolder = async (mode, at) => { this.opened.push(at); };
@@ -234,7 +234,7 @@ test('breadcrumbs, the footer path and the typed path use the server\'s separato
   const ar = picker({ data: winListing(), lang: 'ar' });
   ar.fx.renderFolder();
   assert.match(ar.dialog.innerHTML, /الأماكن:/);
-  assert.match(ar.dialog.innerHTML, /⌂ البيت/);
+  assert.match(ar.dialog.innerHTML, /⌂ المجلد الرئيسي/);
 });
 
 test('a folder that cannot be opened is said with its reason; the picker stays where it was', async () => {
@@ -242,7 +242,7 @@ test('a folder that cannot be opened is said with its reason; the picker stays w
   const run = async ({ lang = 'en', data = winListing(), error }) => {
     const calls = [];
     const dialog = { innerHTML: '', open: true, close() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
-    const context = vm.createContext({
+    const context = vm.createContext({ readOnly: false, consoleReadOnly: false, agentsClaudeAvailable: false, preferredAgentId: () => null, 
       A: (ar, en) => (lang === 'ar' ? ar : en), esc, lang, encodeURIComponent, JSON, Object, Set, String, Boolean, Math, Promise,
       store: { get: (_key, dflt) => dflt, set() {} }, projects: [], wizForm: () => ({ name: '', parent: '' }), why: (e) => e.message,
       document: { getElementById: () => dialog, querySelector: () => null, querySelectorAll: () => [] },
@@ -259,7 +259,7 @@ test('a folder that cannot be opened is said with its reason; the picker stays w
   const drive = await run({ error: fails('DRIVE_UNAVAILABLE', 'The drive Z: is not available.') });
   assert.match(drive.html, /This drive is not available right now\./);
   const denied = await run({ lang: 'ar', error: fails('UNREADABLE', 'You do not have permission to open this folder.') });
-  assert.match(denied.html, /مفيش صلاحية لفتح الفولدر ده\./);
+  assert.match(denied.html, /لا توجد صلاحية لفتح هذا المجلد\./);
   // nothing open yet: Home is shown, and the page says that it is a substitute and why
   const first = await run({ data: null, error: fails('NOT_FOUND', 'That folder does not exist.') });
   assert.equal(first.state.data.path, HOME);
@@ -307,4 +307,41 @@ test('an empty folder gets no first-request field, and an empty field stores not
   await ar.fx.previewFolder();
   assert.match(ar.fx.previewPanel(), /ما أول شيء تريد عمله في هذا المشروع؟/);
   assert.equal(calls.stored.length >= 0, true);
+});
+
+// PF-0194: the agent is chosen in the same setup preview — one confirmation covers the folder and
+// its agent; the usual agent is preselected; "Later" turns nothing on; a read-only console shows none.
+test('the setup preview carries the agent choice, applied after the connect', async () => {
+  const w = picker({ usual: 'codex' });
+  w.fx.pickFolder(`${HOME}/clinic`);
+  await w.fx.previewFolder();
+  const html = w.fx.previewPanel();
+  assert.match(html, /data-folder-agentset[\s\S]*value="codex" data-folder-agent checked[\s\S]*your usual agent[\s\S]*value="later" data-folder-agent >/);
+  w.fx.state().ack = true;
+  await w.fx.connectFolder();
+  assert.deepEqual(w.calls.agent, [['codex', 1]], 'chosen once, after the project is open');
+
+  const later = picker();
+  later.fx.pickFolder(`${HOME}/clinic`);
+  await later.fx.previewFolder();
+  later.fx.previewPanel();
+  Object.assign(later.fx.state(), { ack: true, agent: 'later' });
+  await later.fx.connectFolder();
+  assert.deepEqual(later.calls.agent, []);
+  assert.deepEqual(later.calls.switched, [['p9', 'map']]);
+
+  const ro = picker({ readOnly: true });
+  ro.fx.pickFolder(`${HOME}/clinic`);
+  await ro.fx.previewFolder();
+  assert.doesNotMatch(ro.fx.previewPanel(), /data-folder-agentset/);
+  assert.match(app, /if \(e\.target\.matches\('\[data-folder-agent\]'\) && folder\) \{ folder\.agent = e\.target\.value; return; \}/);
+});
+
+test('the picker keeps only current messages: no stale error, no monitor note outside Monitor, a way forward when refused', () => {
+  const w = picker();
+  w.fx.pickFolder(`${HOME}/clinic`);
+  assert.doesNotMatch(w.fx.folderFooter(listing()), /data-monitor-note/, 'Add existing does not talk about monitoring');
+  assert.match(app, /folder\.editPath = fep\.dataset\.folderEditpath === 'on'; folder\.error = null;/);
+  assert.match(app, /folder\.creating = true; folder\.error = null;/);
+  assert.match(app, /Choose a folder inside your home folder, or make one with New folder\./);
 });

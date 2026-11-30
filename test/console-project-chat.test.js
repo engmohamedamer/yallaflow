@@ -19,7 +19,7 @@ function harness({ hash = '#/map', session = null, agentsOn = true, lang = 'en',
     cut('  function agentPanel(', '  // Returns false when the action failed.'),
     cut('  function agentOffPanel(', '\n  }\n') + '\n  }\n'
   ].join('\n');
-  const context = vm.createContext({
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '', 
     readiness: null, // PF-0133: agentPanel reads the readiness agent step
     planAwaitAgent: null, // PF-0143: the project chat says where a run setup request went
     location: { hash }, snap: { items, project: { activeWork: null } }, pid: 'p', readOnly: false,
@@ -45,7 +45,8 @@ test('every project page gets the project chat; a work item page gets its own; n
 
 test('the project chat is labelled, starts no work item and suggests project questions', () => {
   const h = harness();
-  assert.match(h.dock(), /Agent · Project<\/b>/);
+  // PF-0191 (stage 5): the window's header names the agent, then what the chat is about.
+  assert.match(h.dock(), /<b class="ch-k">Agent<\/b><span class="ch-it"><span class="ch-tt">Project chat<\/span>/);
   const html = h.panel();
   assert.match(html, /Project chat: not tied to a work item/);
   assert.doesNotMatch(html, /data-agent-activate/, 'no "Make it active" for the project');
@@ -53,7 +54,7 @@ test('the project chat is labelled, starts no work item and suggests project que
   const s = h.sugg();
   assert.equal(s.length, 3);
   assert.ok(s.every((text) => !/PF-\d/.test(text)));
-  assert.match(harness({ lang: 'ar' }).dock(), /الوكيل · المشروع/);
+  assert.match(harness({ lang: 'ar' }).dock(), /<b class="ch-k">الوكيل<\/b><span class="ch-it"><span class="ch-tt">محادثة المشروع<\/span>/);
 });
 
 test('a running item session shows on project pages as a link to that item', () => {
@@ -78,7 +79,7 @@ test('with agents off the project chat explains how to turn them on without nami
 
 test('the item chat is unchanged', () => {
   const h = harness({ hash: '#/item/PF-0001' });
-  assert.match(h.dock(), /Agent · <span class="ltr">PF-0001<\/span>/);
+  assert.match(h.dock(), /<b class="ch-k">Agent<\/b><span class="ch-it"><span class="ltr">PF-0001<\/span>/);
   assert.match(h.panel(), /data-agent-activate="PF-0001"/);
 });
 
@@ -98,10 +99,10 @@ test('Claude Code off for the project is turned on in place; an agent not ready 
 // PF-0093: plain Arabic for YallaFlow's blockers, and a clear "your turn" with suggestions.
 test('blocker texts read in Arabic; suggestions say they only fill the box; your turn after a reply', () => {
   const code = cut('  // PF-0093: YallaFlow\'s blocker texts', '\n  // ---------- item ----------');
-  const ctx = vm.createContext({ lang: 'ar' });
+  const ctx = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  lang: 'ar' });
   vm.runInContext(`${code}\nthis.b = blockerText;`, ctx);
-  assert.equal(ctx.b('context-discovery checkpoint is pending'), 'الوكيل لسه ما سجّلش «اكتشاف المشروع». ابعتله في الشات يكمّل.');
-  assert.match(ctx.b('specification review is awaiting_review in the current interaction mode — awaiting approval'), /مستني مراجعتك/);
+  assert.equal(ctx.b('context-discovery checkpoint is pending'), 'لم يسجّل الوكيل «اكتشاف المشروع» بعد. أرسل له في المحادثة ليتابع.');
+  assert.match(ctx.b('specification review is awaiting_review in the current interaction mode — awaiting approval'), /بانتظار مراجعتك/);
   assert.match(ctx.b('Q-002: Which currency?'), /سؤال مفتوح.*Q-002.*Which currency/);
   assert.equal(ctx.b('something new from Core'), 'something new from Core', 'unknown text stays as it is');
   ctx.lang = 'en';

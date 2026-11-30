@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-27T20:31:15.631Z",
+      "completedAt": "2026-11-27T20:31:15.631Z",
+      "summary": "viewMap (app.js:766) renders head, station strip, next step, strips, Needs you, agents and side cards before the Open work section; the board (stationBoard) is behind a List/Board switch stored as wsMode, default list.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-27T20:31:15.817Z",
+      "completedAt": "2026-11-27T20:31:15.817Z",
+      "summary": "Owner (screenshots of #/map): when the Workspace opens, the focus must be on the kanban board.",
+      "evidence": [
+        "user:مساحه العمل محتاج التركيز يقى اول اما افتح الصفحه يقى التركيز على شكل الcanban"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-11-27T20:31:16.043Z",
+      "completedAt": "2026-11-27T20:31:16.043Z",
+      "summary": "Board becomes the default wsMode and the first section after the page head; next step, strips, Needs you, agents and side cards move below it; the station strip shows only in list mode (the board columns carry the counts). Update the source tests that pin the order."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-27T20:44:34.356Z",
+      "completedAt": "2026-11-27T20:44:34.356Z",
+      "summary": "viewMap now returns head, (station strip only in list mode), the Open work board, then next step, strips, Needs you, agents and side cards below; wsMode defaults to board (an explicit stored 'list' still wins); .ws-below spacing in app.css; test added.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-27T20:44:34.810Z",
+      "completedAt": "2026-11-27T20:44:34.810Z",
+      "summary": "V-002 full suite 1,512 pass / 0 fail / 2 skipped (V-001 failed only on the known load-flaky queue e2e test, which passed 7/7 alone). Headless Chrome on a scratch project: #/map opens with the board first in AR light and EN dark at 1440 and 390, no overflow, no page errors.",
+      "evidence": [
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-11-27T20:44:34.810Z"
+}

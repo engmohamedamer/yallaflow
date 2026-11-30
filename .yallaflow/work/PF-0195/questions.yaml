@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "Q-001",
+      "category": "business",
+      "question": "Should Run to finish also allow 'yallaflow verify' (it runs the tests, i.e. the agent's code, with the access Codex asks for)? Recommended: yes, argv form only, never --shell.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-11-28T12:05:16.841Z",
+      "updatedAt": "2026-11-28T12:12:53.693Z",
+      "answer": "Owner: yes, argv form only (yallaflow verify <id> -- <program>), never --shell.",
+      "resolution": "Owner: yes, argv form only (yallaflow verify <id> -- <program>), never --shell.",
+      "resolvedAt": "2026-11-28T12:12:53.693Z"
+    },
+    {
+      "id": "Q-002",
+      "category": "business",
+      "question": "Read-only command grants: limited to the project folder and the temporary folder, or anywhere under the home folder? Recommended: project and temporary folders only.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-11-28T12:05:17.017Z",
+      "updatedAt": "2026-11-28T12:12:53.875Z",
+      "answer": "Owner: project folder and temporary folder only.",
+      "resolution": "Owner: project folder and temporary folder only.",
+      "resolvedAt": "2026-11-28T12:12:53.875Z"
+    },
+    {
+      "id": "Q-003",
+      "category": "business",
+      "question": "Apply session grants to Codex only in this release, or to Claude Code too? Recommended: Codex only.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-11-28T12:05:17.199Z",
+      "updatedAt": "2026-11-28T12:12:54.073Z",
+      "answer": "Owner: Codex and Claude Code together in this release.",
+      "resolution": "Owner: Codex and Claude Code together in this release.",
+      "resolvedAt": "2026-11-28T12:12:54.073Z"
+    }
+  ],
+  "updatedAt": "2026-11-28T12:12:54.073Z"
+}

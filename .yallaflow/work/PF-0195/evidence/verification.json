@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/session-rules.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/session-rules.test.js"
+      ],
+      "displayCommand": "node --test test/session-rules.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T12:48:06.314Z",
+      "finishedAt": "2026-11-28T12:48:06.978Z",
+      "verifiedAt": "2026-11-28T12:48:06.978Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-28T12:48:15.563Z",
+      "finishedAt": "2026-11-28T12:53:56.738Z",
+      "verifiedAt": "2026-11-28T12:53:56.738Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-28T12:54:59.503Z",
+      "finishedAt": "2026-11-28T13:00:15.066Z",
+      "verifiedAt": "2026-11-28T13:00:15.066Z",
+      "log": "V-003-verification.log"
+    },
+    {
+      "id": "V-004",
+      "command": "node --test \"--test-name-pattern=Queue end to end\" test/console-execution.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "--test-name-pattern=Queue end to end",
+        "test/console-execution.test.js"
+      ],
+      "displayCommand": "node --test \"--test-name-pattern=Queue end to end\" test/console-execution.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T13:00:56.373Z",
+      "finishedAt": "2026-11-28T13:01:03.516Z",
+      "verifiedAt": "2026-11-28T13:01:03.516Z",
+      "log": "V-004-verification.log"
+    },
+    {
+      "id": "V-005",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T13:01:03.704Z",
+      "finishedAt": "2026-11-28T13:06:17.595Z",
+      "verifiedAt": "2026-11-28T13:06:17.595Z",
+      "log": "V-005-verification.log"
+    },
+    {
+      "id": "V-006",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-28T13:17:06.855Z",
+      "finishedAt": "2026-11-28T13:22:01.822Z",
+      "verifiedAt": "2026-11-28T13:22:01.822Z",
+      "log": "V-006-verification.log"
+    },
+    {
+      "id": "V-007",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-28T13:23:46.817Z",
+      "finishedAt": "2026-11-28T13:28:33.468Z",
+      "verifiedAt": "2026-11-28T13:28:33.468Z",
+      "log": "V-007-verification.log"
+    },
+    {
+      "id": "V-008",
+      "command": "node --test \"--test-skip-pattern=Queue end to end\"",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "--test-skip-pattern=Queue end to end"
+      ],
+      "displayCommand": "node --test \"--test-skip-pattern=Queue end to end\"",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T13:28:40.359Z",
+      "finishedAt": "2026-11-28T13:33:36.330Z",
+      "verifiedAt": "2026-11-28T13:33:36.330Z",
+      "log": "V-008-verification.log"
+    },
+    {
+      "id": "V-009",
+      "command": "node --test \"--test-name-pattern=Queue end to end\" test/console-execution.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "--test-name-pattern=Queue end to end",
+        "test/console-execution.test.js"
+      ],
+      "displayCommand": "node --test \"--test-name-pattern=Queue end to end\" test/console-execution.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T13:33:36.534Z",
+      "finishedAt": "2026-11-28T13:33:43.434Z",
+      "verifiedAt": "2026-11-28T13:33:43.434Z",
+      "log": "V-009-verification.log"
+    },
+    {
+      "id": "V-010",
+      "command": "node --test test/session-rules.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/session-rules.test.js"
+      ],
+      "displayCommand": "node --test test/session-rules.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T13:34:07.278Z",
+      "finishedAt": "2026-11-28T13:34:07.811Z",
+      "verifiedAt": "2026-11-28T13:34:07.811Z",
+      "log": "V-010-verification.log"
+    }
+  ]
+}

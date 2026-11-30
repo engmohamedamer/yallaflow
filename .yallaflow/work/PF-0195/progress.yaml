@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:05:17.397Z",
+      "completedAt": "2026-11-28T12:05:17.397Z",
+      "summary": "Permission prompts come from Codex via codex-acp; the console relays them (codex.js onRequest, bridge.js askPermission). Codex offers no session option for commands; edits already have allow_for_session. Documented principle: YallaFlow keeps no decision for later reuse (bridge.js:442, docs/agents.md, docs/limitations.md). Approved commands may run outside Codex's sandbox. Trial: 10 and 14 approvals for two small tasks.",
+      "evidence": [
+        "src/agents/bridge.js:440",
+        "src/agents/codex.js",
+        "docs/agents.md"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:13:16.614Z",
+      "completedAt": "2026-11-28T12:13:16.614Z",
+      "summary": "Owner answered Q-001 (Run to finish allows yallaflow verify, argv form only), Q-002 (read-only rules: project and temporary folders only), Q-003 (Codex and Claude Code together). Requirements REQ-001..006 and AC-001..007 recorded from the specification."
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:13:17.039Z",
+      "completedAt": "2026-11-28T12:13:17.039Z",
+      "summary": "Options: (1) another Codex approval policy — not available without full access, which YallaFlow refuses; (2) console-held session rules answering with one-time allow — chosen; (3) pre-approve everything for bounded work — too wide. Run to finish is built from the same narrow rules plus edits inside project/temp and argv-form verify. Claude Code matched only on complete JSON previews."
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:13:17.514Z",
+      "completedAt": "2026-11-28T12:13:17.514Z",
+      "summary": "Specification in work.md: goal/scope, actors, REQ-001..006, lifecycle, data (in-memory rules, by: grant records, one-time allow only), validation, security (no persistence, project/temp paths, never gates/questions/network/MCP), UI, AC-001..007; no open items."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:15:04.020Z",
+      "completedAt": "2026-11-28T12:15:04.020Z",
+      "summary": "Plan: (1) src/agents/grants.js — splitCommand (quotes, refuses unquoted shell operators and substitutions), unwrap bash/sh -c, classify(request) → facts {exactKey, yallaflow, verifyArgv, readOnly, edit} for Codex (command/paths/cwd/kind) and Claude Code (tool + complete JSON preview only), read-only list (cat head tail wc ls stat file grep rg find, program --version/--help for bare names) with forbidden flags (find -exec/-delete/..., rg --pre/-z, grep -f) and paths resolved (realpath) inside the project or temp folders; SessionRules keyed by session identity. (2) bridge.js — offered rules on each request, auto-answer a matching request with one-time allow (recorded by: grant + rule id, permission.resolved by grant), addRuleFromRequest/startRunToFinish (bounded, not DONE, a live session)/revokeRule, rules in status/glance, run-to-finish ends when the item is DONE; codex.js toolScope adds cwd; claude.js passes the raw input preview. (3) server.js routes rule, run-to-finish, rule-stop. (4) app.js — rule buttons on open permission cards, active-rules strip with Stop, 'Run to finish' for bounded items with an inline confirmation listing exactly what it allows, chat line for rule-allowed requests. (5) docs/agents.md, docs/limitations.md. (6) Tests: grants unit tests for every AC, bridge tests with fake requests (auto-answer, records, Stop, session change, DONE), UI vm/string tests; full npm test; browser check."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:48:15.016Z",
+      "completedAt": "2026-11-28T12:48:15.016Z",
+      "summary": "src/agents/grants.js (parser refusing shell operators/substitutions, bash -c and one-string command lines, read-only list without git, project/temp path checks with links resolved, Claude Code complete-JSON-only, SessionRules per session key); bridge.js: rules offered on requests, matching requests answered with one-time allow (recorded by: rule + id, permission.resolved by rule with the command), rule from a card, Run to finish (bounded or not yet routed; ends at DONE/closed/other scope, pruned from the list at once), Stop, rules.changed broadcast (not saved), rules in status/glance; codex.js toolScope cwd; claude.js passes the raw preview; server.js routes rule, run-to-finish, rule-stop; app.js rule buttons on cards, rules strip with Stop, Run-to-finish confirmation with the exact scope, chat line for rule-allowed requests; CSS; docs/agents.md, docs/limitations.md. Live Codex run on a new todo-mini item found one-string quoted commands not recognised; fixed and tested.",
+      "evidence": [
+        "src/agents/grants.js",
+        "src/agents/bridge.js",
+        "src/console/server.js",
+        "resources/console/app.js",
+        "test/session-rules.test.js",
+        "docs/agents.md"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-28T13:06:29.724Z",
+      "completedAt": "2026-11-28T13:34:01.064Z",
+      "summary": "After the security-review fixes: V-008 full test suite except the queue end-to-end test: 1532 pass, 0 fail; V-009 that queue test alone passes. The queue test has a pre-existing race: run 5 times in parallel it fails 2/5 both with these changes and on a scratch copy with src/agents/{bridge,codex,claude}.js restored to HEAD (before this item), so V-006/V-007 failures under full-suite load are not caused by PF-0195. session-rules tests (11) cover every AC and every review input; the reviewer's own probe scripts no longer find a match except a tab-separated cat (same command to bash, harmless).",
+      "evidence": [
+        "verification:V-001",
+        "verification:V-005",
+        "verification:V-004",
+        "runtime:live Codex run on ~/yf-ux-trial/todo-mini PF-0001: 11 by-rule decisions in decisions.jsonl, 1 prompt after the fix",
+        "verification:V-008",
+        "verification:V-009",
+        "runtime:queue e2e 5x parallel: 3 pass/2 fail with PF-0195 and 3 pass/2 fail on a pre-change copy"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-11-28T13:34:18.305Z",
+      "completedAt": "2026-11-28T13:34:18.305Z",
+      "summary": "Re-assessed after the security-review fixes: all 7 acceptance criteria satisfied (V-010 rules tests, V-008 full suite minus the pre-existing flaky queue test, V-009 that test alone, live Codex run); unrequested behaviors accepted (Run to finish before routing; git excluded)."
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-11-28T13:34:18.550Z",
+      "completedAt": "2026-11-28T13:34:18.550Z",
+      "summary": "Independent security review (separate reviewer, read-only) found 6 blocking issues (B1 newline in a Codex argument list classified from the display string; B2 shell expansions treated as literal paths; B3 grep/rg pattern confusion; B4 any program's --help/-h; B5 yallaflow rule covering approve/feedback/answer/intake; B6 Run-to-finish edits to .git/.yallaflow/.claude/.codex) and should-fix S1-S5 (exact rule for non-plain commands, Claude rules outliving the stream, unchecked dash arguments and path-taking options, verify via sh -c / node -e, unchecked Glob patterns) plus minor M1-M4. All blocking and should-fix items and M1-M3 were fixed and covered by tests in test/session-rules.test.js; M4 (Claude Code preview fidelity) is documented in docs/limitations.md. Re-running the reviewer's probes finds no remaining match except a tab-separated cat, which bash runs as the same single command. No blocking issue remains.",
+      "evidence": [
+        "test/session-rules.test.js",
+        "src/agents/grants.js",
+        "verification:V-010"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "git subcommands are removed from the read-only rule list (REQ-003); git commands keep asking",
+      "reason": "A repository's own Git config can make git status/diff/show/log run programs (core.fsmonitor, diff.external, textconv drivers), and the agent can edit that config, so git is not read-only in this threat model",
+      "costIfWrong": "More prompts for git status/log/diff than the specification listed; no safety cost",
+      "createdAt": "2026-11-28T12:15:03.782Z"
+    },
+    {
+      "decision": "Run to finish may also start on a work item that is not routed yet; it ends at once if the item is routed to any scope other than bounded",
+      "reason": "A new item has no scope until the agent routes it, so the first, most repetitive part of the work (routing, discovery reads, yallaflow commands) would otherwise always prompt; REQ-004 already ends the rule when the item is rerouted to another scope",
+      "costIfWrong": "Before routing, the agent could edit files in the project without asking for an item that later turns out architectural; routing happens before any edit is authorized by YallaFlow, and the rule stops at that routing",
+      "createdAt": "2026-11-28T12:22:17.857Z"
+    },
+    {
+      "decision": "After the independent security review, the rules were narrowed: commands are classified from the provider's own argument list; only plain words (no expansions, globs, escapes, env assignments, =cmd); per-program option allowlists for the read-only list; --version only for a fixed list of programs; yallaflow commands from an allowlist that excludes approve/feedback/answer/resolve/hold/close/reopen/intake/shared/new and others; --file values path-checked; verify refuses shells, inline scripts and download-and-run after --; Run-to-finish edits refuse .git, .yallaflow, .claude, .codex, editor/CI/hook folders and agent/shell/package config files; exact rules only for plain commands; Claude Code rules tied to the channel stream and the bound session, cleared on disconnect, relative shell paths not trusted, Glob patterns checked; Codex rules tied to the session slot; on-hold work ends Run to finish; paths resolved component by component",
+      "reason": "Review found B1-B6 (arbitrary execution through a newline in an argument list, expansions treated as literal paths, grep/rg pattern confusion, any program's --help, gate-approving yallaflow commands, edits to protected config) and S1-S5; all are inside the approved specification's own limits",
+      "costIfWrong": "Some harmless commands now ask (for example backslash-escaped names, grep without a file, git help); no loosening",
+      "createdAt": "2026-11-28T13:16:41.830Z"
+    }
+  ],
+  "history": [
+    {
+      "skill": "verification",
+      "from": "completed",
+      "to": "in_progress",
+      "reason": "Verification V-006 failed after the verification checkpoint was completed.",
+      "changedAt": "2026-11-28T13:22:01.880Z"
+    },
+    {
+      "skill": "delivery-convergence",
+      "from": "completed",
+      "to": "pending",
+      "reason": "Downstream of verification revision: Verification V-006 failed after the verification checkpoint was completed.",
+      "changedAt": "2026-11-28T13:22:01.880Z"
+    }
+  ],
+  "updatedAt": "2026-11-28T13:34:18.550Z"
+}

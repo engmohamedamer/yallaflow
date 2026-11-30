@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "The New Project wizard's first work request puts the developer's own description (and requirements) first, then the exact line 'Setup notes for the agent (from the New Project wizard):' followed by context for the agent (stack, environment, next step, knowledge to propose). The console splits on that marker: the Request tab shows only the developer's text and folds the notes. The marker is the shared contract between src/newproject/project.js (SETUP_NOTES_MARKER) and resources/console/app.js.",
+      "evidence": [
+        "src/newproject/project.js",
+        "resources/console/app.js",
+        "test/console-trial-polish.test.js"
+      ],
+      "confidence": "confirmed",
+      "status": "promoted",
+      "createdAt": "2026-11-28T12:03:49.879Z",
+      "factId": "CTX-0198",
+      "promotedAt": "2026-11-28T12:03:50.066Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-11-28T12:03:50.066Z",
+  "reviewedAt": "2026-11-28T12:03:50.066Z"
+}

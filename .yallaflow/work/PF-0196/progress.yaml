@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-30T17:53:40.939Z",
+      "completedAt": "2026-11-30T17:53:41.132Z",
+      "summary": "Sidebar is built in topbar() (resources/console/app.js:322-366): Home + Needs you, then a muted project header (nv-h) and 8 flat links (Workspace #/map, Work #/lines, Agents, Overview, Run, Verification, Insights, Settings), footer with Add existing / New project. The project switcher lives only in the status bar (projmenu, app.js:337). Workspace (viewMap, app.js:804) already has its own List/Board switch and filters; Work (viewLines, app.js:828) is the detailed list with queue selection. Same labels repeat in phone tabs/sheet (app.js:384-391), palette (app.js:426-433), project tabs (app.js:2874) and the home next-step button (app.js:5553). Tests pinning labels: test/console-ia.test.js:29,114; test/console-copy-a11y.test.js:69.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T17:53:41.511Z",
+      "completedAt": "2026-11-30T17:53:41.705Z",
+      "summary": "Owner (screenshot, 2026-11-30): the whole menu needs rethinking, priority order and look. Owner chose in session the 'Merge Workspace and Work' layout: project card with switcher at the top; Needs you; Work (المهام: board/list, one sidebar entry covering #/map, #/lines and items, badge kept); Agents; Verification; Run; separator; Project understanding (فهم المشروع, was Overview); Insights; footer Settings and All projects. Add/New project move into the project card menu. Routes stay (deep links keep working); no server change."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-11-30T17:53:42.085Z",
+      "completedAt": "2026-11-30T17:53:42.294Z",
+      "summary": "1) app.js topbar(): extract projMenuPanel(); sidebar gets a project card (details.projmenu.side-proj with dot, name, branch · open count) between side-top and side-scroll; nav group 1: Needs you, Work (#/map, current on map/lines/item), Agents, Verification, Run; group 2: Project understanding, Insights; footer: Settings, All projects (Home). No project: Home + Add/New in footer. 2) Status-bar picker hidden when the labelled sidebar shows (CSS); shown in rail/tablet/phone. 3) Rename Workspace→المهام/Work (crumbs, viewMap head, button to #/lines = كل المهام/All work), Overview→فهم المشروع/Project understanding in sidebar, sheet, palette, project tabs; phone Work tab → #/map. 4) CSS for card, group label, separator. 5) Update tests console-ia/copy-a11y. 6) Verify: npm test + real browser check AR/EN, rail, phone."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-30T17:54:09.390Z",
+      "completedAt": "2026-11-30T18:03:57.047Z",
+      "summary": "Sidebar rebuilt in topbar() (resources/console/app.js): project card (initial, readiness dot, name, open count, branch; opens the existing project menu) above Needs you (highlighted while decisions wait), Work (#/map, current on map/lines/item, open/failing badge), Agents, Verification, Run; a 'Project' group with Project understanding (was Overview) and Insights; footer Settings and All projects. Without a project: Home, Needs you, Add/New in the footer. Status-bar picker is phone-only (CSS). Renames carried to phone tab (Work → #/map), More sheet, palette, project tabs, breadcrumbs, the All work button/page and the home next-step button. CSS in resources/console/app.css (card, rail and tablet fold). Tests updated: test/console-ia.test.js, test/console-copy-a11y.test.js.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T18:10:52.747Z",
+      "completedAt": "2026-11-30T18:10:52.747Z",
+      "summary": "V-001: full npm test passed (exit 0). Live browser check of the console started from this checkout (port 4859, read-only): Arabic and English sidebar in the new order, the project card opens the project menu, icon rail folds the card to its initial, phone width shows the status-bar picker and Work tab → #/map. The queue end-to-end test failed once under full-suite load earlier and passed alone (known pre-existing race).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-11-30T18:10:52.747Z"
+}

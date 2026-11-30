@@ -14158,7 +14158,7 @@
     {
       "id": "CTX-0150",
       "area": "architecture",
-      "state": "current",
+      "state": "superseded",
       "confidence": "confirmed",
       "summary": "Console information architecture (PF-0132, 1.5.2): header tabs are Workspace · Project · More (Insights, Worktrees), with the project switcher and a permanent team indicator (Team/Solo + current branch, amber when Solo off the integration branch). Projects (#/projects) is the machine-level home: a Needs-you inbox of agent requests from all projects (when agents are on) above project cards that list each project's own lanes; #/agents is an alias for #/projects/inbox, and queue controls, Review & Merge and lane clean-up live on Worktrees (#/team). The Project destination is one page (projectPage/projHead/projTabs in resources/console/app.js) with tabs Overview (#/overview), Run (#/run: Start/Stop project, one compact row per service, a failure as one line with View log / Ask the agent to fix / Start again, links and setup analysis collapsed) and Settings (#/settings: setup guide, Agents, Team mode, Service definitions incl. analyze/plan/add, Project). #/setup and the old #setup-* anchors are normalized to Run or the matching Settings section (canonicalHash/normalizeRoute). Disclosure state still survives redraws through data-sx keys; save, trust and start remain human actions.",
       "provenance": "repository",
@@ -14210,7 +14210,7 @@
       "supersedes": [
         "CTX-0128"
       ],
-      "supersededBy": null,
+      "supersededBy": "CTX-0195",
       "history": [
         {
           "action": "introduced",
@@ -14218,10 +14218,17 @@
           "workId": "PF-0132",
           "candidateId": "K-001",
           "supersedes": "CTX-0128"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-11-27T19:10:22.074Z",
+          "supersededBy": "CTX-0195",
+          "workId": "PF-0191",
+          "candidateId": "K-001"
         }
       ],
       "createdAt": "2026-11-11T14:49:34.985Z",
-      "updatedAt": "2026-11-11T14:49:34.985Z"
+      "updatedAt": "2026-11-27T19:10:22.074Z"
     },
     {
       "id": "CTX-0151",
@@ -16321,7 +16328,344 @@
       ],
       "createdAt": "2026-11-18T17:11:35.900Z",
       "updatedAt": "2026-11-18T17:11:35.900Z"
+    },
+    {
+      "id": "CTX-0195",
+      "area": "architecture",
+      "state": "superseded",
+      "confidence": "confirmed",
+      "summary": "Console information architecture (PF-0191, Control Room+, planned 1.6.0): topbar(r) in resources/console/app.js renders a labelled left sidebar (inline-start; Home, Needs you, then the project group Workspace #/map, Work #/lines, Agents & worktrees #/team (Worktrees while agents are off, teamLabel()), Overview, Run & services, Verification #/verify, Insights, Settings) that folds to an icon rail ([ key, stored), a status bar with three instruments (Needs you = needs().length, Agents running, Last check -> #/verify), a Ctrl/Cmd+K palette rendered as #yf-palette outside #app, and phone bottom tabs with a More sheet. Home (#/projects) and Workspace lead with a next-step card (oldest decision, failed check, readiness step, current item) and Needs-you decision cards from decisions(), which reuse the existing gate/answer/permission hooks and link runtime commands to #/run; the work item has a list pane, now banner, checkpoint trace from recorded data and receipts; the event log lives only on #/team. #/setup and old anchors still normalize via canonicalHash/normalizeRoute; save, trust, merge and start stay human decisions.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0191",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:41d571d21870e26e814a70e490a4cb2794f7aa8fd65f38edbf21658d9c319104",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-11-27T19:10:22.074Z",
+      "verifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+      "supersedes": [
+        "CTX-0150"
+      ],
+      "supersededBy": "CTX-0200",
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-27T19:10:22.074Z",
+          "workId": "PF-0191",
+          "candidateId": "K-001",
+          "supersedes": "CTX-0150"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-11-30T20:16:58.123Z",
+          "supersededBy": "CTX-0200",
+          "workId": "PF-0198",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-11-27T19:10:22.074Z",
+      "updatedAt": "2026-11-30T20:16:58.123Z"
+    },
+    {
+      "id": "CTX-0196",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console Arabic copy is written in a middle register (not Egyptian colloquial, not stiff formal) with one term per concept (glossary in docs/ux/05-design-system-proposal.md section 7.1); test/console-copy-a11y.test.js fails on colloquial markers (ده/دي/بتاع/عشان/إيه/لسه) in the Arabic argument of A(). Server-sent Arabic in src/execution/arabic.js is not yet converted. The console uses self-hosted OFL fonts IBM Plex Sans / Sans Arabic / Mono and Noto Naskh Arabic for Arabic h1/h2 (resources/console/fonts, whitelisted in UI_FILES); theme follows prefers-color-scheme unless the user chose one.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0191",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "test/console-copy-a11y.test.js",
+          "contentHash": "sha256:c846b0163bd902493facfd5b7e5e738f595c2f41756c74ef07c645d140b0cf25",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-11-27T19:10:22.532Z",
+      "verifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-27T19:10:22.532Z",
+          "workId": "PF-0191",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-11-27T19:10:22.532Z",
+      "updatedAt": "2026-11-27T19:10:22.532Z"
+    },
+    {
+      "id": "CTX-0197",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console click delegation (document-level click handlers in resources/console/app.js) must match dedicated action attributes only, never data attributes that forms carry as data (for example data-digest on the baseline and gate decision forms). A handler that calls render() on such a match replaces the form before its change/input events reach the document, losing checkbox state. test/console-baseline-decision.test.js enforces this for the decision forms.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0193",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "range": "6834",
+          "contentHash": "sha256:452604bdc7f8bd941990ef13a3839d2f31c99f3c5124d2b87324e0524d6be179",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/console-baseline-decision.test.js",
+          "contentHash": "sha256:68378b395d89b38bfe5268bc4881e0c5fe7b19ddd86525fbd7ac53c01c6b1038",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "cd /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/583b50f0-51fb-4c17-9bca-abda3a71ef5e/scratchpad/repro && playwright-cli -s=repro --raw run-code --filename=check.js (passed)",
+          "workId": "PF-0193",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-11-28T11:43:01.019Z",
+      "verifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-28T11:43:01.019Z",
+          "workId": "PF-0193",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-11-28T11:43:01.019Z",
+      "updatedAt": "2026-11-28T11:43:01.019Z"
+    },
+    {
+      "id": "CTX-0198",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "The New Project wizard's first work request puts the developer's own description (and requirements) first, then the exact line 'Setup notes for the agent (from the New Project wizard):' followed by context for the agent (stack, environment, next step, knowledge to propose). The console splits on that marker: the Request tab shows only the developer's text and folds the notes. The marker is the shared contract between src/newproject/project.js (SETUP_NOTES_MARKER) and resources/console/app.js.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0194",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/newproject/project.js",
+          "contentHash": "sha256:f170f47c0a0991fff5bbe8f153afda8521267f876e85a945006881f993c6e7c9",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:7fee9d301dab212dfe04585487292619cc6020618fff67cba8d598260487fa17",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/console-trial-polish.test.js",
+          "contentHash": "sha256:fd1a3ddd8f5f3f800edf9bc7cf8736549b2cf3357681507c9e5859917eb10d04",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-11-28T12:03:50.066Z",
+      "verifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-28T12:03:50.066Z",
+          "workId": "PF-0194",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-11-28T12:03:50.066Z",
+      "updatedAt": "2026-11-28T12:03:50.066Z"
+    },
+    {
+      "id": "CTX-0199",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Session rules (PF-0195, planned 1.6.0): the console may answer an agent permission request on the developer's behalf only through a rule the developer made in that session — 'this exact command', 'YallaFlow work commands' (an allowlist without approve/feedback/answer/resolve/hold/close/reopen/intake/shared/new/init and without verify), 'read-only commands' (cat/head/tail/wc/ls/stat/file/grep/rg/find with per-program option allowlists, --version for known programs, paths inside the project or temp folder resolved component by component), or 'Run to finish' for one bounded or not-yet-routed item (adds edits inside project/temp except Git, YallaFlow, agent, CI, editor and shell/package config, and yallaflow verify argv form without shells, inline scripts or download-and-run). Classification is in src/agents/grants.js and uses the provider's argument list, never the display string; only plain commands (no operators, expansions, globs, escapes or env assignments) match. Rules are in memory only (SessionRules on the bridge project), keyed to the Codex session slot or the Claude Code channel stream plus its bound session, cleared on disconnect, answered with the provider's one-time allow, recorded in decisions.jsonl as by: rule with the rule id, and never answer gates or questions.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0195",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/agents/grants.js",
+          "contentHash": "sha256:86946c7be64ba3bbc8a8287e5ad59951eaca18b6effebc41b4136001b43fae30",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/agents/bridge.js",
+          "contentHash": "sha256:2d585da32b924158f59edf29f6f306979a2a3d80e56d229dff4220cd56cd968e",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/session-rules.test.js",
+          "contentHash": "sha256:43901d33bea9ada01d3a9305d4a61c943aee8ca0ea492d0d9a6756ba6ec61059",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "docs/agents.md",
+          "contentHash": "sha256:677e82ccad2e6774bf7fa68fea3490b1dd408673221ea4958d3010f8d94c8504",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/session-rules.test.js (passed)",
+          "workId": "PF-0195",
+          "verificationRunId": "V-010"
+        }
+      ],
+      "verifiedAt": "2026-11-28T13:34:34.157Z",
+      "verifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-28T13:34:34.157Z",
+          "workId": "PF-0195",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-11-28T13:34:34.157Z",
+      "updatedAt": "2026-11-28T13:34:34.157Z"
+    },
+    {
+      "id": "CTX-0200",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); empty stations fold via --cols; a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0198",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:ef3245c0eab56b842ea999fd4064cb21e261f12e49e024b9c0cd14b0a6b66ba0",
+          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js (passed)",
+          "workId": "PF-0198",
+          "verificationRunId": "V-012"
+        }
+      ],
+      "verifiedAt": "2026-11-30T21:13:59.275Z",
+      "verifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+      "supersedes": [
+        "CTX-0195"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-30T20:16:58.123Z",
+          "workId": "PF-0198",
+          "candidateId": "K-001",
+          "supersedes": "CTX-0195"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-11-30T20:39:34.966Z",
+          "workId": "PF-0198",
+          "candidateId": "K-002",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3a6a190e5d5fdad71627df3997cb1c1979544167662f856476b1666701b5ad40",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ac82487962aa96620a6e5729620845542e84984369c662f09ee74909d04a1e3d",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-004"
+            }
+          ],
+          "previousVerifiedAt": "2026-11-30T20:16:58.123Z",
+          "previousVerifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-11-30T21:13:59.275Z",
+          "workId": "PF-0198",
+          "candidateId": "K-003",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:ff94141e999fa49d731cdf8054152edfa2f73073e699a469ec2beaf6570a0933",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-007"
+            }
+          ],
+          "previousVerifiedAt": "2026-11-30T20:39:34.966Z",
+          "previousVerifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273"
+        }
+      ],
+      "createdAt": "2026-11-30T20:16:58.123Z",
+      "updatedAt": "2026-11-30T21:13:59.275Z"
     }
   ],
-  "updatedAt": "2026-11-18T17:11:35.900Z"
+  "updatedAt": "2026-11-30T21:13:59.275Z"
 }

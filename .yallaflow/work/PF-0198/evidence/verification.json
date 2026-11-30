@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T19:45:04.831Z",
+      "finishedAt": "2026-11-30T19:50:28.874Z",
+      "verifiedAt": "2026-11-30T19:50:28.874Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "executionMode": "argv",
+      "executable": "bash",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh"
+      ],
+      "displayCommand": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T19:50:45.508Z",
+      "finishedAt": "2026-11-30T19:50:45.522Z",
+      "verifiedAt": "2026-11-30T19:50:45.522Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-30T20:06:28.321Z",
+      "finishedAt": "2026-11-30T20:11:20.610Z",
+      "verifiedAt": "2026-11-30T20:11:20.610Z",
+      "log": "V-003-verification.log"
+    },
+    {
+      "id": "V-004",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T20:11:24.562Z",
+      "finishedAt": "2026-11-30T20:16:18.225Z",
+      "verifiedAt": "2026-11-30T20:16:18.225Z",
+      "log": "V-004-verification.log"
+    },
+    {
+      "id": "V-005",
+      "command": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "executionMode": "argv",
+      "executable": "bash",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh"
+      ],
+      "displayCommand": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T20:16:25.541Z",
+      "finishedAt": "2026-11-30T20:16:25.555Z",
+      "verifiedAt": "2026-11-30T20:16:25.555Z",
+      "log": "V-005-verification.log"
+    },
+    {
+      "id": "V-006",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-30T20:27:39.654Z",
+      "finishedAt": "2026-11-30T20:33:12.496Z",
+      "verifiedAt": "2026-11-30T20:33:12.496Z",
+      "log": "V-006-verification.log"
+    },
+    {
+      "id": "V-007",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T20:33:21.914Z",
+      "finishedAt": "2026-11-30T20:38:48.997Z",
+      "verifiedAt": "2026-11-30T20:38:48.997Z",
+      "log": "V-007-verification.log"
+    },
+    {
+      "id": "V-008",
+      "command": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "executionMode": "argv",
+      "executable": "bash",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh"
+      ],
+      "displayCommand": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T20:39:17.147Z",
+      "finishedAt": "2026-11-30T20:39:17.158Z",
+      "verifiedAt": "2026-11-30T20:39:17.158Z",
+      "log": "V-008-verification.log"
+    },
+    {
+      "id": "V-009",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-30T20:51:08.019Z",
+      "finishedAt": "2026-11-30T21:00:50.941Z",
+      "verifiedAt": "2026-11-30T21:00:50.941Z",
+      "log": "V-009-verification.log"
+    },
+    {
+      "id": "V-010",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-30T21:00:51.315Z",
+      "finishedAt": "2026-11-30T21:11:20.297Z",
+      "verifiedAt": "2026-11-30T21:11:20.297Z",
+      "log": "V-010-verification.log"
+    },
+    {
+      "id": "V-011",
+      "command": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "executionMode": "argv",
+      "executable": "bash",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh"
+      ],
+      "displayCommand": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck.sh",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-30T21:11:20.727Z",
+      "finishedAt": "2026-11-30T21:11:20.758Z",
+      "verifiedAt": "2026-11-30T21:11:20.758Z",
+      "log": "V-011-verification.log"
+    },
+    {
+      "id": "V-012",
+      "command": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js",
+      "executionMode": "shell",
+      "executable": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js",
+      "args": [],
+      "displayCommand": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T21:11:29.348Z",
+      "finishedAt": "2026-11-30T21:13:40.931Z",
+      "verifiedAt": "2026-11-30T21:13:40.931Z",
+      "log": "V-012-verification.log"
+    },
+    {
+      "id": "V-013",
+      "command": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck2.sh",
+      "executionMode": "argv",
+      "executable": "bash",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck2.sh"
+      ],
+      "displayCommand": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck2.sh",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T21:14:37.807Z",
+      "finishedAt": "2026-11-30T21:14:37.930Z",
+      "verifiedAt": "2026-11-30T21:14:37.930Z",
+      "log": "V-013-verification.log"
+    }
+  ]
+}

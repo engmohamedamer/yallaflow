@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "Q-001",
+      "category": "architecture",
+      "question": "Fonts for direction B: the prototype used Inter and Vazirmatn; production self-hosts IBM Plex Sans/Mono, IBM Plex Sans Arabic and Noto Naskh Arabic (PF-0191). Keep the production fonts or switch?",
+      "status": "resolved",
+      "material": true,
+      "proposal": "Keep the production IBM Plex / Noto Naskh fonts and apply B's layout, colours and components; no new font files.",
+      "createdAt": "2026-11-30T18:53:54.425Z",
+      "updatedAt": "2026-11-30T18:58:37.507Z",
+      "answer": "Owner: 'approve all' (2026-11-30) — keep the production IBM Plex / Noto Naskh fonts; apply B's layout, colours and components; no new font files.",
+      "resolution": "Keep production fonts",
+      "resolvedAt": "2026-11-30T18:58:37.507Z"
+    }
+  ],
+  "updatedAt": "2026-11-30T18:58:37.507Z"
+}

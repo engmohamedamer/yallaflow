@@ -81,15 +81,18 @@ Your language, theme, last-used folder, usual agent and first-run choice are kep
 
 The same picker chooses a new project's location, and can create a new folder there. Browsing covers your home folder and this machine's local drives or volumes (see below), and never shows hidden folders. The console starts without any saved project, so the first one can be created here. See [`new-project.md`](new-project.md).
 
-### Navigation (1.5.2)
+### Navigation (Control Room+, 1.6.0)
 
-The header has a **project switcher**, then **Workspace · Project · More**:
+The console is laid out as a sidebar, a status bar and the page. In Arabic the whole layout mirrors.
 
-- **Project switcher.** The current project's name with a readiness dot. Its menu lists your projects and has **Add an existing project**, **New project** and **All projects**. Beside it, the header shows **Team** or **Solo** and the current branch; it turns amber when you work Solo away from the integration branch.
-- **Workspace.** The Flow and the List, switched next to the filters. The last view is remembered.
-- **Project.** Three tabs: **Overview**, **Run** and **Settings** (agents, services, team mode).
-- **More.** Insights and Worktrees.
-- **All projects.** **Needs you** comes first: the agent requests from every project (a small *Nothing needs you* line when there are none). Each project card shows one status (needs you, a check failed, agent working, open work, all tasks completed, no work yet), its open and done counts, the current work item, live agent rows only, project memory health, the last activity and one next action taken from the project's real state. Click the card or **Open project** to open it; **Open folder**, **Copy path** and **Remove** are in its **⋯** menu, and Remove still asks for confirmation. Search by name or path, filter by status (each project counts in one filter), and order by latest activity or by what needs attention; the order does not change while you work on the page.
+- **Sidebar.** At the top, the project card: the project's initial, name, open work and branch; it opens the project menu (switch project, add an existing one, start a new one). Then three core places: **Workspace** (the station board and list; **All work** is the full list), **Agent Control Center** and **Runtime & services**. Then **Supporting**: **Pending actions** (the decisions waiting for you), **Verification**, **Project knowledge**, **Analytics** and **Settings**. **All projects** is at the bottom. No place is listed twice, and the project pages have no tab bar of their own. The toggle (or `[`) collapses the sidebar to an icon rail; the choice is remembered.
+- **Status bar.** The project switcher (with a readiness dot, **Team** or **Solo** and the branch), then three live instruments: **Needs you** (how many decisions wait for you), **Agents running** (when agents are on) and **Last check** (the latest verification run; it opens **Verification**). Then search, **Create work**, and the menu for language, theme (light, dark or follow the system) and density.
+- **Search and jump (Ctrl K / ⌘K).** One box for screens, projects, work items and actions. Arrow keys move, Enter opens, Esc closes and returns focus to where you were.
+- **Needs you.** Cards for each decision only you can make: a review, a question, a permission request or a service command waiting for approval. Each card shows the exact command or item and opens the existing decision. Nothing is approved from the card itself.
+- **Phones.** The sidebar becomes five bottom tabs (Workspace, Agents, Runtime, Pending, More); **More** opens every other place plus language and theme.
+- **Workspace.** The next action leads as one compact bar, then a summary row (agents working, services up, the last check and project knowledge needing care; each cell only when its data is loaded), then the board. An empty station folds to a narrow strip. Cards show the latest check and, when the item is worked on outside the main checkout, its branch. Clicking a card opens a quick look (**Open full page** opens the item); Ctrl/⌘-click opens the page directly.
+- **Work item page.** The lifecycle and the other work on the start side, the item in the middle (next step, checkpoint trace, tabs), and a control column: the agent and its state, the agent mode, branch and worktree when known, the queue position and the item's actions.
+- **Keyboard.** A **Skip to content** link is the first stop on every page. Dialogs keep focus inside until they close and then return it to the button that opened them.
 
 Every older link (`#/map`, `#/lines`, `#/insights`, `#/team`, `#/item/<id>`, `#/setup`, `#/agents`) still opens the matching page or tab.
 
@@ -204,15 +207,15 @@ If a work item's records fail YallaFlow's own validation, the project still open
 
 ### What needs you
 
-The bell lists only the items YallaFlow reports as waiting for a person (a review gate or an open question) or failing verification. Each one links to its item. Browser notifications are optional; tick the box in the bell to enable them.
+**Needs you** (sidebar and status bar) lists only the items YallaFlow reports as waiting for a person (a review gate or an open question) or failing verification. Each one links to its item. Browser notifications are optional; tick the box in the bell to enable them.
 
 ### Since you were away
 
 When you come back to a project, a short summary lists what was recorded since your last visit: checkpoints, verification runs, rollbacks, and work reaching Done. Each line names the record it comes from. *Got it* marks the summary as read.
 
-### Worktrees
+### Agent Control Center
 
-The **Worktrees** page lists every Git worktree of the project. For each one it shows:
+When agents are on, the page starts with a map in three columns: the agents on this machine (ready or not, on or off for this project, managed or your own terminal session), the sessions (state, what the agent is doing now, since when, and which item it works on), and the work and worktrees (the item, any queue as a chain, and every worktree). Lines link each agent to its sessions, a session to its item, and an item to the worktree it changes; every link is also written on the node. Selecting a node opens its details beside the map: for a session, **Activity**, **Rules & permissions** (pending requests with Allow once, Allow for this session and Deny) and **Controls** (the existing stop, end, resume and conversation actions); for a queue, its existing controls; for a worktree, its changed files. A working session with no recorded activity for 10 minutes reads **Quiet for N min**, and a starting one with none for 2 minutes reads **Not responding yet**. These are labels only: nothing is stopped or retried because of them. Parallel lanes are shown as off unless they are enabled. Below the map: a status-only timeline, the sessions with their item, provider and state (open, stop, end, resume), lanes and queues, and an event log that keeps the last 200 events in memory only. Below that, the **Worktrees** section lists every Git worktree of the project. For each one it shows:
 
 - its branch;
 - the work item recorded as active there;
@@ -226,6 +229,14 @@ It warns when the same file is changed in more than one worktree.
 - **Lanes (1.5.0)** created by Parallel work are worktrees too. They appear here and in the Agents tab as "Project · lane"; see [`execution-modes.md`](execution-modes.md).
 
 To run several agents safely, give each one its own worktree and a different work item. See [Concurrency](#several-agents-and-the-workspace-lock).
+
+### Verification
+
+**Verification** lists every recorded verification run of the project's recent work: its id (V-###), the work item, passed or failed, the summary where one was recorded, the exact command and the time. It only shows what was recorded; it runs nothing.
+
+### Settings
+
+Settings are grouped: **Appearance** (theme, density, sidebar, language), **Agents**, **Project**, **Team mode**, **This machine** (agent install, sign-in and test; subscription only, never API keys) and **Advanced** (services by hand, stack, commands).
 
 ### Insights
 

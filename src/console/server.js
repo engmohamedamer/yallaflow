@@ -61,8 +61,16 @@ const UI_FILES = Object.freeze({
   // PF-0123: the generated Tailwind utilities (npm run build:css), loaded after app.css.
   '/tw.css': ['tw.css', 'text/css; charset=utf-8'],
   '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
-  '/fonts/ReadexPro.ttf': ['fonts/ReadexPro.ttf', 'font/ttf'],
-  '/fonts/OFL.txt': ['fonts/OFL.txt', 'text/plain; charset=utf-8']
+  // PF-0191: self-hosted IBM Plex Sans / Sans Arabic / Mono and Noto Naskh Arabic (OFL 1.1).
+  '/fonts/plexsans-latin-var.woff2': ['fonts/plexsans-latin-var.woff2', 'font/woff2'],
+  '/fonts/plexarabic-arabic-400.woff2': ['fonts/plexarabic-arabic-400.woff2', 'font/woff2'],
+  '/fonts/plexarabic-arabic-500.woff2': ['fonts/plexarabic-arabic-500.woff2', 'font/woff2'],
+  '/fonts/plexarabic-arabic-600.woff2': ['fonts/plexarabic-arabic-600.woff2', 'font/woff2'],
+  '/fonts/plexmono-latin-400.woff2': ['fonts/plexmono-latin-400.woff2', 'font/woff2'],
+  '/fonts/plexmono-latin-500.woff2': ['fonts/plexmono-latin-500.woff2', 'font/woff2'],
+  '/fonts/naskh-arabic-var.woff2': ['fonts/naskh-arabic-var.woff2', 'font/woff2'],
+  '/fonts/OFL.txt': ['fonts/OFL.txt', 'text/plain; charset=utf-8'],
+  '/fonts/OFL-NotoNaskhArabic.txt': ['fonts/OFL-NotoNaskhArabic.txt', 'text/plain; charset=utf-8']
 });
 
 // The only routes that accept POST: create a work item, and attach a file to it.
@@ -71,7 +79,7 @@ const UI_FILES = Object.freeze({
 // add a runtime service, attach a planned file to a new project's first work item.
 const WRITE_ROUTE = /^(?:\/api\/preferences|\/api\/p\/[0-9a-f]{10}\/mode|\/api\/p\/[0-9a-f]{10}\/(?:work(?:\/[^/]+\/(?:sources|revision-sources|actions\/[a-z]+|gates\/[a-z]+\/decision|quality-report))?|runtime\/[a-z][a-z0-9-]{0,31}\/(?:trust|start|stop|restart|edit|port|install|reset)|runtime\/services|runtime\/(?:start|stop)-all|runtime\/analyze|runtime\/plan\/save|agents\/(?:settings|launch-files|approval-wait|open-terminal)|setup\/(?:scan|step)|git\/init|open-folder)$|^\/api\/new\/(?:plan|create|draft|plans\/NP-\d{14}-[0-9a-f]{6}\/files)$|^\/api\/(?:projects|projects\/remove|projects\/connect|agents\/enable|fs\/mkdir|machine\/codex\/(?:install|login|verify)|machine\/job\/cancel))$/;
 // Agent Interaction (v1.3.0, only with --agents): the Agent Workspace's actions.
-const AGENT_ROUTE = /^\/api\/p\/[0-9a-f]{10}\/agent\/(start|message|permission|cancel|end|resume|connect|disconnect|activate|clear-history)$/;
+const AGENT_ROUTE = /^\/api\/p\/[0-9a-f]{10}\/agent\/(start|message|permission|rule|run-to-finish|rule-stop|cancel|end|resume|connect|disconnect|activate|clear-history)$/;
 // PF-0112: execution actions (queues): create a run and the developer's run/task controls.
 const EXEC_ROUTE = /^\/api\/p\/[0-9a-f]{10}\/execution\/(run|pause|next|resume|retry|skip|switch|reorder|cancel|parallel|lane-cleanup|shared-enable|merge-approve|merge-continue|merge-abandon|merge-sendback)$/;
 // The Claude channel server and hook forwarder (bridge token, never a browser).
@@ -974,6 +982,15 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
         return send(response, 202, await bridge.message(project.id, body.text, { terminal: body.terminal === true, chatId: body.chatId }));
       case 'permission':
         return send(response, 200, bridge.answerPermission(project.id, String(body.requestId ?? ''), String(body.decision ?? '')));
+      // PF-0195: session rules — made by the developer from an open request's card, or Run to
+      // finish for a bounded work item; stopped at any time. Memory only, this session only.
+      case 'rule':
+        return send(response, 200, bridge.addRuleFromRequest(project.id, String(body.requestId ?? ''), String(body.kind ?? '')));
+      case 'run-to-finish':
+        if (!workId) return send(response, 400, { error: { code: 'BAD_WORK', message: 'Choose the work item to run to finish.' } });
+        return send(response, 200, bridge.startRunToFinish(project.id, workId));
+      case 'rule-stop':
+        return send(response, 200, bridge.stopRule(project.id, String(body.ruleId ?? '')));
       case 'cancel':
         return send(response, 200, bridge.cancel(project.id));
       // PF-0165: delete this project's saved conversation. Explicit and confirmed; it touches

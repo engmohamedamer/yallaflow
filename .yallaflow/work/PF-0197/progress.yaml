@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-30T18:11:33.526Z",
+      "completedAt": "2026-11-30T18:14:23.775Z",
+      "summary": "Capability inventory (read-only, file:line cited in the session): providers Codex (managed: start/stop/end/resume/send; modes read-only, workspace-write) and Claude Code (experimental user-session: send only, connect via terminal, connection check, Terminal mode); one session per checkout (SESSION_ACTIVE), concurrency only through lanes; Parallel lanes and Automated merge ship disabled (YALLAFLOW_EXPERIMENTAL_PARALLEL); sequential Queue exists with pause/cancel/switch/retry/skip/reorder; permissions allow/allow_session/deny with auto-deny wait, session rules incl. Run to finish (PF-0195). Work item: actions activate/advance/revise/answer/hold/resume/close/reopen, gates approve/request_changes; no diff view, no per-item agent assignment, item page shows no branch/worktree. Runtime: discovery, trust bound to definition hash, approval card with command/folder/env names, start/stop/restart/start all/stop all, dependsOn ordering, shared services never stopped by Stop project, logs last 200 lines on demand (not live), 3s state polling, OS capabilities. Metrics available: item timestamps, verification counts/latest, checkpoint/gate times, queue task times; not available: run duration in console, time per station, tokens/cost. Prior research: research/ui-ux-next/research.md (PF-0189).",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T18:14:24.187Z",
+      "completedAt": "2026-11-30T18:14:24.402Z",
+      "summary": "Owner brief (two pasted messages, 2026-11-30): design phase only, no application code. Keep existing Workspace (the Tasks/flow-map page; rename nav Tasks→Workspace), its seven stations, board/list, search, filters; refine hierarchy, empty column height, next action, cards, compact summaries. Nav: core Workspace, Agent Control Center, Runtime & Services; supporting Pending actions, Verification, Project knowledge, Analytics, Settings; no separate Work Items entry. Primary focus: new Agent Control Center (installed vs connected agents, sessions + work items, stage/activity, branches/worktrees, queued/parallel, controls) and Runtime & Services consolidation (status, services, app access, logs, discovery, trust, advanced config) preserving all rules; unified Work Item control from Workspace and ACC, separating supported vs unsupported controls. Deliver research + three high-fidelity interactive HTML directions, AR/EN, light/dark, desktop/responsive, empty/running/blocked/failed/waiting states, beginner/expert; mark existing vs proposed; no fabricated metrics; no commit/push/publish; stop for owner approval."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-11-30T18:14:24.834Z",
+      "completedAt": "2026-11-30T18:14:25.045Z",
+      "summary": "research/command-center/: assets/ (proto bar copied from ui-ux-next with a beginner/expert switch, shared realistic fixtures, shared i18n), direction-a/b/c/ each covering Workspace (refined), Agent Control Center, Work Item control (drawer and page), Runtime & Services with states default/empty/running/blocked/failed/approval; research.md, capabilities.md (existing vs proposed), comparison.md with recommendation; index.html gallery; screenshots via headless Chrome. Fonts referenced from research/ui-ux-next/assets/fonts. No application code touched."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-30T18:14:33.619Z",
+      "completedAt": "2026-11-30T18:38:51.887Z",
+      "summary": "Delivered under research/command-center/ only: research.md (runtime consoles, agent orchestration UIs, drawer vs page, RTL; honesty notes), capabilities.md (exists / proposed / needs engineering with file references), assets/data.js (shared fixtures for running, empty, blocked, failed, approval + capability marks), assets/proto.js (bar from ui-ux-next plus Guided/Expert and Marks), three interactive directions A Operator, B Canvas, C Ledger (Workspace refined, Agent Control Center, Work item control, Runtime & Services; AR/EN, light/dark, desktop/tablet/phone) with screenshots, comparison.md with the recommendation (A as base, borrowing C's sentence summary and split pane), index.html gallery and README. No application code, tests or YallaFlow-owned files were edited by hand.",
+      "evidence": [
+        "research/command-center/README.md"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T18:39:01.584Z",
+      "completedAt": "2026-11-30T18:39:01.584Z",
+      "summary": "V-001: all prototype scripts parse. Browser check (playwright, served from research/ over HTTP): gallery has 12 images, none broken; every direction × 4 screens × 5 states loaded in Arabic/dark/Expert with no errors other than a missing favicon. Each direction builder also checked EN/AR, light/dark, 1440/834/390. git status shows no change under src/, resources/ or test/ from this item.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-11-30T18:39:01.584Z"
+}

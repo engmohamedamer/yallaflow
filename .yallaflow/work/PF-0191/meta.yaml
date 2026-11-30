@@ -1,0 +1,54 @@
+{
+  "id": "PF-0191",
+  "type": "feature",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "Apply the approved Control Room+ design (research/ui-ux-next/concept-mix) to the production Console, in stages, preserving all functionality, trust boundaries, AR/EN/RTL, no runtime dependencies, strict CSP and no build step",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-27T14:36:00.337Z",
+  "updatedAt": "2026-11-27T19:10:23.062Z",
+  "title": "Apply the approved Control Room+ design (research/ui-ux-next/concept-mix) to the production Console, in stages, preserving all functionality, trust boundaries, AR/EN/RTL, no runtime dependencies, strict CSP and no build step",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope architectural`.",
+  "routedAt": "2026-11-27T14:36:00.414Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "brainstorm",
+    "specify",
+    "plan",
+    "implement",
+    "verify",
+    "converge",
+    "review"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "design-exploration",
+      "specification",
+      "implementation-planning",
+      "implementation",
+      "verification",
+      "delivery-convergence",
+      "code-review"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-27T19:10:23.062Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    }
+  ]
+}

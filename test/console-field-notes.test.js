@@ -56,7 +56,7 @@ function board({ session, item, events = [], pending = [] }) {
     cut('  const STOP_LABEL = {', '  function continueText('),
     cut('  function permOutcome(', '  function permCard(')
   ].join('\n');
-  const ctx = vm.createContext({
+  const ctx = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), 
     A: (ar, en) => en, L: (value) => value?.en ?? '', esc: (v) => String(v), pid: 'p', agentsOn: true, store: { get: (key, fallback) => fallback, set() {} },
     agent: { pid: 'p', session, events, pending, history: [] }, byId: (id) => (id === item.id ? item : null)
   });
@@ -75,7 +75,7 @@ test('B4/I7: a stopped agent waits for the developer; a finished item\'s linked 
 });
 
 test('B5: a queue whose next task waits for another session says so, with what to do', () => {
-  const ctx = vm.createContext({ A: (ar, en) => en, esc: (v) => String(v) });
+  const ctx = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''),  A: (ar, en) => en, esc: (v) => String(v) });
   vm.runInContext(`${cut('  const PROVIDER =', '  const isForbidden =')}\n${cut('  function queueBlock(', '  // The same signal on the Workspace')}\nthis.note = queueWaitNote;`, ctx);
   const run = { state: 'running', lanes: [{ tasks: [{ id: 't1', workId: 'PF-0002', provider: 'codex', state: 'queued' }] }] };
   const note = ctx.note({ session: { provider: 'claude', workId: 'PF-0001' } }, run);

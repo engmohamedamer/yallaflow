@@ -299,7 +299,7 @@ test('UI: the run message is re-rendered in the current language after a switch'
   assert.match(context.runS(svc), /web: started/);
   context.lang = 'ar';
   const ar = context.runS(svc);
-  assert.match(ar, /web: اشتغل/);
+  assert.match(ar, /web: بدأ التشغيل/);
   assert.doesNotMatch(ar, /web: started/, 'no English left after switching to Arabic');
 });
 
@@ -359,7 +359,7 @@ test('session fix: the launch command shows once the files are current; Codex lo
   assert.doesNotMatch(noFiles, /<pre class="cli"/);
   assert.match(noFiles, /Claude Code connected<span class="tiny muted"> — Write the launch files first\./);
   const ar = ui({ lang: 'ar' });
-  assert.equal(vm.runInContext("suggestionNote('A package script can run any command; review what it does before trusting it.')", ar), 'سكريبت الـ package ممكن يشغّل أي أمر؛ راجع بيعمل إيه قبل ما توثّقه.');
+  assert.equal(vm.runInContext("suggestionNote('A package script can run any command; review what it does before trusting it.')", ar), 'سكريبت الـ package قد يشغّل أي أمر؛ راجع ما يفعله قبل أن توثّقه.');
   assert.equal(vm.runInContext("suggestionNote('Something new.')", ar), 'Something new.');
 });
 

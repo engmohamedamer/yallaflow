@@ -20,7 +20,8 @@ function world({ services = [], plan = null, reviews = {}, agentsOn = true, trus
   const context = vm.createContext({
     A: (_ar, en) => en, esc, L: (v) => (typeof v === 'string' ? v : v.en), fwd: () => '→', when: (iso) => String(iso), encodeURIComponent, JSON, Object, Set, Promise, Boolean, Error,
     pid: 'p1', readOnly: false, agentsOn, setupBusy: null, setupMsg: null, planAwaitAgent: null,
-    route: () => ({ v: 'run' }), render: () => {},
+    route: () => ({ v: 'run' }), render: () => {}, store: { get: (_k, d) => d, set: () => {} }, matchMedia: () => ({ matches: false }), gsel: {}, // PF-0198
+
     runtime: { pid: 'p1', data: { services } }, runtimePlan: plan ? { pid: 'p1', data: plan } : null,
     planPick: new Set(), currentPlanView: () => (plan?.agent ? 'agent' : 'scan'),
     confChip: (c) => `<chip>${c}</chip>`, suggestionNote: (x) => x,
@@ -124,10 +125,10 @@ test('nothing to approve shows no card; a read-only console never offers approva
 
 test('the Run tab hosts the flow; Overview names the next run step; Settings keeps advanced editing', () => {
   assert.match(app, /if \(!readOnly\) return projectPage\('run', profileError\(r\) \+ runFind\(r\) \+ runtimePlatformNote\(r\) \+ dev\);/);
-  assert.match(app, /<div class="pmain">\$\{runApprove\(r\)\}\$\{runSection\(r, rows/);
+  assert.match(app, /<div class="pmain">\$\{runApprove\(r\)\}\$\{runSection\(r, body/);
   assert.match(app, /href="#\/run" data-run-next="\$\{esc\(st\.status\)\}"/);
   assert.doesNotMatch(app, /'Define the services'/);
-  assert.match(app, /\['set-services', A\('تعريف الخدمات يدويًا', 'Define services manually'\)\], \['set-team'/);
+  assert.match(app, /\['set-services', A\('متقدم: تعريف الخدمات يدويًا', 'Advanced: define services manually'\)\]/); // PF-0191 (stage 6): under Advanced
   assert.match(app, /if \(e\.target\.closest\('\[data-plan-use\]'\)\) \{ useProposal\(\); return; \}/);
   assert.match(app, /approveAll\(apv\.dataset\.runApprove === 'start'\)/);
 });

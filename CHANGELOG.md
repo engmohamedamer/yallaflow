@@ -6,6 +6,22 @@ All notable changes to YallaFlow are documented here. The format loosely follows
 
 ## [Unreleased]
 
+Planned for 1.6.0.
+
+### Changed
+- **Console redesign: Control Room+** (PF-0191). The console is laid out as a sidebar (Home, Needs you, then the project's Workspace, Work, Agents & worktrees, Overview, Run & services, Verification, Insights and Settings; collapsible to an icon rail) and a status bar with three live instruments (Needs you, Agents running, Last check), search and jump (Ctrl K / ⌘K), and five bottom tabs on phones. **Needs you** shows a card for every decision only you can make, with the exact command, and opens the existing decision path. Home and Workspace show the next step, agents and open work; the work item has a checkpoint trace drawn from recorded data only; **Agents** lists sessions, lanes, queues and an in-memory event log; **Run & services** shows a services health table and the exact command, folder and environment names (never values) before you approve; a new **Verification** page lists every recorded run; **Settings** are grouped (Appearance, Agents, Project, Team mode, This machine, Advanced); New project and the first-run welcome were restyled. Fonts are self-hosted IBM Plex Sans/Mono, IBM Plex Sans Arabic and Noto Naskh Arabic (OFL); the theme follows the system unless you choose one. No server behaviour, route, approval rule or page security policy changed, and no dependency was added.
+- **Command Center (direction B · Canvas)** (PF-0198, on top of Control Room+).
+  - **Sidebar.** Three core places (**Workspace**, **Agent Control Center**, **Runtime & services**), then **Supporting** (Pending actions, Verification, Project knowledge, Analytics, Settings). A project card at the top switches projects. The Project tab bar is gone because it repeated the sidebar.
+  - **Agent Control Center.** A map links the agents on this machine to their sessions, and the sessions to the work and worktrees they change, with a details panel (Activity, Rules & permissions, Controls).
+  - **Runtime & services.** A **Canvas | List** switch. The canvas draws the services by zone with an arrow for each dependency, plus suggestions from the last analysis. Its details panel holds the existing service controls, log and trust review.
+  - **Workspace.** It leads with a compact next-action bar and a summary row. Empty stations fold. A card opens a quick look.
+  - **Work item page.** A lifecycle rail and a control column.
+  - **New labels.** Items show their branch or worktree when it is known. Sessions show **Quiet for N min** or **Not responding yet**; these are labels only.
+  - **Accent.** The accent colour is indigo.
+  - No server behaviour, route, approval, permission, trust, queue or merge rule changed.
+- **Arabic copy in one register.** The console's Arabic is rewritten in a plain middle register with one term per concept (for example مهمة for a work item, المجلد, نافذة الأوامر, المحادثة, ادمج يدويًا). Review & merge readiness lines read in the console's own Arabic.
+- **Accessibility.** A skip link to the main content, visible focus everywhere, dialogs that keep and return focus, translated accessible names, polite announcements of the live counts, and reduced motion respected. Text and focus colours meet WCAG AA contrast in both themes.
+
 ## [1.5.5] - 2026-11-18 — Windows first hour, safe updates, branch health
 
 Fixes what broke in the first real Windows 11 trial of 1.5.4, adds the Run Manager on Windows, a project health check, a safe way to refresh YallaFlow's own files in an existing project, and a read-only Branch Health report. Existing workspaces load unchanged; nothing is migrated.

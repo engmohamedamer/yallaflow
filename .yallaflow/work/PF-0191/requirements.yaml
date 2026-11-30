@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The production Console adopts the approved Control Room+ design (research/ui-ux-next/concept-mix): IBM Plex type with Noto Naskh Arabic titles, graphite/paper light and dark tokens that follow the system unless chosen, a labelled collapsible sidebar, a three-instrument status bar, a Ctrl/Cmd+K palette and phone bottom tabs.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Home and Workspace lead with a next-step card, Needs-you decision cards that state only the developer can decide and show the exact command, agents as one-line rows with an optional remembered timeline, then open work.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "The work item shows a list + detail split, a checkpoint trace built from recorded checkpoints, gates and verification runs, and agent activity as one-line expandable receipts with permission requests inline.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "The Agents area shows sessions and execution tasks on a time axis by status, the lanes/queue, review & merge, and the event log; Services, Verification, Memory, Settings, Insights, Team and onboarding adopt the new layout, with the guided welcome for first-time users.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "All existing functionality, write routes, trust boundaries and modes are preserved: note + explicit tick for decisions, exact-command approval for services and permissions, merge confirmation that never pushes, no automatic conflict resolution, subscription-only agents, monitor-only/read-only projects.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "The change keeps the project constraints: no runtime dependency, no build step for users, the strict page CSP, self-hosted OFL fonts, Arabic copy in the middle register on every touched string, and accessibility (visible focus >= 3:1, text >= 4.5:1, focus trap and return in dialogs, aria-live for live updates, reduced motion).",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "Every console route is reachable from the sidebar, the palette or the phone tabs, in AR and EN, light and dark, desktop and 390 px phone, with no horizontal page scroll.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "The status bar shows Needs you, Agents running and Last check, each linking to its screen; the palette finds screens, projects, work items and actions with the keyboard.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "Needs you includes review gates, questions, baseline drafts, agent permission requests and runtime commands awaiting approval, each with its existing decision path.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-002",
+      "statement": "The next-step card is derived from recorded state (needs, item nextAction/blocker, readiness) and links to the place where the action is taken.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-003",
+      "statement": "The trace and receipts only show data the console already records (no invented actors, stages or line counts).",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-004",
+      "statement": "Agents timeline spans come from session/task start and end times; stage colouring appears only where checkpoint timestamps exist.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-005",
+      "statement": "No route is added to WRITE_ROUTE or AGENT_ROUTE; the full npm test suite passes, with only intentionally changed markup assertions updated and behaviour, route and trust assertions kept.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    },
+    {
+      "id": "AC-008",
+      "requirement": "REQ-006",
+      "statement": "package.json dependencies are unchanged, PAGE_CSP is unchanged, and rendered contrast is measured on key screens in both themes.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-27T14:40:16.988Z",
+      "updatedAt": "2026-11-27T14:40:16.988Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-006",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-008",
+      "at": "2026-11-27T14:40:16.988Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-11-27T14:40:16.988Z"
+}

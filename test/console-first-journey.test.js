@@ -38,7 +38,9 @@ test('first run: the welcome panel offers Create, Manage and Monitor in plain wo
     const html = welcome({ lang, machineInfo: machine('linux') }).fx.welcomePanel();
     assert.match(html, /data-welcome/);
     assert.deepEqual([...html.matchAll(/data-intent-go="(\w+)"/g)].map((m) => m[1]), ['create', 'manage', 'monitor']);
-    assert.match(html, lang === 'en' ? /Create a new project[\s\S]*Manage an existing project[\s\S]*Monitor a project/ : /أنشئ مشروعاً جديداً[\s\S]*أدِر مشروعاً موجوداً[\s\S]*تابِع مشروعاً فقط/);
+    // PF-0191 (stage 6): the guided welcome names the three paths as in Control Room+ and says what each writes.
+    assert.match(html, lang === 'en' ? /Start a new project[\s\S]*Set up an existing folder[\s\S]*Monitor a team project/ : /ابدأ مشروعًا جديدًا[\s\S]*جهّز مجلدًا موجودًا[\s\S]*تابِع مشروع فريق/);
+    assert.match(html, lang === 'en' ? /Writes:[\s\S]*Writes:[\s\S]*Writes:<\/span> nothing/ : /يكتب:[\s\S]*يكتب:[\s\S]*يكتب:<\/span> لا شيء/);
     assert.match(html, lang === 'en' ? /No agent needed/ : /بدون وكيل/);
     assert.match(html, lang === 'en' ? /Your files and Git history stay as they are/ : /ملفاتك وتاريخ Git يبقيان كما هما/);
     assert.ok(!/beginner|expert|مبتدئ|خبير/i.test(html), 'nobody is asked to label themselves');
@@ -162,7 +164,7 @@ test('wizard agent step: a fixed template needs no agent; a returning user with 
 });
 
 test('layout: the intent cards wrap on narrow screens and use the theme tokens (light and dark)', () => {
-  assert.match(css, /\.welcome \.intentgrid \{[^}]*grid-template-columns: repeat\(auto-fit, minmax\(230px, 1fr\)\)/);
+  assert.match(css, /\.welcome \.intentgrid \{[^}]*grid-template-columns: minmax\(0, 1fr\)/, 'the guided welcome lists the paths as rows');
   assert.match(css, /\.intentcard \{[^}]*border: 1px solid var\(--line\)[^}]*background: var\(--card\)/);
   const added = css.slice(css.indexOf('/* PF-0158'));
   assert.ok(!/#[0-9a-f]{3,6}\b/i.test(added), 'no fixed colors in the new styles: tokens follow the theme');

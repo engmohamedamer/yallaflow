@@ -82,6 +82,7 @@ export class ClaudeLink {
   attachStream(response, info) {
     if (this.streamBusy()) return false;
     this.stream = response;
+    this.streamId = randomBytes(6).toString('hex'); // PF-0195: session rules belong to one stream
     this.channel = { version: short(info?.version, 40) || null, pid: Number.isInteger(info?.pid) ? info.pid : null };
     // A new stream is a new Claude Code process as far as the console can tell: its hooks bind
     // again and its channel is checked again, with a nonce of its own.
@@ -239,6 +240,9 @@ export class ClaudeLink {
         kind: tool,
         options: ['allow_once', 'reject_once'],
         provider: 'claude',
+        // PF-0195: the whole preview Claude Code sent, for session rules only (they match only
+        // a complete JSON preview); never shown beyond the detail above.
+        claudeInput: { tool, preview: typeof body.input_preview === 'string' ? body.input_preview.slice(0, 20_000) : '' },
         externalKey: toolUseId ? `tool:${toolUseId}` : null
       });
       if (decision === 'elsewhere') return; // Claude Code already ran it on an answer given there

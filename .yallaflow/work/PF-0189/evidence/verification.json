@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "cd research/ui-ux-next && for f in index.html research.md comparison.md README.md concept-a/index.html concept-b/index.html concept-c/index.html design-tokens/concept-a.css design-tokens/concept-b.css design-tokens/concept-c.css assets/fixtures.js assets/proto.js; do test -s \"$f\" || exit 1; done && for c in a b c; do test $(ls screenshots/concept-$c/*.png | wc -l) -ge 36 || exit 1; done && cd ../.. && test -z \"$(git status --porcelain -- src resources test package.json package-lock.json)\"",
+      "executionMode": "shell",
+      "executable": "cd research/ui-ux-next && for f in index.html research.md comparison.md README.md concept-a/index.html concept-b/index.html concept-c/index.html design-tokens/concept-a.css design-tokens/concept-b.css design-tokens/concept-c.css assets/fixtures.js assets/proto.js; do test -s \"$f\" || exit 1; done && for c in a b c; do test $(ls screenshots/concept-$c/*.png | wc -l) -ge 36 || exit 1; done && cd ../.. && test -z \"$(git status --porcelain -- src resources test package.json package-lock.json)\"",
+      "args": [],
+      "displayCommand": "cd research/ui-ux-next && for f in index.html research.md comparison.md README.md concept-a/index.html concept-b/index.html concept-c/index.html design-tokens/concept-a.css design-tokens/concept-b.css design-tokens/concept-c.css assets/fixtures.js assets/proto.js; do test -s \"$f\" || exit 1; done && for c in a b c; do test $(ls screenshots/concept-$c/*.png | wc -l) -ge 36 || exit 1; done && cd ../.. && test -z \"$(git status --porcelain -- src resources test package.json package-lock.json)\"",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-26T14:54:37.076Z",
+      "finishedAt": "2026-11-26T14:54:37.096Z",
+      "verifiedAt": "2026-11-26T14:54:37.096Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

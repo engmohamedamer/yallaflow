@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Sidebar: project card on top; core group Workspace (#/map), Agent Control Center (#/team), Runtime & Services (#/run); a labelled Supporting group with Pending actions (opens the existing Needs-you panel, with its count), Verification (#/verify), Project knowledge (#/overview), Analytics (#/insights), Settings (#/settings); All projects in the footer. «المهام» becomes «مساحة العمل». Tablet icon rail and phone bottom tabs (Workspace, Agents, Runtime, Pending, More) follow the same IA; the palette and the More sheet use the same names. No destination appears twice.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Workspace keeps the seven stations, board and list views, search and filters, and the #/lines full list. Refinements: a Next action bar built from pending decisions (existing decision path), one compact summary row (agents running, runtime up/total, last verification, project knowledge needing care) linking to their pages, empty stations folded to a narrow labelled strip, cards with type, state (glyph + word), agent if one works on it, branch/worktree when it is not the main checkout, verification badge and a ⋯ menu of the item's existing actions.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Agent Control Center (#/team) as a relationship map: column 1 agents on this machine and their link to this project (detected, version, sign-in, bootstrap, Claude channel / Terminal mode); column 2 sessions (status, now doing, since, mode, stale/unresponsive label); column 3 work and worktrees (the item each session works on with its station, the queue as a chain with its existing controls, worktrees and lanes; disabled parallel lanes as a dashed \"off in this release\" node). Connector lines show agent → session → item/worktree. Selecting any node opens an inspector with tabs Activity, Rules & permissions, Controls, offering only existing actions. A pending permission request appears on its session node and in the inspector with the existing Allow once / Allow for this session / Deny and the auto-deny time. The event log, past sessions (resume), lanes & queues, worktree overlap warnings and Review & merge stay reachable on the page.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Runtime & Services (#/run): a health bar (plain sentence, N of M up, Open app, Start all, Stop project), a Canvas | List switch (List is the existing services table), a service graph grouped by Compose stack / App / Tools / outside YallaFlow with dependsOn arrows and state rings, and discovery suggestions as dashed nodes. Selecting a service opens an inspector with Overview (state, port, open link, command, folder, env names), Logs (last 200 lines + Refresh, as today), Trust (the existing approval card) and Config (existing edit, port change, prerequisites, override reset). Phones always show the list. Shared-service and dependency rules, confirmations and OS capability messages are unchanged.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "Work item: clicking a card or a session/item node opens a quick-look drawer (id, title, type/size, station and state, the Now line with its one primary action, agent/session, branch/worktree, latest verification, Open full page). The full page (#/item/<id>) gets a lifecycle rail with the existing checkpoint trace, the existing tabs in the centre, and a control column (agent & execution, queue position, branch/worktree, gate decision, the item's existing actions).",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "Branch/worktree on items: from data the console already has (project branch; lane branch and folder when an item runs in a lane). Shown on cards, the drawer, the full page and session nodes. Never guessed: when unknown it is not shown.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-007",
+      "statement": "Session liveness labels (UI only, no automatic action): a session that is starting with no event for 2 minutes reads \"Not responding yet\"; a session that is working with no event for 10 minutes reads \"Quiet for N min\". Labels come from the last event time already in the console and clear on the next event.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-008",
+      "statement": "Direction B visual language on these pages: indigo accent, soft neutral surfaces, panels used sparingly, a subtle dot grid only on canvas areas, status as glyph + word, Arabic RTL with the canvas mirrored, commands/paths/branches/ids kept LTR; light and dark themes; reduced motion respected.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "REQ-009",
+      "statement": "Existing behaviour is preserved: every existing capability stays reachable, no server file under src/ changes, and existing tests keep passing (updated only where they pin old markup or labels).",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "The sidebar, phone tabs, More sheet and palette show the approved IA in AR and EN; every existing route is reachable; no destination is listed twice.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "Workspace shows the seven stations with board/list, search and filters; empty stations are folded; the Next action bar opens the existing decision path; the summary row links to its pages.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "With a running Codex session on an item in a queue, the map shows agent → session → item → worktree connected, the queue chain with its controls, and the inspector offers only existing actions; with Parallel off the lanes node reads off.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "A pending permission request is shown on its session node and decided from the inspector with the existing three decisions and auto-deny time.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-004",
+      "statement": "Runtime shows the health bar, the graph with dependsOn arrows and zones, suggestions as dashed nodes, and the inspector tabs; List shows the existing table; phones show the list.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-004",
+      "statement": "Starting, stopping, restarting, trusting and the shared-service confirmation behave exactly as before (same API calls and confirmations), and no env value appears anywhere.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-005",
+      "statement": "A card or node opens the drawer with Open full page; the full page shows the lifecycle rail with the checkpoint trace, the existing tabs and the control column.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-008",
+      "requirement": "REQ-006",
+      "statement": "Branch/worktree appears on cards, drawer, full page and session nodes when known, and is absent when unknown.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-009",
+      "requirement": "REQ-007",
+      "statement": "A working session with no event for 10 minutes reads \"Quiet for N min\" and a starting session with no event for 2 minutes reads \"Not responding yet\"; both clear on the next event; no action is taken automatically.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-010",
+      "requirement": "REQ-008",
+      "statement": "All redesigned pages work in AR/EN, light/dark, at 1440, 834 and 390 px with no horizontal page scroll, connectors mirrored in RTL, keyboard reachable, and no CSP violation.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    },
+    {
+      "id": "AC-011",
+      "requirement": "REQ-009",
+      "statement": "The full test suite passes; no server file under src/ changes.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Acceptance Criteria"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T18:54:09.036Z",
+      "updatedAt": "2026-11-30T18:54:09.036Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-006",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-007",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-008",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-009",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-008",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-009",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-010",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-011",
+      "at": "2026-11-30T18:54:09.036Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-11-30T18:54:09.036Z"
+}

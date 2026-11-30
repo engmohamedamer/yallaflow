@@ -105,7 +105,7 @@ test('the page: Claude Code on simulated Windows is shown, marked Experimental a
     assert.match(win, lang === 'en' ? /Experimental · not verified on Windows/ : /تجريبي · لم يتم التحقق منه على Windows/);
     assert.equal((win.match(/<li /g) ?? []).length, 3, 'program, sign-in and connection rows');
     assert.match(win, /data-ok="true">[^<]*: <span class="ltr">claude 2\.1\.240/);
-    assert.match(win, /data-ok="null">[^<]*: [^<]*(cannot be tested ahead|لا يمكن اختباره مسبقاً)/);
+    assert.match(win, /data-ok="null">[^<]*: [^<]*(cannot be tested ahead|لا يمكن اختباره مسبقًا)/);
     assert.ok(!/verified ✓|Ready · tested/.test(win), 'never claims a tested connection');
     const linux = status('linux', codex(), claude());
     const plain = context.card({ ...linux, readiness: computeMachineReadiness(linux) }, row);

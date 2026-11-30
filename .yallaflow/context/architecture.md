@@ -718,24 +718,6 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - src/console/server.js#handleWrite (repository @ 4d7c388)
   - npm run check (passed) (runtime, PF-0128 V-001)
 
-<!-- yallaflow-fact:CTX-0150 -->
-### CTX-0150 — Console information architecture (PF-0132, 1.5.2): header tabs are Workspace · Project · More (Insights, Worktrees), with the project switcher and a permanent team indicator (Team/Solo + current branch, amber when Solo off the integration branch). Projects (#/projects) is the machine-level home: a Needs-you inbox of agent requests from all projects (when agents are on) above project cards that list each project's own lanes; #/agents is an alias for #/projects/inbox, and queue controls, Review & Merge and lane clean-up live on Worktrees (#/team). The Project destination is one page (projectPage/projHead/projTabs in resources/console/app.js) with tabs Overview (#/overview), Run (#/run: Start/Stop project, one compact row per service, a failure as one line with View log / Ask the agent to fix / Start again, links and setup analysis collapsed) and Settings (#/settings: setup guide, Agents, Team mode, Service definitions incl. analyze/plan/add, Project). #/setup and the old #setup-* anchors are normalized to Run or the matching Settings section (canonicalHash/normalizeRoute). Disclosure state still survives redraws through data-sx keys; save, trust and start remain human actions.
-
-- **State:** current
-- **Confidence:** confirmed
-- **Provenance:** repository
-- **Source work:** PF-0132
-- **Knowledge ID:** K-001
-- **Promoted at:** 2026-11-11T14:49:34.985Z
-- **Supersedes:** CTX-0128
-- **Verified:** 2026-11-11T14:49:34.985Z (commit 4d7c388)
-- **Evidence:**
-  - resources/console/app.js#projTabs (repository @ 4d7c388)
-  - resources/console/app.js#canonicalHash (repository @ 4d7c388)
-  - resources/console/app.js#inboxSection (repository @ 4d7c388)
-  - test/console-ia.test.js (repository @ 4d7c388)
-  - npm run check (passed) (runtime, PF-0132 V-001)
-
 <!-- yallaflow-fact:CTX-0151 -->
 ### CTX-0151 — The console's floating agent chat follows the page (chatCtx in resources/console/app.js): a work item page is that item's chat; Workspace (Flow, Work), the Project tabs (Overview, Run, Settings), Worktrees and Insights share a project chat whose session has no workId. One agent session per checkout still applies: an item's session appears on project pages as a link, and a project session on an item page is labelled as the project chat.
 
@@ -1100,5 +1082,52 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - src/core/branches.js (repository @ 1e63e03)
   - src/execution/git-ops.js (repository @ 1e63e03)
   - node --import ./test-support/isolate-user-config.js --test test/branch-health.test.js test/health-refresh.test.js test/cli.test.js test/cli-help-safety.test.js test/recursive-help-safety.test.js test/help-payload-boundary.test.js test/agent-bootstrap.test.js test/shared-project.test.js test/doctor-integrity.test.js (passed) (runtime, PF-0184 V-002)
+
+<!-- yallaflow-fact:CTX-0198 -->
+### CTX-0198 — The New Project wizard's first work request puts the developer's own description (and requirements) first, then the exact line 'Setup notes for the agent (from the New Project wizard):' followed by context for the agent (stack, environment, next step, knowledge to propose). The console splits on that marker: the Request tab shows only the developer's text and folds the notes. The marker is the shared contract between src/newproject/project.js (SETUP_NOTES_MARKER) and resources/console/app.js.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0194
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-11-28T12:03:50.066Z
+- **Verified:** 2026-11-28T12:03:50.066Z (commit 5b9190c)
+- **Evidence:**
+  - src/newproject/project.js (repository @ 5b9190c)
+  - resources/console/app.js (repository @ 5b9190c)
+  - test/console-trial-polish.test.js (repository @ 5b9190c)
+
+<!-- yallaflow-fact:CTX-0199 -->
+### CTX-0199 — Session rules (PF-0195, planned 1.6.0): the console may answer an agent permission request on the developer's behalf only through a rule the developer made in that session — 'this exact command', 'YallaFlow work commands' (an allowlist without approve/feedback/answer/resolve/hold/close/reopen/intake/shared/new/init and without verify), 'read-only commands' (cat/head/tail/wc/ls/stat/file/grep/rg/find with per-program option allowlists, --version for known programs, paths inside the project or temp folder resolved component by component), or 'Run to finish' for one bounded or not-yet-routed item (adds edits inside project/temp except Git, YallaFlow, agent, CI, editor and shell/package config, and yallaflow verify argv form without shells, inline scripts or download-and-run). Classification is in src/agents/grants.js and uses the provider's argument list, never the display string; only plain commands (no operators, expansions, globs, escapes or env assignments) match. Rules are in memory only (SessionRules on the bridge project), keyed to the Codex session slot or the Claude Code channel stream plus its bound session, cleared on disconnect, answered with the provider's one-time allow, recorded in decisions.jsonl as by: rule with the rule id, and never answer gates or questions.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0195
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-11-28T13:34:34.157Z
+- **Verified:** 2026-11-28T13:34:34.157Z (commit 5b9190c)
+- **Evidence:**
+  - src/agents/grants.js (repository @ 5b9190c)
+  - src/agents/bridge.js (repository @ 5b9190c)
+  - test/session-rules.test.js (repository @ 5b9190c)
+  - docs/agents.md (repository @ 5b9190c)
+  - node --test test/session-rules.test.js (passed) (runtime, PF-0195 V-010)
+
+<!-- yallaflow-fact:CTX-0200 -->
+### CTX-0200 — Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); empty stations fold via --cols; a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0198
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-11-30T20:16:58.123Z
+- **Supersedes:** CTX-0195
+- **Verified:** 2026-11-30T21:13:59.275Z (commit 5b9190c)
+- **Evidence:**
+  - resources/console/app.js (repository @ 5b9190c)
+  - node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js (passed) (runtime, PF-0198 V-012)
 
 <!-- yallaflow-context:end -->

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:39:19.682Z",
+      "completedAt": "2026-11-28T11:39:19.682Z",
+      "summary": "Located every item: (1) first-request agent notes appended in src/newproject/project.js firstWorkRequest and shown raw in the item Request tab (app.js d.request.raw ~2453); (2) chat Markdown: richInline (app.js:33) prints non-http links raw; (3) Codex tool titles ('Editing files', 'Run command', 'Read file ...') shown untranslated (app.js 1665, 1827, 2013, 5358); tool failures carry no reason because events.js reduces tool updates to title+status; (4) station chips show 'not needed' before classification (app.js:1034-1039); (5) 'Repository Baseline' title from src/baseline/store.js:52 shown as-is; 'Empty project (no generator)' from catalog label (app.js 4259, 4299); (6) Folder path in ready screen not isolated for bidi (app.js:4298); decision notes lack dir=auto; (7) chat window (app.css:748) covers page content, FAB (app.css:742) covers last cards; board headers ellipsize (app.css:306); (8) picker: stale error kept on new-folder/edit-path (app.js:6538,6553), OUTSIDE_ALLOWED gives no alternative (app.js:4524), monitor note shown in Add-existing flow (app.js:4624); (9) wizard step 3 has two adjacent 'Advanced' details (agent noAgent + allowNested, app.js:4235-4236); (10) workspace-write mode label promises 'without asking' (app.js:1155); (11) chat header has no progress. Usual-agent rule is documented (docs/console.md: turned on for a project only when clicked) — kept; instead the existing-folder setup preview can carry the agent choice so one confirmation covers it.",
+      "evidence": [
+        "resources/console/app.js",
+        "src/newproject/project.js",
+        "src/agents/events.js",
+        "resources/console/app.css"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:39:33.653Z",
+      "completedAt": "2026-11-28T11:39:33.653Z",
+      "summary": "Scope approved by the owner in the session ('اعتمد كل التحسينات ونفذها مباشرة') for the UI/UX items 3-11 of the trial report. Decisions: (a) the first request keeps the agent setup notes (the agent needs them) but under a fixed 'Setup notes for the agent' marker; the console shows only the developer's text and the notes collapsed; (b) local-file links in chat render as the file name in code with the full path as a tooltip, never as clickable file:// links; (c) known generic Codex tool titles are translated in Arabic, unknown titles shown as-is; (d) a failed tool shows a short (<=240 chars), secret-redacted reason when the adapter sends one; (e) before classification stations read 'not decided yet'; (f) 'Repository Baseline' shown as 'فهم المشروع' in Arabic, the empty-stack label localized; (g) wizard's two Advanced sections merged into one; (h) the existing-folder setup preview carries the agent choice (usual agent preselected) so one confirmation covers setup and agent — consistent with the documented rule that an agent is enabled only by the developer's click; (i) workspace-write label no longer promises 'without asking'. Permission grants and a run-to-finish mode (items 2 and 12) are security-relevant and go to a separate architectural work item with a specification for the owner's review."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:39:47.667Z",
+      "completedAt": "2026-11-28T11:39:47.667Z",
+      "summary": "Plan: 1) project.js firstWorkRequest: developer text, blank line, marker 'Setup notes for the agent (from the New Project wizard):', then the existing lines; app.js request tab splits on the marker (notes in a collapsed details). Update test/new-project.test.js. 2) app.js richInline: non-http links → <code title=path>basename[:line]</code>. 3) app.js toolTitle() for known Codex titles, used on permission cards, receipts, tool lines, notifications. 4) events.js tool.updated: when status failed, add error = redactSecrets(short tail of text content/rawOutput); app.js shows it under the failed tool. 5) stationChips: unclassified items show todo 'not decided yet'. 6) Localize 'Repository Baseline' title via a getter on snapshot items; localize empty-stack label in review/ready. 7) bdi/ltr for the ready-screen folder path; dir=auto on decision notes. 8) CSS: on wide screens reserve inline-end space while the chat window is open; bottom padding for the FAB; board station headers compact (no ellipsis) via container query. 9) Picker: clear stale error on new-folder/edit-path, OUTSIDE_ALLOWED suggests choosing inside home, monitor note only in monitor intent. 10) Wizard step 3: one Advanced details. 11) Existing-folder preview: agent choice with usual agent preselected, applied after setup. 12) MODE_LABEL workspace-write wording + docs/agents.md. 13) Chat header shows station chips for a work item. Tests: extend console tests with string/vm checks; full npm test; real-browser pass with playwright-cli."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:57:22.544Z",
+      "completedAt": "2026-11-28T11:57:22.544Z",
+      "summary": "Implemented: first request keeps the developer's words first and the agent notes under SETUP_NOTES_MARKER (src/newproject/project.js), shown collapsed in the Request tab; local-file Markdown links render as file refs with the path on hover; toolTitle() translates Codex's generic titles on permission cards, receipts, tool lines, outcomes and cross-project cards; failed tools carry a short redacted reason (events.js failureReason) shown under the step; unclassified items read 'not decided yet'; 'Repository Baseline' and the empty-stack label localized; bdi/dir=auto for the ready path and decision notes; the page makes room for the open chat at >=1440px; narrow board names stay whole; picker clears stale errors, suggests a way forward when a folder is refused, shows the monitor note only in Monitor; wizard has one Advanced; the folder setup preview carries the agent choice (usual agent preselected, Later possible) applied after connect; workspace-write label reworded (app + docs/agents.md); chat header shows stations. Tests: new test/console-trial-polish.test.js, folder-picker tests for the agent choice and messages; sandbox stubs (toolTitle, readOnly…) added where existing vm tests cut page slices.",
+      "evidence": [
+        "src/newproject/project.js",
+        "src/agents/events.js",
+        "resources/console/app.js",
+        "resources/console/app.css",
+        "test/console-trial-polish.test.js",
+        "test/console-folder-picker.test.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:03:49.677Z",
+      "completedAt": "2026-11-28T12:03:49.677Z",
+      "summary": "V-001: live browser checks on the running console (Arabic UI): board station names not cut, 'فهم المشروع' shown, a local-file link rendered as a file ref with no raw Markdown, permission titles translated, stations in the chat header, the new project's Request tab shows only the developer's text with the agent notes folded. Also checked by hand in the browser: one Advanced in wizard step 3, 'مشروع فارغ (بدون كود)' in review and ready screens, the ready path in LTR order, chat no longer covers the page at 1600px, the add-existing preview offers Codex preselected / Claude Code / Later and the confirmed setup turned the agent on (agents.json agents:true), no monitor note in Add existing. V-002: full npm test 1523 pass, 0 fail.",
+      "evidence": [
+        "verification:V-001",
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Tool failure reasons are shown in chat: a short tail of the failed tool's text output, passed through redactSecrets, only when status is failed",
+      "reason": "The owner approved showing why a step failed; events.js intentionally kept tool details to title+status, so this is a bounded, redacted exception for failures only",
+      "costIfWrong": "A secret the redactor does not recognise could appear in the local chat transcript (stays on this machine, 0600 files)",
+      "createdAt": "2026-11-28T11:39:34.079Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-11-28T12:03:49.677Z"
+}

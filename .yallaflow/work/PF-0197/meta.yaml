@@ -1,0 +1,45 @@
+{
+  "id": "PF-0197",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Command Center UX research and three interactive visual directions (Agent Control Center, Runtime & Services, Work Item Control, refined Workspace and sidebar), AR/EN, light/dark, isolated under research/command-center/; design only, no application code changes until the owner approves a direction",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-30T18:11:04.480Z",
+  "updatedAt": "2026-11-30T18:39:02.163Z",
+  "title": "Command Center UX research and three interactive visual directions (Agent Control Center, Runtime & Services, Work Item Control, refined Workspace and sidebar), AR/EN, light/dark, isolated under research/command-center/; design only, no application code changes until the owner approves a direction",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-11-30T18:11:04.590Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-30T18:39:02.163Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

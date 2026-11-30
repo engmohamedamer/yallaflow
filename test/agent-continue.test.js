@@ -121,7 +121,7 @@ test('UI: with no session, the last recorded stop of this item is offered, inclu
   const html = ui({ history }).card(item);
   assert.match(html, /data-agent-switch="codex"/, 'after a restart the limit may have reset');
   assert.match(html, /data-agent-switch="claude"/);
-  assert.match(ui({ history, lang: 'ar' }).card(item), /وصل لحد الاستخدام في الاشتراك/);
+  assert.match(ui({ history, lang: 'ar' }).card(item), /وصل إلى حد الاستخدام في الاشتراك/);
   assert.equal(ui({ history: [{ ...history[0], workId: 'PF-0001' }] }).card(item), '');
 });
 

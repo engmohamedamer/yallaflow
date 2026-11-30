@@ -109,7 +109,7 @@ test('permission scope: Codex tool calls name their files and command; paths ins
   const { permissionScope } = await import('../src/agents/bridge.js');
   // The shape real codex-acp 2.5.0 sent for an edit (M0 experiment): an absolute path.
   const scope = toolScope({ locations: [{ path: '/repo/notes/probe.txt' }], content: [{ type: 'diff', path: '/repo/src/a.js' }], rawInput: { command: ['npm', 'test'] } });
-  assert.deepEqual(scope, { paths: ['/repo/notes/probe.txt', '/repo/src/a.js'], command: 'npm test' });
+  assert.deepEqual(scope, { paths: ['/repo/notes/probe.txt', '/repo/src/a.js'], command: 'npm test', argv: ['npm', 'test'] });
   assert.deepEqual(permissionScope(scope, '/repo'), { paths: ['notes/probe.txt', 'src/a.js'], command: 'npm test' });
   assert.deepEqual(permissionScope({ paths: ['/elsewhere/x'] }, '/repo'), { paths: ['/elsewhere/x'] }, 'outside the checkout stays absolute');
   assert.deepEqual(toolScope({}), {});

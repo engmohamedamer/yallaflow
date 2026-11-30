@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "for f in docs/ux/01-current-state-audit.md docs/ux/02-user-journeys.md docs/ux/03-information-architecture.md docs/ux/04-prioritized-roadmap.md docs/ux/05-design-system-proposal.md; do test -s \"$f\" || exit 1; done && test -z \"$(git status --porcelain -- src resources test package.json package-lock.json)\" && grep -q \"^### P0-1\" docs/ux/04-prioritized-roadmap.md && grep -q \"Recommended first milestone\" docs/ux/04-prioritized-roadmap.md",
+      "executionMode": "shell",
+      "executable": "for f in docs/ux/01-current-state-audit.md docs/ux/02-user-journeys.md docs/ux/03-information-architecture.md docs/ux/04-prioritized-roadmap.md docs/ux/05-design-system-proposal.md; do test -s \"$f\" || exit 1; done && test -z \"$(git status --porcelain -- src resources test package.json package-lock.json)\" && grep -q \"^### P0-1\" docs/ux/04-prioritized-roadmap.md && grep -q \"Recommended first milestone\" docs/ux/04-prioritized-roadmap.md",
+      "args": [],
+      "displayCommand": "for f in docs/ux/01-current-state-audit.md docs/ux/02-user-journeys.md docs/ux/03-information-architecture.md docs/ux/04-prioritized-roadmap.md docs/ux/05-design-system-proposal.md; do test -s \"$f\" || exit 1; done && test -z \"$(git status --porcelain -- src resources test package.json package-lock.json)\" && grep -q \"^### P0-1\" docs/ux/04-prioritized-roadmap.md && grep -q \"Recommended first milestone\" docs/ux/04-prioritized-roadmap.md",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-26T13:19:30.174Z",
+      "finishedAt": "2026-11-26T13:19:30.192Z",
+      "verifiedAt": "2026-11-26T13:19:30.192Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

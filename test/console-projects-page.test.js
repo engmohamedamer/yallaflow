@@ -27,7 +27,7 @@ function page({ lang = 'en', pid = 'p1', projects = [], execView = { inbox: [], 
   vm.runInContext(`${cut('  const UNDERSTANDING_TEXT = {', '  const ASK_AR = {')}
 ${cut('  // PF-0082 / PF-0169', '  // PF-0162: the first screen')}
 ${cut('  function limitNotices() {', '  // Worktrees: this project')}
-this.fx = { laneStatus, projectGroup, projectFacts, projectState, nextAction, projectCard, projectMenu, projectsToolbar, projectMatches, orderProjects, sortProjects, cardAgents, inboxSection, cardHealth, lanesOf, set: (o) => { if ('pflt' in o) pflt = o.pflt; if ('projOrder' in o) projOrder = o.projOrder; }, get: () => ({ pflt, projOrder }) };`, context);
+this.fx = { laneStatus, projectGroup, projectFacts, projectState, nextAction, projectCard, projectMenu, projectsToolbar, projectMatches, orderProjects, sortProjects, cardAgents, cardHealth, lanesOf, set: (o) => { if ('pflt' in o) pflt = o.pflt; if ('projOrder' in o) projOrder = o.projOrder; }, get: () => ({ pflt, projOrder }) };`, context);
   return context;
 }
 
@@ -132,13 +132,8 @@ test('AC-005: no agents panel without a live lane; a live lane is one compact ro
   assert.doesNotMatch(live, /No agent running/);
   assert.equal(fx.cardAgents({ id: 'p2' }), '', 'an idle home lane is not live');
   assert.equal(page({ execView: null }).fx.cardAgents({ id: 'p1' }), '', 'no panel while loading');
-  const empty = fx.inboxSection();
-  assert.match(empty, /^<p class="inbox-ok tiny" id="inbox" role="status"><span class="chip done"><i><\/i>Nothing needs you<\/span>/);
-  assert.doesNotMatch(empty, /<section class="inbox/);
-  const full = page({ execView: { inbox: [{ project: 'p2', requestId: 'r1' }], limits: [], lanes: [] } }).fx.inboxSection();
-  assert.match(full, /<section class="inbox has" id="inbox"/);
-  assert.match(full, /<span class="pbadge you">1<\/span>/);
-  assert.match(full, /data-x-perm="r1"/);
+  // PF-0191: Home's Needs-you inbox is now the decision-card section; its empty, full and
+  // permission-path checks live in console-control-room.test.js.
 });
 
 test('AC-007: the card opens on its surface, its controls act alone, and the menu keeps Remove behind its dialog', () => {
@@ -215,8 +210,8 @@ test('AC-009: Arabic and English copy, LTR paths and IDs, and a 3/2/1 column gri
     assert.match(card, /<span class="ltr tiny muted pcard-path" title="\/home\/u\/code\/shop">…\/code\/shop<\/span>/);
     assert.match(card, /<span class="pcard-wid ltr">PF-0042<\/span>/);
     assert.match(card, /<h2 dir="auto">متجر<\/h2>/);
-    assert.match(card, lang === 'ar' ? /افتح المشروع[\s\S]*كمّل PF-0042/ : /Open project[\s\S]*Continue PF-0042/);
-    assert.match(card, lang === 'ar' ? /فيه شغل مفتوح/ : />Open work</);
+    assert.match(card, lang === 'ar' ? /افتح المشروع[\s\S]*تابع PF-0042/ : /Open project[\s\S]*Continue PF-0042/);
+    assert.match(card, lang === 'ar' ? /مهام مفتوحة/ : />Open work</);
   }
   assert.match(css, /\.projects \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
   assert.match(css, /@media \(max-width: 1100px\) \{ \.projects \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \} \}/);
@@ -237,7 +232,7 @@ test('AC-010: cards take their content height, and no open work means one messag
   assert.match(empty, /<span class="tiny muted pcard-counts"><\/span>/);
   assert.doesNotMatch(empty, /pcard-work|No work recorded yet/);
   const ar = page({ lang: 'ar' }).fx;
-  assert.match(ar.projectCard({ project, health: health(), f: ar.projectFacts({ project, snap: snap([item({ state: 'done' })]), health: health() }) }), />كل المهام خلصت<\/span>/);
+  assert.match(ar.projectCard({ project, health: health(), f: ar.projectFacts({ project, snap: snap([item({ state: 'done' })]), health: health() }) }), />اكتملت كل المهام<\/span>/);
   assert.match(css, /\.projects \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: start; \}/);
   assert.doesNotMatch(css, /\.pcard-work\.none|min-height: 58px/);
 });
@@ -306,7 +301,7 @@ test('AC-013: the status filters never overlap, add up to All, and never say an 
   assert.equal(counts.slice(1).reduce((n, c) => n + c[2], 0), counts[0][2], 'the groups add up to All');
   assert.doesNotMatch(bar, /In progress|Idle|شغّال|هادي/);
   const ar = page({ lang: 'ar', projects, pid: 'a' }).fx.projectsToolbar(entries);
-  for (const label of ['الكل', 'محتاجك', 'محتاج إعداد', 'فيه شغل مفتوح', 'مفيش شغل مفتوح']) assert.ok(ar.includes(`>${label} <span class="pfn">`), label);
+  for (const label of ['الكل', 'بانتظارك', 'يحتاج إعدادًا', 'مهام مفتوحة', 'لا توجد مهام مفتوحة']) assert.ok(ar.includes(`>${label} <span class="pfn">`), label);
   assert.equal(fx.projectState(entries[2].f).label, 'Open work');
   assert.notEqual(fx.projectState(entries[2].f).key, 'running');
 });
@@ -331,9 +326,9 @@ test('PF-0170: a project page draws before the slow reads, with a visible loader
   const boot = app.slice(app.lastIndexOf('  (async () => {'));
   assert.match(boot, /await load\(\);\n    await buildDigest\(\);\n    render\(\);[^\n]*\n    await loadForView\(\);/);
   assert.match(app, /const body = !snap \? \(error \? '' : pageLoader\(\)\) :/);
-  assert.match(app, /if \(!overview\) return pageLoader\(A\('بيحمّل المشاريع…', 'Loading projects…'\)\);/);
+  assert.match(app, /if \(!overview\) return pageLoader\(A\('جارٍ تحميل المشاريع…', 'Loading projects…'\)\);/);
   assert.match(app, /if \(!team\) return pageLoader\(\);/);
-  assert.match(app, /const pageLoader = \(text = A\('بيحمّل…', 'Loading…'\)\) => `<div class="pageload" role="status" aria-live="polite"><span class="pageload-spin" aria-hidden="true"><\/span><span>\$\{text\}<\/span><\/div>`;/);
+  assert.match(app, /const pageLoader = \(text = A\('جارٍ التحميل…', 'Loading…'\)\) => `<div class="pageload" role="status" aria-live="polite"><span class="pageload-spin" aria-hidden="true"><\/span><span>\$\{text\}<\/span><\/div>`;/);
   assert.match(css, /\.pageload-spin \{[^}]*animation: pageload-spin/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.pageload-spin \{ animation: none;/);
 });

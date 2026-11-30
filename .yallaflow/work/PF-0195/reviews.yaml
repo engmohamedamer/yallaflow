@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "specification": {
+      "status": "approved",
+      "respondedAt": "2026-11-28T12:13:28.371Z",
+      "note": "Approved by the owner in the agent session, answering 'موافق على المواصفات المكتوبة في work.md بعد إجاباتك دي، وأبدأ التنفيذ؟' with: موافق، ابدأ التنفيذ (with answers Q-001 yes argv only, Q-002 project and temp only, Q-003 Codex and Claude Code together).",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-11-28T12:13:17.749Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-11-28T12:13:28.371Z",
+          "note": "Approved by the owner in the agent session, answering 'موافق على المواصفات المكتوبة في work.md بعد إجاباتك دي، وأبدأ التنفيذ؟' with: موافق، ابدأ التنفيذ (with answers Q-001 yes argv only, Q-002 project and temp only, Q-003 Codex and Claude Code together)."
+        }
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "respondedAt": "2026-11-28T12:17:21.734Z",
+      "note": "Approved by the owner in the agent session: موافق وابدا (plan as presented, including removing git from the read-only list).",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-11-28T12:15:04.340Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-11-28T12:17:21.734Z",
+          "note": "Approved by the owner in the agent session: موافق وابدا (plan as presented, including removing git from the read-only list)."
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-28T12:17:21.734Z"
+}

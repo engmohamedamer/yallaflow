@@ -442,6 +442,8 @@ export function firstWorkTitle(body) {
   return `${body.name}: ${short}`;
 }
 
+export const SETUP_NOTES_MARKER = 'Setup notes for the agent (from the New Project wizard):';
+
 export function firstWorkRequest(body) {
   const stack = body.generator ? `${body.stackLabel} (generated with ${body.generator.package}@${body.generator.version}; the generated code is not reviewed yet)`
     : body.customStack ? `an empty project; the developer chose ${body.customStack} as the stack, and nothing is generated yet` : 'an empty project (no code yet)';
@@ -449,6 +451,9 @@ export function firstWorkRequest(body) {
   const lines = [];
   if (body.intent?.description) lines.push(body.intent.description.trim(), '');
   if (body.intent?.requirements) lines.push('Requirements from the developer:', body.intent.requirements.trim(), '');
+  // PF-0194: the developer's own words come first; what follows is context for the agent, and
+  // the console shows it collapsed under this exact marker.
+  lines.push(SETUP_NOTES_MARKER);
   lines.push(`Project: ${body.name}, ${stack}.${environment ? ` Development environment: ${environment}.` : ''}`);
   if (body.customStack) lines.push(`Set up ${body.customStack} in this project with the developer: propose the official way to create it, and run nothing they have not approved.`);
   lines.push(body.intent?.requirements
