@@ -61,6 +61,9 @@ function resolveModificationGate(meta, workflow, stage, contract, ledger) {
   if (workflow === 'feature' && meta.scope === 'architectural') {
     return { authorized: false, reason: 'architectural design/planning gate' };
   }
+  if (workflow === 'operation') {
+    return { authorized: false, reason: 'data operation precheck/plan gate: no data changes before the developer approves the exact plan' };
+  }
   return { authorized: false, reason: `workflow stage ${stage ?? 'none'} does not authorize application code modification` };
 }
 
@@ -73,6 +76,7 @@ function skillGuidance(skillId, status) {
     specification: 'Define exact, testable system behavior without inventing unresolved business decisions.',
     'systematic-debugging': 'Establish and confirm root cause with evidence before accepting a fix.',
     'implementation-planning': 'Produce a scope-appropriate implementation contract before editing code.',
+    'data-operation': 'Identify the exact target records, count them read-only, and prepare the backup and rollback plan; change no data yet.',
     implementation: 'Perform the smallest implementation that satisfies the approved work contract.',
     verification: 'Run fresh proof and record it through the existing verification gate.',
     'code-review': 'Review completed work for compliance, regressions, maintainability, security, and unintended scope.',
@@ -113,6 +117,14 @@ function nextObjective(workflow, stage) {
       IMPLEMENTATION: 'Implement the approved feature contract.',
       VERIFICATION: 'Run and record fresh verification evidence.',
       DONE: 'Review durable knowledge updates.'
+    },
+    operation: {
+      INTAKE: 'Identify the environment and the exact records the request concerns.',
+      PRECHECK: 'Count the affected records read-only and prepare the backup and rollback plan.',
+      PLAN: 'Present the exact operation plan to the developer for approval.',
+      EXECUTION: 'Take and record the backup, then apply the approved plan in one transaction.',
+      VERIFICATION: 'Run the verification query and record the result.',
+      DONE: 'Report the outcome and the backup location.'
     },
     investigation: {
       INTAKE: 'Define the investigation question.',

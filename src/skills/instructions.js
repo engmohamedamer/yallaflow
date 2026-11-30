@@ -28,6 +28,7 @@ export const SKILL_INSTRUCTION_VERSIONS = Object.freeze({
     2: { path: 'resources/skills/context-discovery.md', sha256: '9f4068bf1b54b75c253101743677a1d267ff32eee75d953241961cc0936a677b' }
   },
   'context-reconciliation': { 1: { path: 'resources/skills/context-reconciliation.md', sha256: '2167f26d60883018c7f70d7c2f1a01c4ec473b7fe18d0fff98538d4da9db318e' } },
+  'data-operation': { 1: { path: 'resources/skills/data-operation.md', sha256: '3b5040a19990d18c54a69684c73dc4e5b134a1eff41b53a742f88680beebb2e5' } },
   'delivery-convergence': { 1: { path: 'resources/skills/delivery-convergence.md', sha256: 'd6d390fcf2c3b19354596bc02803def7f9fdbe71e57c5649d6208df0c4be9fce' } },
   'design-exploration': { 1: { path: 'resources/skills/design-exploration.md', sha256: '4e6c3ceed68ee6f4fa0471e9074c77472e22e06f2b6f3e00cc7cca491e9dc806' } },
   implementation: { 1: { path: 'resources/skills/implementation.md', sha256: '0d01d694ed41b297515c08f3ad07219f0c4afba11edd3357bff036a4c36e4ec9' } },

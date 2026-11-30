@@ -25,6 +25,7 @@ import { exists } from '../utils/fs.js';
 import { loadSource, loadSourceText, sourceOriginalPath } from '../core/sources.js';
 import { isSourceId, isWorkId } from '../core/ids.js';
 import { HttpError, MAX_JSON_BYTES, attachFile, createWork, validateCreateBody } from './create.js';
+import { connectTrackerFromConsole, disconnectTracker, pullTicket, readInbox, trackerAction, trackerConnection } from './inbox.js';
 import { changeRuntimePort, editRuntimeService, installRuntimePrerequisites, resetRuntimeOverride, isServiceId, runRuntimeAction, runRuntimePlanAction, runRuntimeProjectAction } from './runtime.js';
 import { wizardCatalog, wizardCreate, wizardPlan, wizardProgress, wizardTools } from './newproject.js';
 import { AgentBridge } from '../agents/bridge.js';
@@ -77,7 +78,7 @@ const UI_FILES = Object.freeze({
 // 1.4.0: work-item actions and review-gate decisions (PF-0043) join Create Work.
 // 1.4.0 Greenfield journey (PF-0057): register a project, enable agents for this run, Git init,
 // add a runtime service, attach a planned file to a new project's first work item.
-const WRITE_ROUTE = /^(?:\/api\/preferences|\/api\/p\/[0-9a-f]{10}\/mode|\/api\/p\/[0-9a-f]{10}\/(?:work(?:\/[^/]+\/(?:sources|revision-sources|actions\/[a-z]+|gates\/[a-z]+\/decision|quality-report))?|runtime\/[a-z][a-z0-9-]{0,31}\/(?:trust|start|stop|restart|edit|port|install|reset)|runtime\/services|runtime\/(?:start|stop)-all|runtime\/analyze|runtime\/plan\/save|agents\/(?:settings|launch-files|approval-wait|open-terminal)|setup\/(?:scan|step)|git\/init|open-folder)$|^\/api\/new\/(?:plan|create|draft|plans\/NP-\d{14}-[0-9a-f]{6}\/files)$|^\/api\/(?:projects|projects\/remove|projects\/connect|agents\/enable|fs\/mkdir|machine\/codex\/(?:install|login|verify)|machine\/job\/cancel))$/;
+const WRITE_ROUTE = /^(?:\/api\/preferences|\/api\/p\/[0-9a-f]{10}\/mode|\/api\/p\/[0-9a-f]{10}\/(?:work(?:\/[^/]+\/(?:sources|revision-sources|actions\/[a-z]+|gates\/[a-z]+\/decision|quality-report|tracker\/(?:sync|release)))?|inbox\/pull|tracker\/(?:connect|disconnect)|runtime\/[a-z][a-z0-9-]{0,31}\/(?:trust|start|stop|restart|edit|port|install|reset)|runtime\/services|runtime\/(?:start|stop)-all|runtime\/analyze|runtime\/plan\/save|agents\/(?:settings|launch-files|approval-wait|open-terminal)|setup\/(?:scan|step)|git\/init|open-folder)$|^\/api\/new\/(?:plan|create|draft|plans\/NP-\d{14}-[0-9a-f]{6}\/files)$|^\/api\/(?:projects|projects\/remove|projects\/connect|agents\/enable|fs\/mkdir|machine\/codex\/(?:install|login|verify)|machine\/job\/cancel))$/;
 // Agent Interaction (v1.3.0, only with --agents): the Agent Workspace's actions.
 const AGENT_ROUTE = /^\/api\/p\/[0-9a-f]{10}\/agent\/(start|message|permission|rule|run-to-finish|rule-stop|cancel|end|resume|connect|disconnect|activate|clear-history)$/;
 // PF-0112: execution actions (queues): create a run and the developer's run/task controls.
@@ -493,6 +494,11 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
     if (rest.length === 2 && rest[0] === 'work' && isWorkId(rest[1])) {
       return send(response, 200, await runner.get(project.root, `work:${rest[1]}`, ['work', 'show', rest[1], '--json']));
     }
+    // 1.6.0 Tracker Inbox (PF-0199): approved tickets, read through `inbox list --json` when the
+    // page is opened or refreshed (never polled). Not configured or unreachable → {error}.
+    if (rest.length === 1 && rest[0] === 'inbox') return send(response, 200, await readInbox(project.root, runner));
+    // PF-0200: which task system this developer is connected to (never the token).
+    if (rest.length === 2 && rest[0] === 'tracker' && rest[1] === 'connection') return send(response, 200, await trackerConnection(project.root));
     // 1.4.0: what a review-gate decision is about, with the digest the decision must match.
     if (rest.length === 4 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'gates') {
       return send(response, 200, await gateReview(project.root, rest[1], rest[3], runner));
@@ -661,6 +667,24 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
       // PF-0174: an answer also reaches the item's own idle agent session (one action for the developer).
       if (rest[3] === 'answer') result.delivery = await deliverAnswer(agentsOn && !monitored(project) ? bridge : null, project.id, rest[1], actionBody);
       return send(response, 200, result);
+    }
+    // 1.6.0 Tracker Inbox (PF-0199): pull an approved ticket; sync or release a pulled item's ticket.
+    if (rest.length === 2 && rest[0] === 'inbox' && rest[1] === 'pull') {
+      if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });
+      const readiness = await readinessFor(project, { runtime: false });
+      if (!readiness.allows.createWork) throw notReady('PROJECT_UNDERSTANDING_REQUIRED', 'PROJECT_UNDERSTANDING_REQUIRED: this existing project needs an approved project understanding before new work can be created. No ticket was pulled.', readiness, 422);
+      const result = await pullTicket(project.root, await readJsonBody(request), runner);
+      return send(response, 201, result);
+    }
+    // PF-0200: Configure — save (after one check against the tracker) or remove this developer's connection.
+    if (rest.length === 2 && rest[0] === 'tracker' && (rest[1] === 'connect' || rest[1] === 'disconnect')) {
+      if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });
+      const body = await readJsonBody(request);
+      return send(response, 200, rest[1] === 'connect' ? await connectTrackerFromConsole(project.root, body) : await disconnectTracker(project.root));
+    }
+    if (rest.length === 4 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'tracker') {
+      if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });
+      return send(response, 200, await trackerAction(project.root, rest[1], rest[3], await readJsonBody(request), runner));
     }
     if (rest.length === 5 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'gates' && rest[4] === 'decision') {
       if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });

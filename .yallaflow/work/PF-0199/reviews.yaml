@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "specification": {
+      "status": "approved",
+      "respondedAt": "2026-11-30T20:47:14.362Z",
+      "note": "Approved by the developer in the agent session: \"approve\"",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-11-30T20:36:50.226Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-11-30T20:47:14.362Z",
+          "note": "Approved by the developer in the agent session: \"approve\""
+        }
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "respondedAt": "2026-11-30T20:48:31.252Z",
+      "note": "Approved by the developer in the agent session: \"jlhl\" (تمام typed on an English keyboard layout)",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-11-30T20:47:35.403Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-11-30T20:48:31.252Z",
+          "note": "Approved by the developer in the agent session: \"jlhl\" (تمام typed on an English keyboard layout)"
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-11-30T20:48:31.252Z"
+}

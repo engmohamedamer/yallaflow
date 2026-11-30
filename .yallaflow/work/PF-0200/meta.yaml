@@ -1,0 +1,48 @@
+{
+  "id": "PF-0200",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Tracker connection from the console: on the Approved tickets page a Tasks Sys icon opens Configure, where the developer enters the tracker link and token once; no env var or config.yaml editing",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-11-30T22:41:05.211Z",
+  "updatedAt": "2026-11-30T23:04:55.162Z",
+  "title": "Connect the tracker from the console (link + token, once per user)",
+  "routingConfidence": "high",
+  "routingReason": "Follow-up to PF-0199 (DONE): replaces env-var/config.yaml setup with a one-time Configure dialog in the console. One user-level connection file (outside the repo, owner-only permissions) plus a console route and dialog; tracker protocol, pull and sync logic unchanged. Token handling is security-relevant but contained: stored only in the user's own config dir, never in .yallaflow or output.",
+  "routedAt": "2026-11-30T22:41:09.039Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-11-30T23:04:55.162Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004"
+      ]
+    }
+  ]
+}

@@ -35,6 +35,19 @@
         "report": { "type": ["string", "null"] }
       }
     },
+    "tracker": {
+      "type": "object",
+      "description": "The tracker ticket this item was pulled from with `yallaflow inbox pull` (added in 1.6.0). Present only for linked items. From work/<id>/tracker.json: tracker {name, origin}, ticket {id, key, url, title}, writeBack, claim {ref, at} or null, linkedAt, lastSync {at, stage, lifecycle, digest} or null, and the 20 most recent tracker updates. error is set instead when tracker.json cannot be read.",
+      "properties": {
+        "tracker": { "type": "object" },
+        "ticket": { "type": "object", "required": ["id", "title"] },
+        "writeBack": { "type": "boolean" },
+        "claim": { "type": ["object", "null"] },
+        "lastSync": { "type": ["object", "null"] },
+        "events": { "type": "array", "items": { "type": "object", "required": ["id", "type", "at", "ok"] } },
+        "error": { "type": "string" }
+      }
+    },
     "baseline": {
       "type": "object",
       "description": "A Repository Baseline's draft, for the developer's review (added in 1.5.2). Present only for a baseline work item that has a draft. Discovery limitations are work-scoped and never project facts.",

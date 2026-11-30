@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm run check",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "check"
+      ],
+      "displayCommand": "npm run check",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-30T22:46:13.480Z",
+      "finishedAt": "2026-11-30T22:52:06.646Z",
+      "verifiedAt": "2026-11-30T22:52:06.646Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "npm run check",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "check"
+      ],
+      "displayCommand": "npm run check",
+      "success": false,
+      "status": "failed",
+      "exitCode": 123,
+      "startedAt": "2026-11-30T22:52:23.300Z",
+      "finishedAt": "2026-11-30T22:52:43.250Z",
+      "verifiedAt": "2026-11-30T22:52:43.250Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "npm run check",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "check"
+      ],
+      "displayCommand": "npm run check",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-11-30T22:52:50.792Z",
+      "finishedAt": "2026-11-30T22:58:36.654Z",
+      "verifiedAt": "2026-11-30T22:58:36.654Z",
+      "log": "V-003-verification.log"
+    },
+    {
+      "id": "V-004",
+      "command": "npm run check",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "run",
+        "check"
+      ],
+      "displayCommand": "npm run check",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-30T22:59:01.687Z",
+      "finishedAt": "2026-11-30T23:04:38.598Z",
+      "verifiedAt": "2026-11-30T23:04:38.598Z",
+      "log": "V-004-verification.log"
+    }
+  ]
+}

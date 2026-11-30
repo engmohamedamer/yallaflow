@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Tracker Inbox (1.6.0): approved tickets come from any Engineering Tracker Protocol server via the tracker-api provider (config.yaml requirements.providers[\"tracker-api\"], token only from an env var, origin-pinned, no redirects). inbox pull claims first, then imports through intakeTicketCommand with a prefetched payload; tracker.json is written inside the intake's workspace lock (onCreated) and linked work is re-checked there (beforePersist). Tracker write commands run one per work item (.yallaflow/local/tracker-ops/<work-id> marker) and merge their events/claim/lastSync into the current tracker.json with mergeTrackerUpdate; network calls never run under the workspace lock. finish only reads tracker.json.",
+      "evidence": [
+        "src/commands/inbox.js",
+        "src/tracker/ledger.js",
+        "src/commands/tracker.js",
+        "verification:V-002"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-11-30T22:06:50.481Z",
+      "factId": "CTX-0201",
+      "promotedAt": "2026-11-30T22:07:01.967Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-11-30T22:07:01.967Z",
+  "reviewedAt": "2026-11-30T22:07:01.967Z"
+}

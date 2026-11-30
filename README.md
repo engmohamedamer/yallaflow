@@ -364,6 +364,7 @@ The YallaFlow website, [engmohamedamer.github.io/yallaflow](https://engmohamedam
 | [Using YallaFlow](docs/using-yallaflow.md) | the practical end-to-end guide: start here |
 | [Installation](docs/installation.md) | install options, updating, legacy projects |
 | [Tickets, AI QC & Smart Demo](docs/connected-requirements-and-quality.md) | connected requirements, optional QC and demos |
+| [Tracker Inbox](docs/tracker-inbox.md) | approved tickets from your tracker into YallaFlow work and back; production data operations |
 | [Shared Projects](docs/shared-projects.md) | one project understanding for the whole team, through Git |
 | [Canonical workflows](docs/workflows.md) | Greenfield, Brownfield, bugs, features, investigations, teams |
 | [Project memory](docs/project-memory.md) | durable context, evidence and freshness |

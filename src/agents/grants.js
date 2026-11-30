@@ -203,7 +203,7 @@ export function isReadOnlyArgv(argv, place) {
 // Only commands an agent runs to do and record its own work. Commands that decide for the
 // developer (approve, feedback, answer, resolve, hold, close, reopen), set up or change the
 // project or the console, or copy files in (intake) always ask.
-const YF_ANY = new Set(['status', 'brief', 'guide', 'resume', 'handoff', 'skill', 'inspect', 'snapshot', 'overview', 'progress', 'next', 'ready', 'checkpoint', 'advance', 'finish', 'route', 'start', 'activate', 'feature', 'bug', 'change', 'investigate', 'refactor', 'release', '--version', '-v', '--help', '-h']);
+const YF_ANY = new Set(['status', 'brief', 'guide', 'resume', 'handoff', 'skill', 'inspect', 'snapshot', 'overview', 'progress', 'next', 'ready', 'checkpoint', 'advance', 'finish', 'route', 'start', 'activate', 'feature', 'bug', 'change', 'investigate', 'refactor', 'release', 'operation', '--version', '-v', '--help', '-h']);
 const YF_SUB = {
   limitation: ['add', 'list'],
   knowledge: ['propose', 'promote', 'reject', 'review', 'list', 'show'],
@@ -211,6 +211,10 @@ const YF_SUB = {
   convergence: ['record', 'status', 'show'],
   impact: ['status', 'assess'],
   purpose: ['set', 'show'],
+  // 1.6.0 Tracker Inbox: reading only. Pulling a ticket (copies files in, picks it up in the
+  // tracker) and every tracker write (sync, comment, transition, release) always ask.
+  inbox: ['list'],
+  tracker: ['status'],
   question: ['add', 'list'],
   baseline: ['start', 'draft', 'show', 'status'],
   context: ['status', 'affected', 'show'],

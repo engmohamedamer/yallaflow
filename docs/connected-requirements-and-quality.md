@@ -14,7 +14,7 @@ You do not run these commands yourself, and you do not need to know them. Ask in
 
 ## Connected Requirements
 
-Import an existing requirement from **GitHub Issues**, **Jira**, or **Azure DevOps Boards**. The import includes the description, the acceptance criteria (from a dedicated field, or from an "Acceptance Criteria" section: a heading, a bold label, or a plain `Acceptance Criteria:` line, with bullets, numbered items, or prose), relevant comments (bots excluded; the 20 most recent by default), attachments, and a link back to the ticket.
+Import an existing requirement from **GitHub Issues**, **Jira**, or **Azure DevOps Boards**, or from a tracker that implements the Engineering Tracker Protocol (provider `tracker-api`, 1.6.0). For a team tracker with an approval step, the [Tracker Inbox](tracker-inbox.md) goes further: it lists approved tickets, picks them up, and keeps them updated. The import includes the description, the acceptance criteria (from a dedicated field, or from an "Acceptance Criteria" section: a heading, a bold label, or a plain `Acceptance Criteria:` line, with bullets, numbered items, or prose), relevant comments (bots excluded; the 20 most recent by default), attachments, and a link back to the ticket.
 
 ### How the ticket gets in
 

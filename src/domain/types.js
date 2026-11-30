@@ -1,5 +1,5 @@
 /** @typedef {'greenfield'|'brownfield'} ProjectKind */
-/** @typedef {'feature'|'bug'|'investigation'|'change'|'refactor'|'release'} WorkType */
+/** @typedef {'feature'|'bug'|'investigation'|'change'|'refactor'|'release'|'operation'} WorkType */
 /** @typedef {'spike'|'bounded'|'architectural'} ProcessScope */
 /** @typedef {'low'|'medium'|'high'} RoutingConfidence */
 /** @typedef {'pending'|'in_progress'|'completed'|'blocked'} SkillStatus */

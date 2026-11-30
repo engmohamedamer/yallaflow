@@ -133,7 +133,7 @@ test('a missing AGENT.md is recreated by refresh', async () => {
 test('agent contract (v2+) teaches scope-required direct commands', async () => {
   assert.ok(AGENT_CONTRACT_VERSION >= 2);
   const body = agentContractBody();
-  assert.match(body, /yallaflow feature\|bug\|investigate\|change\|refactor\|release "<title>" --scope <spike\|bounded\|architectural>/);
+  assert.match(body, /yallaflow feature\|bug\|investigate\|change\|refactor\|release\|operation "<title>" --scope <spike\|bounded\|architectural>/);
   assert.match(body, /--scope is required; never guess or default a scope/);
   assert.match(body, /If the type or scope is not already known, use yallaflow start and classify with yallaflow route instead/);
   assert.match(body, /do not force or work around it/);

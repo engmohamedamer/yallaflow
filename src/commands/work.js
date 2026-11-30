@@ -5,7 +5,7 @@ import { understandingNotice } from '../baseline/understanding.js';
 import { createRoutedWork } from '../behavior/routing.js';
 import { resolveWorkflowPolicy } from '../behavior/policy.js';
 
-// Direct classified shortcuts (`yallaflow feature|bug|investigate|change|refactor|release`).
+// Direct classified shortcuts (`yallaflow feature|bug|investigate|change|refactor|release|operation`).
 // The user states the classification explicitly — type from the command, scope from
 // --scope — and the work is created through the same canonical routed path as
 // `start` → `route`. Scope is never guessed: without it nothing is created.

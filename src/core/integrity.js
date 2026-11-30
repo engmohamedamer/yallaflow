@@ -5,7 +5,7 @@ import { loadWorkProgress } from './progress.js';
 import { getConfig, workspacePath, WORKSPACE_DIR } from './workspace.js';
 import { loadWorkKnowledge } from '../knowledge/store.js';
 import { latestVerification, listVerificationRuns } from './evidence.js';
-import { resolveInteractionPolicy, SKILL_TO_GATE } from '../behavior/interaction.js';
+import { isAlwaysHumanGate, resolveInteractionPolicy, SKILL_TO_GATE } from '../behavior/interaction.js';
 import { gateStatus, loadReviews } from '../reviews/store.js';
 import { childProgressView, loadDecomposition, validateChildren } from '../decomposition/store.js';
 import { stageForSkill, workflowStagesFor } from './workflows.js';
@@ -154,7 +154,8 @@ export async function checkWorkIntegrity(root, meta) {
   const policy = resolveInteractionPolicy(config);
   const { ledger: reviewLedger } = await loadReviews(root, meta.id);
   for (const [skillId, gateName] of Object.entries(SKILL_TO_GATE)) {
-    if (!policy.gates[gateName]) continue;
+    // 1.6.0: an operation's plan gate is human in every mode, so it is checked even when the mode turns it off.
+    if (!policy.gates[gateName] && !isAlwaysHumanGate(meta.workflow ?? meta.type, gateName)) continue;
     if (!stageForSkill(meta, skillId)) continue; // this workflow never gates this skill's stage exit
     if (ledger.skills[skillId]?.status !== 'completed') continue;
     const status = gateStatus(reviewLedger, gateName);

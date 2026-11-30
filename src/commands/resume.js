@@ -27,7 +27,7 @@ export async function resumeCommand(requestedWorkId) {
   const state = await getCurrentState(root);
   const workId = requestedWorkId ?? state.activeWork;
   if (!workId) {
-    console.log('No active work item. Run `yallaflow start` or create classified work directly with `yallaflow feature|bug|investigate|change|refactor|release "<title>" --scope SCOPE`.');
+    console.log('No active work item. Run `yallaflow start` or create classified work directly with `yallaflow feature|bug|investigate|change|refactor|release|operation "<title>" --scope SCOPE`.');
     return;
   }
   const metaFile = path.join(workspacePath(root), 'work', workId, 'meta.yaml');

@@ -61,6 +61,17 @@ export const SKILL_REGISTRY = Object.freeze([
     prerequisites: ['design-exploration'],
     instructionPath: 'resources/skills/specification.md'
   }),
+  // v1.6.0 (registry v10): the operation workflow's precheck and procedure.
+  skill({
+    id: 'data-operation',
+    version: 1,
+    capability: 'operate',
+    title: 'Data Operation',
+    phase: 'analysis',
+    mode: 'read-only-until-gate',
+    prerequisites: ['context-discovery'],
+    instructionPath: 'resources/skills/data-operation.md'
+  }),
   skill({
     id: 'implementation-planning',
     version: 1,

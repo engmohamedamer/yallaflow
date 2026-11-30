@@ -159,7 +159,7 @@ export async function projectUnderstandingGate(root) {
 // investigation that bypassed the initial project understanding. Understand deeply
 // once, then revalidate precisely: while a Brownfield project (recorded kind) has no
 // approved understanding, no normal engineering work item — feature, bug,
-// investigation, change, refactor, release, or an unclassified `start` intake — may
+// investigation, change, refactor, release, operation, or an unclassified `start` intake — may
 // be created or routed. The only way through is the existing baseline lifecycle.
 // Checked before anything is written. Greenfield and approved Brownfield projects
 // are never affected; read-only orientation, the baseline itself, intake into the

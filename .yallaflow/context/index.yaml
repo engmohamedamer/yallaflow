@@ -16572,7 +16572,7 @@
     {
       "id": "CTX-0200",
       "area": "architecture",
-      "state": "current",
+      "state": "superseded",
       "confidence": "confirmed",
       "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); empty stations fold via --cols; a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
       "provenance": "repository",
@@ -16583,24 +16583,24 @@
       "evidence": [
         {
           "type": "repository",
-          "path": "resources/console/app.js",
-          "contentHash": "sha256:ef3245c0eab56b842ea999fd4064cb21e261f12e49e024b9c0cd14b0a6b66ba0",
-          "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+          "path": "resources/console/app.css",
+          "contentHash": "sha256:3759b71a67187a9c7873a08f329e9c14cf5106a91f2bfc7abcb9e2f01e96f34b",
+          "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
           "workingTree": "modified"
         },
         {
           "type": "runtime",
-          "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js (passed)",
+          "description": "npm test (passed)",
           "workId": "PF-0198",
-          "verificationRunId": "V-012"
+          "verificationRunId": "V-016"
         }
       ],
-      "verifiedAt": "2026-11-30T21:13:59.275Z",
-      "verifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+      "verifiedAt": "2026-11-30T22:41:28.175Z",
+      "verifiedAtCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
       "supersedes": [
         "CTX-0195"
       ],
-      "supersededBy": null,
+      "supersededBy": "CTX-0202",
       "history": [
         {
           "action": "introduced",
@@ -16661,11 +16661,225 @@
           ],
           "previousVerifiedAt": "2026-11-30T20:39:34.966Z",
           "previousVerifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-11-30T22:20:01.637Z",
+          "workId": "PF-0198",
+          "candidateId": "K-004",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:ef3245c0eab56b842ea999fd4064cb21e261f12e49e024b9c0cd14b0a6b66ba0",
+              "gitCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-012"
+            }
+          ],
+          "previousVerifiedAt": "2026-11-30T21:13:59.275Z",
+          "previousVerifiedAtCommit": "5b9190c87ddd7856101a35839f91b2dc38cf6273"
+        },
+        {
+          "action": "reconfirmed",
+          "at": "2026-11-30T22:41:28.175Z",
+          "workId": "PF-0198",
+          "candidateId": "K-005",
+          "previousEvidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            }
+          ],
+          "previousVerifiedAt": "2026-11-30T22:20:01.637Z",
+          "previousVerifiedAtCommit": "5feed79b0884e0ef58ca272e170062708cc027dc"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-11-30T22:41:50.031Z",
+          "supersededBy": "CTX-0202",
+          "workId": "PF-0198",
+          "candidateId": "K-006"
         }
       ],
       "createdAt": "2026-11-30T20:16:58.123Z",
-      "updatedAt": "2026-11-30T21:13:59.275Z"
+      "updatedAt": "2026-11-30T22:41:50.031Z"
+    },
+    {
+      "id": "CTX-0201",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Tracker Inbox (1.6.0): approved tickets come from any Engineering Tracker Protocol server via the tracker-api provider (config.yaml requirements.providers[\"tracker-api\"], token only from an env var, origin-pinned, no redirects). inbox pull claims first, then imports through intakeTicketCommand with a prefetched payload; tracker.json is written inside the intake's workspace lock (onCreated) and linked work is re-checked there (beforePersist). Tracker write commands run one per work item (.yallaflow/local/tracker-ops/<work-id> marker) and merge their events/claim/lastSync into the current tracker.json with mergeTrackerUpdate; network calls never run under the workspace lock. finish only reads tracker.json.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0199",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/commands/inbox.js",
+          "contentHash": "sha256:3276d3a0f71fcc4444449ce999b25c60cb989556491df50cc7fe74cde224dc61",
+          "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/ledger.js",
+          "contentHash": "sha256:83b8c0ef6c2f8a1c7f3abd524670b71acd2181f9d9777ea31c2f44f3378634c8",
+          "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/commands/tracker.js",
+          "contentHash": "sha256:daa0df0e96094e551fa854ee164ab4fb6e77c5da4a8654b19c56c58f964db0cf",
+          "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "npm run check (passed)",
+          "workId": "PF-0199",
+          "verificationRunId": "V-002"
+        }
+      ],
+      "verifiedAt": "2026-11-30T22:07:01.967Z",
+      "verifiedAtCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-30T22:07:01.967Z",
+          "workId": "PF-0199",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-11-30T22:07:01.967Z",
+      "updatedAt": "2026-11-30T22:07:01.967Z"
+    },
+    {
+      "id": "CTX-0202",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and an empty station keeps its width and is shorter (owner decision 2026-12-01); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0198",
+        "candidateId": "K-006"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+          "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "resources/console/app.css",
+          "contentHash": "sha256:3759b71a67187a9c7873a08f329e9c14cf5106a91f2bfc7abcb9e2f01e96f34b",
+          "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0198",
+          "verificationRunId": "V-016"
+        }
+      ],
+      "verifiedAt": "2026-11-30T22:41:50.031Z",
+      "verifiedAtCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+      "supersedes": [
+        "CTX-0200"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-30T22:41:50.031Z",
+          "workId": "PF-0198",
+          "candidateId": "K-006",
+          "supersedes": "CTX-0200"
+        }
+      ],
+      "createdAt": "2026-11-30T22:41:50.031Z",
+      "updatedAt": "2026-11-30T22:41:50.031Z"
+    },
+    {
+      "id": "CTX-0203",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Tracker connection (1.6.0): besides a project's config.yaml requirements.providers[\"tracker-api\"] entry, each developer can save their own task-system link and token once (console Approved tickets → Tasks Sys → Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). loadTrackerConfig uses it when the project has no entry (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0200",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/tracker/connection.js",
+          "contentHash": "sha256:57529a17c1693d812e47399cc09aeb1022624e9b71a020e1ad82086a1ec922f1",
+          "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/config.js",
+          "contentHash": "sha256:14c0c51c3b10ee801ca399fb7e8ca68e773812ffcdd4e93690225675a71df4e5",
+          "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/inbox.js",
+          "contentHash": "sha256:f5b11eaed57ef3be22da76f97fddf49dde68e4407cdc3283f305b70a1db0bd0b",
+          "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "npm run check (passed)",
+          "workId": "PF-0200",
+          "verificationRunId": "V-004"
+        }
+      ],
+      "verifiedAt": "2026-11-30T23:04:54.693Z",
+      "verifiedAtCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-11-30T23:04:54.693Z",
+          "workId": "PF-0200",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-11-30T23:04:54.693Z",
+      "updatedAt": "2026-11-30T23:04:54.693Z"
     }
   ],
-  "updatedAt": "2026-11-30T21:13:59.275Z"
+  "updatedAt": "2026-11-30T23:04:54.693Z"
 }

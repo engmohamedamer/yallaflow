@@ -34,6 +34,11 @@ export async function finishCommand(requestedWorkId, { verbose = false } = {}) {
   if (!report.ready && report.agent.length) {
     console.log('\nFor the agent:');
     for (const step of report.agent) console.log(`  - ${step}`);
+  } else if (report.ready && report.followUp?.length) {
+    // 1.6.0 (PF-0199): steps outside YallaFlow's own state (the tracker ticket). They never
+    // change readiness; finish itself stays read-only and never talks to the tracker.
+    console.log('\nFor the agent:');
+    for (const step of report.followUp) console.log(`  - ${step}`);
   }
   if (verbose) {
     console.log('\nDetail:');
@@ -146,5 +151,21 @@ export async function assessFinish(root, meta) {
     if (dirty?.length) developer.push(`${dirty.length} changed file(s) are not committed yet — commit them, then push.`);
     developer.push('Ready to push.');
   }
-  return { ready, developer, agent, detail };
+  const followUp = ready ? await trackerFollowUp(root, meta, developer, detail).catch(() => []) : [];
+  return { ready, developer, agent, detail, followUp };
+}
+
+// A DONE item pulled from a tracker with write-back on whose ticket has not been told yet.
+// Read-only: reads tracker.json and config.yaml, never the network.
+async function trackerFollowUp(root, meta, developer, detail) {
+  const { loadTrackerLink } = await import('../tracker/ledger.js');
+  const link = await loadTrackerLink(root, meta.id);
+  if (!link) return [];
+  detail.push(`tracker: ticket #${link.ticket.id} at ${link.tracker.origin}${link.claim ? ` (picked up as ${link.claim.ref})` : ' (not held)'}, last sync ${link.lastSync?.at ?? 'never'}`);
+  const { loadTrackerConfig } = await import('../tracker/config.js');
+  const settings = await loadTrackerConfig(root).catch(() => null);
+  if (!settings?.writeBack || !link.claim || settings.origin !== link.tracker.origin) return [];
+  if (link.lastSync?.stage === 'DONE' && link.lastSync?.lifecycle === 'open') return [];
+  developer.push(`The tracker ticket #${link.ticket.id} has not been updated with this result yet.`);
+  return [`yallaflow tracker sync ${meta.id} (comments the outcome on ticket #${link.ticket.id} and moves it to ${settings.doneState.replace('_', ' ')})`];
 }

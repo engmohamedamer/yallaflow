@@ -14,7 +14,10 @@ export const UNTRUSTED_BANNER =
 
 const TICKET_FIELDS = new Set([
   'yallaflowTicket', 'provider', 'instance', 'key', 'url', 'title', 'type', 'state', 'labels', 'author',
-  'createdAt', 'updatedAt', 'revision', 'description', 'acceptanceCriteria', 'comments', 'attachments'
+  'createdAt', 'updatedAt', 'revision', 'description', 'acceptanceCriteria', 'comments', 'attachments',
+  // 1.6.0 (PF-0199), optional: the tracker's human approval for development, its request
+  // type (bug, feature, data_ops …) and priority. Absent for trackers that have none.
+  'approval', 'requestType', 'priority'
 ]);
 
 export function isNormalizedTicket(value) {
@@ -73,8 +76,25 @@ export function validateTicket(ticket, providers) {
     description: typeof ticket.description === 'string' ? ticket.description : '',
     acceptanceCriteria,
     comments,
-    attachments
+    attachments,
+    ...optionalTrackerFields(ticket)
   };
+}
+
+function optionalTrackerFields(ticket) {
+  const extra = {};
+  if (ticket.approval !== undefined && ticket.approval !== null) {
+    if (typeof ticket.approval !== 'object' || !isNonEmptyString(ticket.approval.at)) throw new Error('Normalized ticket approval must be {"by", "at"} with an approval time.');
+    extra.approval = { by: isNonEmptyString(ticket.approval.by) ? ticket.approval.by.trim() : null, at: ticket.approval.at.trim() };
+  } else if (ticket.approval === null) {
+    extra.approval = null;
+  }
+  for (const field of ['requestType', 'priority']) {
+    if (ticket[field] === undefined || ticket[field] === null) continue;
+    if (!isNonEmptyString(ticket[field])) throw new Error(`Normalized ticket ${field} must be a non-empty string.`);
+    extra[field] = ticket[field].trim().slice(0, 40);
+  }
+  return extra;
 }
 
 // The comments the rendered text includes: non-bot, most recent first-N, shown in
@@ -92,7 +112,10 @@ export function renderTicketMarkdown(ticket, { providerLabel, maxComments = DEFA
     ['Provider', providerLabel ?? ticket.provider],
     ['URL', ticket.url],
     ['Type', ticket.type],
+    ['Request type', ticket.requestType],
+    ['Priority', ticket.priority],
     ['State', ticket.state],
+    ['Approved for development', ticket.approval ? `${ticket.approval.by ?? 'unknown reviewer'} — ${ticket.approval.at}` : (ticket.approval === null ? 'not approved' : null)],
     ['Labels', ticket.labels.length ? ticket.labels.join(', ') : null],
     ['Author', ticket.author],
     ['Updated', ticket.updatedAt],

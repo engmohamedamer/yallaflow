@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-11-30T23:04:53.878Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+        "verificationRunIds": [
+          "V-004"
+        ]
+      },
+      "summary": "Assessed after V-004 (1571 pass) and a headless Chrome check of the Approved tickets page (ar desktop, phone width): panel opens when not connected, a wrong token shows the error and saves nothing, the right token lists tickets; no page errors.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Tasks Sys button with Configure on Approved tickets; the panel takes link + token, checks them with one read-only call and saves; the page then lists tickets and pull/sync use the saved connection (tests + browser check).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0200",
+              "verificationRunId": "V-004"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:044a56f17839d158e3e53fccd27c55050048b40ad4de57a121a7ba05faaca143",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "contentHash": "sha256:f5b11eaed57ef3be22da76f97fddf49dde68e4407cdc3283f305b70a1db0bd0b",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:8b15d1520209c73790c84e5fc82069dc1ed96689bcb5663ac93e93ba7eba3701",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "headless Chrome check of Configure → connected → ticket list, no page errors"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "tracker connect (stdin token) / disconnect / connection commands; loadTrackerConfig falls back to the user connection; a config.yaml entry and the env var still take precedence (tests).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0200",
+              "verificationRunId": "V-004"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:dab1eff6978b57d2ddc7d227910cbe894b73ab63ac3676f5bf714892fda9d9cc",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/config.js",
+              "contentHash": "sha256:14c0c51c3b10ee801ca399fb7e8ca68e773812ffcdd4e93690225675a71df4e5",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/cli.js",
+              "contentHash": "sha256:18c713b6b663b416c716fc9051c553fcb865388fcc18d4a4817f746de71a7349",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:8b15d1520209c73790c84e5fc82069dc1ed96689bcb5663ac93e93ba7eba3701",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Token saved only in the user-level tracker.json (0600, dir 0700), kept off the settings object, never in console responses, CLI output or .yallaflow (tests assert absence); a wrong link/token is refused with nothing saved; read-only console refuses connect.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0200",
+              "verificationRunId": "V-004"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/connection.js",
+              "contentHash": "sha256:57529a17c1693d812e47399cc09aeb1022624e9b71a020e1ad82086a1ec922f1",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/config.js",
+              "contentHash": "sha256:14c0c51c3b10ee801ca399fb7e8ca68e773812ffcdd4e93690225675a71df4e5",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:8b15d1520209c73790c84e5fc82069dc1ed96689bcb5663ac93e93ba7eba3701",
+              "gitCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
+              "workingTree": "untracked"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-11-30T23:04:53.878Z"
+}

@@ -22,7 +22,7 @@ import { createLegacyWorkItem } from '../test-support/legacy-work.js';
 
 const { workspacePath } = workspace;
 const cli = fileURLToPath(new URL('../src/cli.js', import.meta.url));
-const COMMAND_FOR = { feature: 'feature', bug: 'bug', investigation: 'investigate', change: 'change', refactor: 'refactor', release: 'release' };
+const COMMAND_FOR = { feature: 'feature', bug: 'bug', investigation: 'investigate', change: 'change', refactor: 'refactor', release: 'release', operation: 'operation' };
 const GOVERNED_FIELDS = ['type', 'scope', 'routingStatus', 'workflow', 'requiredCapabilities', 'behaviorContract', 'readOnly', 'knowledgePolicy', 'status'];
 
 function run(root, args, expectOk = true) {

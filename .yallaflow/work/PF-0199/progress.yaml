@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-30T20:35:05.308Z",
+      "completedAt": "2026-11-30T20:35:05.700Z",
+      "summary": "Intent discovery. Provider seam: src/intake/providers/index.js registry (parseRef/describeRef/normalize/fetchTicket/attachmentRequest), normalized ticket shape v1 in providers/ticket.js, intake ticket command in src/commands/intake.js (offline by default, --fetch read-only, lock only for writes). Only network client is providers/http.js (GET-only, origin-pinned credentials, size cap, timeout) — write-back needs a new, equally constrained POST path. Credential origins: hosted hosts or config.yaml requirements.providers (human-owned config). Console: src/console/server.js reads via CLI spawn, every write is a canonical CLI command through runner.js; WRITE_ROUTE regex whitelist; UI resources/console/app.js (PF-0198 Command Center IA, uncommitted on feature/control-room-plus). finish is a read-only completion check (CTX-0026) so tracker write-back must be its own command. Work types/WRITE_STAGES in src/behavior/constants.js; release workflow (PRECHECK/PLAN/EXECUTION/VERIFICATION) is the closest shape for a data-operation workflow. State ownership table src/core/ownership.js must register any new work/<id> file. First implementer of the protocol: TaskManagment (tasks app) Engineering API under /api/engineering (contract drafted alongside).",
+      "evidence": [
+        "src/intake/providers/index.js",
+        "src/intake/providers/http.js",
+        "src/commands/intake.js",
+        "src/console/server.js",
+        "src/behavior/constants.js",
+        "src/core/ownership.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T20:36:38.595Z",
+      "completedAt": "2026-11-30T20:36:38.595Z",
+      "summary": "Decisions confirmed by the developer in the agent session recorded under Confirmed Decisions; no open business questions. REQ-001..007 / AC-001..012 recorded."
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-11-30T20:36:45.004Z",
+      "completedAt": "2026-11-30T20:36:45.004Z",
+      "summary": "Options weighed: (a) write-back inside finish — rejected, finish is a read-only check (CTX-0026); chosen: separate tracker command family + finish agent line. (b) claim after creating work with the work id as ref — rejected, a lost race would leave an orphan item that cannot be deleted; chosen: claim first with a nonce ref, release on failure. (c) Vult-specific integration — rejected by the developer; chosen: generic Engineering Tracker Protocol provider, hosted trackers later behind the same interface. (d) data ops as a change with a note — rejected, no mandatory human gate; chosen: operation work type modelled on the release workflow with an always-human plan gate. Design recorded in work.md Design/Architecture sections."
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T20:36:45.838Z",
+      "completedAt": "2026-11-30T20:36:45.838Z",
+      "summary": "Specification written in work.md (goal/scope, actors, functional rules 1-9, lifecycle mapping, protocol + tracker.json data, errors, security, UI); acceptance criteria AC-001..012 in requirements.yaml."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-11-30T20:47:35.119Z",
+      "completedAt": "2026-11-30T20:47:35.119Z",
+      "summary": "Five-phase plan in work.md; PF-0198-touched files deferred until the developer commits PF-0198."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-30T21:30:27.712Z",
+      "completedAt": "2026-11-30T21:58:21.606Z",
+      "summary": "Review fixes: tracker commands run one per work item (local/tracker-ops marker) and merge their events/claim/lastSync into the current tracker.json under the lock; inbox pull writes tracker.json inside the intake lock (onCreated) and re-checks linked work there (beforePersist), so a failed save releases the claim and concurrent pulls create one work item; pull links must be on the configured origin; the failure release sends a fixed text; ticket URLs are kept only when http(s) on the tracker origin (CLI) and http(s) (console); integrity check honours the always-human operation plan gate. 5 regression tests added.",
+      "evidence": [
+        "src/tracker/client.js",
+        "src/commands/inbox.js",
+        "src/commands/tracker.js",
+        "src/console/inbox.js",
+        "resources/skills/data-operation.md",
+        "test/tracker-inbox.test.js",
+        "test/operation-work.test.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T22:06:10.608Z",
+      "completedAt": "2026-11-30T22:06:10.608Z",
+      "summary": "npm run check (syntax + full suite) passed fresh after the review fixes: 1568 pass, 0 fail, 2 skipped.",
+      "evidence": [
+        "verification:V-002"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-11-30T22:06:42.814Z",
+      "completedAt": "2026-11-30T22:06:42.814Z",
+      "summary": "12/12 acceptance criteria satisfied (CV after V-002); no unrequested behavior."
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-11-30T22:06:43.039Z",
+      "completedAt": "2026-11-30T22:06:43.039Z",
+      "summary": "Independent review: 2 important + 5 nits, all fixed with regression tests (tracker-inbox.test.js); token handling, origin pinning, console read-only, always-human plan gate and existing providers confirmed OK."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "The console page is named 'Approved tickets' (route #/tickets), not 'Inbox' as written in the spec",
+      "reason": "The console already uses 'inbox' for the agent execution requests (#/projects/inbox); one term per concept (console glossary) avoids two different 'inboxes'. CLI keeps 'yallaflow inbox'.",
+      "costIfWrong": "A label/route rename in resources/console/app.js and docs/console.md.",
+      "createdAt": "2026-11-30T21:30:21.166Z"
+    },
+    {
+      "decision": "Tracker writes from agent sessions in the console (inbox pull, tracker sync/comment/transition/release) are not auto-granted; only inbox list and tracker status are",
+      "reason": "Pull copies files in and claims a ticket in an external system; tracker writes publish to an external system. Same policy as intake (always asks).",
+      "costIfWrong": "One extra permission prompt per pull/sync in console agent sessions; adjust YF_SUB in src/agents/grants.js.",
+      "createdAt": "2026-11-30T21:30:21.517Z"
+    },
+    {
+      "decision": "src/core/integrity.js, src/commands/intake.js, src/tracker/ledger.js, src/core/ownership.js and src/commands/tracker.js were edited for the review fixes while the item was in VERIFICATION, before implementation was re-authorized; adopted for review and verification",
+      "reason": "The previous session started the review fixes without revising the implementation checkpoint and was cut off by a usage limit mid-edit. The edits are kept, reviewed against the findings, completed, and verified fresh.",
+      "costIfWrong": "A half-applied lock/merge refactor in tracker.js could break tracker commands; full suite and targeted tests re-run before finish.",
+      "createdAt": "2026-11-30T21:56:09.136Z"
+    }
+  ],
+  "history": [
+    {
+      "skill": "implementation",
+      "from": "completed",
+      "to": "in_progress",
+      "reason": "Independent code review found 2 important issues (concurrent tracker commands overwrite tracker.json; orphaned work item + stuck claim when tracker.json save fails after intake) and 5 nits (ticket URL scheme/origin, pull ignores link host, unredacted release reason, duplicate pulls without write-back, integrity check ignores always-human gate). Fixes need implementation authorization.",
+      "changedAt": "2026-11-30T21:56:04.377Z"
+    }
+  ],
+  "updatedAt": "2026-11-30T22:06:43.039Z"
+}

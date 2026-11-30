@@ -30,6 +30,12 @@ const POLICIES = {
   release: {
     bounded: ['discover', 'plan', 'implement', 'verify', 'review'],
     architectural: ['discover', 'plan', 'implement', 'verify', 'review']
+  },
+  // v1.6.0: no spike — a data operation is never exploratory. Read-only questions about
+  // data are investigations.
+  operation: {
+    bounded: ['discover', 'operate', 'plan', 'implement', 'verify'],
+    architectural: ['discover', 'operate', 'plan', 'implement', 'verify', 'review']
   }
 };
 
@@ -42,6 +48,12 @@ export function resolveWorkflowPolicy(workType, scope) {
   }
 
   const requiredCapabilities = POLICIES[workType][scope];
+  if (!requiredCapabilities && workType === 'operation') {
+    throw new Error(
+      'Unsupported routing combination: operation + spike. A data operation changes real records and is never exploratory: ' +
+      'route it as operation + bounded (or architectural for wide or cross-system changes); a read-only question about the data is investigation + spike.'
+    );
+  }
   if (!requiredCapabilities) {
     throw new Error(
       `Unsupported routing combination: ${workType} + ${scope}. ` +

@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-11-30T22:06:38.484Z",
+      "stage": "IMPLEMENTATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "summary": "Assessed after V-002 (npm run check: 1568 pass, 0 fail) following the independent code review fixes (merge-under-lock tracker.json updates, tracker.json written in the intake lock, origin-pinned links, fixed release text, always-human gate in integrity).",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "inbox list filters approved, unarchived, unclaimed tickets via /api/engineering/ready; pull re-checks approval, archive and claim before claiming and refuses each.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:3276d3a0f71fcc4444449ce999b25c60cb989556491df50cc7fe74cde224dc61",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "tracker-api provider registered next to the hosted providers and configured under requirements.providers; doctor knows its fields; the full suite (hosted provider tests included) passes unchanged.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/intake/providers/tracker-api.js",
+              "contentHash": "sha256:05c23543d245cda79fd079eb4858fb3de8039bdc0c360863ee81034cfa87ceb8",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/config.js",
+              "contentHash": "sha256:75f235e4ff760a6f9ed98f079e679acf000b42dd82f4f70d68866bd6f6e1b9db",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/intake/providers/index.js",
+              "contentHash": "sha256:43289984ecfb7cbdce093afd1a07d0cf87abb3c907c07f464f3c287b9f02f622",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "pull imports through intakeTicketCommand with the prefetched payload (ticket + attachments as sources, approval and request type kept) and writes tracker.json inside the same workspace lock.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:3276d3a0f71fcc4444449ce999b25c60cb989556491df50cc7fe74cde224dc61",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/intake.js",
+              "contentHash": "sha256:c06a44491834c921413a745b242ee5c58810c18ea97be0266cfdc72279cdb08a",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Linked open work is refused before the tracker is touched and again under the lock right before writes; concurrent pulls create one work item (regression test).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:3276d3a0f71fcc4444449ce999b25c60cb989556491df50cc7fe74cde224dc61",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Claim happens before any write with a work-independent ref; an intake or tracker.json failure releases it with a fixed text; a lost claim race creates nothing (tests).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:3276d3a0f71fcc4444449ce999b25c60cb989556491df50cc7fe74cde224dc61",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "sync posts the outcome comment and moves DONE to doneState (closed → release); digest makes it idempotent; one tracker command per work item and events merged into the current tracker.json; failures recorded, meta unchanged (tests).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:daa0df0e96094e551fa854ee164ab4fb6e77c5da4a8654b19c56c58f964db0cf",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/ledger.js",
+              "contentHash": "sha256:83b8c0ef6c2f8a1c7f3abd524670b71acd2181f9d9777ea31c2f44f3378634c8",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "finish only reads tracker.json and prints the tracker sync next step for a DONE item with an unsynced link; no network call.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/finish.js",
+              "contentHash": "sha256:0a61396844dd21c657bbfdf06329d704fb92799aa7a7b4127c84ac810fe06145",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "Console 'Approved tickets' page (ruling: renamed from Inbox to avoid clashing with the agent inbox) lists and pulls through the CLI runner; item Ticket tab has Sync now and Release; read-only console refuses POSTs (test).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:25fe5445d9def59af61aa013da4133a19242fbf078f696687bb144aafdc7f666",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "contentHash": "sha256:4c7c59751070f01e0fd83308923e080ad9e763bc9417a8fa032b2fd8768c1aae",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-009",
+          "status": "satisfied",
+          "reason": "All new console copy uses A(ar, en) with Arabic first and follows the glossary; console copy/a11y/IA tests updated and passing.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:25fe5445d9def59af61aa013da4133a19242fbf078f696687bb144aafdc7f666",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-control-room.test.js",
+              "contentHash": "sha256:6a43dcf3817d3f4de8f287a95de01e6612d3dfbad20f4fea687b322c96cc84f1",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-010",
+          "status": "satisfied",
+          "reason": "operation work type with INTAKE, PRECHECK, PLAN, EXECUTION, VERIFICATION, DONE; spike refused; plan gate human in every mode (transitions and integrity); edits only in EXECUTION (tests).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/core/workflows.js",
+              "contentHash": "sha256:998d3ff6afa92e59a081f568f4b9f302f755cb7240f2f838a9723404ac1d2b45",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/core/transitions.js",
+              "contentHash": "sha256:571ca24c652f34fad740d2efef37e429ca010d00e96f6ae649046b9226079cd5",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/core/integrity.js",
+              "contentHash": "sha256:8f49bb0744b2985a031b66a63dd01e2921d382e0b225054289191b01e306e765",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/operation-work.test.js",
+              "contentHash": "sha256:2746655a6a5e5a49e8eac26b9055581da34ef7d0e39250431af46ccbd9166cdc",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-011",
+          "status": "satisfied",
+          "reason": "Package-owned data-operation skill (registry v10) states exact targets, read-only impact count, backup/rollback, approval of the exact plan, transactional execution, verification and report; contract v13 routes production data requests to operation.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "resources/skills/data-operation.md",
+              "contentHash": "sha256:3b5040a19990d18c54a69684c73dc4e5b134a1eff41b53a742f88680beebb2e5",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/agent/contract.js",
+              "contentHash": "sha256:154e114de44a5e6bbdffff9fe53f04a3538967e82b23adce73f53c352c2bd18e",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/operation-work.test.js",
+              "contentHash": "sha256:2746655a6a5e5a49e8eac26b9055581da34ef7d0e39250431af46ccbd9166cdc",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-012",
+          "status": "satisfied",
+          "reason": "Token read only from the configured env var, never written to tracker.json or output; POST/GET origin-pinned without redirects; comments use fixed templates and redaction; ticket links kept only on the tracker origin; ticket text labelled untrusted (tests).",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm run check (passed)",
+              "workId": "PF-0199",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "repository",
+              "path": "src/intake/providers/http.js",
+              "contentHash": "sha256:e74ba4ff2de4f63f206946027cb2a923a5ca2e977f8cc1852aea3118bc7cea7a",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/client.js",
+              "contentHash": "sha256:027ceea4e3775defedf59f876b3ec2faa17df49308145ddb5bf9a4c64c0fcfd1",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/compose.js",
+              "contentHash": "sha256:942ddf9e5875bf46dbb1c48f3db7f8262e6e5c575001e82cf420dc2950e89a9c",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:c23f7745adb4a8bc7503f4e160426d0c57edadea185fcfe3be850e12859f2441",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "untracked"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-11-30T22:06:38.484Z"
+}

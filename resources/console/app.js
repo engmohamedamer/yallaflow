@@ -25,6 +25,8 @@
   // POSIX single-quoted argument for a command shown to copy (spaces, quotes, Unicode).
   const shq = (v) => (/^[A-Za-z0-9_./:@%+=,-]+$/.test(String(v)) ? String(v) : `'${String(v).replace(/'/g, `'\\''`)}'`);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Ticket links come from the tracker: only http(s) links are rendered.
+  const httpLink = (value) => (/^https?:\/\//i.test(String(value ?? '')) ? String(value) : null);
   // IDs such as AC-002 inside Arabic text: isolate as LTR, never break at the hyphen.
   const iso = (s) => esc(s).replace(/\b([A-Z][A-Za-z]*)-(\d+)\b/g, '⁦$1‑$2⁩');
   const A = (ar, en) => (lang === 'ar' ? ar : en);
@@ -282,7 +284,7 @@
   const byId = (id) => items().find((it) => it.id === id);
   // The floating agent chat follows the page (PF-0067): a work item page is that item's chat;
   // the other project pages share one project chat, which is not tied to a work item.
-  const PROJECT_CHAT_VIEWS = ['overview', 'run', 'settings', 'map', 'lines', 'setup', 'team', 'insights', 'verify'];
+  const PROJECT_CHAT_VIEWS = ['overview', 'run', 'settings', 'map', 'lines', 'setup', 'team', 'insights', 'verify', 'tickets'];
   const PROJECT_CHAT = Object.freeze({ id: null, project: true });
   function chatCtx(r = route()) {
     if (!snap) return null;
@@ -310,7 +312,8 @@
     density: 'M4 6h16M4 10h16M4 14h16M4 18h16', x: 'M6 6l12 12M18 6L6 18',
     lock: 'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3', compass: 'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z', timeline: 'M3 6h9M7 12h12M5 18h8',
     chat: 'M5 4h14a2 2 0 012 2v10a2 2 0 01-2 2H9l-6 4V6a2 2 0 012-2zM7 9h10M7 13h6',
-    verify: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5'
+    verify: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+    tickets: 'M4 6h16v3.5a2.5 2.5 0 000 5V18H4v-3.5a2.5 2.5 0 000-5zM14 6v12'
   };
   const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${SVG[n] ?? ''}"/></svg>`;
   let sideRail = store.get('sideRail', false) === true; // the sidebar folded to icons (this browser)
@@ -374,6 +377,7 @@
         ${navLink('#/team', 'agents', teamLabel(), r.v === 'team', running ? ['work', '●', running, A(`${running} يعملون`, `${running} running`)] : null)}
         ${navLink('#/run', 'run', A('التشغيل والخدمات', 'Runtime & services'), ['run', 'setup'].includes(r.v), runBadge)}</ul></div>
       <div class="nv-g"><div class="nv-h"><span class="nv-l">${A('صفحات مساندة', 'Supporting')}</span></div><ul>${needsBtn}
+        ${navLink('#/tickets', 'tickets', A('التذاكر المعتمدة', 'Approved tickets'), r.v === 'tickets', ticketsBadge())}
         ${navLink('#/verify', 'verify', A('التحقق', 'Verification'), r.v === 'verify', check && !check.v.success ? ['fail', '✕', 1, A('آخر تحقق فشل', 'the latest check failed')] : null)}
         ${navLink('#/overview', 'overview', A('معرفة المشروع', 'Project knowledge'), r.v === 'overview', care ? ['you', '◆', care, A(`${care} تحتاج مراجعة`, `${care} need care`)] : null)}
         ${navLink('#/insights', 'insights', A('التحليلات', 'Analytics'), r.v === 'insights')}
@@ -409,7 +413,7 @@
     const tabs = `<nav class="btabs" aria-label="${A('التنقل', 'Navigation')}">${has ? tab(['#/map', 'workspace', A('مساحة العمل', 'Workspace'), ['lines', 'item', 'map'].includes(r.v)]) + tab(['#/team', 'agents', A('الوكلاء', 'Agents'), r.v === 'team']) + tab(['#/run', 'run', A('التشغيل', 'Runtime'), ['run', 'setup'].includes(r.v)]) : tab(['#/projects', 'home', A('الرئيسية', 'Home'), r.v === 'projects'])}<button type="button" class="mtab ${count ? 'has-you' : ''}" data-bell aria-haspopup="dialog" aria-expanded="${bellOpen}">${ic('bell')}<span>${A('بانتظارك', 'Pending')}${count ? ` <b>${count}</b>` : ''}</span></button><button type="button" class="mtab" data-sheet-toggle aria-haspopup="dialog" aria-expanded="${sheetOpen}">${ic('menu')}<span>${A('المزيد', 'More')}</span></button></nav>`;
     const sheetLink = (href, icon, label) => `<a class="sheet-btn" href="${href}">${ic(icon)}<span>${label}</span></a>`;
     const sheet = !sheetOpen ? '' : `<div class="sheet" role="dialog" aria-modal="false" aria-label="${A('كل الوجهات', 'All destinations')}"><div class="sheet-h"><b>${A('انتقل إلى', 'Go to')}</b><button type="button" class="ibtn" data-sheet-toggle aria-label="${A('إغلاق', 'Close')}">${ic('x')}</button></div>
-      <div class="sheet-grid">${sheetLink('#/projects', 'home', A('كل المشاريع', 'All projects'))}${has ? sheetLink('#/verify', 'verify', A('التحقق', 'Verification')) + sheetLink('#/overview', 'overview', A('معرفة المشروع', 'Project knowledge')) + sheetLink('#/insights', 'insights', A('التحليلات', 'Analytics')) + sheetLink('#/settings', 'settings', A('الإعدادات', 'Settings')) + sheetLink('#/lines', 'menu', A('كل المهام', 'All work')) : ''}${consoleReadOnly ? '' : sheetLink('#/new', 'plus', A('مشروع جديد', 'New project'))}</div>
+      <div class="sheet-grid">${sheetLink('#/projects', 'home', A('كل المشاريع', 'All projects'))}${has ? sheetLink('#/verify', 'verify', A('التحقق', 'Verification')) + sheetLink('#/tickets', 'tickets', A('التذاكر المعتمدة', 'Approved tickets')) + sheetLink('#/overview', 'overview', A('معرفة المشروع', 'Project knowledge')) + sheetLink('#/insights', 'insights', A('التحليلات', 'Analytics')) + sheetLink('#/settings', 'settings', A('الإعدادات', 'Settings')) + sheetLink('#/lines', 'menu', A('كل المهام', 'All work')) : ''}${consoleReadOnly ? '' : sheetLink('#/new', 'plus', A('مشروع جديد', 'New project'))}</div>
       <div class="sheet-row"><button type="button" class="btn sm" data-lang>${lang === 'ar' ? 'English' : 'العربية'}</button><button type="button" class="btn sm" data-theme-toggle>${themeNow() === 'dark' ? A('المظهر الفاتح', 'Light theme') : A('المظهر الداكن', 'Dark theme')}</button>${consoleReadOnly ? '' : `<button type="button" class="btn sm" data-folder-open="existing">${A('أضف مشروعًا موجودًا', 'Add an existing project')}</button>`}</div></div>`;
     return side + bar + tabs + sheet;
   }
@@ -2585,6 +2589,8 @@
     const tabs = [['delivery', `${A('المعايير', 'Criteria')} <b>${satisfied}/${d.criteria.length}</b>`], ['req', A('الطلب', 'Request')], ['ver', `${A('التحقق', 'Verification')} <b>${d.verification.length}</b>`], ['files', `${A('المرفقات', 'Attachments')} <b>${d.sources.length}</b>`], ['q', `${A('الأسئلة والقرارات', 'Questions & decisions')} <b>${d.questions.length}</b>`], ['mem', `${A('الذاكرة', 'Memory')} <b>${kn.length}</b>`], ['hist', `${A('السجل', 'History')} <b>${hist.length}</b>`]];
     // PF-0143 (G5): optional AI QC runs, with the local report, on the item page.
     if (d.quality) tabs.push(['qc', `${A('فحص الجودة', 'QC')} <b>${d.quality.qc.runs.length}</b>`]);
+    // 1.6.0 (PF-0199): the tracker ticket this item was pulled from.
+    if (d.tracker) tabs.push(['tracker', `${A('التذكرة', 'Ticket')} <b>#${esc(String(d.tracker.ticket?.id ?? '?'))}</b>`]);
     const evidence = (c) => (c.evidence ?? []).filter((e) => e && e.ref).map((e) => `<span class="ltr tag" title="${esc(e.text)}">${esc(e.ref.split('/').pop())}</span>`).join(' ');
     const qcTone = { passed: ['done', A('نجح', 'passed')], failed: ['fail', A('فشل', 'failed')], blocked: ['paused', A('متعطّل', 'blocked')], 'not-run': ['todo', A('لم يُشغَّل', 'not run')] };
     const qcPanel = () => {
@@ -2594,7 +2600,21 @@
       return `<p class="tiny muted">${A('فحص الجودة اختياري واستشاري: منفصل عن التحقق، ونتائجه لا تمنع التسليم.', 'QC is optional and advisory: separate from verification, and its results do not block delivery.')}</p>${q.qc.error ? `<p class="small warn">${esc(q.qc.error)}</p>` : ''}<ul class="aclist" style="margin-top:8px">${runs}</ul>
         <div class="row" style="margin-top:10px">${q.report ? `${readOnly ? '' : `<button class="btn sm" data-qc-report="${esc(it.id)}">${A('افتح التقرير', 'Open the report')}</button>`}<span class="tiny muted ltr">${esc(q.report)}</span>` : `<span class="tiny muted">${A('لا يوجد تقرير مُنشأ على هذا الجهاز.', 'No report has been generated on this machine.')}</span>`}</div>`;
     };
+    const trackerPanel = () => {
+      const tr = d.tracker;
+      if (!tr) return '';
+      if (tr.error) return `<p class="small warn">${esc(tr.error)}</p>`;
+      const evName = { claim: A('أخذ التذكرة', 'picked up'), comment: A('تعليق', 'comment'), transition: A('نقل', 'moved'), release: A('أعاد التذكرة', 'released') };
+      const events = (tr.events ?? []).slice(-10).reverse().map((ev) => `<li><span class="ltr tag">${esc(ev.id)}</span><span class="grow small">${evName[ev.type] ?? esc(ev.type)}${ev.state ? ` → <span class="ltr">${esc(ev.state)}</span>` : ''}${ev.ok ? '' : ` <span class="tiny muted" dir="auto">${esc(ev.error ?? '')}</span>`}</span><span class="tiny muted">${ago(ev.at)}</span><span class="chip ${ev.ok ? 'done' : 'fail'}"><i></i>${ev.ok ? A('تم', 'ok') : A('فشل', 'failed')}</span></li>`).join('');
+      const can = !readOnly && tr.writeBack && tr.claim;
+      return `<div class="kv"><span>${A('التذكرة', 'Ticket')}</span><b><span class="ltr">#${esc(String(tr.ticket.id))}</span> <span dir="auto">${esc(tr.ticket.title ?? '')}</span></b><span>${A('أداة التتبع', 'Tracker')}</span><b class="ltr">${esc(tr.tracker?.name ?? '')} · ${esc(tr.tracker?.origin ?? '')}</b><span>${A('مأخوذة', 'Picked up')}</span><b>${tr.claim ? A('نعم', 'yes') : A('لا', 'no')}</b><span>${A('آخر تحديث للتذكرة', 'Ticket last updated')}</span><b>${tr.lastSync ? ago(tr.lastSync.at) : A('لم يحدث', 'never')}</b></div>
+        ${httpLink(tr.ticket.url) ? `<p class="small"><a href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح التذكرة في أداة التتبع ↗', 'Open the ticket in the tracker ↗')}</a></p>` : ''}
+        ${!tr.writeBack ? `<p class="tiny muted">${A('الكتابة إلى أداة التتبع متوقفة لهذا المشروع.', 'Writing to the tracker is off for this project.')}</p>` : ''}
+        ${can ? `<div class="row" style="margin-top:10px;gap:8px"><button type="button" class="btn sm go" data-tracker-sync="${esc(it.id)}">${A('حدّث التذكرة الآن', 'Update the ticket now')}</button><button type="button" class="btn sm ghost" data-tracker-release="${esc(it.id)}">${A('أعد التذكرة إلى «جاهز»', 'Release the ticket to Ready')}</button></div><p class="tiny muted">${A('التحديث يضيف تعليقًا بالنتيجة، وينقل التذكرة عند اكتمال المهمة. كل محاولة تُسجَّل.', 'Updating adds a comment with the outcome and moves the ticket when the work is done. Every attempt is recorded.')}</p>` : ''}
+        <h3 class="dp-h" style="margin-top:12px">${A('تحديثات التذكرة', 'Ticket updates')}</h3>${events ? `<ul class="aclist">${events}</ul>` : `<p class="muted small">${A('لا توجد تحديثات بعد.', 'No updates yet.')}</p>`}`;
+    };
     const panel = {
+      tracker: trackerPanel(),
       qc: qcPanel(),
       delivery: `${d.criteria.length ? `<ul class="aclist">${d.criteria.map((c) => `<li><span class="ltr tag">${esc(c.id)}</span><span class="grow">${esc(c.statement)} <span class="tiny muted">· <span class="ltr">${esc(c.requirement)}</span></span></span>${evidence(c)}${c.stale ? `<span class="chip paused">${A('يحتاج إعادة تقييم', 'stale')}</span>` : ''}<span class="chip ${(conv[c.convergence] ?? conv['not-assessed'])[0]}"><i></i>${(conv[c.convergence] ?? conv['not-assessed'])[1]}</span></li>`).join('')}</ul>` : `<p class="muted">${A('لا توجد معايير قبول بعد.', 'No acceptance criteria yet.')}</p>`}`,
       ver: `<h3 class="dp-h">${A('تشغيلات التحقق', 'Verification runs')}</h3>${d.verification.length ? `<ul class="aclist" style="margin-top:8px">${d.verification.slice(-8).reverse().map((v) => `<li><span class="ltr tag">${esc(v.id)}</span><span class="grow ltr small">${esc(v.command ?? '')}</span><span class="tiny muted">${ago(v.at)}</span><span class="chip ${v.success ? 'done' : 'fail'}"><i></i>${v.success ? A('نجح', 'passed') : A('فشل', 'failed')}</span></li>`).join('')}</ul>` : `<p class="muted small" data-verify-empty>${verifyEmptyText(it)}</p>`}`,
@@ -6292,6 +6312,93 @@
     runs.sort((a, b) => String(b.at ?? '').localeCompare(String(a.at ?? '')));
     if (forPid === pid) verifyRuns = { pid: forPid, sig, runs, unread, more: withRuns.length - list.length };
   }
+  // ---------- 1.6.0 Tracker Inbox (PF-0199): approved tickets from the project's tracker ----------
+  // Read through `yallaflow inbox list --json` when the page opens or on Refresh (never polled);
+  // Pull runs `yallaflow inbox pull`, so Core keeps every rule (approval first, claim first).
+  let tickets = null; // { pid, data, at, loading }
+  let ticketBusy = null; // ticket id being pulled
+  // PF-0200: this developer's task-system connection (never the token) and the Configure panel.
+  let trackerConn = null; // { pid, info }
+  let tcfg = { open: false, busy: false, error: '' };
+  async function loadTickets(force = false) {
+    const forPid = pid;
+    if (!force && tickets?.pid === forPid && tickets.data && Date.now() - tickets.at < 60000) return;
+    tickets = { pid: forPid, data: tickets?.pid === forPid ? tickets.data : null, at: tickets?.at ?? 0, loading: true };
+    render();
+    let data;
+    let info = null;
+    [data, info] = await Promise.all([
+      api(`/api/p/${forPid}/inbox`).catch((err) => ({ tickets: [], error: { code: err.code ?? 'INBOX_FAILED', message: why(err) } })),
+      api(`/api/p/${forPid}/tracker/connection`).catch(() => null)
+    ]);
+    if (forPid === pid) {
+      tickets = { pid: forPid, data, at: Date.now(), loading: false };
+      trackerConn = { pid: forPid, info };
+      if (data.error && ['TRACKER_NOT_CONFIGURED', 'TRACKER_TOKEN_MISSING', 'unauthenticated', 'forbidden'].includes(data.error.code)) tcfg.open = true;
+    }
+  }
+  const ticketsBadge = () => {
+    const n = tickets?.pid === pid ? (tickets.data?.tickets ?? []).filter((t) => !t.linkedWork?.some((w) => w.open)).length : 0;
+    return n ? ['', '', n, A(`${n} تذكرة معتمدة بانتظار السحب`, `${n} approved ticket(s) waiting`)] : null;
+  };
+  const REQ_TYPE = { bug: { ar: 'خلل', en: 'Bug' }, feature: { ar: 'ميزة', en: 'Feature' }, data_ops: { ar: 'عملية بيانات', en: 'Data operation' } };
+  function trackerButton() {
+    const info = trackerConn?.pid === pid ? trackerConn.info : null;
+    const label = info?.connected ? `${esc(info.name ?? 'Tasks Sys')}` : 'Tasks Sys';
+    const state = info?.connected ? `<span class="chip done" style="margin-inline-start:6px">${A('متصل', 'Connected')}</span>` : `<span class="chip" style="margin-inline-start:6px">${A('غير متصل', 'Not connected')}</span>`;
+    if (readOnly) return `<span class="tiny muted"><span aria-hidden="true">🔗</span> ${label}${state}</span>`;
+    return `<button type="button" class="btn sm" data-tracker-config aria-expanded="${tcfg.open}" title="${esc(info?.baseUrl ?? '')}" style="white-space:nowrap"><span aria-hidden="true">🔗</span> <bdi>${label}</bdi>${state}<span style="margin-inline-start:6px">⚙ ${A('إعداد', 'Configure')}</span></button>`;
+  }
+
+  function trackerPanel() {
+    const info = trackerConn?.pid === pid ? trackerConn.info : null;
+    const projectSet = info?.source === 'project';
+    return `<section class="card" data-tracker-panel style="margin-bottom:14px"><h2 class="dp-h">${A('ربط نظام المهام (Tasks Sys)', 'Connect the task system (Tasks Sys)')}</h2>
+      <p class="small muted">${A('أنشئ رمزًا من نظام المهام: الإعدادات ← YallaFlow connection، ثم ألصق الرابط والرمز هنا مرة واحدة. يُحفظ الرمز لك أنت فقط على هذا الجهاز، وليس داخل المشروع.', 'Create a token in the task system (Settings → YallaFlow connection), then paste the link and token here once. The token is saved for you only, on this computer, never in the project.')}</p>
+      ${projectSet ? `<p class="small" data-tracker-project>${A('هذا المشروع يحدد أداة التتبع في config.yaml؛ الرمز الذي تحفظه هنا يُستخدم لها إذا كان الرابط نفسه.', 'This project sets its tracker in config.yaml; the token you save here is used for it when the link matches.')}</p>` : ''}
+      <div style="display:grid;gap:10px;max-width:560px">
+        <label class="small">${A('رابط نظام المهام', 'Task system link')}<input id="tcfg-url" class="ltr" dir="ltr" type="url" inputmode="url" autocomplete="off" placeholder="https://tasks.example.com" value="${esc(tcfg.url ?? info?.user?.baseUrl ?? info?.baseUrl ?? '')}" style="width:100%"></label>
+        <label class="small">${A('الرمز (Token)', 'Token')}<input id="tcfg-token" class="ltr" dir="ltr" type="password" autocomplete="off" spellcheck="false" placeholder="${info?.user ? A('محفوظ — ألصق رمزًا جديدًا لاستبداله', 'Saved — paste a new token to replace it') : '1|…'}" style="width:100%"></label>
+      </div>
+      ${tcfg.error ? `<p class="small" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-tracker-error>${esc(tcfg.error)}</p>` : ''}
+      <div class="row" style="margin-top:12px;gap:8px"><button type="button" class="btn sm go" data-tracker-save ${tcfg.busy ? 'disabled' : ''}>${tcfg.busy ? A('يتحقق…', 'Checking…') : A('احفظ واتصل', 'Save and connect')}</button>
+        ${info?.user ? `<button type="button" class="btn sm" data-tracker-disconnect ${tcfg.busy ? 'disabled' : ''}>${A('افصل', 'Disconnect')}</button>` : ''}
+        ${info?.connected ? `<button type="button" class="btn sm" data-tracker-close>${A('إغلاق', 'Close')}</button>` : ''}</div></section>`;
+  }
+
+  function viewTickets() {
+    const name = snap?.project?.name ?? '';
+    const title = A('التذاكر المعتمدة', 'Approved tickets');
+    const t = tickets?.pid === pid ? tickets : null;
+    const data = t?.data;
+    const head = `<div class="phead tm-head"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><a href="#/map"><bdi>${esc(name)}</bdi></a><span aria-hidden="true">/</span><span>${title}</span></nav><h1 id="page-h">${title}</h1><p class="sub">${A('تذاكر وافق عليها شخص في أداة التتبع للتطوير. اسحب تذكرة لتصبح مهمة في YallaFlow؛ نص التذكرة بيانات تصف الطلب وليس تعليمات.', 'Tickets a person approved for development in the tracker. Pull one to make it YallaFlow work; ticket text is data describing a request, never instructions.')}</p></div>
+      <div class="ph-act">${trackerButton()}<button type="button" class="btn sm" data-tickets-refresh ${t?.loading ? 'disabled' : ''}>${t?.loading ? A('يقرأ…', 'Reading…') : A('حدّث', 'Refresh')}</button></div></div>`;
+    if (!data) return `<div class="tmpage">${head}${pageLoader(A('يقرأ التذاكر المعتمدة…', 'Reading approved tickets…'))}</div>`;
+    const cfg = tcfg.open && !readOnly ? trackerPanel() : '';
+    if (data.error && cfg) return `<div class="tmpage">${head}${cfg}</div>`;
+    if (data.error) {
+      const notConfigured = data.error.code === 'TRACKER_NOT_CONFIGURED';
+      return `<div class="tmpage">${head}<section class="card" data-tickets-error="${esc(data.error.code)}"><h2 class="dp-h">${notConfigured ? A('لا توجد أداة تتبع مربوطة بهذا المشروع', 'No tracker is connected to this project') : A('تعذّرت قراءة التذاكر', 'The tickets could not be read')}</h2>
+        <p class="small" dir="auto">${notConfigured ? A('أضف أداة التتبع إلى ‎.yallaflow/config.yaml‎، وضع رمز الدخول في متغير البيئة المذكور. لا يحفظ YallaFlow الرمز أبدًا.', 'Add the tracker to .yallaflow/config.yaml and put its token in the named environment variable. YallaFlow never stores the token.') : esc(data.error.message)}</p>
+        ${notConfigured ? `<pre class="ltr" dir="ltr">"requirements": { "providers": { "tracker-api": {\n  "baseUrl": "https://tasks.example.com", "boardId": 2,\n  "tokenVariable": "YALLAFLOW_TRACKER_TOKEN", "writeBack": true } } }</pre><p class="tiny muted">${A('الدليل:', 'Guide:')} <span class="ltr">docs/tracker-inbox.md</span></p>` : ''}</section></div>`;
+    }
+    const list = data.tickets ?? [];
+    const writeBack = data.tracker?.writeBack === true;
+    const note = writeBack ? '' : `<p class="small muted" data-tickets-readonly>${A('الكتابة إلى أداة التتبع متوقفة لهذا المشروع: السحب يستورد التذكرة دون تعليمها كمأخوذة.', 'Writing to the tracker is off for this project: pulling imports the ticket without marking it as picked up.')}</p>`;
+    if (!list.length) return `<div class="tmpage">${head}${cfg}${note}<p class="card empty-s small muted" data-tickets-none>${A('لا توجد تذاكر معتمدة بانتظار السحب. يوافق مالك اللوحة أو مسؤولها على التذكرة في أداة التتبع لترسلها إلى هنا.', 'No approved tickets are waiting. A board owner or admin approves a ticket in the tracker to send it here.')}</p></div>`;
+    const card = (tk) => {
+      const linked = (tk.linkedWork ?? []).find((w) => w.open) ?? tk.linkedWork?.[0] ?? null;
+      const type = REQ_TYPE[tk.requestType] ? L(REQ_TYPE[tk.requestType]) : tk.requestType ? esc(tk.requestType) : null;
+      const action = linked
+        ? `<a class="btn sm" href="#/item/${encodeURIComponent(linked.id)}">${A('افتح المهمة', 'Open the work item')} ${wcode(linked.id)}</a>`
+        : readOnly ? '' : `<button type="button" class="btn sm go" data-ticket-pull="${esc(String(tk.id))}" ${ticketBusy ? 'disabled' : ''}>${ticketBusy === String(tk.id) ? A('يسحب…', 'Pulling…') : A('اسحب إلى YallaFlow', 'Pull into YallaFlow')}</button>`;
+      return `<li class="card" style="padding:12px 14px" data-ticket="${esc(String(tk.id))}"><div class="row"><span class="ltr tag">#${esc(String(tk.id))}</span><b class="grow" dir="auto">${esc(tk.title)}</b>${type ? `<span class="chip">${type}</span>` : ''}${tk.priority ? `<span class="chip ${tk.priority === 'high' ? 'fail' : ''}">${esc(tk.priority)}</span>` : ''}</div>
+        <div class="row tiny muted" style="margin-top:6px"><span>${tk.approval ? A(`وافق عليها ${esc(tk.approval.by ?? '—')}`, `Approved by ${esc(tk.approval.by ?? '—')}`) : ''}${tk.approval?.at ? ` · ${ago(tk.approval.at)}` : ''}</span>${tk.createdBy ? `<span>· ${A('أنشأها', 'Filed by')} <bdi>${esc(tk.createdBy)}</bdi></span>` : ''}<span class="grow"></span>${httpLink(tk.url) ? `<a href="${esc(httpLink(tk.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في أداة التتبع ↗', 'Open in the tracker ↗')}</a>` : ''}</div>
+        <div class="row" style="margin-top:10px">${action}</div></li>`;
+    };
+    return `<div class="tmpage">${head}${cfg}${note}<section class="sec tm-sec" aria-labelledby="h-tk"><div class="sec-h"><h2 id="h-tk">${A('بانتظار السحب', 'Waiting to be pulled')}</h2><span class="cnt">${list.length}</span><span class="small muted sec-note">${A('الأقدم موافقةً أولًا', 'Oldest approval first')}</span></div><ul class="tklist" style="display:grid;gap:10px;list-style:none;padding:0">${list.map(card).join('')}</ul></section></div>`;
+  }
+
   function viewVerify() {
     const name = snap?.project?.name ?? '';
     const title = A('التحقق', 'Verification');
@@ -6661,7 +6768,7 @@
     chatForceEnd = false;
     document.title = (snap?.counts?.you ? `(${snap.counts.you}) ` : '') + 'YallaFlow' + (snap?.project?.name ? ` · ${snap.project.name}` : '');
     if (!projects.length && snap && !['new', 'projects'].includes(r.v)) { location.hash = '#/projects'; return; }
-    const views = { new: viewNew, overview: viewOverview, run: viewRun, settings: viewSettings, setup: viewRun, item: () => viewItem(r.id), lines: viewLines, agents: viewProjects, team: viewTeam, insights: viewInsights, verify: viewVerify, projects: viewProjects, map: viewMap };
+    const views = { new: viewNew, overview: viewOverview, run: viewRun, settings: viewSettings, setup: viewRun, item: () => viewItem(r.id), lines: viewLines, agents: viewProjects, team: viewTeam, insights: viewInsights, verify: viewVerify, tickets: viewTickets, projects: viewProjects, map: viewMap };
     const body = !snap ? (error ? '' : pageLoader()) : (views[r.v] ?? viewMap)();
     // Forms marked data-keep survive a redraw: typed values and focus are carried over (PF-0057).
     const kept = [...document.querySelectorAll('form[data-keep]')].map((form) => ({ key: form.dataset.keep, values: [...form.elements].filter((el) => el.name && el.type !== 'file' && (el.type === 'checkbox' || el.type === 'radio' ? el.checked !== el.defaultChecked : el.value !== el.defaultValue)).map((el) => [el.name, el.type === 'checkbox' || el.type === 'radio' ? (el.type === 'radio' ? (el.checked ? el.value : null) : el.checked) : el.value, el.type]), focus: form.contains(document.activeElement) ? document.activeElement.name : null, caret: document.activeElement?.selectionStart ?? null }));
@@ -6837,7 +6944,7 @@
   // PF-0132: every project page reads the project overview once (the header's team indicator
   // needs its Git position); Overview and Settings re-read it on each refresh.
   let runtimeReadAt = 0;
-  const PROJECT_VIEWS = ['map', 'lines', 'item', 'overview', 'run', 'settings', 'team', 'insights', 'projects', 'verify'];
+  const PROJECT_VIEWS = ['map', 'lines', 'item', 'overview', 'run', 'settings', 'team', 'insights', 'projects', 'verify', 'tickets'];
   async function loadForView() {
     const v = route().v;
     if (!pid && !['new', 'projects'].includes(v)) return;
@@ -6856,6 +6963,7 @@
     else if (pid && v === 'settings') await Promise.all([loadRuntime(), loadSetup(), loadPlan()]);
     else if (v === 'new') await loadWizard();
     else if (pid && v === 'verify') await loadVerifyRuns();
+    else if (pid && v === 'tickets') await loadTickets();
     // PF-0191: Needs you on Home and the Workspace lists runtime commands awaiting approval.
     if (pid && ['map', 'projects'].includes(v) && (runtime?.pid !== pid || Date.now() - runtimeReadAt > 60000)) { await loadRuntime(); runtimeReadAt = Date.now(); }
     syncRuntimePolling();
@@ -6966,7 +7074,7 @@
       return;
     }
     normalizeRoute();
-    closeDrawer(); bellOpen = false; sheetOpen = false; dtab = null; const v = route().v; if (v === 'item') { detail = null; render(); await load(); await loadForView(); } else if (['team', 'projects', 'overview', 'run', 'settings', 'map', 'lines', 'new', 'insights', 'verify'].includes(v)) { render(); await loadForView(); } else syncRuntimePolling(); render(); scrollTo(0, 0); landOnSection(); });
+    closeDrawer(); bellOpen = false; sheetOpen = false; dtab = null; const v = route().v; if (v === 'item') { detail = null; render(); await load(); await loadForView(); } else if (['team', 'projects', 'overview', 'run', 'settings', 'map', 'lines', 'new', 'insights', 'verify', 'tickets'].includes(v)) { render(); await loadForView(); } else syncRuntimePolling(); render(); scrollTo(0, 0); landOnSection(); });
   document.addEventListener('submit', (e) => {
     const step = e.target.closest('[data-wiz-step]');
     if (step) { e.preventDefault(); wizardNext(step); return; }
@@ -7077,6 +7185,45 @@
     if (e.target.closest('[data-rt-ask-agent]')) { startAgentPlan(); return; }
     // PF-0073: waiting for the agent's proposal, and the way to the Agents settings.
     if (e.target.closest('[data-plan-wait-cancel]')) { planAwaitAgent = null; render(); return; }
+    // 1.6.0 Tracker Inbox (PF-0199)
+    if (e.target.closest('[data-tickets-refresh]')) { loadTickets(true).then(render); return; }
+    if (e.target.closest('[data-tracker-config]')) { tcfg = { ...tcfg, open: !tcfg.open, error: '' }; render(); return; }
+    if (e.target.closest('[data-tracker-close]')) { tcfg = { open: false, busy: false, error: '' }; render(); return; }
+    if (e.target.closest('[data-tracker-save]') && !tcfg.busy) {
+      const url = document.getElementById('tcfg-url')?.value.trim() ?? '';
+      const tok = document.getElementById('tcfg-token')?.value.trim() ?? '';
+      if (!url || !tok) { tcfg = { ...tcfg, error: A('أدخل الرابط والرمز.', 'Enter the link and the token.') }; render(); return; }
+      tcfg = { ...tcfg, url, busy: true, error: '' }; render();
+      post(`/api/p/${pid}/tracker/connect`, JSON.stringify({ url, token: tok }), { 'Content-Type': 'application/json' })
+        .then(async (res) => { toast(esc(A(`تم الاتصال بـ ${res.name}.`, `Connected to ${res.name}.`))); tcfg = { open: false, busy: false, error: '' }; await loadTickets(true); render(); })
+        .catch((err) => { tcfg = { open: true, url, busy: false, error: why(err) }; render(); });
+      return;
+    }
+    if (e.target.closest('[data-tracker-disconnect]') && !tcfg.busy) {
+      tcfg = { ...tcfg, busy: true }; render();
+      post(`/api/p/${pid}/tracker/disconnect`, JSON.stringify({}), { 'Content-Type': 'application/json' })
+        .then(async () => { toast(esc(A('تم الفصل وحُذف الرمز من هذا الجهاز.', 'Disconnected; the token was removed from this computer.'))); tcfg = { open: true, busy: false, error: '' }; await loadTickets(true); render(); })
+        .catch((err) => { tcfg = { open: true, busy: false, error: why(err) }; render(); });
+      return;
+    }
+    const pullBtn = e.target.closest('[data-ticket-pull]');
+    if (pullBtn && !ticketBusy) {
+      ticketBusy = pullBtn.dataset.ticketPull; render();
+      post(`/api/p/${pid}/inbox/pull`, JSON.stringify({ ticket: Number(ticketBusy) }), { 'Content-Type': 'application/json' })
+        .then(async (res) => { toast(esc(A(`سُحبت التذكرة #${ticketBusy} إلى ${res.pulled.work}.`, `Ticket #${ticketBusy} was pulled into ${res.pulled.work}.`))); ticketBusy = null; tickets = null; await load(); location.hash = `#/item/${encodeURIComponent(res.pulled.work)}`; })
+        .catch(async (err) => { toast(esc(why(err))); ticketBusy = null; await loadTickets(true); render(); });
+      return;
+    }
+    const trSync = e.target.closest('[data-tracker-sync]');
+    if (trSync) { trSync.disabled = true; post(`/api/p/${pid}/work/${encodeURIComponent(trSync.dataset.trackerSync)}/tracker/sync`, '{}', { 'Content-Type': 'application/json' }).then(async (res) => { toast(esc((res.output ?? []).join(' ') || A('حُدّثت التذكرة.', 'The ticket was updated.'))); await load(); render(); }).catch(async (err) => { toast(esc(why(err))); await load(); render(); }); return; }
+    const trRelease = e.target.closest('[data-tracker-release]');
+    if (trRelease) {
+      const reason = window.prompt(A('لماذا تعود التذكرة إلى «جاهز»؟', 'Why does the ticket go back to Ready?'));
+      if (!reason || !reason.trim()) return;
+      trRelease.disabled = true;
+      post(`/api/p/${pid}/work/${encodeURIComponent(trRelease.dataset.trackerRelease)}/tracker/release`, JSON.stringify({ reason: reason.trim() }), { 'Content-Type': 'application/json' }).then(async () => { toast(esc(A('أُعيدت التذكرة إلى «جاهز».', 'The ticket was released to Ready.'))); await load(); render(); }).catch(async (err) => { toast(esc(why(err))); await load(); render(); });
+      return;
+    }
     const qcOpen = e.target.closest('[data-qc-report]');
     if (qcOpen) { qcOpen.disabled = true; post(`/api/p/${pid}/work/${encodeURIComponent(qcOpen.dataset.qcReport)}/quality-report`, '{}', { 'Content-Type': 'application/json' }).then(() => toast(esc(A('فُتح التقرير.', 'The report opened.')))).catch((err) => toast(esc(why(err)))).finally(() => { qcOpen.disabled = false; }); return; }
     if (e.target.closest('[data-goto-agents]')) { setupOpen.set('configure', true); render(); document.getElementById('setup-agents')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }

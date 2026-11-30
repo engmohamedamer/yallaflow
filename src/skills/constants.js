@@ -18,7 +18,10 @@
 //     workflow policy, so every required chain is unchanged from v8; `yallaflow skill
 //     <id> --work <id>` serves them for any routed work item, whatever registry it
 //     pinned. Same instruction versions as v8 for every required skill.
-export const REGISTRY_VERSION = 9;
+// 10 — v1.6.0: data-operation (capability 'operate'), pinned only by the new 'operation'
+//     work type (bounded, architectural). Every other workflow resolves the same skills
+//     and instruction versions as v9; work pinned to v1–v9 is unchanged.
+export const REGISTRY_VERSION = 10;
 
 // How a skill is reached: 'required' skills come from a work item's pinned Behavior
 // Contract; 'on-demand' skills are used only when the developer asks for them.

@@ -55,7 +55,7 @@ test('help is non-mutating across every command namespace', async () => {
   const commands = [
     'init', 'start', 'request', 'intake', 'source', 'route', 'baseline', 'guide', 'ready', 'skill',
     'checkpoint', 'question', 'knowledge', 'decompose', 'progress', 'next', 'approve', 'feedback',
-    'handoff', 'feature', 'bug', 'investigate', 'change', 'refactor', 'release',
+    'handoff', 'feature', 'bug', 'investigate', 'change', 'refactor', 'release', 'operation',
     'status', 'resume', 'doctor', 'advance', 'verify', 'reopen',
     'context', 'agent', 'limitation', 'upgrade', 'brief', 'inspect', 'qc', 'demo'
   ];

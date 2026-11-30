@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-11-30T22:41:29.924Z",
+      "completedAt": "2026-11-30T22:41:29.924Z",
+      "summary": "Tracker settings come from config.yaml requirements.providers[tracker-api] (src/tracker/config.js loadTrackerConfig) and the token from an env var (trackerToken); used by inbox.js, tracker.js, finish.js and client.js. Console reaches the tracker only through CLI commands (src/console/inbox.js). User-level config lives under XDG_CONFIG_HOME/yallaflow (src/console/registry.js registryPath); tests isolate it via test-support/isolate-user-config.js."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T22:41:34.335Z",
+      "completedAt": "2026-11-30T22:41:34.335Z",
+      "summary": "User asked (in Arabic) for: create token in Tasks, open YallaFlow, Approved tickets, Tasks Sys icon, Configure, enter link + token, done. Decisions: connection is per developer in the user config dir (works for all projects on the machine); write-back is on for console-made connections; project config.yaml and env var still override."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-11-30T22:46:13.073Z",
+      "completedAt": "2026-11-30T22:46:13.073Z",
+      "summary": "src/tracker/connection.js (user-level tracker.json, 0600); loadTrackerConfig falls back to it (write-back on) and trackerToken uses env var, then the saved token for the matching origin (kept in a WeakMap, never on the settings object); tracker connect|disconnect|connection commands; console GET tracker/connection and POST tracker/connect|disconnect (WRITE_ROUTE, read-only refuses); Tasks Sys button and Configure panel on Approved tickets (ar/en); clearer wrong-token message; docs and CHANGELOG. 3 tests added; browser check in ar/en, desktop and phone width, no page errors."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-11-30T23:04:53.693Z",
+      "completedAt": "2026-11-30T23:04:53.693Z",
+      "summary": "V-004 npm run check: 1571 pass, 0 fail. V-001 failed on the no-network guard (URL literal in commands/tracker.js, fixed), V-002 on a quote syntax error (fixed), V-003 on a timing-sensitive queue test that passes alone twice; all kept in the ledger.",
+      "evidence": [
+        "verification:V-004"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-11-30T23:04:54.333Z",
+      "completedAt": "2026-11-30T23:04:54.333Z",
+      "summary": "3/3 acceptance criteria satisfied."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-11-30T23:04:54.333Z"
+}

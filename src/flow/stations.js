@@ -49,6 +49,7 @@ export function stationForStage(stage) {
 const SKILL_STATION = Object.freeze({
   'context-discovery': 'understand',
   'requirement-clarification': 'understand',
+  'data-operation': 'understand',
   'repository-baseline': 'understand',
   'design-exploration': 'decide',
   specification: 'decide',

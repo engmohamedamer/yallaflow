@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "id": "SRC-0122",
+  "sourceType": "file",
+  "sourceName": "Screenshot from 2026-11-30 21-53-10.png",
+  "detectedFormat": "png",
+  "contentType": "image/png",
+  "contentAvailability": "original-only",
+  "capturedAt": "2026-11-30T20:35:12.192Z",
+  "original": {
+    "path": "sources/SRC-0122/Screenshot from 2026-11-30 21-53-10.png",
+    "sha256": "e56169daff65b8c5062c9f1ce23239519ae7b8fe734058ef2dc32ba9881ca365",
+    "sizeBytes": 376706
+  },
+  "metadata": {
+    "extension": ".png",
+    "detectedFormat": "png",
+    "format": "png",
+    "width": 1913,
+    "height": 961
+  },
+  "linkedWork": [
+    "PF-0199"
+  ]
+}

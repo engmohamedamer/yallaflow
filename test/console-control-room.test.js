@@ -500,7 +500,7 @@ test('review fixes: no shadowed why in openReview, verify loads on navigation, s
   const body = app.slice(start, app.indexOf('\n  }\n', start));
   assert.doesNotMatch(body, /const why\b/, 'a local `why` would shadow the error helper used in the catch');
   assert.match(body, /catch[\s\S]*why\(err\)/, 'the failed review still reports its reason');
-  assert.match(app, /\['team', 'projects', 'overview', 'run', 'settings', 'map', 'lines', 'new', 'insights', 'verify'\]\.includes/);
+  assert.match(app, /\['team', 'projects', 'overview', 'run', 'settings', 'map', 'lines', 'new', 'insights', 'verify', 'tickets'\]\.includes/);
   assert.match(app, /const SCROLL_KEEP = '[^']*\.ilist, \.side-scroll/);
   assert.match(app, /pal\.shown = entries;/);
   assert.match(app, /const entry = \(pal\?\.shown \?\? palEntries\(\)\)\[k\];/);

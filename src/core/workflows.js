@@ -6,8 +6,26 @@ export const WORKFLOWS = {
   investigation: ['INTAKE', 'QUESTION', 'DISCOVERY', 'EVIDENCE', 'HYPOTHESIS', 'FINDINGS', 'CONCLUSION', 'DONE'],
   change: ['INTAKE', 'CURRENT_BEHAVIOR', 'REQUESTED_DELTA', 'IMPACT_ANALYSIS', 'ACCEPTANCE_CRITERIA', 'PLAN', 'IMPLEMENTATION', 'VERIFICATION', 'DONE'],
   refactor: ['INTAKE', 'DISCOVERY', 'BEHAVIOR_BASELINE', 'PLAN', 'IMPLEMENTATION', 'VERIFICATION', 'DONE'],
-  release: ['INTAKE', 'PRECHECK', 'PLAN', 'EXECUTION', 'VERIFICATION', 'DONE']
+  release: ['INTAKE', 'PRECHECK', 'PLAN', 'EXECUTION', 'VERIFICATION', 'DONE'],
+  // v1.6.0: an approved data operation. PRECHECK establishes the exact target, the
+  // read-only impact count and the backup/rollback plan (data-operation checkpoint);
+  // PLAN is always a human gate (behavior/interaction.js ALWAYS_HUMAN_GATES).
+  operation: ['INTAKE', 'PRECHECK', 'PLAN', 'EXECUTION', 'VERIFICATION', 'DONE']
 };
+
+// Pre-write stages whose exit requires a checkpoint for the operation workflow (the
+// write and verification stages are handled generically below).
+const OPERATION_STAGE_SKILLS = Object.freeze({
+  INTAKE: 'context-discovery',
+  PRECHECK: 'data-operation',
+  PLAN: 'implementation-planning'
+});
+
+function stageSkillsFor(meta) {
+  if (usesArchitecturalReadiness(meta)) return ARCHITECTURAL_STAGE_SKILLS;
+  if ((meta.workflow ?? meta.type) === 'operation') return OPERATION_STAGE_SKILLS;
+  return null;
+}
 
 const ARCHITECTURAL_FEATURE_V2 = Object.freeze([
   'INTAKE',
@@ -62,6 +80,8 @@ export function requiredSkillForStage(meta, stage, contractSkills = []) {
   const writeStages = WRITE_STAGES[workflow] ?? [];
   if (writeStages.includes(stage) && contractSkills.includes('implementation')) return 'implementation';
   if (stage === 'VERIFICATION' && contractSkills.includes('verification')) return 'verification';
+  const stageSkills = stageSkillsFor(meta);
+  if (stageSkills && contractSkills.includes(stageSkills[stage])) return stageSkills[stage];
   if (usesArchitecturalReadiness(meta)) return ARCHITECTURAL_STAGE_SKILLS[stage] ?? null;
   return null;
 }
@@ -71,9 +91,8 @@ export function stageForSkill(meta, skillId) {
   const writeStages = WRITE_STAGES[workflow] ?? [];
   if (skillId === 'implementation' && writeStages.length) return writeStages[0];
   if (skillId === 'verification' && workflowStagesFor(meta).includes('VERIFICATION')) return 'VERIFICATION';
-  if (usesArchitecturalReadiness(meta)) {
-    return Object.entries(ARCHITECTURAL_STAGE_SKILLS).find(([, value]) => value === skillId)?.[0] ?? null;
-  }
+  const stageSkills = stageSkillsFor(meta);
+  if (stageSkills) return Object.entries(stageSkills).find(([, value]) => value === skillId)?.[0] ?? null;
   return null;
 }
 

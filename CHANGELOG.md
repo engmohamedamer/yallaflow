@@ -8,6 +8,21 @@ All notable changes to YallaFlow are documented here. The format loosely follows
 
 Planned for 1.6.0.
 
+### Added
+- **Connect the task system from the console** (PF-0200). On **Approved tickets**, **Tasks Sys → Configure** takes the task system link and your personal token once. YallaFlow checks it, then saves it for you only in your user settings (never in the project), with write-back on. No environment variable or `config.yaml` edit is needed. From a terminal: `yallaflow tracker connect <link>` (token on stdin), `tracker connection`, `tracker disconnect`. A project's `config.yaml` entry still wins.
+- **Tracker Inbox** (PF-0199). A ticket becomes YallaFlow work only after a person approves it for development in the team's tracker. Full guide: [docs/tracker-inbox.md](docs/tracker-inbox.md).
+  - **Protocol.** Any tracker that implements the new **Engineering Tracker Protocol v1** works. TaskManagment is the first.
+  - **Commands.** `yallaflow inbox list` shows the approved tickets nobody has picked up. `yallaflow inbox pull <ticket>` picks one up in the tracker, imports it and its attachments as sources, and creates a pending work item linked to it in `work/<id>/tracker.json`. `yallaflow tracker sync|comment|transition|release|status` keeps the ticket current.
+  - **Rules.** A ticket is picked up before anything is created, so a lost race creates nothing, and the claim is released if creating the work item fails. A ticket is pulled once per project. Writing to the tracker is off unless the project turns it on (`writeBack`). Every tracker update is recorded, and a tracker failure never changes the work item.
+  - **`finish`.** It stays read-only and names `tracker sync` when a DONE item's ticket has not been told yet.
+  - **Console.** A new **Approved tickets** page with **Pull into YallaFlow**, and a **Ticket** tab on the work item with **Update the ticket now** and **Release**.
+  - **Security.** The token comes from an environment variable and goes only to the configured tracker. A POST never follows a redirect. Comments are built from fixed templates and secrets are redacted.
+- **Operation work type** (PF-0199). `yallaflow operation "<title>" --scope bounded|architectural` handles approved changes to shared or production data.
+  - **Stages.** INTAKE → PRECHECK → PLAN → EXECUTION → VERIFICATION → DONE. Spike is refused.
+  - **Plan review.** It is always the developer's decision, in every interaction mode. Writing is allowed only in EXECUTION.
+  - **The `data-operation` skill** (Skill Registry v10) requires an exact target, a read-only count of the affected rows, a backup and rollback plan, approval of the exact plan, backup evidence before execution, one transaction, a verification query and a report. Items already in progress keep the skills they were created with.
+- **Agent contract v13.** It adds an Operation sequence and a Tracker Inbox sequence, and names `tracker.json` as CLI-owned state.
+
 ### Changed
 - **Console redesign: Control Room+** (PF-0191). The console is laid out as a sidebar (Home, Needs you, then the project's Workspace, Work, Agents & worktrees, Overview, Run & services, Verification, Insights and Settings; collapsible to an icon rail) and a status bar with three live instruments (Needs you, Agents running, Last check), search and jump (Ctrl K / ⌘K), and five bottom tabs on phones. **Needs you** shows a card for every decision only you can make, with the exact command, and opens the existing decision path. Home and Workspace show the next step, agents and open work; the work item has a checkpoint trace drawn from recorded data only; **Agents** lists sessions, lanes, queues and an in-memory event log; **Run & services** shows a services health table and the exact command, folder and environment names (never values) before you approve; a new **Verification** page lists every recorded run; **Settings** are grouped (Appearance, Agents, Project, Team mode, This machine, Advanced); New project and the first-run welcome were restyled. Fonts are self-hosted IBM Plex Sans/Mono, IBM Plex Sans Arabic and Noto Naskh Arabic (OFL); the theme follows the system unless you choose one. No server behaviour, route, approval rule or page security policy changed, and no dependency was added.
 - **Command Center (direction B · Canvas)** (PF-0198, on top of Control Room+).

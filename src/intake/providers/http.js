@@ -1,8 +1,11 @@
-// The only network client in YallaFlow (v1.1.0). It exists solely for the explicit,
-// opt-in `yallaflow intake ticket <ref> --fetch`; no other command imports it.
+// The only network client in YallaFlow (v1.1.0). It exists for the explicit, opt-in
+// `yallaflow intake ticket <ref> --fetch` and (1.6.0, PF-0199) for the Tracker Inbox
+// (`yallaflow inbox`, `yallaflow tracker`), which talk to a tracker the project configured.
 //
 // Guarantees:
-//   - GET only; nothing is ever sent to a tracker except the request itself.
+//   - GET for reads. The only writes are httpSendJson's POSTs to a configured Engineering
+//     Tracker Protocol origin, made by the explicit inbox/tracker commands; a POST never
+//     follows a redirect, so its body and token can never reach another URL.
 //   - Credentials go only to the provider's own API origin. A redirect is followed only
 //     within that origin (at most 3 hops); a cross-origin redirect is refused, so a token
 //     can never be forwarded to another host.
@@ -77,6 +80,36 @@ export function assertTrustedOrigin(base, { label, trustedHosts = [], configured
   if (configuredOrigins.includes(url.origin)) return url.origin;
   if (url.protocol === 'https:' && trustedHosts.some((pattern) => pattern.test(url.hostname))) return url.origin;
   throw new Error(`${label}: refusing to send credentials to ${url.origin}, which is not a known ${label} host${url.protocol === 'https:' ? '' : ' (and is not https)'}. ${hint}`);
+}
+
+// A JSON request (POST, or GET with method:'GET') to one trusted origin (Tracker Inbox). Unlike httpGet it returns
+// non-2xx answers instead of throwing, because the protocol's 4xx codes (409 already_claimed,
+// 422 no_column_for_state …) are ordinary outcomes the caller explains; it still throws on
+// network failure, timeouts, oversized answers and any redirect.
+export async function httpSendJson(url, body, { headers = {}, allowedOrigin, maxBytes = 2 * 1024 * 1024, fetchImpl = globalThis.fetch, method = 'POST' } = {}) {
+  if (typeof fetchImpl !== 'function') throw new Error('This Node.js runtime has no fetch(); Node.js >= 20.16.0 is required.');
+  const target = new URL(url);
+  if (target.origin !== allowedOrigin) throw new Error(`Refusing to send a request outside ${allowedOrigin}: ${target.origin}.`);
+  let response;
+  try {
+    response = await fetchImpl(target.href, {
+      method,
+      redirect: 'manual',
+      headers: { Accept: 'application/json', ...(method === 'GET' ? {} : { 'Content-Type': 'application/json' }), 'User-Agent': 'yallaflow', ...headers },
+      ...(method === 'GET' ? {} : { body: JSON.stringify(body ?? {}) }),
+      signal: AbortSignal.timeout(TIMEOUT_MS)
+    });
+  } catch (error) {
+    throw new Error(`Could not reach ${target.origin} (${error.name === 'TimeoutError' ? 'timed out' : error.message}).`);
+  }
+  if (response.status >= 300 && response.status < 400) throw new Error(`${target.origin} answered ${response.status} (a redirect) for ${target.pathname}; YallaFlow never follows a redirect when it sends data.`);
+  const declared = Number(response.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > maxBytes) throw new Error(`Response from ${target.origin}${target.pathname} exceeds the ${maxBytes}-byte limit.`);
+  const buffer = Buffer.from(await response.arrayBuffer());
+  if (buffer.length > maxBytes) throw new Error(`Response from ${target.origin}${target.pathname} exceeds the ${maxBytes}-byte limit.`);
+  let json = null;
+  try { json = buffer.length ? JSON.parse(buffer.toString('utf8')) : null; } catch { json = null; }
+  return { status: response.status, ok: response.ok, json };
 }
 
 export function basicAuth(user, secret) {

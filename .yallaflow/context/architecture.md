@@ -1115,19 +1115,52 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - docs/agents.md (repository @ 5b9190c)
   - node --test test/session-rules.test.js (passed) (runtime, PF-0195 V-010)
 
-<!-- yallaflow-fact:CTX-0200 -->
-### CTX-0200 — Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); empty stations fold via --cols; a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.
+<!-- yallaflow-fact:CTX-0201 -->
+### CTX-0201 — Tracker Inbox (1.6.0): approved tickets come from any Engineering Tracker Protocol server via the tracker-api provider (config.yaml requirements.providers["tracker-api"], token only from an env var, origin-pinned, no redirects). inbox pull claims first, then imports through intakeTicketCommand with a prefetched payload; tracker.json is written inside the intake's workspace lock (onCreated) and linked work is re-checked there (beforePersist). Tracker write commands run one per work item (.yallaflow/local/tracker-ops/<work-id> marker) and merge their events/claim/lastSync into the current tracker.json with mergeTrackerUpdate; network calls never run under the workspace lock. finish only reads tracker.json.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0199
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-11-30T22:07:01.967Z
+- **Verified:** 2026-11-30T22:07:01.967Z (commit 5feed79)
+- **Evidence:**
+  - src/commands/inbox.js (repository @ 5feed79)
+  - src/tracker/ledger.js (repository @ 5feed79)
+  - src/commands/tracker.js (repository @ 5feed79)
+  - npm run check (passed) (runtime, PF-0199 V-002)
+
+<!-- yallaflow-fact:CTX-0202 -->
+### CTX-0202 — Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and an empty station keeps its width and is shorter (owner decision 2026-12-01); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.
 
 - **State:** current
 - **Confidence:** confirmed
 - **Provenance:** repository
 - **Source work:** PF-0198
-- **Knowledge ID:** K-001
-- **Promoted at:** 2026-11-30T20:16:58.123Z
-- **Supersedes:** CTX-0195
-- **Verified:** 2026-11-30T21:13:59.275Z (commit 5b9190c)
+- **Knowledge ID:** K-006
+- **Promoted at:** 2026-11-30T22:41:50.031Z
+- **Supersedes:** CTX-0200
+- **Verified:** 2026-11-30T22:41:50.031Z (commit 5feed79)
 - **Evidence:**
-  - resources/console/app.js (repository @ 5b9190c)
-  - node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/agent-*.test.js test/answer-delivery.test.js test/new-project.test.js test/project-setup.test.js test/execution-model.test.js (passed) (runtime, PF-0198 V-012)
+  - resources/console/app.js (repository @ 5feed79)
+  - resources/console/app.css (repository @ 5feed79)
+  - npm test (passed) (runtime, PF-0198 V-016)
+
+<!-- yallaflow-fact:CTX-0203 -->
+### CTX-0203 — Tracker connection (1.6.0): besides a project's config.yaml requirements.providers["tracker-api"] entry, each developer can save their own task-system link and token once (console Approved tickets → Tasks Sys → Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). loadTrackerConfig uses it when the project has no entry (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0200
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-11-30T23:04:54.693Z
+- **Verified:** 2026-11-30T23:04:54.693Z (commit 047690f)
+- **Evidence:**
+  - src/tracker/connection.js (repository @ 047690f)
+  - src/tracker/config.js (repository @ 047690f)
+  - src/console/inbox.js (repository @ 047690f)
+  - npm run check (passed) (runtime, PF-0200 V-004)
 
 <!-- yallaflow-context:end -->

@@ -1,6 +1,7 @@
 import * as github from './github.js';
 import * as jira from './jira.js';
 import * as azureDevops from './azure-devops.js';
+import * as trackerApi from './tracker-api.js';
 
 // Requirements-provider registry (v1.1.0). An adapter is a self-contained module:
 //   id, label, credentialVariables
@@ -10,7 +11,7 @@ import * as azureDevops from './azure-devops.js';
 //   fetchTicket(ref, opts)     -> { payload, credential }   (only for --fetch)
 //   attachmentRequest(ref, o)  -> { headers, allowedOrigin? } for attachment downloads
 // Adding a provider means adding one module here; the intake core never changes.
-export const PROVIDERS = Object.freeze({ [github.id]: github, [jira.id]: jira, [azureDevops.id]: azureDevops });
+export const PROVIDERS = Object.freeze({ [github.id]: github, [jira.id]: jira, [azureDevops.id]: azureDevops, [trackerApi.id]: trackerApi });
 export const PROVIDER_IDS = Object.freeze(Object.keys(PROVIDERS));
 
 export function providerById(providerId) {

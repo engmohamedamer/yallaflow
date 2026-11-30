@@ -114,7 +114,10 @@ export function validateProjectConfig(config) {
 //       github:       { apiUrl: <GitHub Enterprise API URL, e.g. ghe.example.com/api/v3> }
 //       jira:         { baseUrl: <site URL, e.g. example.atlassian.net> }
 //       azure-devops: { baseUrl: <Azure DevOps Server collection URL> }
-const PROVIDER_URL_FIELDS = Object.freeze({ github: 'apiUrl', jira: 'baseUrl', 'azure-devops': 'baseUrl' });
+//       tracker-api:  { baseUrl, name?, boardId?, tokenVariable?, writeBack?, doneState? }
+//                     (1.6.0 Tracker Inbox; full rules in src/tracker/config.js)
+const PROVIDER_URL_FIELDS = Object.freeze({ github: 'apiUrl', jira: 'baseUrl', 'azure-devops': 'baseUrl', 'tracker-api': 'baseUrl' });
+const PROVIDER_EXTRA_FIELDS = Object.freeze({ 'tracker-api': ['name', 'boardId', 'tokenVariable', 'writeBack', 'doneState'] });
 
 export function validateRequirementsConfig(block) {
   if (block === undefined) return [];
@@ -134,10 +137,24 @@ export function validateRequirementsConfig(block) {
       errors.push(`config.yaml requirements.providers.${provider} must be an object.`);
       continue;
     }
-    const unknown = Object.keys(settings).filter((key) => key !== field);
+    const unknown = Object.keys(settings).filter((key) => key !== field && !(PROVIDER_EXTRA_FIELDS[provider] ?? []).includes(key));
     if (unknown.length) errors.push(`config.yaml requirements.providers.${provider} has unknown field(s): ${unknown.join(', ')} (credentials never belong in config; use environment variables).`);
     if (settings[field] !== undefined && !/^https?:\/\/[^\s]+$/.test(String(settings[field]))) errors.push(`config.yaml requirements.providers.${provider}.${field} must be an http(s) URL.`);
+    if (provider === 'tracker-api') errors.push(...trackerSettingErrors(settings));
   }
+  return errors;
+}
+
+function trackerSettingErrors(settings) {
+  const errors = [];
+  const at = 'config.yaml requirements.providers.tracker-api';
+  if (settings.baseUrl === undefined) errors.push(`${at}.baseUrl is required.`);
+  else if (/^https?:\/\/[^/@\s]*@/.test(String(settings.baseUrl))) errors.push(`${at}.baseUrl must not contain credentials; use the token environment variable.`);
+  if (settings.boardId !== undefined && settings.boardId !== null && !(Number.isInteger(settings.boardId) && settings.boardId > 0)) errors.push(`${at}.boardId must be a positive integer.`);
+  if (settings.tokenVariable !== undefined && !/^[A-Za-z_][A-Za-z0-9_]{0,100}$/.test(String(settings.tokenVariable))) errors.push(`${at}.tokenVariable must be an environment variable name.`);
+  if (settings.writeBack !== undefined && typeof settings.writeBack !== 'boolean') errors.push(`${at}.writeBack must be true or false.`);
+  if (settings.doneState !== undefined && !['in_review', 'done'].includes(settings.doneState)) errors.push(`${at}.doneState must be in_review or done.`);
+  if (settings.name !== undefined && typeof settings.name !== 'string') errors.push(`${at}.name must be text.`);
   return errors;
 }
 

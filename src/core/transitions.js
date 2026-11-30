@@ -10,7 +10,7 @@ import { loadWorkKnowledge, writeKnowledgeLedger } from '../knowledge/store.js';
 import { loadWorkQuestions, summarizeQuestions } from '../questions/store.js';
 import { resolveBehaviorContract } from '../skills/resolver.js';
 import { WRITE_STAGES } from '../behavior/constants.js';
-import { SKILL_TO_GATE, resolveInteractionPolicy } from '../behavior/interaction.js';
+import { SKILL_TO_GATE, isAlwaysHumanGate, resolveInteractionPolicy } from '../behavior/interaction.js';
 import { ensureGateRequested, gateStatus, invalidateGateIfApproved, loadReviews } from '../reviews/store.js';
 import { decompositionBlockers, loadDecomposition } from '../decomposition/store.js';
 import { CONVERGENCE_SKILL } from '../delivery/constants.js';
@@ -388,7 +388,7 @@ async function stageExitBlockers(root, meta, stage, contract, ledger, questionsL
       } else {
         const gateName = SKILL_TO_GATE[requiredSkill];
         if (gateName) {
-          const reviewBlocker = await reviewGateBlocker(root, meta.id, gateName, { mutate });
+          const reviewBlocker = await reviewGateBlocker(root, meta.id, gateName, { mutate, alwaysHuman: isAlwaysHumanGate(workflow, gateName) });
           if (reviewBlocker) blockers.push({ text: reviewBlocker, human: true, gate: gateName, action: `yallaflow approve ${meta.id} --stage ${gateName}   (human review; or: feedback ${meta.id} --stage ${gateName} --changes-requested)` });
         }
       }
@@ -412,15 +412,18 @@ async function stageExitBlockers(root, meta, stage, contract, ledger, questionsL
 // so this never fires there; hard safety checks (checkpoint completion, verification
 // evidence, knowledge review, dependency completion) are never routed through here and
 // so can never be bypassed by any interaction mode.
-export async function reviewGateBlocker(root, workId, gateName, { mutate = true } = {}) {
+// `alwaysHuman` (v1.6.0): a gate the workflow requires in every mode (ALWAYS_HUMAN_GATES),
+// whatever the mode preset or config.yaml override says.
+export async function reviewGateBlocker(root, workId, gateName, { mutate = true, alwaysHuman = false } = {}) {
   const config = await getConfig(root);
   const policy = resolveInteractionPolicy(config);
-  if (!policy.gates[gateName]) return null;
+  if (!policy.gates[gateName] && !alwaysHuman) return null;
   const { ledger } = await loadReviews(root, workId);
   const status = gateStatus(ledger, gateName);
   if (status === 'approved') return null;
   if (mutate) await ensureGateRequested(root, workId, gateName);
-  return `${gateName} review is ${status === 'not_requested' ? 'awaiting_review' : status} in the current interaction mode — ` +
+  const where = alwaysHuman && !policy.gates[gateName] ? 'for every operation, in any interaction mode' : 'in the current interaction mode';
+  return `${gateName} review is ${status === 'not_requested' ? 'awaiting_review' : status} ${where} — ` +
     `awaiting approval before execution. Run \`yallaflow approve ${workId} --stage ${gateName}\` or \`yallaflow feedback ${workId} --stage ${gateName} --changes-requested\`.`;
 }
 

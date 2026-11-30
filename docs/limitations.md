@@ -149,6 +149,13 @@ Known gaps and deliberate boundaries. Planned work is tracked in [`roadmap.md`](
 - **Decomposed children do not receive their parent's impacts.** A parent revising a criterion a child answers for makes the child's finding stale (reported, and DONE is blocked for a child not yet DONE); the parent owns the impact assessment.
 - **No human review gate for convergence.** Convergence is a hard correctness gate; there is no optional `approve --stage convergence` in this release.
 
+## Tracker Inbox (1.6.0)
+
+- Only trackers that implement the Engineering Tracker Protocol v1 are supported for the inbox and write-back (TaskManagment first). GitHub Issues, Jira and Azure DevOps keep read-only import (`intake ticket`).
+- The inbox is read on demand; there are no webhooks and no background polling, so a ticket approved a moment ago appears on the next refresh.
+- Approval lives in the tracker. YallaFlow trusts the tracker's approval and claim answers; it cannot verify who approved a ticket.
+- Write-back is best effort: a failed tracker call is recorded in `tracker.json` and reported, never retried in the background.
+
 ## Optional quality (AI QC and Smart Demo)
 
 - **YallaFlow does not drive the browser.** The agent runs Playwright (CLI or MCP) and records what it did; YallaFlow validates the honesty rules and hashes the artifacts but cannot observe the run itself. Agent-driven results are labelled `agent-driven`; only a `yallaflow-verified` scenario rests on a command YallaFlow executed.

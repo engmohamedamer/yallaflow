@@ -769,7 +769,9 @@ test('51/no-network: YallaFlow source never invokes mutating or network Git subc
         offenders.push(...scanGitCalls(path.relative(srcDir, full), text));
         // v1.1.0: the only network client is the explicit, opt-in `intake ticket --fetch`
         // provider layer (src/intake/providers/); it is guarded separately below.
-        const providerLayer = path.relative(srcDir, full).startsWith(`intake${path.sep}providers${path.sep}`);
+        // 1.6.0 Tracker Inbox (PF-0199): src/tracker/ talks to the one tracker the project
+        // configured (Engineering Tracker Protocol) through that same client; same guard.
+        const providerLayer = path.relative(srcDir, full).startsWith(`intake${path.sep}providers${path.sep}`) || path.relative(srcDir, full).startsWith(`tracker${path.sep}`);
         // v1.2.0: the console (src/console/) is a loopback HTTP *server* (node:http on
         // 127.0.0.1, asserted below); it makes no outbound request and calls no provider.
         const consoleLayer = path.relative(srcDir, full).startsWith(`console${path.sep}`);

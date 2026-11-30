@@ -48,6 +48,8 @@ export function prepareTicketIntake(ticket, rawBuffer, {
         updatedAt: ticket.updatedAt,
         revision: ticket.revision,
         acquiredBy,
+        ...(ticket.approval !== undefined ? { approval: ticket.approval } : {}),
+        ...(ticket.requestType ? { requestType: ticket.requestType } : {}),
         ...(fetchedAt ? { fetchedAt } : {}),
         ...(credential ? { credentialSource: credential } : {}),
         acceptanceCriteria: ticket.acceptanceCriteria.length,

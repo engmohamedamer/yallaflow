@@ -4,7 +4,10 @@ export const WORK_TYPES = Object.freeze([
   'investigation',
   'change',
   'refactor',
-  'release'
+  'release',
+  // v1.6.0 (Skill Registry v10): an approved data operation on a shared or production
+  // environment (add, edit or delete records) with an always-human plan gate.
+  'operation'
 ]);
 
 export const SCOPES = Object.freeze(['spike', 'bounded', 'architectural']);
@@ -28,7 +31,10 @@ export const CAPABILITIES = Object.freeze([
   // workflow policy (behavior/policy.js), so no lifecycle ever requires them.
   'import',
   'qc',
-  'demo'
+  'demo',
+  // v1.6.0 (Skill Registry v10): the data-operation skill's precheck (exact target,
+  // read-only impact count, backup and rollback plan). Required only by 'operation'.
+  'operate'
 ]);
 
 export const WRITE_STAGES = Object.freeze({
@@ -36,5 +42,6 @@ export const WRITE_STAGES = Object.freeze({
   bug: Object.freeze(['IMPLEMENTATION']),
   change: Object.freeze(['IMPLEMENTATION']),
   refactor: Object.freeze(['IMPLEMENTATION']),
-  release: Object.freeze(['EXECUTION'])
+  release: Object.freeze(['EXECUTION']),
+  operation: Object.freeze(['EXECUTION'])
 });

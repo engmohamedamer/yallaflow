@@ -249,6 +249,17 @@ Only what YallaFlow records:
 
 YallaFlow does not record time per station or waiting time, so the console does not show them.
 
+## Approved tickets (1.6.0)
+
+With a tracker connected (see [Tracker Inbox](tracker-inbox.md)), **Approved tickets** in the sidebar lists the tickets a person approved for development and nobody has picked up yet. Each ticket shows its type, priority, who approved it and when, and a link to the tracker.
+
+- **Pull into YallaFlow** runs `yallaflow inbox pull`: it picks the ticket up, imports it with its attachments, and opens the new work item. Classify it and start work from there as usual.
+- The page is read when you open it or press **Refresh**; it is never polled.
+- A ticket already linked to work in this project shows **Open the work item** instead.
+- Without a configured tracker the page shows the configuration to add.
+
+On a work item pulled from a tracker, the **Ticket** tab shows the link, whether the item still holds the ticket, and every update YallaFlow sent. **Update the ticket now** runs `yallaflow tracker sync`, and **Release the ticket to Ready** runs `yallaflow tracker release`. A read-only console shows both pages but cannot pull or update.
+
 ## Create work
 
 **＋ Create work** in the top bar (or in the welcome of an empty project) opens one short form:

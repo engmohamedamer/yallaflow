@@ -42,6 +42,7 @@ export async function startCommand(rawRequest = '', { keepActive = false, via = 
   console.log('  yallaflow change "<title>" --scope SCOPE       Existing requirement changed');
   console.log('  yallaflow refactor "<title>" --scope SCOPE     Behavior-preserving code improvement');
   console.log('  yallaflow release "<title>" --scope SCOPE      Release work');
+  console.log('  yallaflow operation "<title>" --scope SCOPE    Approved change to shared or production data (bounded | architectural)');
   console.log('  yallaflow status                   Project engineering status');
   console.log('\nOr create an unclassified intake: yallaflow start "<request>"');
 }

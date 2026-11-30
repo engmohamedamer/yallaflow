@@ -134,7 +134,7 @@ export async function intakeTicketCommand(input, options = {}) {
   }
   const maxComments = options.maxComments === undefined ? undefined : Number(options.maxComments);
   if (maxComments !== undefined && (!Number.isInteger(maxComments) || maxComments < 0)) throw new Error('--max-comments must be a non-negative integer.');
-  if (options.attachments && !options.fetch) throw new Error('--attachments downloads attachments and requires --fetch. Without network access, pass files the agent saved with --attachment <file>.');
+  if (options.attachments && !options.fetch && !options.prefetched) throw new Error('--attachments downloads attachments and requires --fetch. Without network access, pass files the agent saved with --attachment <file>.');
 
   // Local preconditions first: a refused import touches neither the network nor the workspace.
   const work = options.work ? await loadWorkMetaOrThrow(root, options.work) : null;
@@ -148,9 +148,16 @@ export async function intakeTicketCommand(input, options = {}) {
   let raw;
   let rawBuffer;
   let fetched = null;
-  if (options.fetch) {
+  if (options.prefetched) {
+    // 1.6.0 (PF-0199): `yallaflow inbox pull` already fetched (and claimed) the ticket with
+    // the same adapter and passes the payload in, so the ticket is fetched exactly once.
+    ({ adapter } = options.prefetched);
+    raw = options.prefetched.raw;
+    rawBuffer = Buffer.from(`${JSON.stringify(raw, null, 2)}\n`, 'utf8');
+    fetched = { ref: options.prefetched.ref, config: options.prefetched.config, credential: options.prefetched.credential, at: new Date().toISOString() };
+  } else if (options.fetch) {
     const resolved = resolveTicketRef(input);
-    if (!resolved) throw new Error(`Not a ticket reference: ${input}. Use github:owner/repo#N, jira:KEY-N, ado:org/project#N, or the ticket's web URL.`);
+    if (!resolved) throw new Error(`Not a ticket reference: ${input}. Use github:owner/repo#N, jira:KEY-N, ado:org/project#N, tracker:N, or the ticket's web URL.`);
     if (options.provider && options.provider !== resolved.adapter.id) throw new Error(`${input} is a ${resolved.adapter.label} reference, not ${options.provider}.`);
     adapter = resolved.adapter;
     const config = providerConfig[adapter.id] ?? {};
@@ -193,7 +200,7 @@ export async function intakeTicketCommand(input, options = {}) {
   // does not take it for fetching imports), so other agents were never blocked by a slow
   // tracker. Everything from here writes: it holds the lock, and the target work item is
   // re-checked because it may have changed during the fetch.
-  if (options.fetch) {
+  if (options.fetch || options.prefetched) {
     return withWorkspaceLock(root, `yallaflow intake ticket ${input}`, async () => {
       if (work) assertSourceLinkAllowed(await loadWorkMetaOrThrow(root, work.id), options.reason);
       return persistTicket();
@@ -202,6 +209,8 @@ export async function intakeTicketCommand(input, options = {}) {
   return persistTicket();
 
   async function persistTicket() {
+  // 1.6.0 inbox pull: its own checks run here, under the same workspace lock as the writes.
+  if (options.prefetched?.beforePersist) await options.prefetched.beforePersist();
 
   const previous = findPreviousTicketSource(await listSources(root), ticket);
   const created = [];
@@ -246,6 +255,8 @@ export async function intakeTicketCommand(input, options = {}) {
     throw error;
   }
   for (const source of created) await linkSourceToWork(root, source.id, target.id);
+  // 1.6.0 inbox pull: the tracker link is written in the same lock as the work item it links.
+  if (options.prefetched?.onCreated) await options.prefetched.onCreated(target);
 
   const comments = ticketSource.metadata.ticket.comments;
   console.log(`Ticket imported: ${adapter.label} ${ticket.key} — ${ticket.title}`);
@@ -271,6 +282,7 @@ export async function intakeTicketCommand(input, options = {}) {
   console.log(`\nNext:\n  yallaflow source show ${ticketSource.id} --content`);
   console.log(`  Record requirements citing the ticket: {"type":"source","source":"${ticketSource.id}","locator":"ac:1"} (or "comment:<id>", "description").`);
   if (!work) console.log(`  Classify the work: yallaflow route ${target.id} --type TYPE --scope SCOPE --confidence LEVEL --reason "REASON"`);
+  return { work: target, ticketSource, attachments, ticket };
   }
 }
 

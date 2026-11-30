@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Only tickets a human approved in the tracker become available to YallaFlow.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "The integration is generic (Engineering Tracker Protocol), with TaskManagment as its first implementer.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Approved tickets are listed and pulled into YallaFlow work, with the ticket and its attachments preserved as sources.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "source",
+          "source": "SRC-0122"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "The developer pulls a ticket and starts work visually from the console.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "Progress and the outcome are written back to the ticket (comment and move), opt-in per project.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "Approved production data requests follow a governed operation workflow: plan, human approval, backup, execute, verify, report.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "source",
+          "source": "SRC-0121"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "REQ-007",
+      "statement": "Tracker credentials and ticket content are handled safely: token from the environment only, sent only to the configured origin, ticket text untrusted.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "inbox list shows only approved, unarchived, unclaimed tickets; inbox pull refuses a ticket that is not approved, archived or already claimed.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "A tracker-api provider is configured in config.yaml requirements.providers and speaks the documented protocol; hosted providers keep working unchanged.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "inbox pull creates a pending intake whose sources are the ticket (with approval and request type) and its downloaded attachments, and writes work/<id>/tracker.json.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "Pulling a ticket already linked to open work in the project is refused and names that work item.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-005",
+      "statement": "With write-back on, pull claims the ticket before creating work and releases the claim if creation fails; a lost claim race creates nothing.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-005",
+      "statement": "tracker sync comments the outcome and moves a DONE item to the configured done state; it is idempotent and every attempt is recorded in tracker.json; failures never change the work lifecycle.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-005",
+      "statement": "finish stays read-only and names the sync step for a DONE item with an unsynced tracker link.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-008",
+      "requirement": "REQ-004",
+      "statement": "The console has an Inbox page that lists approved tickets and pulls one through the CLI, and an item Tracker panel with Sync now and Release; the read-only console offers no write actions.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-009",
+      "requirement": "REQ-004",
+      "statement": "Inbox and Tracker UI copy exists in English and Arabic and follows the console glossary and tests.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-010",
+      "requirement": "REQ-006",
+      "statement": "A work type operation exists (bounded or architectural) with stages INTAKE, PRECHECK, PLAN, EXECUTION, VERIFICATION, DONE; its plan gate requires human approval in every interaction mode; editing is authorized only in EXECUTION.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-011",
+      "requirement": "REQ-006",
+      "statement": "A data-operation skill instructs exact targets, a read-only impact count, backup/rollback, approval of the exact plan, backup evidence before execution, transactional execution, verification query and report; the agent contract routes production data requests to it.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    },
+    {
+      "id": "AC-012",
+      "requirement": "REQ-007",
+      "statement": "Tokens are read from the configured environment variable only, never stored or printed, sent only to the configured origin; POST never follows redirects; comments are redacted; ticket text is labelled untrusted.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-11-30T20:36:38.365Z",
+      "updatedAt": "2026-11-30T20:36:38.365Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-006",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-007",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-008",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-009",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-010",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-011",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-012",
+      "at": "2026-11-30T20:36:38.365Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-11-30T20:36:38.365Z"
+}

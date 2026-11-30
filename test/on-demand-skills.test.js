@@ -16,8 +16,8 @@ import { createdWork, driveChangeToDone, freshProject, routedBoundedChange, run,
 
 const onDemand = SKILL_REGISTRY.filter(isOnDemandSkill);
 
-test('registry v9 declares on-demand skills, and no workflow policy requires any of them', () => {
-  assert.equal(REGISTRY_VERSION, 9);
+test('registry v9+ declares on-demand skills, and no workflow policy requires any of them', () => {
+  assert.ok(REGISTRY_VERSION >= 9);
   assert.ok(onDemand.some((entry) => entry.id === 'requirement-import'));
   for (const type of WORK_TYPES) {
     for (const scope of SCOPES) {

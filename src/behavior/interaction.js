@@ -74,6 +74,17 @@ export function resolveInteractionPolicy(config) {
   return { profile: policy.profile ?? 'developer', mode, gates };
 }
 
+// v1.6.0: gates that stay human decisions for a workflow in EVERY interaction mode and
+// cannot be switched off by config.yaml interaction.gates. An operation changes real
+// shared or production data, so its exact plan is always approved by a person.
+export const ALWAYS_HUMAN_GATES = Object.freeze({
+  operation: Object.freeze(['plan'])
+});
+
+export function isAlwaysHumanGate(workflow, gateName) {
+  return Boolean(ALWAYS_HUMAN_GATES[workflow]?.includes(gateName));
+}
+
 export const SKILL_TO_GATE = Object.freeze({
   'context-discovery': 'discovery',
   'requirement-clarification': 'clarification',

@@ -284,7 +284,11 @@ async function workDetail(root, workId, meta, { now = new Date().toISOString() }
       };
     }
   }
-  if (meta.routingStatus === 'pending') return { ...detail, checkpoints: [], history: [], questions: [], requirements: [], criteria: [], verification: [], children: [], gates: [] };
+  if (meta.routingStatus === 'pending') {
+    // 1.6.0: a ticket pulled from the tracker is a pending intake first; its link shows already.
+    const tracker = await trackerSummary(root, meta.id);
+    return { ...detail, checkpoints: [], history: [], questions: [], requirements: [], criteria: [], verification: [], children: [], gates: [], ...(tracker ? { tracker } : {}) };
+  }
 
   const progress = await loadWorkProgress(root, meta);
   detail.checkpoints = progress.contract.skills.map((skillId) => {
@@ -331,9 +335,33 @@ async function workDetail(root, workId, meta, { now = new Date().toISOString() }
   // page. Advisory records, separate from verification; absent when the item has none.
   const quality = await qualitySummary(root, meta.id);
   if (quality) detail.quality = quality;
+  // 1.6.0 (additive, PF-0199): the tracker ticket this item was pulled from, for the
+  // console's Tracker panel. Read from tracker.json only; never the network.
+  const tracker = await trackerSummary(root, meta.id);
+  if (tracker) detail.tracker = tracker;
   const decomposition = await loadDecomposition(root, meta.id);
   detail.children = decomposition.exists ? decomposition.ledger.children.map((child) => ({ key: child.key, workId: child.workId ?? null, title: child.title, required: child.required !== false })) : [];
   return detail;
+}
+
+async function trackerSummary(root, workId) {
+  const { loadTrackerLink } = await import('../tracker/ledger.js');
+  let link;
+  try {
+    link = await loadTrackerLink(root, workId);
+  } catch (error) {
+    return { error: String(error.message).slice(0, 200) };
+  }
+  if (!link) return null;
+  return {
+    tracker: link.tracker,
+    ticket: link.ticket,
+    writeBack: link.writeBack === true,
+    claim: link.claim,
+    linkedAt: link.linkedAt ?? null,
+    lastSync: link.lastSync ?? null,
+    events: link.events.slice(-20)
+  };
 }
 
 async function qualitySummary(root, workId) {

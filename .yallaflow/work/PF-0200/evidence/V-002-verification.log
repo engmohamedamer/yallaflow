@@ -1,0 +1,16 @@
+
+> yallaflow@1.5.5 check
+> npm run check:syntax && npm test
+
+
+> yallaflow@1.5.5 check:syntax
+> find src test test-support -name '*.js' -print0 | xargs -0 -n1 node --check
+
+/home/engamer/Amasi/YallaFlow/src/commands/tracker.js:170
+    throw new TrackerError('TRACKER_CONFIG_INVALID', 'Enter the task system link as it appears in your browser's address bar (it starts with https).');
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SyntaxError: missing ) after argument list
+    at checkSyntax (node:internal/main/check_syntax:74:5)
+
+Node.js v22.23.4
