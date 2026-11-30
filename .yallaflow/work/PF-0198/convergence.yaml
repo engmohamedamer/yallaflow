@@ -2905,7 +2905,837 @@
           ]
         }
       ]
+    },
+    {
+      "id": "CV-008",
+      "recordedAt": "2026-11-30T22:19:58.586Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+        "verificationRunIds": [
+          "V-014",
+          "V-013"
+        ]
+      },
+      "summary": "Re-assessed after the board balance fix: V-014 full suite 1568 pass on the combined code after PF-0199 finished; V-013 all src/ changes postdate PF-0199.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Sidebar core and Supporting groups, phone tabs, More sheet and palette use the approved names; every route stays reachable; the Project tab bar that repeated the sidebar is gone.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "topbar",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-ia.test.js",
+              "contentHash": "sha256:dd282b82d7d0992c6e2c66a5dee83894d3760cc0a5957a26a8476631d5c87698",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            },
+            {
+              "type": "runtime",
+              "description": "sidebar, phone tabs and More sheet checked in AR and EN at 1440, 834 and 390 px"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Seven stations with board/list, search and filters kept; empty stations fold to 64px; the next action leads as a compact bar opening the existing decision path; the summary row links to Agents, Runtime, Verification and Project knowledge.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "viewMap",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "wsSummary",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "stationBoard",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ed2acbd1c859f425333d37d4766f8f8b1e99aa220f1a0ad661beac79d2419542",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "With a working Codex session in a queue (mocked execution view) the map links agent → session → item → worktree; the queue node opens the existing xLane controls; the inspector offers only existing actions (rosterActions); without lanes the Parallel node reads off.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "accMap",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "accInspector",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "Agent Control Center checked with a mocked working Codex session in AR/EN, light/dark"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "A pending permission (mocked agent response) turns its session node to 'needs your approval' with amber links, and the inspector's Rules & permissions tab shows the existing decision card with Allow once, Allow for this session and Deny and the automatic-deny rule.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "accInspector",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "decisionCard",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "pending permission shown on the session node and decided from the inspector"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Runtime shows the existing status and project actions, a Canvas | List switch, zones with dependsOn arrows, suggestions as dashed nodes, and an inspector (Overview, Controls/log/trust); List is the existing table; phones always use the list.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runCanvas",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runInspector",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runCanvasOn",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "Runtime canvas checked on a project with a Docker Compose service"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "Every service action is the existing serviceCard with its handlers and confirmations; the new code makes no API call; the inspector shows environment names only.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runInspector",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ed2acbd1c859f425333d37d4766f8f8b1e99aa220f1a0ad661beac79d2419542",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            },
+            {
+              "type": "runtime",
+              "description": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck2.sh (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-013"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "A board card opens the quick-look drawer with Open full page (modified clicks open the page) and returns focus; the full page has the lifecycle rail with the list, the existing trace and tabs, and the control column.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "openQuick",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "itemQuick",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "itemControl",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ed2acbd1c859f425333d37d4766f8f8b1e99aa220f1a0ad661beac79d2419542",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "item page checked at 1440 and 834 px"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "workPlace reads the lane branch/folder, the project branch for the main checkout, or a worktree's active work; returns nothing when unknown; shown on cards (not main checkout), drawer, page and nodes.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "workPlace",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ed2acbd1c859f425333d37d4766f8f8b1e99aa220f1a0ad661beac79d2419542",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-009",
+          "status": "satisfied",
+          "reason": "Quiet for N min after 10 minutes without an event on a working session, Not responding yet after 2 minutes on a starting one, cleared by the next event, with no action taken.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "liveness",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ed2acbd1c859f425333d37d4766f8f8b1e99aa220f1a0ad661beac79d2419542",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "Quiet label shown on the mocked session"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-010",
+          "status": "satisfied",
+          "reason": "Redesigned pages checked in AR/EN, light/dark at 1440, 834 and 390 px with no horizontal page scroll; connectors drawn from positions so they mirror in RTL; nodes are buttons with accessible names, inspector tabs a tablist with arrow keys, arrow keys within a column; no inline script added.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "placeGraphLinks",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:bc7b16a148b5fd83a8d9b81bcb7928c2ea6ec8d299a64391b186a588bf9446ef",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ed2acbd1c859f425333d37d4766f8f8b1e99aa220f1a0ad661beac79d2419542",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "scrollWidth equals viewport at 390 and 834 px; no console errors"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-011",
+          "status": "satisfied",
+          "reason": "Console, agent and setup tests pass (V-012); every src/ file changed since PF-0198 was created changed after the concurrent PF-0199 began (V-013), and PF-0198's ledger and diffs touch no src/ file; the full suite passed (V-004) before PF-0199 edited src/.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-014"
+            },
+            {
+              "type": "runtime",
+              "description": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck2.sh (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-013"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-015",
+          "disposition": "accepted",
+          "summary": "The other-work list stays in the item page rail under the lifecycle.",
+          "reason": "Keeps an existing capability that the direction B rail would otherwise remove (ruling recorded).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "viewItem",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "id": "UR-016",
+          "disposition": "accepted",
+          "summary": "Pending actions in the sidebar is highlighted while decisions wait (from PF-0196).",
+          "reason": "Keeps decisions visible now that Pending actions sits in the Supporting group.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "topbar",
+              "contentHash": "sha256:8c9b1cb0a56ac73e8f82d8ac14196dd34f82179e4781336fab53d04f8e49d735",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CV-009",
+      "recordedAt": "2026-11-30T22:41:25.439Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 2,
+        "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+        "verificationRunIds": [
+          "V-016",
+          "V-017"
+        ]
+      },
+      "summary": "Re-assessed after the approved spec revision (fixed, equal station widths): V-016 full suite pass; V-017 all src/ changes postdate PF-0199.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Sidebar core and Supporting groups, phone tabs, More sheet and palette use the approved names; every route stays reachable; the Project tab bar that repeated the sidebar is gone.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "topbar",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-ia.test.js",
+              "contentHash": "sha256:dd282b82d7d0992c6e2c66a5dee83894d3760cc0a5957a26a8476631d5c87698",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "head"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            },
+            {
+              "type": "runtime",
+              "description": "sidebar, phone tabs and More sheet checked in AR and EN at 1440, 834 and 390 px"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Seven stations with board/list, search and filters at a fixed, equal width ratio (repeat(7, minmax(0, 1fr))); empty stations keep their width and are shorter; the next action leads as a compact bar opening the existing decision path; the summary row links to Agents, Runtime, Verification and Project knowledge.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "viewMap",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "wsSummary",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "stationBoard",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ad3b5cb8804f3845b0827d31499e9e1504b941a0d002fba47204d2743283fc53",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "With a working Codex session in a queue (mocked execution view) the map links agent → session → item → worktree; the queue node opens the existing xLane controls; the inspector offers only existing actions (rosterActions); without lanes the Parallel node reads off.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "accMap",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "accInspector",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "Agent Control Center checked with a mocked working Codex session in AR/EN, light/dark"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "A pending permission (mocked agent response) turns its session node to 'needs your approval' with amber links, and the inspector's Rules & permissions tab shows the existing decision card with Allow once, Allow for this session and Deny and the automatic-deny rule.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "accInspector",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "decisionCard",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "pending permission shown on the session node and decided from the inspector"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Runtime shows the existing status and project actions, a Canvas | List switch, zones with dependsOn arrows, suggestions as dashed nodes, and an inspector (Overview, Controls/log/trust); List is the existing table; phones always use the list.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runCanvas",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runInspector",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runCanvasOn",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "Runtime canvas checked on a project with a Docker Compose service"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "Every service action is the existing serviceCard with its handlers and confirmations; the new code makes no API call; the inspector shows environment names only.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "runInspector",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ad3b5cb8804f3845b0827d31499e9e1504b941a0d002fba47204d2743283fc53",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            },
+            {
+              "type": "runtime",
+              "description": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck2.sh (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-017"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "A board card opens the quick-look drawer with Open full page (modified clicks open the page) and returns focus; the full page has the lifecycle rail with the list, the existing trace and tabs, and the control column.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "openQuick",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "itemQuick",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "itemControl",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ad3b5cb8804f3845b0827d31499e9e1504b941a0d002fba47204d2743283fc53",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "item page checked at 1440 and 834 px"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "workPlace reads the lane branch/folder, the project branch for the main checkout, or a worktree's active work; returns nothing when unknown; shown on cards (not main checkout), drawer, page and nodes.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "workPlace",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ad3b5cb8804f3845b0827d31499e9e1504b941a0d002fba47204d2743283fc53",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-009",
+          "status": "satisfied",
+          "reason": "Quiet for N min after 10 minutes without an event on a working session, Not responding yet after 2 minutes on a starting one, cleared by the next event, with no action taken.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "liveness",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ad3b5cb8804f3845b0827d31499e9e1504b941a0d002fba47204d2743283fc53",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "Quiet label shown on the mocked session"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-010",
+          "status": "satisfied",
+          "reason": "Redesigned pages checked in AR/EN, light/dark at 1440, 834 and 390 px with no horizontal page scroll; connectors drawn from positions so they mirror in RTL; nodes are buttons with accessible names, inspector tabs a tablist with arrow keys, arrow keys within a column; no inline script added.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "placeGraphLinks",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:3759b71a67187a9c7873a08f329e9c14cf5106a91f2bfc7abcb9e2f01e96f34b",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-command-center.test.js",
+              "contentHash": "sha256:ad3b5cb8804f3845b0827d31499e9e1504b941a0d002fba47204d2743283fc53",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "scrollWidth equals viewport at 390 and 834 px; no console errors"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-011",
+          "status": "satisfied",
+          "reason": "Console, agent and setup tests pass (V-012); every src/ file changed since PF-0198 was created changed after the concurrent PF-0199 began (V-013), and PF-0198's ledger and diffs touch no src/ file; the full suite passed (V-004) before PF-0199 edited src/.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-016"
+            },
+            {
+              "type": "runtime",
+              "description": "bash /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/srccheck2.sh (passed)",
+              "workId": "PF-0198",
+              "verificationRunId": "V-017"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-017",
+          "disposition": "accepted",
+          "summary": "The other-work list stays in the item page rail under the lifecycle.",
+          "reason": "Keeps an existing capability that the direction B rail would otherwise remove (ruling recorded).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "viewItem",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            }
+          ]
+        },
+        {
+          "id": "UR-018",
+          "disposition": "accepted",
+          "summary": "Pending actions in the sidebar is highlighted while decisions wait (from PF-0196).",
+          "reason": "Keeps decisions visible now that Pending actions sits in the Supporting group.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "symbol": "topbar",
+              "contentHash": "sha256:82e7c8ef74b8a6a8a2100614dc8b5488d7bc384cff7fef9805bba0745a745928",
+              "gitCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-11-30T21:14:44.677Z"
+  "updatedAt": "2026-11-30T22:41:25.439Z"
 }

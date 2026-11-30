@@ -59,8 +59,66 @@
       "factId": "CTX-0200",
       "promotedAt": "2026-11-30T21:13:59.275Z",
       "target": "context/architecture.md"
+    },
+    {
+      "id": "K-004",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Station board layout (PF-0198): stations with work share the width as minmax(220px, Nfr) by their load (up to 3 shares; Done up to 2), cards fill a station in an auto-fit grid, and an empty station is a 72px strip with its name and count.",
+      "evidence": [
+        "resources/console/app.js",
+        "verification:V-014"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0200"
+      },
+      "status": "promoted",
+      "createdAt": "2026-11-30T22:20:01.350Z",
+      "factId": "CTX-0200",
+      "promotedAt": "2026-11-30T22:20:01.637Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-005",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Station board layout (PF-0198, owner decision 2026-12-01): every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))); an empty station keeps its width and is shorter (min-height 140px); cards stack one per column.",
+      "evidence": [
+        "resources/console/app.css",
+        "verification:V-016"
+      ],
+      "relation": {
+        "type": "reconfirms",
+        "factId": "CTX-0200"
+      },
+      "status": "promoted",
+      "createdAt": "2026-11-30T22:41:27.863Z",
+      "factId": "CTX-0200",
+      "promotedAt": "2026-11-30T22:41:28.175Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-006",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and an empty station keeps its width and is shorter (owner decision 2026-12-01); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
+      "evidence": [
+        "resources/console/app.js",
+        "resources/console/app.css",
+        "verification:V-016"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0200"
+      },
+      "status": "promoted",
+      "createdAt": "2026-11-30T22:41:49.769Z",
+      "factId": "CTX-0202",
+      "promotedAt": "2026-11-30T22:41:50.031Z",
+      "target": "context/architecture.md"
     }
   ],
-  "updatedAt": "2026-11-30T21:13:59.275Z",
-  "reviewedAt": "2026-11-30T21:13:59.275Z"
+  "updatedAt": "2026-11-30T22:41:50.031Z",
+  "reviewedAt": "2026-11-30T22:41:50.031Z"
 }

@@ -138,7 +138,7 @@ html[dir="rtl"] .ring svg { transform: rotate(-90deg) scaleY(-1); } /* fills clo
 :root[data-theme="dark"] .stat.active b { color: var(--nile); }
 
 /* ---------- flow map: stations + pipes ---------- */
-.map { position: relative; margin-top: 26px; display: grid; grid-template-columns: var(--cols, minmax(150px, .78fr) repeat(5, minmax(0, 1fr)) minmax(160px, .85fr)); gap: 26px; }
+.map { position: relative; margin-top: 26px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px; }
 .station { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px 14px 14px; min-height: 380px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; transition: transform .4s var(--spring), box-shadow .4s; }
 .station::before { content: ""; position: absolute; inset-inline: 16px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--hue); }
 .station.neck { box-shadow: 0 0 0 1px var(--you); }
@@ -2532,10 +2532,9 @@ html[lang="ar"] .gcol-h { letter-spacing: 0; text-transform: none; font-size: 12
 @media (min-width: 761px) {
   .ws-open .map { align-items: start; }
   .ws-open .map .station { min-height: 180px; }
-  .map .station.is-empty { min-height: 180px; padding: 14px 6px; align-items: center; }
-  .map .station.is-empty .st-head { flex-direction: column; gap: 6px; }
-  .map .station.is-empty .st-out, .map .station.is-empty .neckbadge, .map .station.is-empty .empty-s, .map .station.is-empty > p { display: none; }
-  .map .station.is-empty::before { inset-inline: 8px; }
+  .map .station.is-empty { min-height: 140px; }
+  .map .station.is-empty .st-out { color: var(--muted); }
+}
 }
 .wssum { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 0 0 14px; border: var(--hairline); border-radius: var(--radius-lg); background: var(--card); overflow: hidden; }
 .wssum-c { display: grid; gap: 2px; padding: 9px 14px; color: var(--ink); text-decoration: none; border-inline-end: var(--hairline); min-width: 0; }
@@ -2556,7 +2555,6 @@ html[lang="ar"] .gcol-h { letter-spacing: 0; text-transform: none; font-size: 12
 .nba.ws-top .nba-c { display: none; }
 .nba.ws-top .nba-a { grid-area: a; align-self: center; margin: 0; }
 @media (max-width: 760px) { .nba.ws-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "k" "t" "b" "a"; } }
-@media (min-width: 761px) { .map .station.is-empty .st-name { position: static; writing-mode: horizontal-tb; font-size: 12.5px; white-space: normal; text-align: center; color: var(--muted); overflow: visible; } .map .station.is-empty .st-ico, .map .station.is-empty .st-add { display: none; } .map .station.is-empty .st-n { font-size: 15px; color: var(--muted); } }
 /* PF-0198 (REQ-004): Runtime canvas */
 .run-viewbar { display: flex; justify-content: flex-end; margin: 4px 0 10px; }
 .run-map { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 56px; }
@@ -2588,8 +2586,3 @@ html[lang="ar"] .gcol-h { letter-spacing: 0; text-transform: none; font-size: 12
 @media (max-width: 1400px) { .isplit.ib > .irail { grid-column: 1; grid-row: 1 / span 2; } .isplit.ib > .ictl { grid-column: 2; grid-row: 1; } .isplit.ib > .idetail { grid-column: 2; grid-row: 2; } }
 @media (max-width: 1100px) { .isplit.ib > .irail, .isplit.ib > .ictl, .isplit.ib > .idetail { grid-column: auto; grid-row: auto; } }
 @media (max-width: 640px) { .run-viewbar { display: none; } }
-/* PF-0198: inside a wide station the cards form a grid; headers, notes and buttons span it */
-@media (min-width: 761px) {
-  .ws-open .map .station:not(.is-empty) { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); align-content: start; column-gap: 10px; }
-  .ws-open .map .station:not(.is-empty) > :not(.pchip) { grid-column: 1 / -1; }
-}

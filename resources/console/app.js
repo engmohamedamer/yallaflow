@@ -816,13 +816,10 @@
     const empty = `<p class="tiny muted" style="text-align:center;margin-top:20px">—</p>`;
     const capped = (list, i) => `${(openSt.has(i) ? list : list.slice(0, CAP)).map(pchip).join('') || empty}${list.length > CAP ? `<button class="more" data-more-st="${i}">${openSt.has(i) ? A('أقل ↑', 'Less ↑') : A(`+${list.length - CAP} أخرى`, `+${list.length - CAP} more`)}</button>` : ''}`;
     // PF-0198 (REQ-002): an empty station folds to a narrow strip so the board shows the work.
-    const counts = [entries.length, ...ST.map((_, i) => at(i).length), done.length];
-    // The board always fills the width: stations with work share it by how much they hold (up to
-    // 3 shares; Done, the history, takes one), cards sit side by side inside a wide station, and
-    // an empty station is a 72px strip with its name and count.
-    const cols = counts.map((n, k) => (n ? `minmax(220px, ${k === 6 ? 1 : Math.min(n, 3)}fr)` : '72px')).join(' ');
+    // PF-0198: every station keeps the same fixed width ratio (the owner's choice: a stable
+    // board); an empty station is only shorter, with its name and count.
     const fold = (n) => (n ? '' : 'is-empty');
-    return `<section class="map" id="map" aria-label="${A('التدفق', 'Flow')}" style="--cols:${cols}">
+    return `<section class="map" id="map" aria-label="${A('التدفق', 'Flow')}">
       <div class="station gate start ${fold(entries.length)}" data-st="-1" style="--hue:var(--ink-2)" title="${esc(A('جديد', 'New'))}"><div class="st-head">${newGateButton()}<div class="st-name">${A('جديد', 'New')}</div><span class="st-n">${entries.length}</span></div><div class="st-out">${A('الطلبات تدخل من هنا', 'Requests enter here')}</div>
         ${capped(entries, -1)}</div>
       ${ST.map((st, i) => `<div class="station ${i === neck ? 'neck' : ''} ${fold(at(i).length)}" data-st="${i}" style="--hue:${st.hue}" title="${esc(L(st.name))}"><div class="st-head"><span class="st-ico">${icon(st.k)}</span><div class="st-name">${L(st.name)}</div><span class="st-n">${at(i).length}</span></div><div class="st-out">${A('يسلّم', 'hands off')} <b>${L(st.gives)}</b></div>

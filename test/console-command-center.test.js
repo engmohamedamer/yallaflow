@@ -79,11 +79,10 @@ test('AC-006/AC-011: the redesigned pages add no API call and show environment n
   assert.match(run, /\['manage', A\('التحكم والسجل والتوثيق', 'Controls, log & trust'\), serviceCard\(sv\)\]/, 'the existing service block keeps every action, confirmation and trust rule');
 });
 
-test('AC-002: empty stations fold, the next action and the summary lead the Workspace', () => {
-  assert.ok(app.includes("const cols = counts.map((n, k) => (n ? `minmax(220px, ${k === 6 ? 1 : Math.min(n, 3)}fr)` : '72px')).join(' ');"), 'busy stations fill the width by their load (Done one share); an empty one is a 72px strip');
-  assert.match(css, /\.ws-open \.map \.station:not\(\.is-empty\) \{ display: grid; grid-template-columns: repeat\(auto-fill, minmax\(210px, 1fr\)\);/, 'cards sit side by side in a wide station');
-  assert.match(css, /\.map \{ position: relative; margin-top: 26px; display: grid; grid-template-columns: var\(--cols, /);
-  assert.match(css, /\.map \.station\.is-empty \{ min-height: 180px;/);
+test('AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace', () => {
+  assert.match(css, /\.map \{ position: relative; margin-top: 26px; display: grid; grid-template-columns: repeat\(7, minmax\(0, 1fr\)\); gap: 26px; \}/, 'every station keeps the same width');
+  assert.doesNotMatch(app, /--cols/, 'no load-based widths');
+  assert.match(css, /\.map \.station\.is-empty \{ min-height: 140px; \}/);
   assert.match(app, /function wsSummary\(\) \{[\s\S]*?#\/team[\s\S]*?#\/run[\s\S]*?#\/verify[\s\S]*?#\/overview/);
 });
 
@@ -101,6 +100,5 @@ test('PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust a
   assert.doesNotMatch(app, /setAttribute\('aria-modal', 'true'\)/);
   assert.match(app, /if \(hadG\) document\.querySelector\(hadG\)\?\.focus\(\);/, 'focus survives live redraws');
   assert.ok(!app.includes('${L(TYPE[it.type] ?? { ar: it.type, en: it.type })}'), 'the item type is escaped');
-  assert.match(css, /\.map \.station\.is-empty \.st-name \{ position: static; writing-mode: horizontal-tb;/, 'a folded station shows its name');
   assert.match(css, /@media \(max-width: 640px\) \{ \.run-viewbar \{ display: none; \} \}/);
 });

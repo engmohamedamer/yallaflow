@@ -11,7 +11,7 @@
     "reviewRequired": true
   },
   "createdAt": "2026-11-30T18:52:14.796Z",
-  "updatedAt": "2026-11-30T21:14:46.672Z",
+  "updatedAt": "2026-11-30T22:41:55.318Z",
   "title": "Apply Command Center direction B (Canvas) to the production console: sidebar IA (Workspace, Agent Control Center, Runtime & Services; supporting Pending actions, Verification, Project knowledge, Analytics, Settings), refined Workspace, new Agent Control Center relationship map, Runtime & Services service graph with inspector, work item drawer plus full page, branch/worktree on items and stale/unresponsive session states; no server behaviour, approval or trust rule changes",
   "routingConfidence": "high",
   "routingReason": "Explicitly classified by the user: `yallaflow feature --scope architectural`.",
@@ -42,7 +42,7 @@
       "code-review"
     ]
   },
-  "lastInvalidationAt": "2026-11-30T20:50:22.094Z",
+  "lastInvalidationAt": "2026-11-30T22:27:31.104Z",
   "completionHistory": [
     {
       "completedAt": "2026-11-30T20:16:58.666Z",
@@ -69,6 +69,22 @@
         "V-012",
         "V-013"
       ]
+    },
+    {
+      "completedAt": "2026-11-30T22:41:27.647Z",
+      "verificationRunIds": [
+        "V-015",
+        "V-016",
+        "V-017"
+      ]
+    },
+    {
+      "completedAt": "2026-11-30T22:41:55.318Z",
+      "verificationRunIds": [
+        "V-015",
+        "V-016",
+        "V-017"
+      ]
     }
   ],
   "lifecycleHistory": [
@@ -85,6 +101,20 @@
       "toStage": "IMPLEMENTATION",
       "reason": "Owner screenshot (2026-11-30 22:49): with columns capped at 320px the board leaves a large empty area; it should fill the width",
       "changedAt": "2026-11-30T20:50:22.094Z"
+    },
+    {
+      "action": "reopen",
+      "fromStage": "DONE",
+      "toStage": "IMPLEMENTATION",
+      "reason": "Owner screenshot (2026-12-01 00:08): a station with one card is as wide as Done, leaving an empty half beside the card",
+      "changedAt": "2026-11-30T22:13:50.996Z"
+    },
+    {
+      "action": "reopen",
+      "fromStage": "DONE",
+      "toStage": "VERIFICATION",
+      "reason": "Project memory CTX-0200 still says empty stations fold via --cols; superseded by the approved fixed, equal station widths",
+      "changedAt": "2026-11-30T22:41:49.468Z"
     }
   ]
 }
