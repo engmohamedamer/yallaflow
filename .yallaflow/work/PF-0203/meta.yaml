@@ -1,0 +1,62 @@
+{
+  "id": "PF-0203",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Work item page: the side list shows open work only, ordered by what needs attention; the page focuses on the item; the request and a linked tracker ticket are shown readably",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T00:21:12.093Z",
+  "updatedAt": "2026-12-01T01:01:45.543Z",
+  "title": "Work item page: the side list shows open work only, ordered by what needs attention; the page focuses on the item; the request and a linked tracker ticket are shown readably",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T00:21:12.196Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T00:55:50.983Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    },
+    {
+      "completedAt": "2026-12-01T01:01:45.543Z",
+      "verificationRunIds": [
+        "V-003"
+      ]
+    }
+  ],
+  "lastInvalidationAt": "2026-12-01T00:56:05.412Z",
+  "lifecycleHistory": [
+    {
+      "action": "reopen",
+      "fromStage": "DONE",
+      "toStage": "VERIFICATION",
+      "reason": "The verification checkpoint cited V-001, which failed (known flaky queue end-to-end test); the passing run is V-002",
+      "changedAt": "2026-12-01T00:56:05.412Z"
+    }
+  ]
+}

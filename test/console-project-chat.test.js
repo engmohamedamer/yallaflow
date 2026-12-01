@@ -125,14 +125,15 @@ test('the chat says when the agent is working, waiting for an approval, or waiti
   const ago = (m) => new Date(Date.now() - m * 60000).toISOString();
   working.agent.events = [{ type: 'message.sent', text: 'go', at: ago(4) }, { type: 'tool.started', toolCallId: 't1', title: 'Run command', at: ago(1) }];
   const line = working.panel();
-  assert.match(line, /The agent is working for 4 min · last step: Run command, 1 min ago\. Nothing is needed from you/);
+  // PF-0204: animated dots plus a short line; the reassurance stays for screen readers and in the title.
+  assert.match(line, /<span class="wdots" aria-hidden="true"><i><\/i><i><\/i><i><\/i><\/span><span data-working-t>Working · for 4 min · Run command \(1 min ago\)<\/span><span class="sr-only">\. Nothing is needed from you/);
   const approval = harness({ hash: '#/item/PF-0001', session: { provider: 'codex', workId: 'PF-0001', status: 'working' } });
   approval.agent.pending = [{ requestId: 'r1', title: 'Run command', decisions: ['allow', 'deny'] }];
   assert.match(approval.panel(), /waiting for your approval above/);
   const reply = harness({ hash: '#/item/PF-0001', session: { provider: 'codex', workId: 'PF-0001', status: 'idle' } });
   reply.agent.events = [{ type: 'message.sent', text: 'go' }, { type: 'message.done', role: 'agent', text: 'Local or hosted?' }];
   assert.match(reply.panel(), /data-agent-continue/);
-  assert.doesNotMatch(reply.panel(), /The agent is working/);
+  assert.doesNotMatch(reply.panel(), /data-working/);
 });
 
 // PF-0100: suggestions follow the real stage.

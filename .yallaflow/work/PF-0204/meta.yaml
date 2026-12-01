@@ -1,0 +1,45 @@
+{
+  "id": "PF-0204",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Agent chat: a calmer bottom area — a small animated working indicator instead of the long working line, the session rules folded into one chip, and the other suggestions kept compact",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T01:01:55.244Z",
+  "updatedAt": "2026-12-01T01:14:17.934Z",
+  "title": "Agent chat: a calmer bottom area — a small animated working indicator instead of the long working line, the session rules folded into one chip, and the other suggestions kept compact",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T01:01:55.321Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T01:14:17.934Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

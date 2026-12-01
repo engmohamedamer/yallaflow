@@ -85,7 +85,7 @@ test('the draft panel: nothing without a draft, no decision when read-only, fold
   assert.doesNotMatch(approved, /<details[^>]* open>/, 'approved knowledge is folded');
   assert.doesNotMatch(approved, /data-chat-item|data-baseline-form/);
   // PF-0191 (stage 4): the bar leaves the now banner's own action out on the item page.
-  assert.match(app, /\$\{nowBanner\(it, d\)\}\n      \$\{baselineDraft\(it, d\)\}/, 'rendered on the item page, under the next step (PF-0198: actions moved to the control column)');
+  assert.match(app, /\$\{nowBanner\(it, d\)\}\$\{d \? requestCard\(it, d\) : ''\}\n      \$\{baselineDraft\(it, d\)\}/, 'rendered on the item page, under the next step and the request (PF-0203)');
 });
 
 // ---- one open step at a time ----

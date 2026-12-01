@@ -9,6 +9,9 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { AgentBridge } from '../src/agents/bridge.js';
 import { SessionRules, classify, offeredRules, splitCommand } from '../src/agents/grants.js';
+// PF-0202: tests of the opt-in rules start by stopping the session's default yallaflow rule.
+const withoutDefault = (bridge, p) => { for (const r of bridge.rulesView(p).filter((x) => x.kind === 'yallaflow' && x.label === 'default')) p.rules.remove(r.id); };
+const nonDefault = (rules) => rules.filter((r) => r.label !== 'default');
 
 async function project({ scope = 'bounded', status = 'IMPLEMENTATION' } = {}) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'yf-rules-'));
@@ -51,9 +54,8 @@ test('AC-001: "this command for this session" allows the identical command again
 
 test('AC-002: YallaFlow commands are allowed, verify and piped commands ask; Run to finish adds argv-form verify only', async () => {
   const { bridge, p } = await project();
-  const first = ask(bridge, p, codex('yallaflow status'));
-  bridge.addRuleFromRequest('aaaaaaaaaa', open(p).request.requestId, 'yallaflow');
-  await first;
+  // PF-0202: the yallaflow rule is on from the session's start, so no card is needed first.
+  assert.equal(await ask(bridge, p, codex('yallaflow status')), 'allow');
   assert.equal(await ask(bridge, p, codex('yallaflow checkpoint PF-0001 --skill implementation --complete --summary "done"')), 'allow');
   // Codex sends some commands as one quoted command line (seen in the real trial).
   assert.equal(await ask(bridge, p, codex(`"yallaflow question add PF-0001 --category business --text 'One device, or sync?'"`)), 'allow');
@@ -89,6 +91,7 @@ test('AC-003: read-only commands inside the project are allowed; secrets, delete
 
 test('AC-004: Run to finish covers edits inside the project and temp folders, YallaFlow and read-only commands; anything else asks; it ends at DONE', async () => {
   const { bridge, p, root, work, events } = await project();
+  withoutDefault(bridge, p);
   assert.throws(() => bridge.startRunToFinish('aaaaaaaaaa', 'PF-0002'), { code: 'NOT_BOUNDED' });
   bridge.startRunToFinish('aaaaaaaaaa', 'PF-0001');
   assert.equal(events.at(-1).type, 'rules.changed');
@@ -128,6 +131,7 @@ test('AC-004: Run to finish covers edits inside the project and temp folders, Ya
 
 test('AC-005: each rule-allowed request is said and recorded by its rule; Stop and a new session end rules', async () => {
   const { bridge, p, root } = await project();
+  withoutDefault(bridge, p);
   const first = ask(bridge, p, codex('yallaflow status'));
   const { rule } = bridge.addRuleFromRequest('aaaaaaaaaa', open(p).request.requestId, 'yallaflow');
   await first;
@@ -152,9 +156,11 @@ test('AC-005: each rule-allowed request is said and recorded by its rule; Stop a
   bridge.addRuleFromRequest('aaaaaaaaaa', open(p).request.requestId, 'yallaflow');
   await again;
   p.session = { provider: 'codex', record: { id: 'rec-2', workId: 'PF-0001' }, impl: { status: 'working' }, starting: false };
-  const fresh = ask(bridge, p, codex('yallaflow status'));
-  assert.equal(p.pending.size, 1, 'a new session starts with no rules');
-  assert.deepEqual(bridge.rulesView(p), []);
+  // PF-0202: a new session starts with only its default yallaflow rule; earlier rules are gone.
+  assert.equal(await ask(bridge, p, codex('yallaflow status')), 'allow');
+  assert.deepEqual(nonDefault(bridge.rulesView(p)), [], 'a new session keeps none of the earlier rules');
+  const fresh = ask(bridge, p, codex('npm test'));
+  assert.equal(p.pending.size, 1, 'anything else asks in the new session');
   answerOpen(p); await fresh;
   p.session = null;
   const none = ask(bridge, p, codex('yallaflow status'));
@@ -252,10 +258,10 @@ test('review: rules never carry over to a resumed Codex session or another Claud
   const { bridge, p, work } = await project();
   bridge.startRunToFinish('aaaaaaaaaa', 'PF-0001');
   p.session = { provider: 'codex', record: { id: 'rec-1', workId: 'PF-0001' }, impl: { status: 'working' }, starting: false }; // the same record, a new slot (resume)
-  assert.deepEqual(bridge.rulesView(p), []);
+  assert.deepEqual(nonDefault(bridge.rulesView(p)), []);
   bridge.startRunToFinish('aaaaaaaaaa', 'PF-0001');
   await writeFile(path.join(work, 'meta.yaml'), JSON.stringify({ id: 'PF-0001', scope: 'bounded', status: 'IMPLEMENTATION', lifecycle: { state: 'on_hold' } }));
-  assert.deepEqual(bridge.rulesView(p), [], 'held work ends it');
+  assert.deepEqual(nonDefault(bridge.rulesView(p)), [], 'held work ends it');
   p.session = null;
   p.claude = { connected: true, streamId: 's1', boundSession: null };
   assert.equal(bridge.ruleSessionKey(p), null, 'no rule before Claude Code\'s hooks bind a session');
@@ -271,7 +277,7 @@ const cutApp = (from, to) => { const start = app.indexOf(from); assert.ok(start 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 test('the page offers the card\'s rules, lists active rules with Stop, and confirms Run to finish with its exact scope', () => {
-  const context = vm.createContext({ A: (ar, en) => en, L: (v) => v.en, esc, readOnly: false, agent: { rules: [] } });
+  const context = vm.createContext({ A: (ar, en) => en, L: (v) => v.en, esc, readOnly: false, agent: { rules: [] }, sxOpen: () => '' });
   vm.runInContext(`${cutApp('  const RULE_TEXT = {', '  function agentEntries(events) {')}\nthis.fx = { ruleButtons, sessionRules, setAsk: (id) => { runAsk = id; } };`, context);
   const card = context.fx.ruleButtons({ requestId: 'r1', rules: ['exact', 'read-only'] });
   assert.match(card, /data-agent-rule="r1" data-rule-kind="exact">Allow this command for this session</);
@@ -298,4 +304,30 @@ test('the page offers the card\'s rules, lists active rules with Stop, and confi
   assert.equal(context.fx.sessionRules(it, session), '');
   assert.match(app, /if \(event\.type === 'rules\.changed'\) \{ agent\.rules = Array\.isArray\(event\.rules\) \? event\.rules : \[\]; renderAgent\(\); return; \}/);
   assert.match(app, /if \(ev\.by === 'rule'\)/);
+});
+
+// PF-0202: the yallaflow rule is on from the start of every session and covers help and
+// read-only commands; decisions and project-changing commands still ask.
+test('PF-0202 AC-002/AC-003: help and read-only yallaflow commands are covered; decisions and writes still ask', async () => {
+  const { root } = await project();
+  const yf = (command) => classify({ provider: 'codex', command }, { root }).yallaflow;
+  for (const command of ['yallaflow doctor --help', 'yallaflow refresh --help', 'yallaflow history --help', 'yallaflow approve --help', 'yallaflow runtime plan propose --help',
+    'yallaflow health', 'yallaflow doctor', 'yallaflow branches', 'yallaflow upgrade status', 'yallaflow refresh check', 'yallaflow shared status', 'yallaflow work show PF-0001',
+    'yallaflow verify list PF-0001', 'yallaflow runtime analyze', 'yallaflow runtime plan show --json', 'yallaflow runtime logs api --lines 50', 'yallaflow guide PF-0001']) assert.ok(yf(command), command);
+  for (const command of ['yallaflow approve PF-0001 --stage plan', 'yallaflow feedback PF-0001 --stage plan --changes-requested', 'yallaflow work close PF-0001', 'yallaflow tracker sync PF-0001',
+    'yallaflow inbox pull 12', 'yallaflow refresh apply', 'yallaflow refresh restore', 'yallaflow doctor --clear-lock', 'yallaflow branches configure --flow dev,prod', 'yallaflow verify PF-0001 -- npm test',
+    'yallaflow intake x.pdf', 'yallaflow approve PF-0001 -- --help', 'yallaflow verify PF-0001 -- node --help', 'yallaflow shared enable', 'yallaflow runtime trust api', 'yallaflow runtime start --all',
+    'yallaflow runtime plan save api', 'yallaflow runtime plan propose --file /etc/passwd', 'yallaflow console --port 1']) assert.ok(!yf(command), command);
+});
+
+test('PF-0202 AC-001: each session starts with the yallaflow rule once; Stop is final for that session', () => {
+  const rules = new SessionRules();
+  assert.equal(rules.seedDefault(null), false, 'no session, no rule');
+  assert.equal(rules.seedDefault('codex:a:1'), true);
+  assert.deepEqual(rules.view('codex:a:1').map((r) => [r.kind, r.label]), [['yallaflow', 'default']]);
+  assert.equal(rules.seedDefault('codex:a:1'), false, 'never twice');
+  rules.remove(rules.current('codex:a:1')[0].id);
+  assert.equal(rules.seedDefault('codex:a:1'), false, 'Stop is final for the session');
+  assert.equal(rules.view('codex:a:1').length, 0);
+  assert.equal(rules.seedDefault('claude:link:s2:b'), true, 'a new session starts with it again');
 });

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Agent permission default (PF-0202, 1.6.0): every agent session starts with the session rule 'yallaflow' already on (SessionRules.seedDefault, once per session key; Stop is final for that session; rules stay in memory). It covers the agent's own work commands, any yallaflow command with an exact --help/-h before '--' (the CLI then only prints help), and read-only commands (doctor without --clear-lock, health, branches without configure, upgrade status|plan, refresh check|preview|backups, shared status|check, work show, verify list, runtime list|status|suggest|analyze|review|logs, runtime plan show|propose). Developer decisions (approve, feedback, answers, hold/close/reopen), intake, inbox pull, tracker writes, shared enable, refresh apply|restore, runtime save/trust/start/stop, doctor --clear-lock, verify runs and --file outside the project or temp folder always ask.",
+      "evidence": [
+        "src/agents/grants.js",
+        "src/agents/bridge.js",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T00:37:57.025Z",
+      "factId": "CTX-0205",
+      "promotedAt": "2026-12-01T00:37:57.269Z",
+      "target": "context/business-rules.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T00:37:57.269Z",
+  "reviewedAt": "2026-12-01T00:37:57.269Z"
+}

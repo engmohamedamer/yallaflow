@@ -534,6 +534,7 @@ export class AgentBridge {
 
   liveRule(project, sessionKey, facts) {
     if (!sessionKey) { project.rules.clear(); return null; }
+    if (project.rules.seedDefault(sessionKey)) this.rulesChanged(project); // PF-0202: on by default
     for (const rule of project.rules.current(sessionKey).filter((entry) => entry.kind === 'run-to-finish')) {
       if (!this.runToFinishOpen(project, rule.workId)) { project.rules.remove(rule.id); this.rulesChanged(project); }
     }
@@ -543,6 +544,7 @@ export class AgentBridge {
   // A Run to finish whose item is now DONE (or routed elsewhere) is gone from the list at once.
   rulesView(project) {
     const sessionKey = this.ruleSessionKey(project);
+    project.rules.seedDefault(sessionKey); // PF-0202: a session shows its default yallaflow rule from the start
     for (const rule of project.rules.current(sessionKey).filter((entry) => entry.kind === 'run-to-finish')) if (!this.runToFinishOpen(project, rule.workId)) project.rules.remove(rule.id);
     return project.rules.view(sessionKey);
   }

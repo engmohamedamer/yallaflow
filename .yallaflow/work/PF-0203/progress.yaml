@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:38:29.230Z",
+      "completedAt": "2026-12-01T00:39:13.050Z",
+      "summary": "itemListPane lists every item (done too) sorted by ITEM_ORDER; the request lives only in the Request tab; the Ticket tab (PF-0199) shows id, title, tracker and updates but not the ticket's content. A pulled ticket is preserved as a source tracker-api-<key>.json ({task:{title, description, priority, request_type, labels, column, assignee, comments, url}}) readable through the existing /api/p/<pid>/sources/<id>/original route.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:39:13.444Z",
+      "completedAt": "2026-12-01T00:39:13.629Z",
+      "summary": "Owner (2026-12-01 screenshot of an item page): the side list should show open tasks only, in a sensible order; the focus should be on the item; the request should be shown well and, when there is a ticket, its content shown well."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:39:14.030Z",
+      "completedAt": "2026-12-01T00:39:14.227Z",
+      "summary": "1) itemListPane: open items only (plus the current one), ITEM_ORDER then activity, link to All work. 2) A request card under the Now banner: the developer's request text (clamped with Show more) and, for a pulled ticket, the ticket's title, number, priority, type, column, labels, assignee, description and last comments from its preserved source (fetched once through the existing source route, cached), with Open in tracker. 3) Tests; browser check on the vult ticket item."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:39:15.343Z",
+      "completedAt": "2026-12-01T00:46:10.003Z",
+      "summary": "Side list shows open work only (plus the item on screen), most urgent first, with a link to all work; a Request & ticket card under the Now banner shows the developer's request and, for a pulled ticket, its title, number, priority, type, column, assignee, labels, description and latest comments read once from its preserved source through the existing source route, with Open in the tracker; long text folds. Tests updated.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T01:01:45.392Z",
+      "completedAt": "2026-12-01T01:01:45.392Z",
+      "summary": "V-003 full suite passes. V-001 failed only on a timing-sensitive Codex permission-timeout test under full-suite load (agent-bridge 'codex: start, stream…'; it passed 6/6 alone and in V-002). Browser on the vult ticket item (PF-THDDVA91N3-0004): Request & ticket card with priority, type, column, assignee, description and comments; side list shows 2 open items plus the finished item on screen; no console errors.",
+      "evidence": [
+        "verification:V-003"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [
+    {
+      "skill": "verification",
+      "from": "completed",
+      "to": "pending",
+      "reason": "The verification checkpoint cited V-001, which failed (known flaky queue end-to-end test); the passing run is V-002",
+      "changedAt": "2026-12-01T00:56:05.412Z"
+    }
+  ],
+  "updatedAt": "2026-12-01T01:01:45.392Z"
+}

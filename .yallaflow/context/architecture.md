@@ -1131,22 +1131,6 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - src/commands/tracker.js (repository @ 5feed79)
   - npm run check (passed) (runtime, PF-0199 V-002)
 
-<!-- yallaflow-fact:CTX-0202 -->
-### CTX-0202 — Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and an empty station keeps its width and is shorter (owner decision 2026-12-01); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.
-
-- **State:** current
-- **Confidence:** confirmed
-- **Provenance:** repository
-- **Source work:** PF-0198
-- **Knowledge ID:** K-006
-- **Promoted at:** 2026-11-30T22:41:50.031Z
-- **Supersedes:** CTX-0200
-- **Verified:** 2026-11-30T22:41:50.031Z (commit 5feed79)
-- **Evidence:**
-  - resources/console/app.js (repository @ 5feed79)
-  - resources/console/app.css (repository @ 5feed79)
-  - npm test (passed) (runtime, PF-0198 V-016)
-
 <!-- yallaflow-fact:CTX-0203 -->
 ### CTX-0203 — Tracker connection (1.6.0): besides a project's config.yaml requirements.providers["tracker-api"] entry, each developer can save their own task-system link and token once (console Approved tickets → Tasks Sys → Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). loadTrackerConfig uses it when the project has no entry (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.
 
@@ -1162,5 +1146,21 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - src/tracker/config.js (repository @ 047690f)
   - src/console/inbox.js (repository @ 047690f)
   - npm run check (passed) (runtime, PF-0200 V-004)
+
+<!-- yallaflow-fact:CTX-0204 -->
+### CTX-0204 — Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and every column stretches to the tallest (owner decisions 2026-12-01); the next-action bar and the summary row can be closed (the next action comes back when it changes); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0201
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T00:20:18.082Z
+- **Supersedes:** CTX-0202
+- **Verified:** 2026-12-01T00:20:18.082Z (commit 967244f)
+- **Evidence:**
+  - resources/console/app.js (repository @ 967244f)
+  - resources/console/app.css (repository @ 967244f)
+  - npm test (passed) (runtime, PF-0201 V-001)
 
 <!-- yallaflow-context:end -->

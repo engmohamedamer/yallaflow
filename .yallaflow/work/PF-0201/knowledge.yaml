@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and every column stretches to the tallest (owner decisions 2026-12-01); the next-action bar and the summary row can be closed (the next action comes back when it changes); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
+      "evidence": [
+        "resources/console/app.js",
+        "resources/console/app.css",
+        "verification:V-001"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0202"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-01T00:20:17.801Z",
+      "factId": "CTX-0204",
+      "promotedAt": "2026-12-01T00:20:18.082Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T00:20:18.082Z",
+  "reviewedAt": "2026-12-01T00:20:18.082Z"
+}

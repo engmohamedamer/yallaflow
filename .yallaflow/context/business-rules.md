@@ -277,4 +277,19 @@
   - src/agent/refresh.js (repository @ 1e63e03)
   - node --import ./test-support/isolate-user-config.js --test (passed) (runtime, PF-0186 V-001)
 
+<!-- yallaflow-fact:CTX-0205 -->
+### CTX-0205 — Agent permission default (PF-0202, 1.6.0): every agent session starts with the session rule 'yallaflow' already on (SessionRules.seedDefault, once per session key; Stop is final for that session; rules stay in memory). It covers the agent's own work commands, any yallaflow command with an exact --help/-h before '--' (the CLI then only prints help), and read-only commands (doctor without --clear-lock, health, branches without configure, upgrade status|plan, refresh check|preview|backups, shared status|check, work show, verify list, runtime list|status|suggest|analyze|review|logs, runtime plan show|propose). Developer decisions (approve, feedback, answers, hold/close/reopen), intake, inbox pull, tracker writes, shared enable, refresh apply|restore, runtime save/trust/start/stop, doctor --clear-lock, verify runs and --file outside the project or temp folder always ask.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0202
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T00:37:57.269Z
+- **Verified:** 2026-12-01T00:37:57.269Z (commit 967244f)
+- **Evidence:**
+  - src/agents/grants.js (repository @ 967244f)
+  - src/agents/bridge.js (repository @ 967244f)
+  - npm test (passed) (runtime, PF-0202 V-001)
+
 <!-- yallaflow-context:end -->

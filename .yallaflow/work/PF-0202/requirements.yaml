@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Every agent session (Codex or Claude Code) starts with the `yallaflow` rule active, listed in the session rules strip as \"YallaFlow work commands (default)\" with its Stop button. Stopping it ends it for that session only; it is not added again in that session. Rules stay in memory only.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T00:22:35.179Z",
+      "updatedAt": "2026-12-01T00:22:35.179Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "The `yallaflow` rule also allows: any yallaflow command with an exact `--help`/`-h` argument before any `--`; `doctor` without `--clear-lock`; `health`; `branches` without `configure`; `upgrade status|plan`; `refresh check|preview|backups`; `shared status|check`; `work show`; `verify list`.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T00:22:35.179Z",
+      "updatedAt": "2026-12-01T00:22:35.179Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Everything else keeps asking as today: approve, feedback, answer, question answer/resolve, work hold/resume/close, reopen, baseline approve/feedback, intake, inbox pull, tracker sync/comment/transition/release/connect/disconnect, shared enable/integrate, refresh apply/restore, branches configure, doctor --clear-lock, verify runs, and any --file outside the project or temporary folder.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T00:22:35.179Z",
+      "updatedAt": "2026-12-01T00:22:35.179Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "A new Codex session and a newly connected Claude Code session list the default yallaflow rule; `yallaflow guide PF-1` is allowed without a card; after Stop the same request asks again in that session.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T00:22:35.179Z",
+      "updatedAt": "2026-12-01T00:22:35.179Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "`yallaflow doctor --help`, `refresh --help`, `history --help`, `approve --help`, `health`, `shared status`, `work show PF-1` are allowed by the rule.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T00:22:35.179Z",
+      "updatedAt": "2026-12-01T00:22:35.179Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "`approve PF-1 --stage plan`, `feedback …`, `work close …`, `tracker sync PF-1`, `inbox pull 12`, `refresh apply`, `doctor --clear-lock`, `verify PF-1 -- npm test`, `intake x.pdf`, and `approve PF-1 -- --help` still ask.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T00:22:35.179Z",
+      "updatedAt": "2026-12-01T00:22:35.179Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "The full test suite passes; existing session-rule tests keep passing.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T00:22:35.179Z",
+      "updatedAt": "2026-12-01T00:22:35.179Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T00:22:35.179Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T00:22:35.179Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T00:22:35.179Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T00:22:35.179Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T00:22:35.179Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T00:22:35.179Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T00:22:35.179Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T00:22:35.179Z"
+}

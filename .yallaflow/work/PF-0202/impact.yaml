@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "impacts": [
+    {
+      "id": "IM-001",
+      "status": "assessed",
+      "raisedAt": "2026-12-01T00:22:35.179Z",
+      "stageAtRaise": "PLAN",
+      "triggers": [
+        {
+          "type": "requirements",
+          "changes": [
+            {
+              "id": "REQ-001",
+              "action": "added",
+              "to": "active"
+            },
+            {
+              "id": "REQ-002",
+              "action": "added",
+              "to": "active"
+            },
+            {
+              "id": "REQ-003",
+              "action": "added",
+              "to": "active"
+            },
+            {
+              "id": "AC-001",
+              "action": "added",
+              "to": "active"
+            },
+            {
+              "id": "AC-002",
+              "action": "added",
+              "to": "active"
+            },
+            {
+              "id": "AC-003",
+              "action": "added",
+              "to": "active"
+            },
+            {
+              "id": "AC-004",
+              "action": "added",
+              "to": "active"
+            }
+          ],
+          "at": "2026-12-01T00:22:35.179Z"
+        }
+      ],
+      "assessment": {
+        "assessedAt": "2026-12-01T00:22:48.318Z",
+        "stages": {
+          "context-discovery": {
+            "verdict": "unaffected",
+            "reason": "The requirements record the intent already written in work.md; discovery is unchanged."
+          },
+          "requirement-clarification": {
+            "verdict": "unaffected",
+            "reason": "This is the first record of the clarified intent, made to complete this checkpoint."
+          },
+          "design-exploration": {
+            "verdict": "unaffected",
+            "reason": "The chosen option matches the recorded requirements."
+          },
+          "implementation-planning": {
+            "verdict": "unaffected",
+            "reason": "The plan already covers REQ-001..003 and AC-001..004."
+          }
+        },
+        "applied": {
+          "revised": [],
+          "convergenceInvalidated": false
+        }
+      }
+    }
+  ],
+  "updatedAt": "2026-12-01T00:22:48.318Z"
+}

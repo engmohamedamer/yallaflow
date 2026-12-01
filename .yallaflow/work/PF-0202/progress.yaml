@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:22:18.659Z",
+      "completedAt": "2026-12-01T00:22:18.851Z",
+      "summary": "See work.md Discovery: yallaflow rule exists (PF-0195) but is opt-in per request card and omits --help and read-only commands; CLI guarantees --help never executes."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:22:19.232Z",
+      "completedAt": "2026-12-01T00:22:48.553Z",
+      "summary": "Owner: the agent should have yallaflow command permission by default instead of asking each time. Exclusions for developer decisions and project-changing commands kept from PF-0195 (owner-approved). REQ-001..003, AC-001..004 recorded."
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:22:19.785Z",
+      "completedAt": "2026-12-01T00:22:48.793Z",
+      "summary": "Options: (a) seed the existing yallaflow rule per session and widen its read-only list (chosen); (b) a global always-on allow list without a rule (rejected: cannot be stopped); (c) allow all yallaflow commands (rejected: would auto-approve human decisions)."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:22:20.349Z",
+      "completedAt": "2026-12-01T00:22:20.551Z",
+      "summary": "Plan in work.md: widen yallaflowAllowed (help + read-only), seed a default yallaflow rule once per session key in bridge.js, tests for AC-001..AC-003, docs."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:31:19.322Z",
+      "completedAt": "2026-12-01T00:31:19.322Z",
+      "summary": "src/agents/grants.js: yallaflow rule also covers any exact --help/-h before '--', doctor (not --clear-lock), health, branches (not configure), upgrade status|plan, refresh check|preview|backups, shared status|check, work show, verify list, runtime list|status|suggest|analyze|review|logs and runtime plan show|propose; SessionRules.seedDefault adds the rule once per session key (Stop is final). src/agents/bridge.js seeds it in liveRule and rulesView; console marks it '(on by default)'. Tests: new PF-0202 cases; PF-0195 opt-in tests stop the default first. docs/agents.md updated.",
+      "evidence": [
+        "src/agents/grants.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:37:40.714Z",
+      "completedAt": "2026-12-01T00:37:40.714Z",
+      "summary": "V-001 full suite passes, incl. PF-0202 cases for AC-001..AC-003 (default rule once per session, Stop final; help and read-only yallaflow commands allowed; decisions, project changes, tracker writes, verify runs, --file outside the project and help after -- still ask).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:38:04.192Z",
+      "completedAt": "2026-12-01T00:38:04.384Z",
+      "summary": "AC-001..AC-004 satisfied (V-001)."
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:38:15.981Z",
+      "completedAt": "2026-12-01T00:38:16.175Z",
+      "summary": "Self-review (not an independent reviewer): yallaflowHelp only scans before '--', a strict subset of the CLI's helpScanScope (which scans all args for every command except start/verify), so an allowed help request can never execute; YF_READ predicates block --clear-lock and branches configure; runtime plan only show/propose and propose's --file stays under the folder check; seedDefault is idempotent per session key and never re-adds after Stop; no change to how exact/read-only/run-to-finish rules match. Tested cases cover each exclusion."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T00:38:16.175Z"
+}

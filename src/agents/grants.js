@@ -218,11 +218,28 @@ const YF_SUB = {
   question: ['add', 'list'],
   baseline: ['start', 'draft', 'show', 'status'],
   context: ['status', 'affected', 'show'],
-  source: ['show', 'list']
+  source: ['show', 'list'],
+  // PF-0202: read-only checks, and the agent's own runtime proposal (saving, trusting, starting
+  // and stopping services stay the developer's).
+  upgrade: ['status', 'plan'],
+  refresh: ['check', 'preview', 'backups'],
+  shared: ['status', 'check'],
+  work: ['show'],
+  verify: ['list'],
+  runtime: ['list', 'status', 'suggest', 'analyze', 'review', 'logs']
 };
+// PF-0202: read-only commands allowed unless they carry the one flag or action that writes.
+const YF_READ = { doctor: (rest) => !rest.includes('--clear-lock'), health: () => true, branches: (rest) => rest[0] !== 'configure' };
+// PF-0202: `yallaflow <command> … --help` only prints help (src/cli.js helpScanScope); an
+// exact --help/-h before any `--` is allowed for every command. After `--` it is an argument.
+function yallaflowHelp(argv) {
+  const end = argv.indexOf('--');
+  return argv.slice(2, end < 0 ? argv.length : end).some((a) => a === '--help' || a === '-h');
+}
 function yallaflowAllowed(argv, place) {
   const [, command, action] = argv;
-  if (!(YF_ANY.has(command) || (YF_SUB[command] ?? []).includes(action))) return false;
+  const runtimePlan = command === 'runtime' && action === 'plan' && ['show', 'propose'].includes(argv[3]);
+  if (!(YF_ANY.has(command) || (YF_SUB[command] ?? []).includes(action) || YF_READ[command]?.(argv.slice(2)) || runtimePlan || yallaflowHelp(argv))) return false;
   // Files given to a command (--file x.json) must be inside the project or temporary folder.
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
@@ -331,7 +348,15 @@ export function ruleCovers(rule, facts) {
 
 // The rules of one project, each tied to the session it was made in.
 export class SessionRules {
-  constructor() { this.rules = []; }
+  constructor() { this.rules = []; this.seeded = new Set(); }
+  // PF-0202: each session starts with the yallaflow rule, once. Stopping it is final for that
+  // session: the key stays seeded, so the rule is never added back behind the developer's back.
+  seedDefault(sessionKey) {
+    if (!sessionKey || this.seeded.has(sessionKey)) return false;
+    this.seeded = new Set([sessionKey]);
+    this.add(sessionKey, { kind: 'yallaflow', label: 'default' });
+    return true;
+  }
   // Only the current session's rules stay; anything else ended with its session.
   current(sessionKey) {
     this.rules = sessionKey ? this.rules.filter((rule) => rule.sessionKey === sessionKey) : [];

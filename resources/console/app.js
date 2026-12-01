@@ -835,6 +835,15 @@
   // agents and the open work (a list, or the station board), with the project's health beside it.
   // PF-0198 (REQ-002): agents, runtime, last check and project knowledge in one row — each cell
   // only when its data is loaded (never a guess), each a link to its page.
+  // PF-0201: the next action is a notification: closed, it stays hidden until the next action
+  // changes (its kind and first item), so a new decision always shows again.
+  function wsNext() {
+    const html = nextStep('ws');
+    const key = `${html.match(/data-next="([^"]+)"/)?.[1] ?? ''}:${html.match(/>(PF-[\w-]+)</)?.[1] ?? ''}`;
+    if (store.get('wsNextHidden', '') === key) return '';
+    const x = `<button type="button" class="ws-x" data-ws-close="next" data-ws-key="${esc(key)}" aria-label="${A('إخفاء الخطوة التالية', 'Hide the next step')}" title="${A('إخفاء حتى تتغير الخطوة التالية', 'Hide until the next step changes')}">×</button>`;
+    return html.replace(/<section class="nba ([^"]*)"([^>]*)>/, `<section class="nba ws-top $1"$2>${x}`);
+  }
   function wsSummary() {
     const cells = [];
     if (agentsOn) { const n = runningLanes(); cells.push(['#/team', A('الوكلاء', 'Agents'), n ? `<span class="t-work">● ${A(`${n} يعمل`, `${n} working`)}</span>` : A('لا أحد يعمل', 'None working')]); }
@@ -844,7 +853,7 @@
     cells.push(['#/verify', A('آخر تحقق', 'Last check'), c ? `<span class="${c.v.success ? 't-ok' : 't-fail'}">${c.v.success ? '✓' : '✕'} <bdi class="ltr">${esc(c.v.id)}</bdi> ${c.v.success ? A('نجح', 'passed') : A('فشل', 'failed')}</span> <span class="muted">${esc(ago(c.v.at))}</span>` : A('لا تحقق بعد', 'None yet')]);
     const o = projectOverview?.pid === pid ? projectOverview.data : null;
     if (o?.memory?.available) { const care = careCount(o.memory); cells.push(['#/overview', A('معرفة المشروع', 'Project knowledge'), `${A(`${o.memory.current ?? 0} حقيقة`, `${o.memory.current ?? 0} facts`)}${care ? ` · <span class="t-you">◆ ${A(`${care} تحتاج مراجعة`, `${care} need care`)}</span>` : ''}`]); }
-    return `<nav class="wssum" aria-label="${A('ملخص المشروع', 'Project summary')}">${cells.map(([href, label, value]) => `<a class="wssum-c" href="${href}"><span class="wssum-l">${label}</span><span class="wssum-v">${value}</span></a>`).join('')}</nav>`;
+    return `<nav class="wssum" aria-label="${A('ملخص المشروع', 'Project summary')}">${cells.map(([href, label, value]) => `<a class="wssum-c" href="${href}"><span class="wssum-l">${label}</span><span class="wssum-v">${value}</span></a>`).join('')}<button type="button" class="ws-x" data-ws-close="summary" aria-label="${A('إخفاء الملخص', 'Hide the summary')}" title="${A('إخفاء الملخص', 'Hide the summary')}">×</button></nav>`;
   }
   function viewMap() {
     const g = projectGit();
@@ -857,14 +866,14 @@
     const order = { you: 0, fail: 1, active: 2, paused: 3, held: 4, new: 5, done: 6, closed: 7 };
     const list = items().filter(vis).filter((it) => flt.st === 'done' || !['done', 'closed'].includes(it.state)).sort((a, b) => order[a.state] - order[b.state] || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')));
     const seg = (mode, label, glyph) => `<button type="button" class="segb" data-ws-mode="${mode}" aria-pressed="${wsMode === mode}">${ic(glyph)}${label}</button>`;
-    const open = `<section class="sec ws-open" aria-labelledby="h-ow"><div class="sec-h"><h2 id="h-ow">${A('العمل المفتوح', 'Open work')}</h2><span class="cnt">${openCount()}</span><div class="sec-act"><div class="seg" role="group" aria-label="${A('طريقة العرض', 'View')}">${seg('list', A('قائمة', 'List'), 'menu')}${seg('board', A('لوحة المحطات', 'Board'), 'board')}</div></div></div>
+    const open = `<section class="sec ws-open" aria-labelledby="h-ow"><div class="sec-h"><h2 id="h-ow">${A('العمل المفتوح', 'Open work')}</h2><span class="cnt">${openCount()}</span><div class="sec-act">${store.get('wsSumHidden', false) === true ? `<button type="button" class="btn sm ghost ws-restore" data-ws-restore>${A('أظهر الملخص', 'Show summary')}</button>` : ''}<div class="seg" role="group" aria-label="${A('طريقة العرض', 'View')}">${seg('list', A('قائمة', 'List'), 'menu')}${seg('board', A('لوحة المحطات', 'Board'), 'board')}</div></div></div>
       ${firstRun}${filterBar({ switcher: false })}${wsMode === 'board' ? stationBoard() : list.length ? workRows(list) : `<p class="card empty-s small muted">${A('لا يوجد عمل مطابق.', 'No matching work.')}</p>`}</section>`;
     // PF-0192: the Workspace opens on the board (the owner's focus); the station strip only helps the
     // list view, since the board columns carry the counts. Next step, Needs you, agents and the side
     // cards follow below the board.
     const strip = wsMode === 'board' ? '' : stationStrip('wide');
     // PF-0198 (REQ-002): the next action and one compact summary row lead; the board follows.
-    return head + nextStep('ws').replace('<section class="nba ', '<section class="nba ws-top ') + wsSummary() + strip + open + `<div class="g-main ws-below"><div class="gcol">${wsStrips()}${ny}${agentsSec('ws')}</div>${wsSide()}</div>` + integrityPanel();
+    return head + wsNext() + (store.get('wsSumHidden', false) === true ? '' : wsSummary()) + strip + open + `<div class="g-main ws-below"><div class="gcol">${wsStrips()}${ny}${agentsSec('ws')}</div>${wsSide()}</div>` + integrityPanel();
   }
 
   function relay(it) {
@@ -1080,11 +1089,12 @@
   // The project's work beside the item: the open item is marked, ↑/↓ move between rows.
   function itemListPane(cur) {
     const q = ilq.trim().toLowerCase();
-    const all = items().slice().sort((a, b) => (ITEM_ORDER[a.state] ?? 9) - (ITEM_ORDER[b.state] ?? 9) || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')) || String(b.id).localeCompare(String(a.id)));
+    // PF-0203: the side list is the open work (and the item on screen), most urgent first.
+    const all = items().filter((it) => it.id === cur || !(['done', 'closed'].includes(it.state) || it.lifecycle?.state === 'closed')).slice().sort((a, b) => (ITEM_ORDER[a.state] ?? 9) - (ITEM_ORDER[b.state] ?? 9) || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')) || String(b.id).localeCompare(String(a.id)));
     const shown = all.filter((it) => !q || `${it.id} ${it.title}`.toLowerCase().includes(q));
     const row = (it) => `<li><a class="wrow ${it.id === cur ? 'on' : ''}" href="#/item/${encodeURIComponent(it.id)}" data-ilist-item="${esc(it.id)}" ${it.id === cur ? 'aria-current="page"' : ''}><span class="w-g s-${esc(it.state)}" aria-hidden="true">${ROW_GLYPH[it.state] ?? '·'}</span><span class="w-main"><span class="w-t" dir="auto">${esc(it.title)}</span><span class="w-s">${wcode(it.id)} · ${L(TYPE[it.type] ?? { ar: '—', en: '—' })} · ${esc(stName(curIndex(it)))}</span><span class="w-l s-${esc(it.state)}">${L(STATE[it.state] ?? { ar: esc(it.state), en: esc(it.state) })}</span></span></a></li>`;
-    return `<nav class="ilist card" aria-label="${A('المهام', 'Work items')}" data-ilist><div class="il-h"><div class="il-t"><span>${A('العمل', 'Work')} · <bdi>${esc(snap?.project?.name ?? '')}</bdi></span><span class="cnt">${shown.length === all.length ? all.length : `${shown.length}/${all.length}`}</span></div><input type="search" data-ilq value="${esc(ilq)}" placeholder="${A('ابحث بالعنوان أو الرقم…', 'Filter by title or ID…')}" aria-label="${A('ابحث في المهام', 'Filter work items')}"></div>
-      ${shown.length ? `<ul class="wlist">${shown.map(row).join('')}</ul>` : `<p class="small muted il-empty">${A('لا توجد مهمة مطابقة.', 'No matching work item.')}</p>`}</nav>`;
+    return `<nav class="ilist card" aria-label="${A('المهام', 'Work items')}" data-ilist><div class="il-h"><div class="il-t"><span>${A('العمل المفتوح', 'Open work')} · <bdi>${esc(snap?.project?.name ?? '')}</bdi></span><span class="cnt">${shown.length === all.length ? all.length : `${shown.length}/${all.length}`}</span></div><input type="search" data-ilq value="${esc(ilq)}" placeholder="${A('ابحث بالعنوان أو الرقم…', 'Filter by title or ID…')}" aria-label="${A('ابحث في المهام', 'Filter work items')}"></div>
+      ${shown.length ? `<ul class="wlist">${shown.map(row).join('')}</ul>` : `<p class="small muted il-empty">${A('لا توجد مهمة مطابقة.', 'No matching work item.')}</p>`}<a class="il-all tiny" href="#/lines">${A('كل المهام، ومنها المنتهية', 'All work, including finished')} ${fwd()}</a></nav>`;
   }
   // The title, the type, scope and state, and the way back to the list.
   function itemHead(it) {
@@ -1218,11 +1228,45 @@
     const chatcue = agentsOn && !readOnly && it.state !== 'done' && !it.lifecycle ? '' : `<div class="row chatcue"><button class="btn sm" data-chat-toggle aria-controls="chatwin">${ic('chat')}${A('اعمل على هذه المهمة مع الوكيل', 'Work on this item with the agent')}</button></div>`;
     // PF-0198 (REQ-005, direction B): a lifecycle rail (stations, then the other work), the content
     // in the centre, and a control column with the agent, execution, place and the item's actions.
-    return `<div class="isplit ib"><div class="irail"><section class="irail-life" aria-labelledby="h-life"><h2 id="h-life" class="tiny muted">${A('دورة حياة المهمة', 'Lifecycle')}</h2>${stationChips(it)}</section>${itemListPane(it.id)}</div>${itemControl(it)}<div class="idetail">${itemHead(it)}${nowBanner(it, d)}
+    return `<div class="isplit ib"><div class="irail"><section class="irail-life" aria-labelledby="h-life"><h2 id="h-life" class="tiny muted">${A('دورة حياة المهمة', 'Lifecycle')}</h2>${stationChips(it)}</section>${itemListPane(it.id)}</div>${itemControl(it)}<div class="idetail">${itemHead(it)}${nowBanner(it, d)}${d ? requestCard(it, d) : ''}
       ${baselineDraft(it, d)}${d?.baseline?.status === 'approved' ? firstTasksPanel({ always: true }) : ''}${chatcue}
       ${tracePanel(it, d)}
       ${d ? detailsSection(it, d) : `<p class="muted" style="margin-top:20px">${A('جارٍ تحميل التفاصيل…', 'Loading details…')}</p>`}
       ${devPanel(A('أوامر هذه المهمة', 'Commands for this item'), [...(actionCmd ? [actionCmd] : []), `yallaflow guide ${it.id}`, `yallaflow work show ${it.id} --json`])}</div></div>`;
+  }
+  // PF-0203: what was asked, in full view under the next step — the developer's words and, for a
+  // ticket pulled from a tracker, the ticket itself (read once from its preserved source).
+  const ticketSrc = {}; // source id -> { data } | { error } | { loading: true }
+  function ticketOf(d) {
+    const key = d.tracker?.ticket?.key;
+    const s = (d.sources ?? []).find((x) => (key && x.name === `tracker-api-${key}.json`) || /^tracker-api-.+\.json$/.test(x.name ?? ''));
+    if (!s) return null;
+    const got = ticketSrc[s.id];
+    if (!got) {
+      ticketSrc[s.id] = { loading: true };
+      api(`/api/p/${pid}/sources/${encodeURIComponent(s.id)}/original`, 'blob').then((b) => b.text()).then((t) => { ticketSrc[s.id] = { data: JSON.parse(t)?.task ?? null }; }).catch((e) => { ticketSrc[s.id] = { error: e.message }; }).finally(() => { if (route().v === 'item') render(); });
+      return { loading: true };
+    }
+    return got;
+  }
+  function requestCard(it, d) {
+    const { mine, notes } = splitSetupNotes(d.request?.raw ?? '');
+    const text = (mine || (notes ? '' : d.request?.raw) || '').trim();
+    const tr = d.tracker && !d.tracker.error ? d.tracker : null;
+    const tk = tr ? ticketOf(d) : null;
+    const t = tk?.data;
+    const long = (str) => (str.length > 480 ? `<details class="rq-long"><summary><p class="rq-text" dir="auto">${esc(str.slice(0, 480))}…</p><span class="linkbtn tiny">${A('اعرض النص كاملًا', 'Show the full text')}</span></summary><p class="rq-text" dir="auto">${esc(str)}</p></details>` : `<p class="rq-text" dir="auto">${esc(str)}</p>`);
+    const facts = t ? [t.priority ? [A('الأولوية', 'Priority'), esc(t.priority)] : null, t.request_type ? [A('النوع', 'Type'), `<span class="ltr">${esc(t.request_type)}</span>`] : null, t.column?.name ? [A('العمود', 'Column'), esc(t.column.name)] : null, t.assignee ? [A('المسؤول', 'Assignee'), esc(t.assignee)] : null, t.labels?.length ? [A('الوسوم', 'Labels'), t.labels.map((l) => `<span class="tag">${esc(typeof l === 'string' ? l : l?.name ?? '')}</span>`).join(' ')] : null].filter(Boolean) : [];
+    const comments = (t?.comments ?? []).slice(-3).reverse().map((c) => `<li><span class="tiny muted">${esc(c.by ?? '')}${c.at ? ` · ${esc(ago(c.at))}` : ''}</span><p class="small" dir="auto">${esc(c.body ?? '')}</p></li>`).join('');
+    const ticket = !tr ? '' : `<div class="rq-ticket"><div class="rq-th"><span class="tag ltr">#${esc(String(tr.ticket.id))}</span><b dir="auto">${esc(t?.title ?? tr.ticket.title ?? '')}</b>${httpLink(tr.ticket.url) ? `<a class="tiny" href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في أداة التتبع ↗', 'Open in the tracker ↗')}</a>` : ''}</div>
+      ${tk?.loading ? `<p class="tiny muted">${A('يقرأ التذكرة…', 'Reading the ticket…')}</p>` : tk?.error ? `<p class="tiny muted">${A('تعذّرت قراءة نص التذكرة المحفوظ.', 'The saved ticket text could not be read.')}</p>` : ''}
+      ${facts.length ? `<dl class="gkv rq-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
+      ${t?.description ? long(String(t.description)) : t ? `<p class="small muted">${A('لا وصف في التذكرة.', 'The ticket has no description.')}</p>` : ''}
+      ${comments ? `<details class="rq-comments"><summary class="tiny">${A(`آخر التعليقات (${Math.min(3, t.comments.length)})`, `Latest comments (${Math.min(3, t.comments.length)})`)}</summary><ul>${comments}</ul></details>` : ''}</div>`;
+    // A request that only repeats the item's title adds nothing above it.
+    const own = text && text !== (t?.title ?? '') && text !== String(it.title ?? '').trim() ? text : '';
+    if (!own && !ticket) return '';
+    return `<section class="panel rq" aria-labelledby="h-rq"><h2 id="h-rq" class="rq-h">${tr ? A('الطلب والتذكرة', 'Request & ticket') : A('الطلب', 'Request')}</h2>${own ? long(own) : ''}${ticket}</section>`;
   }
   // PF-0198 (REQ-005/006): the control column — who works on the item and how, where (branch and
   // worktree, only when known), its queue position, then the item's existing actions.
@@ -1682,7 +1726,7 @@
   // PF-0096: while the agent is silent, the working line's minutes still move.
   setInterval(() => {
     const line = document.querySelector('#chatwin [data-working]');
-    if (line && agent?.events) line.textContent = workingText(workingInfo(agent.events));
+    if (line && agent?.events) { const t = line.querySelector('[data-working-t]'); if (t) t.textContent = workingText(workingInfo(agent.events)); } // PF-0204: the dots stay
   }, 30000);
   // Turn the event list into readable entries: message deltas join into one bubble.
   // PF-0195: session rules. What each one allows, in the words the card, the strip and the
@@ -1710,7 +1754,8 @@
     if (readOnly || !agent) return '';
     const rules = agent.rules ?? [];
     const live = s && (s.provider === 'codex' ? s.status !== 'starting' : s.connected);
-    const strip = rules.length ? `<div class="arules" data-rules><b class="tiny">${A('قواعد هذه الجلسة:', 'This session\'s rules:')}</b>${rules.map((r) => `<span class="arule"><span dir="auto">${L(RULE_TEXT[r.kind] ?? { ar: esc(r.kind), en: esc(r.kind) })}${r.kind === 'exact' && r.label ? ` <code dir="ltr">${esc(r.label.slice(0, 80))}</code>` : ''}${r.workId ? ` · <bdi dir="ltr">${esc(r.workId)}</bdi>` : ''}</span><button type="button" class="linkbtn" data-rule-stop="${esc(r.id)}">${A('أوقف', 'Stop')}</button></span>`).join('')}<span class="tiny muted">${A('تنتهي كلها مع نهاية الجلسة.', 'They all end with the session.')}</span></div>` : '';
+    // PF-0204: the rules fold into one chip; open it to see each rule and its Stop.
+    const strip = rules.length ? `<details class="arules-d" data-sx="rules" ${sxOpen('rules', false)}><summary class="tiny">${A(`قواعد هذه الجلسة (${rules.length})`, `Session rules (${rules.length})`)}</summary>${`<div class="arules" data-rules><b class="tiny">${A('قواعد هذه الجلسة:', 'This session\'s rules:')}</b>${rules.map((r) => `<span class="arule"><span dir="auto">${L(RULE_TEXT[r.kind] ?? { ar: esc(r.kind), en: esc(r.kind) })}${r.kind === 'exact' && r.label ? ` <code dir="ltr">${esc(r.label.slice(0, 80))}</code>` : ''}${r.kind === 'yallaflow' && r.label === 'default' ? A(' (مفعّلة تلقائيًا)', ' (on by default)') : ''}${r.workId ? ` · <bdi dir="ltr">${esc(r.workId)}</bdi>` : ''}</span><button type="button" class="linkbtn" data-rule-stop="${esc(r.id)}">${A('أوقف', 'Stop')}</button></span>`).join('')}<span class="tiny muted">${A('تنتهي كلها مع نهاية الجلسة.', 'They all end with the session.')}</span></div>`}</details>` : '';
     const running = rules.some((r) => r.kind === 'run-to-finish' && r.workId === it.id);
     // Bounded work, or an item not routed yet (Run to finish ends if it is routed to another scope).
     const canRun = live && !it.project && (it.scope === 'bounded' || !it.type) && it.state !== 'done' && !running;
@@ -1925,14 +1970,15 @@
     }
     return { since: agoMin(start), lastWhat: last?.what ?? null, lastAgo: agoMin(last?.at) };
   }
+  // PF-0204: short — the animated dots say "working"; the text adds how long and the last step.
   function workingText(info) {
-    const parts = [A('الوكيل يعمل', 'The agent is working')];
-    if (info?.since !== null && info?.since !== undefined) parts[0] += A(` من ${mins(info.since)}`, ` for ${mins(info.since)}`);
-    if (info?.lastWhat) parts.push(A(`آخر خطوة: ${info.lastWhat}، ${info.lastAgo < 1 ? 'الآن' : `قبل ${info.lastAgo} د`}`, `last step: ${info.lastWhat}, ${info.lastAgo < 1 ? 'just now' : `${info.lastAgo} min ago`}`));
-    return `⏳ ${parts.join(' · ')}. ${A('لا يحتاج منك شيئًا؛ انتظر حتى يرد.', 'Nothing is needed from you; wait for its reply.')}`;
+    const parts = [A('يعمل', 'Working')];
+    if (info?.since !== null && info?.since !== undefined) parts.push(A(`منذ ${mins(info.since)}`, `for ${mins(info.since)}`));
+    if (info?.lastWhat) parts.push(`${info.lastWhat}${info.lastAgo >= 1 ? A(` (قبل ${info.lastAgo} د)`, ` (${info.lastAgo} min ago)`) : ''}`);
+    return parts.join(' · ');
   }
   function turnLine(state, info = null) {
-    if (state === 'working') return `<p class="aturn working" role="status" data-working>${esc(workingText(info))}</p>`;
+    if (state === 'working') return `<p class="aturn working" role="status" data-working title="${esc(A('لا يحتاج منك شيئًا؛ انتظر حتى يرد.', 'Nothing is needed from you; wait for its reply.'))}"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><span data-working-t>${esc(workingText(info))}</span><span class="sr-only">. ${A('لا يحتاج منك شيئًا؛ انتظر حتى يرد.', 'Nothing is needed from you; wait for its reply.')}</span></p>`;
     if (state === 'approval') return `<p class="aturn approval" role="status">✋ ${A('الوكيل بانتظار إذنك أعلاه قبل أن يتابع.', 'The agent is waiting for your approval above before it continues.')}</p>`;
     if (state === 'reply') return `<p class="aturn" role="status">✓ ${A('أنهى الوكيل هذا الجزء وينتظر ردك.', 'The agent finished this part and is waiting for your reply.')}</p>`;
     return '';
@@ -6838,6 +6884,11 @@
   // PF-0198: selecting a graph node opens it in the inspector (again to close); inspector tabs
   // follow the tabs pattern; ↑/↓ move between the nodes of one column.
   document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-run-view]'); if (!b) return; runView = b.dataset.runView === 'list' ? 'list' : 'canvas'; store.set('runView', runView); render(); document.querySelector(`[data-run-view="${runView}"]`)?.focus(); });
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest?.('[data-ws-close]');
+    if (c) { if (c.dataset.wsClose === 'next') store.set('wsNextHidden', c.dataset.wsKey); else store.set('wsSumHidden', true); render(); document.querySelector('#h-ow')?.focus?.(); return; }
+    if (e.target.closest?.('[data-ws-restore]')) { store.set('wsSumHidden', false); render(); document.querySelector('.wssum .ws-x')?.focus(); }
+  });
   let drawerOpener = null;
   function openQuick(id, opener) {
     const it = items().find((x) => x.id === id);

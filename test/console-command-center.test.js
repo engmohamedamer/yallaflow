@@ -82,7 +82,7 @@ test('AC-006/AC-011: the redesigned pages add no API call and show environment n
 test('AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace', () => {
   assert.match(css, /\.map \{ position: relative; margin-top: 26px; display: grid; grid-template-columns: repeat\(7, minmax\(0, 1fr\)\); gap: 26px; \}/, 'every station keeps the same width');
   assert.doesNotMatch(app, /--cols/, 'no load-based widths');
-  assert.match(css, /\.map \.station\.is-empty \{ min-height: 140px; \}/);
+  assert.doesNotMatch(css, /\.ws-open \.map \{ align-items: start; \}|\.map \.station\.is-empty \{ min-height: 140px; \}/, 'PF-0201: every column stretches to the tallest');
   assert.match(app, /function wsSummary\(\) \{[\s\S]*?#\/team[\s\S]*?#\/run[\s\S]*?#\/verify[\s\S]*?#\/overview/);
 });
 
@@ -101,4 +101,30 @@ test('PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust a
   assert.match(app, /if \(hadG\) document\.querySelector\(hadG\)\?\.focus\(\);/, 'focus survives live redraws');
   assert.ok(!app.includes('${L(TYPE[it.type] ?? { ar: it.type, en: it.type })}'), 'the item type is escaped');
   assert.match(css, /@media \(max-width: 640px\) \{ \.run-viewbar \{ display: none; \} \}/);
+});
+
+test('PF-0201: app.css has balanced braces (a stray brace once dropped the summary row style)', () => {
+  let depth = 0;
+  for (const [i, ch] of [...css].entries()) {
+    if (ch === '{') depth++;
+    else if (ch === '}') { depth--; assert.ok(depth >= 0, `unexpected } near character ${i}`); }
+  }
+  assert.equal(depth, 0);
+  assert.match(css, /\.wssum \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(180px, 1fr\)\);/);
+});
+
+test('PF-0201: the next step and the summary close like notifications; a new next step shows again', () => {
+  assert.match(app, /const key = `\$\{html\.match\(\/data-next="\(\[\^"\]\+\)"\/\)/);
+  assert.match(app, /if \(store\.get\('wsNextHidden', ''\) === key\) return '';/);
+  assert.match(app, /data-ws-close="summary"/);
+  assert.match(app, /store\.get\('wsSumHidden', false\) === true \? `<button type="button" class="btn sm ghost ws-restore" data-ws-restore>/, 'a hidden summary can be shown again');
+});
+
+test('PF-0204: the chat shows animated dots with a short working line, folds the rules, and the item page gives way to the open chat', () => {
+  assert.match(app, /<span class="wdots" aria-hidden="true"><i><\/i><i><\/i><i><\/i><\/span><span data-working-t>/);
+  assert.match(app, /const t = line\.querySelector\('\[data-working-t\]'\); if \(t\) t\.textContent = workingText/, 'the 30 s refresh keeps the dots');
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.wdots i \{ animation: none; opacity: \.7; \} \}/);
+  assert.match(app, /<details class="arules-d" data-sx="rules" \$\{sxOpen\('rules', false\)\}><summary class="tiny">\$\{A\(`قواعد هذه الجلسة \(\$\{rules\.length\}\)`, `Session rules \(\$\{rules\.length\}\)`\)\}<\/summary>/);
+  assert.match(css, /body:has\(#chatwin:not\(\[hidden\]\):not\(\.wide\)\) \.isplit\.ib \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.match(app, /text !== String\(it\.title \?\? ''\)\.trim\(\) \? text : ''/, 'a request that repeats the title is not shown again');
 });

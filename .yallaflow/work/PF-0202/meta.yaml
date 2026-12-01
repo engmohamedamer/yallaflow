@@ -1,0 +1,51 @@
+{
+  "id": "PF-0202",
+  "type": "change",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "Agent sessions allow safe yallaflow commands by default: a yallaflow rule active from session start, any yallaflow <command> --help, and read-only yallaflow commands (doctor without --clear-lock, health, branches, upgrade status/plan, refresh check/preview/backups, shared status/check, work show, verify list); commands that decide for the developer or change the project keep asking",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T00:21:11.644Z",
+  "updatedAt": "2026-12-01T00:38:16.400Z",
+  "title": "Agent sessions allow safe yallaflow commands by default: a yallaflow rule active from session start, any yallaflow <command> --help, and read-only yallaflow commands (doctor without --clear-lock, health, branches, upgrade status/plan, refresh check/preview/backups, shared status/check, work show, verify list); commands that decide for the developer or change the project keep asking",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope architectural`.",
+  "routedAt": "2026-12-01T00:21:11.716Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "brainstorm",
+    "plan",
+    "implement",
+    "verify",
+    "converge",
+    "review"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "design-exploration",
+      "implementation-planning",
+      "implementation",
+      "verification",
+      "delivery-convergence",
+      "code-review"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T00:38:16.400Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

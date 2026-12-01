@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T00:37:56.384Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "summary": "Assessed after V-001 (full suite pass with the PF-0202 cases).",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "SessionRules.seedDefault adds the yallaflow rule once per session key; bridge seeds it in liveRule and rulesView; Stop is final; a new session gets it again; the console marks it on by default.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "SessionRules",
+              "contentHash": "sha256:939a5d5ff9afec9a9decf7c6ef696e7970b2b5ac3c86e322f4c22c985317bd7f",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/agents/bridge.js",
+              "symbol": "liveRule",
+              "contentHash": "sha256:9619314c4b639b4261e28ff56e815a64e67c75115fb95b090c414780230ee2ae",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:4dbaefeaed7b8ca64069bdd58a50d8fdd1eb94a0e146ebc6010a244e39d891a0",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0202",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Help (exact --help/-h before --) and the listed read-only commands are covered by the yallaflow rule.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "yallaflowAllowed",
+              "contentHash": "sha256:939a5d5ff9afec9a9decf7c6ef696e7970b2b5ac3c86e322f4c22c985317bd7f",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:4dbaefeaed7b8ca64069bdd58a50d8fdd1eb94a0e146ebc6010a244e39d891a0",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0202",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Approve, feedback, work close, tracker sync, inbox pull, refresh apply/restore, doctor --clear-lock, branches configure, verify runs, intake, help after --, shared enable, runtime trust/start/save and --file outside the project are not covered.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "symbol": "yallaflowAllowed",
+              "contentHash": "sha256:939a5d5ff9afec9a9decf7c6ef696e7970b2b5ac3c86e322f4c22c985317bd7f",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:4dbaefeaed7b8ca64069bdd58a50d8fdd1eb94a0e146ebc6010a244e39d891a0",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0202",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Full suite passes; the PF-0195 opt-in tests keep their assertions after stopping the default rule.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "npm test (passed)",
+              "workId": "PF-0202",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:4dbaefeaed7b8ca64069bdd58a50d8fdd1eb94a0e146ebc6010a244e39d891a0",
+              "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-01T00:37:56.384Z"
+}

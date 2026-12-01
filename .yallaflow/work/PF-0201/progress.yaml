@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:05:00.655Z",
+      "completedAt": "2026-12-01T00:05:16.399Z",
+      "summary": "app.css: a stray '}' after the PF-0198 Workspace @media block (introduced in 047690f) drops the .wssum rule, so the summary cells stack. Board heights come from '.ws-open .map { align-items: start }' and '.map .station.is-empty { min-height: 140px }'. viewMap composes nextStep('ws') (section.nba with data-next kind) and wsSummary().",
+      "evidence": [
+        "resources/console/app.css"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:05:01.059Z",
+      "completedAt": "2026-12-01T00:05:16.834Z",
+      "summary": "Owner (2026-12-01 screenshots): columns should all be as tall as the tallest for the overall shape; the area above the columns is messy with empty space and its items are notifications that should be closable."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:05:01.458Z",
+      "completedAt": "2026-12-01T00:05:17.409Z",
+      "summary": "Remove the stray brace; let board columns stretch (drop align-items:start and the shorter empty height); add a close button to the next-action bar keyed by its kind and first item id (comes back when the next action changes) and to the summary row (remembered in this browser, with a Show summary button in the Open work header); tests; browser check."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:05:18.894Z",
+      "completedAt": "2026-12-01T00:13:32.323Z",
+      "summary": "Removed the stray '}' that dropped the .wssum rule; board columns stretch to the tallest (removed align-items:start and the shorter empty height); next-action bar closes until the next action changes (key = data-next kind + first item id); summary row closes (remembered per browser) with a Show summary button; regression tests incl. CSS brace balance.",
+      "evidence": [
+        "resources/console/app.css"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T00:20:05.140Z",
+      "completedAt": "2026-12-01T00:20:05.140Z",
+      "summary": "V-001 full suite passes. Browser at 1720 px: summary row is a single row again, board columns stretch to the tallest, closing the next step and the summary moves the board up and shows a Show summary button; no console errors.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T00:20:17.468Z"
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T00:13:32.758Z",
+      "finishedAt": "2026-12-01T00:19:57.096Z",
+      "verifiedAt": "2026-12-01T00:19:57.096Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

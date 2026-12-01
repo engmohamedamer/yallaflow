@@ -152,7 +152,7 @@ function itemRoom(over = {}) {
     GATE_AR: { specification: { ar: 'المواصفات', en: 'specification' } }, PROVIDER: { codex: 'Codex', claude: 'Claude Code' },
     formula: () => 'Each station = 20%.', nowText: (it) => it.now ?? 'now text', blockerText: (t) => t, agentOnItem: () => null,
     itemActions: (it) => (context.readOnly ? [] : it.waitingFor?.kind === 'question' ? ['answer', 'hold'] : ['hold']),
-    items: () => context.snap.items, ...over.ctx
+    items: () => context.snap.items, fwd: () => '→', ...over.ctx
   });
   vm.runInContext(`${cut('  // ---------- PF-0191 (stage 4): Control Room+ work item', '  // ---------- item ----------')}
 this.fx = { itemListPane, nowBanner, traceRows, traceView, tracePanel, stationChips, set: (o) => { if ('ilq' in o) ilq = o.ilq; } };`, context);
@@ -204,7 +204,9 @@ test('the work list beside the item marks the open item, filters, and says each 
   const items = [{ id: 'PF-0003', title: 'Done thing', type: 'bug', state: 'done' }, { id: 'PF-0001', title: 'Spec waits', type: 'feature', state: 'you' }, { id: 'PF-0002', title: 'Totals fail', type: 'bug', state: 'fail' }];
   const ctx = itemRoom({ ctx: { snap: { project: { name: 'Shop' }, items } } });
   const html = ctx.fx.itemListPane('PF-0002');
-  assert.deepEqual([...html.matchAll(/data-ilist-item="([^"]+)"/g)].map((m) => m[1]), ['PF-0001', 'PF-0002', 'PF-0003'], 'waiting for you first, then failing, done last');
+  assert.deepEqual([...html.matchAll(/data-ilist-item="([^"]+)"/g)].map((m) => m[1]), ['PF-0001', 'PF-0002'], 'PF-0203: open work only — waiting for you first, then failing');
+  assert.deepEqual([...ctx.fx.itemListPane('PF-0003').matchAll(/data-ilist-item="([^"]+)"/g)].map((m) => m[1]), ['PF-0001', 'PF-0002', 'PF-0003'], 'a finished item on screen stays listed');
+  assert.match(html, /<a class="il-all tiny" href="#\/lines">All work, including finished →<\/a>/);
   assert.match(html, /<a class="wrow on" href="#\/item\/PF-0002" data-ilist-item="PF-0002" aria-current="page">/);
   assert.match(html, /<span class="w-l s-fail">failing<\/span>/, 'the state glyph comes with a text label');
   assert.match(html, /data-ilq value=""/);
@@ -512,6 +514,6 @@ test('Workspace opens on the board (PF-0198: after the compact next-action bar a
   assert.match(app, /let wsMode = store\.get\('wsMode', 'board'\) === 'list' \? 'list' : 'board';/);
   const start = app.indexOf('function viewMap()');
   const body = app.slice(start, app.indexOf('\n  }\n', start));
-  assert.match(body, /return head \+ nextStep\('ws'\)\.replace\('<section class="nba ', '<section class="nba ws-top '\) \+ wsSummary\(\) \+ strip \+ open \+ `<div class="g-main ws-below"><div class="gcol">\$\{wsStrips\(\)\}/);
+  assert.match(body, /return head \+ wsNext\(\) \+ \(store\.get\('wsSumHidden', false\) === true \? '' : wsSummary\(\)\) \+ strip \+ open \+ `<div class="g-main ws-below"><div class="gcol">\$\{wsStrips\(\)\}/);
   assert.match(body, /const strip = wsMode === 'board' \? '' : stationStrip\('wide'\);/, 'the board columns carry the counts');
 });

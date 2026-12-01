@@ -16777,7 +16777,7 @@
     {
       "id": "CTX-0202",
       "area": "architecture",
-      "state": "current",
+      "state": "superseded",
       "confidence": "confirmed",
       "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and an empty station keeps its width and is shorter (owner decision 2026-12-01); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
       "provenance": "repository",
@@ -16812,7 +16812,7 @@
       "supersedes": [
         "CTX-0200"
       ],
-      "supersededBy": null,
+      "supersededBy": "CTX-0204",
       "history": [
         {
           "action": "introduced",
@@ -16820,10 +16820,17 @@
           "workId": "PF-0198",
           "candidateId": "K-006",
           "supersedes": "CTX-0200"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-01T00:20:18.082Z",
+          "supersededBy": "CTX-0204",
+          "workId": "PF-0201",
+          "candidateId": "K-001"
         }
       ],
       "createdAt": "2026-11-30T22:41:50.031Z",
-      "updatedAt": "2026-11-30T22:41:50.031Z"
+      "updatedAt": "2026-12-01T00:20:18.082Z"
     },
     {
       "id": "CTX-0203",
@@ -16879,7 +16886,106 @@
       ],
       "createdAt": "2026-11-30T23:04:54.693Z",
       "updatedAt": "2026-11-30T23:04:54.693Z"
+    },
+    {
+      "id": "CTX-0204",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and every column stretches to the tallest (owner decisions 2026-12-01); the next-action bar and the summary row can be closed (the next action comes back when it changes); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0201",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:b60554c3155ab14c25af99bfaea2438e2ad67101ea759983d79a19a411e66441",
+          "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "resources/console/app.css",
+          "contentHash": "sha256:53e03aca91322bd6b474f1762625ec095128c9c9ad6174e1daacdb8c0135bf51",
+          "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0201",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T00:20:18.082Z",
+      "verifiedAtCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+      "supersedes": [
+        "CTX-0202"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T00:20:18.082Z",
+          "workId": "PF-0201",
+          "candidateId": "K-001",
+          "supersedes": "CTX-0202"
+        }
+      ],
+      "createdAt": "2026-12-01T00:20:18.082Z",
+      "updatedAt": "2026-12-01T00:20:18.082Z"
+    },
+    {
+      "id": "CTX-0205",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Agent permission default (PF-0202, 1.6.0): every agent session starts with the session rule 'yallaflow' already on (SessionRules.seedDefault, once per session key; Stop is final for that session; rules stay in memory). It covers the agent's own work commands, any yallaflow command with an exact --help/-h before '--' (the CLI then only prints help), and read-only commands (doctor without --clear-lock, health, branches without configure, upgrade status|plan, refresh check|preview|backups, shared status|check, work show, verify list, runtime list|status|suggest|analyze|review|logs, runtime plan show|propose). Developer decisions (approve, feedback, answers, hold/close/reopen), intake, inbox pull, tracker writes, shared enable, refresh apply|restore, runtime save/trust/start/stop, doctor --clear-lock, verify runs and --file outside the project or temp folder always ask.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0202",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/agents/grants.js",
+          "contentHash": "sha256:939a5d5ff9afec9a9decf7c6ef696e7970b2b5ac3c86e322f4c22c985317bd7f",
+          "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/agents/bridge.js",
+          "contentHash": "sha256:9619314c4b639b4261e28ff56e815a64e67c75115fb95b090c414780230ee2ae",
+          "gitCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0202",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T00:37:57.269Z",
+      "verifiedAtCommit": "967244f10d034f59c8d51ad0c845d767f0097470",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T00:37:57.269Z",
+          "workId": "PF-0202",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T00:37:57.269Z",
+      "updatedAt": "2026-12-01T00:37:57.269Z"
     }
   ],
-  "updatedAt": "2026-11-30T23:04:54.693Z"
+  "updatedAt": "2026-12-01T00:37:57.269Z"
 }

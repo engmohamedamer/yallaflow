@@ -1,0 +1,60 @@
+{
+  "id": "PF-0201",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Workspace polish: fix the summary row broken by a stray CSS brace (from 047690f), make every board column as tall as the tallest, and let the next-action bar and the summary row be closed like notifications",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T00:04:52.750Z",
+  "updatedAt": "2026-12-01T00:20:18.878Z",
+  "title": "Workspace polish: fix the summary row broken by a stray CSS brace (from 047690f), make every board column as tall as the tallest, and let the next-action bar and the summary row be closed like notifications",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T00:04:52.841Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T00:20:05.810Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    },
+    {
+      "completedAt": "2026-12-01T00:20:18.878Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ],
+  "lifecycleHistory": [
+    {
+      "action": "reopen",
+      "fromStage": "DONE",
+      "toStage": "VERIFICATION",
+      "reason": "Project memory CTX still says empty stations are shorter; columns now stretch to the tallest",
+      "changedAt": "2026-12-01T00:20:17.468Z"
+    }
+  ]
+}

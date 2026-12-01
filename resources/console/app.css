@@ -2529,12 +2529,10 @@ html[lang="ar"] .gcol-h { letter-spacing: 0; text-transform: none; font-size: 12
 @media (prefers-reduced-motion: reduce) { .gnode { transition: none; } }
 
 /* PF-0198 (REQ-002): Workspace — folded empty stations, shorter columns, summary row, card badges */
+/* PF-0201: every column as tall as the tallest (grid stretch); empty stations only look quieter */
 @media (min-width: 761px) {
-  .ws-open .map { align-items: start; }
   .ws-open .map .station { min-height: 180px; }
-  .map .station.is-empty { min-height: 140px; }
   .map .station.is-empty .st-out { color: var(--muted); }
-}
 }
 .wssum { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 0 0 14px; border: var(--hairline); border-radius: var(--radius-lg); background: var(--card); overflow: hidden; }
 .wssum-c { display: grid; gap: 2px; padding: 9px 14px; color: var(--ink); text-decoration: none; border-inline-end: var(--hairline); min-width: 0; }
@@ -2586,3 +2584,42 @@ html[lang="ar"] .gcol-h { letter-spacing: 0; text-transform: none; font-size: 12
 @media (max-width: 1400px) { .isplit.ib > .irail { grid-column: 1; grid-row: 1 / span 2; } .isplit.ib > .ictl { grid-column: 2; grid-row: 1; } .isplit.ib > .idetail { grid-column: 2; grid-row: 2; } }
 @media (max-width: 1100px) { .isplit.ib > .irail, .isplit.ib > .ictl, .isplit.ib > .idetail { grid-column: auto; grid-row: auto; } }
 @media (max-width: 640px) { .run-viewbar { display: none; } }
+/* PF-0201: the next-action bar and the summary row can be closed */
+.nba.ws-top { padding-inline-end: 44px; }
+.ws-x { position: absolute; top: 8px; inset-inline-end: 8px; width: 28px; height: 28px; border: 0; border-radius: var(--radius); background: transparent; color: var(--muted); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.ws-x:hover { background: var(--panel-3); color: var(--ink); }
+.wssum { position: relative; padding-inline-end: 40px; }
+.wssum .ws-x { top: 50%; transform: translateY(-50%); }
+.ws-restore { font-size: 12.5px; }
+/* PF-0203: the request and ticket card on the item page; the side list's way to all work */
+.rq { display: grid; gap: 10px; padding: 16px 18px; }
+.rq-h { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.rq-text { margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rq-long > summary { list-style: none; cursor: pointer; display: grid; gap: 4px; }
+.rq-long > summary::-webkit-details-marker { display: none; }
+.rq-long[open] > summary { display: none; }
+.rq-ticket { display: grid; gap: 10px; padding: 12px 14px; border: var(--hairline); border-radius: var(--radius-lg); background: var(--panel-2); }
+.rq-th { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rq-th b { font-size: 15px; }
+.rq-th a { margin-inline-start: auto; }
+.rq-facts { font-size: 13px; }
+.rq-comments ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.rq-comments p { margin: 2px 0 0; white-space: pre-wrap; }
+.il-all { display: block; padding: 10px 12px; border-top: var(--hairline); }
+/* PF-0204: a small "working" animation and a folded rules chip in the agent chat */
+.aturn.working { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.wdots { display: inline-flex; gap: 3px; flex: none; }
+.wdots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; animation: wdot 1.2s ease-in-out infinite; }
+.wdots i:nth-child(2) { animation-delay: .2s; } .wdots i:nth-child(3) { animation-delay: .4s; }
+@keyframes wdot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .wdots i { animation: none; opacity: .7; } }
+.arules-d { margin: 6px 0; }
+.arules-d > summary { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: var(--hairline); border-radius: 99px; background: var(--card); color: var(--ink-2); cursor: pointer; list-style: none; }
+.arules-d > summary::-webkit-details-marker { display: none; }
+.arules-d[open] > summary { border-color: var(--accent); color: var(--ink); }
+.arules-d .arules { margin-top: 6px; }
+/* PF-0204: with the chat window open the item page has one column (controls, then the item);
+   the rail returns when the chat closes. */
+body:has(#chatwin:not([hidden]):not(.wide)) .isplit.ib { grid-template-columns: minmax(0, 1fr); }
+body:has(#chatwin:not([hidden]):not(.wide)) .isplit.ib > .irail { display: none; }
+body:has(#chatwin:not([hidden]):not(.wide)) .isplit.ib > .ictl, body:has(#chatwin:not([hidden]):not(.wide)) .isplit.ib > .idetail { grid-column: 1; grid-row: auto; position: static; }
