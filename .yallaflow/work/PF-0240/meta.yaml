@@ -4,14 +4,14 @@
   "scope": "bounded",
   "routingStatus": "routed",
   "rawRequest": "Release 1.6.0: Command Center redesign, Workspace and item page, Tracker Inbox and Ticket Hub, Project Intelligence Center and knowledge review; docs, website and npm publish",
-  "status": "EXECUTION",
+  "status": "DONE",
   "readOnly": false,
   "knowledgePolicy": {
     "version": 1,
     "reviewRequired": true
   },
   "createdAt": "2026-12-01T21:56:14.129Z",
-  "updatedAt": "2026-12-01T22:19:31.249Z",
+  "updatedAt": "2026-12-01T22:50:05.921Z",
   "title": "Release 1.6.0: Command Center redesign, Workspace and item page, Tracker Inbox and Ticket Hub, Project Intelligence Center and knowledge review; docs, website and npm publish",
   "routingConfidence": "high",
   "routingReason": "Explicitly classified by the user: `yallaflow release --scope bounded`.",
@@ -33,5 +33,13 @@
       "verification",
       "code-review"
     ]
-  }
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T22:50:05.921Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
 }

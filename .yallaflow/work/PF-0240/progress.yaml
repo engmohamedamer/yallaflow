@@ -32,10 +32,23 @@
       ]
     },
     "verification": {
-      "status": "pending"
+      "status": "completed",
+      "startedAt": "2026-12-01T22:50:00.563Z",
+      "completedAt": "2026-12-01T22:50:00.563Z",
+      "summary": "Gates: npm run check 1663 tests, 1661 pass, 0 fail, 2 skipped; doctor healthy; tw.css fresh (scratch npm ci build); npm pack --dry-run 369 files, no unexpected files; secret scan only known test fixtures; git diff --check clean; npm audit: 1 moderate runtime advisory (file-type via officeparser 5.2.2, ASF parser loop on malformed input; fix needs a major officeparser upgrade; lockfile unchanged since 1.5.5) recorded as known. Published: main 9df8fa7 (CI 46759698176 green, Pages 46759698443 green, site shows 1.6.0), annotated tag v1.6.0, GitHub Release by engmohamedamer, release.yml 46760850156 green (tests 20/22/24, windows and macos platform, publish), npm latest 1.6.0 with provenance, shasum 9c20d69a4cd89866b2dc44dc207aadedd75db0a4 equal to the local pack; global install is yallaflow@1.6.0 from npm.",
+      "evidence": [
+        "verification:V-001",
+        "runtime:npm-latest-1.6.0-shasum-9c20d69a"
+      ]
     },
     "code-review": {
-      "status": "pending"
+      "status": "completed",
+      "startedAt": "2026-12-01T22:50:05.452Z",
+      "completedAt": "2026-12-01T22:50:05.452Z",
+      "summary": "Release diff reviewed: version files and pins, CHANGELOG section, README, upgrade guide, roadmap and tours, website pages (rendered at 1440 and 390 px, all images load, no horizontal scroll) and screenshots of the real 1.6.0 console. The feature code was reviewed in its own items (PF-0237 independent review with 12 findings fixed; PF-0232 independent review).",
+      "evidence": [
+        "CHANGELOG.md"
+      ]
     }
   },
   "rulings": [
@@ -47,5 +60,5 @@
     }
   ],
   "history": [],
-  "updatedAt": "2026-12-01T22:25:28.348Z"
+  "updatedAt": "2026-12-01T22:50:05.452Z"
 }
