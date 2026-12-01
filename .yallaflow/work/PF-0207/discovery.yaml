@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "limitations": [
+    {
+      "id": "DL-001",
+      "type": "not-inspected",
+      "area": "integration",
+      "summary": "Tasks Sys server behaviour verified by reading its source only (~/Amasi/DockerApps/tasks at 92878a9); no live tracker, production instance, or end-to-end run against the real server",
+      "reason": "Investigation is read-only; no running tracker or credentials were used",
+      "recordedAt": "2026-12-01T10:39:22.190Z"
+    },
+    {
+      "id": "DL-002",
+      "type": "not-inspected",
+      "area": "integration",
+      "summary": "Jira, Azure DevOps, GitHub and GitLab behaviour taken from official documentation only; no live API calls",
+      "reason": "Research only; no accounts or tokens used",
+      "recordedAt": "2026-12-01T10:39:22.366Z"
+    }
+  ],
+  "updatedAt": "2026-12-01T10:39:22.366Z"
+}

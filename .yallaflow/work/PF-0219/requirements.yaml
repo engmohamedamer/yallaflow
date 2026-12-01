@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Tasks Sys server-enforced approval and atomic claiming stay exactly as they are; its approval is recorded as enforced, with who approved and when.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:00:08.283Z",
+      "updatedAt": "2026-12-01T13:00:08.283Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "For sources whose readiness is a configured status or label, readiness is never represented as verified human approval; the actor and supporting evidence are recorded where available.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:00:08.283Z",
+      "updatedAt": "2026-12-01T13:00:08.283Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "YallaFlow or an agent never approves its own work: when the readiness marker was set by the automation identity, or trustworthy actor evidence is unavailable, an explicit human ticket-readiness decision inside YallaFlow is required according to the configured policy (actor-evidence by default, or human-in-yallaflow for every ticket).",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:00:08.283Z",
+      "updatedAt": "2026-12-01T13:00:08.283Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "Pulling an approved Tasks Sys ticket records approval kind enforced with approver and time on the link and ticket source, claims it atomically as before, and needs no ticket-readiness decision.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:00:08.283Z",
+      "updatedAt": "2026-12-01T13:00:08.283Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "A ticket from a configured-readiness source is recorded with kind configured, the actor (or none) and the evidence, and no output, link or source metadata calls it approved.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:00:08.283Z",
+      "updatedAt": "2026-12-01T13:00:08.283Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "When the configured marker was set by the automation identity or no actor is known, the pulled work item has a pending ticket-readiness gate in every interaction mode and cannot be routed until a person runs yallaflow approve <id> --stage ticket-readiness.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:00:08.283Z",
+      "updatedAt": "2026-12-01T13:00:08.283Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "With readiness.approval set to human-in-yallaflow, every configured-readiness ticket gets the pending ticket-readiness gate, even with a trustworthy human actor.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:00:08.283Z",
+      "updatedAt": "2026-12-01T13:00:08.283Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T13:00:08.283Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T13:00:08.283Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T13:00:08.283Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T13:00:08.283Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T13:00:08.283Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T13:00:08.283Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T13:00:08.283Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T13:00:08.283Z"
+}

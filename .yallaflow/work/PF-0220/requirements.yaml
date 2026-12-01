@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The Approved tickets page becomes the Ticket Hub (English: Ticket Hub, Arabic: مركز التذاكر) with ticket work and provider configuration on separate tabs, following the approved previews.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Each ticket source shows its provider logo and its state (connected, loading, error, needs token, needs board, not configured), and the list can be filtered by source; one failing source never hides the others.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Tickets show approval provenance (enforced approval vs configured readiness) and linked YallaFlow work items with their sync status; a ticket waiting for a ticket-readiness decision can be decided by a person in the console with a note and an explicit confirmation.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Future providers (GitHub Issues, Jira, Azure DevOps Boards, GitLab Issues) are shown as not available and have no working controls; all existing Tasks Sys behaviour, approval and security rules are preserved.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "The navigation and page say Ticket Hub / مركز التذاكر; #/tickets shows a Tickets tab and #/tickets/sources a Sources tab with the Tasks Sys configuration (token and board) apart from the ticket list.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "The Tickets tab shows a source strip with logo, name, board and state for every source from the inbox data, the loading, error, needs-token, needs-board and not-configured states render, and a filter by source appears when there are several sources.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "Each ticket shows an Enforced approval chip (or a Configured chip that never says approved), and a Linked section lists pulled tickets from local records with the work item, its stage and the last sync result, including a ticket-readiness decision for items that wait for one.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-004",
+      "statement": "GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues appear on the Sources tab as Not available yet with no buttons or inputs; pull, Configure, board mapping, write-back and read-only refusals keep working as tested before.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T13:09:22.642Z",
+      "updatedAt": "2026-12-01T13:09:22.642Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T13:09:22.642Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T13:09:22.642Z"
+}

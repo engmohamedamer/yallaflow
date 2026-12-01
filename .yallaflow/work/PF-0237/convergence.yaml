@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T19:47:52.519Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "draft validates bodies (unknown field, missing step evidence, unknown path, unknown step) and records a pending candidate whose evidence is the union of references (test 1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/structured.js",
+              "contentHash": "sha256:e56ed7e709380fd45fa45786bccedfeda6dc5bae3a1290751095f94a44f73f6e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "approved flow in context show, brief, context related and business-flows.md; may-be-stale only when a cited symbol changes (test 2).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/context.js",
+              "contentHash": "sha256:321707ddeb7188e0ca6231fdcd741e4565e88227142647f0691dd99011e931c5",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "approve-draft promotes, reject-draft rejects, --supersedes replaces; nothing enters memory before approval (tests 1, 2).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/session.js",
+              "contentHash": "sha256:656d9ae1fd0da13dcd84a4834246f284c1b25d79e08da886f08385a1447e0b69",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "propose-review records verdict, reasoning, evidence and per-file sha256; correct needs summary and evidence (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "valid proposal reconfirms with an agent-proposal acknowledgement; correct supersedes (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "batch apply refuses the proposal whose evidence changed and applies the others; decline records a reason (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "review-plan groups billing.js for two facts, readsSaved 1, estimate > 0 (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/review-plan.js",
+              "contentHash": "sha256:8f2c507ab8a072760ed34239bba67b2c8c2a61b309606d4191153f8559603db7",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "symbol and range fingerprints: edit elsewhere unchanged, moved range found, missing symbol missing (tests 2, 4).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/fingerprint.js",
+              "contentHash": "sha256:ed4852f43ba7a589eac888772b597d74996d8fee717b0ba0f04957a7909ef20c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-009",
+          "status": "satisfied",
+          "reason": "plain evidence has no fingerprint; existing evidence untouched (test 4).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-010",
+          "status": "satisfied",
+          "reason": "ledger v1 until approval then v3; frozen 1.5.5 refuses (test 1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/ledger.js",
+              "contentHash": "sha256:ea46e90abbe9ae8affd14e946a7911246807241c7fff6f090c716cc0720b0a04",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-011",
+          "status": "satisfied",
+          "reason": "Shared: refused without --accept-minimum-version, nothing written; with it minimumVersion 1.6.0 and 1.5.5 refuses start (test 5).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/shared/feature-minimum.js",
+              "contentHash": "sha256:b7a850fdfb2b192cb199769abb709cf7bccc3e25e2587ca9b3094464c63cefb7",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-012",
+          "status": "satisfied",
+          "reason": "secret in body redacted; console provenance on approve action (test 1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:822b7e1ed1b5daadd87282999fb00188f63d33351184321abc559a3d2975c601",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "yallaflow intelligence table no longer labels OpenAI/Anthropic SDKs (no-network scan)",
+          "reason": "Keeps the provider-free source guarantee; ruling recorded.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intelligence/derive.js",
+              "contentHash": "sha256:bfee1a7f91f9589de6b81b1a038a42ab350a79bbb13cdcfec5d22d6908a9223a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "id": "UR-002",
+          "disposition": "accepted",
+          "summary": "Package version bumped to 1.6.0 locally",
+          "reason": "Required so the minimum-version raise does not lock this build out; approved in the plan; not published.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "package.json",
+              "contentHash": "sha256:dfdabe02299f670fbb08651edd1adb4c33adc1d0c606e84818a964676b8d103c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/version.js",
+              "contentHash": "sha256:1775f5455b56729b658507fc400e29facf7e5a55d46789d88cf27410859b4d1f",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CV-002",
+      "recordedAt": "2026-12-01T19:59:03.172Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "draft validates bodies (unknown field, missing step evidence, unknown path, unknown step) and records a pending candidate whose evidence is the union of references (test 1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/structured.js",
+              "contentHash": "sha256:5bbb260483a828d6c8df09500d3f5a36b98dd96c0964ddb1a71c214472f60853",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "approved flow in context show, brief, context related and business-flows.md; may-be-stale only when a cited symbol changes (test 2).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/context.js",
+              "contentHash": "sha256:321707ddeb7188e0ca6231fdcd741e4565e88227142647f0691dd99011e931c5",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "approve-draft promotes, reject-draft rejects, --supersedes replaces; nothing enters memory before approval (tests 1, 2).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/session.js",
+              "contentHash": "sha256:afce097a698527e6ae86c1457104e638afdd82d274cfb3ee00b36b94a2b376b6",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "propose-review records verdict, reasoning, evidence and per-file sha256; correct needs summary and evidence (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "valid proposal reconfirms with an agent-proposal acknowledgement; correct supersedes (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "batch apply refuses the proposal whose evidence changed and applies the others; decline records a reason (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "review-plan groups billing.js for two facts, readsSaved 1, estimate > 0 (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/review-plan.js",
+              "contentHash": "sha256:8f2c507ab8a072760ed34239bba67b2c8c2a61b309606d4191153f8559603db7",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "symbol and range fingerprints: edit elsewhere unchanged, moved range found, missing symbol missing (tests 2, 4).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/fingerprint.js",
+              "contentHash": "sha256:83ff1d8b67e463f198bc1ffd6513e080279341633f81649af6bf9692123b37b8",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-009",
+          "status": "satisfied",
+          "reason": "plain evidence has no fingerprint; existing evidence untouched (test 4).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-010",
+          "status": "satisfied",
+          "reason": "ledger v1 until approval then v3; frozen 1.5.5 refuses (test 1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/ledger.js",
+              "contentHash": "sha256:7433e305537f11c3dcd6158c5ace7631d3ff4998c3e0c1194a6caf018328922c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-011",
+          "status": "satisfied",
+          "reason": "Shared: refused without --accept-minimum-version, nothing written; with it minimumVersion 1.6.0 and 1.5.5 refuses start (test 5).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/shared/feature-minimum.js",
+              "contentHash": "sha256:d639cfe6b1a9bf2c789ede139170f5281f1e3c0dfea2e8ccaa96a5b01f705c88",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-012",
+          "status": "satisfied",
+          "reason": "secret in body redacted; console provenance on approve action (test 1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/project-intelligence-core.test.js",
+              "contentHash": "sha256:27397135b3f5e5325d65b787b43ebe9191f64ba818bdf3659ba2b2609e78c858",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js (passed)",
+              "workId": "PF-0237",
+              "verificationRunId": "V-002"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-003",
+          "disposition": "accepted",
+          "summary": "yallaflow intelligence table no longer labels OpenAI/Anthropic SDKs (no-network scan)",
+          "reason": "Keeps the provider-free source guarantee; ruling recorded.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intelligence/derive.js",
+              "contentHash": "sha256:bfee1a7f91f9589de6b81b1a038a42ab350a79bbb13cdcfec5d22d6908a9223a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "id": "UR-004",
+          "disposition": "accepted",
+          "summary": "Package version bumped to 1.6.0 locally",
+          "reason": "Required so the minimum-version raise does not lock this build out; approved in the plan; not published.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "package.json",
+              "contentHash": "sha256:dfdabe02299f670fbb08651edd1adb4c33adc1d0c606e84818a964676b8d103c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/version.js",
+              "contentHash": "sha256:1775f5455b56729b658507fc400e29facf7e5a55d46789d88cf27410859b4d1f",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-01T19:59:03.172Z"
+}

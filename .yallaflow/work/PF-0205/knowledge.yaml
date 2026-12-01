@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console ticket auto-sync (PF-0205, 1.6.0): a running, writable console runs 'yallaflow tracker sync <id>' itself (src/console/autosync.js, through the project's write queue) when a pulled work item is DONE (open) or closed and tracker.json's lastSync does not record that state, the item still holds the ticket, and write-back is on for the same origin. It checks at start, on project add and after every workspace change (managed projects only, never lanes or read-only consoles); each item+state is tried once per console run, a failure is broadcast as a 'tracker' event and not retried until the state changes or the developer presses Update the ticket now; intermediate stages are never posted. finish and the CLI stay unchanged.",
+      "evidence": [
+        "src/console/autosync.js",
+        "src/console/server.js",
+        "test/console-tracker-autosync.test.js"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T09:35:05.736Z",
+      "factId": "CTX-0206",
+      "promotedAt": "2026-12-01T09:35:14.912Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T09:35:14.912Z",
+  "reviewedAt": "2026-12-01T09:35:14.912Z"
+}

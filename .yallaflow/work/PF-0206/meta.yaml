@@ -1,0 +1,45 @@
+{
+  "id": "PF-0206",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Workspace header and toolbar refinement (owner-approved preview): compact one-line header with project, branch, open and done counts; one toolbar with Board/List switch, wider search, grouped status filters, type, a Summary switch (remembered) and the all-work link renamed to avoid confusion with the All filter; the page's create button removed in favour of the global one; a compact one-line Next bar that adapts to approval, blocked and nothing-pending states with the full text reachable; clearer agent status terms (not connected, ready, working, waiting for you, off, error); long names never break the toolbar; sidebar, stations, cards and workflow unchanged",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T10:11:45.035Z",
+  "updatedAt": "2026-12-01T10:31:04.330Z",
+  "title": "Workspace header and toolbar refinement (owner-approved preview): compact one-line header with project, branch, open and done counts; one toolbar with Board/List switch, wider search, grouped status filters, type, a Summary switch (remembered) and the all-work link renamed to avoid confusion with the All filter; the page's create button removed in favour of the global one; a compact one-line Next bar that adapts to approval, blocked and nothing-pending states with the full text reachable; clearer agent status terms (not connected, ready, working, waiting for you, off, error); long names never break the toolbar; sidebar, stations, cards and workflow unchanged",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T10:11:45.108Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T10:31:04.330Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

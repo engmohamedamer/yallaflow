@@ -1,0 +1,45 @@
+{
+  "id": "PF-0223",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Browse every project fact: yallaflow context list --json (each fact with its freshness, changed or missing evidence, origin and supersession) and a console fact list on Project knowledge with search, filters (area, state, freshness) and pagination, so no counted fact is unreachable",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:21:39.005Z",
+  "updatedAt": "2026-12-01T13:49:25.582Z",
+  "title": "Browse every project fact: yallaflow context list --json (each fact with its freshness, changed or missing evidence, origin and supersession) and a console fact list on Project knowledge with search, filters (area, state, freshness) and pagination, so no counted fact is unreachable",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T13:21:39.343Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:49:25.582Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

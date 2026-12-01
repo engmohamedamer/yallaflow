@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:24:01.065Z",
+      "completedAt": "2026-12-01T14:24:01.065Z",
+      "summary": "Reuse: evidenceStatus/factFreshness (src/context/freshness.js), gitPathChangedSince/SAFE_GIT (src/core/git.js, src/utils/git-safety.js), redactSecrets (src/security/redact.js), SECRET_NAME rule (src/execution/review.js:15), lineageOf (src/context/ledger.js:545), runner.readFresh; console has no file-content route today",
+      "evidence": [
+        "src/context/freshness.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:24:01.449Z",
+      "completedAt": "2026-12-01T14:24:01.449Z",
+      "summary": "Owner decisions 2026-12-01 (evidence diffs + local-first security) recorded as REQ-001..005, AC-001..005",
+      "evidence": [
+        "user:Allow authorized developers to inspect actual local source changes."
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:26:36.486Z",
+      "completedAt": "2026-12-01T14:26:36.486Z",
+      "summary": "src/context/evidence-view.js (factDetail, evidenceDiff: evidence-only, inside project, symlink-out refused, SECRET_FILE refused, binary not shown, 400-line pages with truncated/remaining, masked by default with reveal, unavailable history honest, revision {base, recordedHash, currentHash, diffHash}); context show --json and context diff in src/commands/context.js and src/cli.js; console GET facts/<CTX> and facts/<CTX>/diff (no-store) in src/console/facts.js and server.js; test/context-evidence-view.test.js",
+      "evidence": [
+        "src/context/evidence-view.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:26:41.904Z",
+      "completedAt": "2026-12-01T14:26:41.904Z",
+      "summary": "Targeted suites pass (evidence view, fact browser, overview); full suite runs once at the Phase 2 integration checkpoint",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:26:42.502Z",
+      "completedAt": "2026-12-01T14:26:42.502Z",
+      "summary": "All five criteria satisfied (CV recorded)",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T14:26:42.502Z"
+}

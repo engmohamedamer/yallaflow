@@ -1,0 +1,33 @@
+{
+  "id": "PF-0207",
+  "type": "investigation",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Investigate external ticket integration (Tasks Sys / Tracker Inbox) and multi-provider readiness; research report only, no code changes",
+  "status": "DONE",
+  "readOnly": true,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T10:37:05.718Z",
+  "updatedAt": "2026-12-01T10:43:20.956Z",
+  "title": "Investigate external ticket integration (Tasks Sys / Tracker Inbox) and multi-provider readiness; research report only, no code changes",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow investigate --scope bounded`.",
+  "routedAt": "2026-12-01T10:37:05.836Z",
+  "workflow": "investigation",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "verification"
+    ]
+  }
+}

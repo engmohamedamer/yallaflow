@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "A fact that is no longer true and has no replacement is retired (state retired, retired {reason, at, workId, candidateId}, a retired history event). Retired facts are history only: isActiveFact excludes them from every count, projection and agent context. The context ledger moves to schema v3 only when a fact is retired, so older YallaFlow versions refuse it instead of misreading it; the project minimum version is not raised.",
+      "evidence": [
+        "src/context/constants.js",
+        "src/context/ledger.js",
+        "test/knowledge-retire.test.js",
+        "verification:V-004"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T16:29:17.847Z",
+      "factId": "CTX-0226",
+      "promotedAt": "2026-12-01T16:29:20.662Z",
+      "target": "context/business-rules.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T16:29:20.662Z",
+  "reviewedAt": "2026-12-01T16:29:20.662Z"
+}

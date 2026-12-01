@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T20:00:17.795Z",
+      "completedAt": "2026-12-01T20:00:17.795Z",
+      "summary": "Read src/agents/codex.js (adapterEnvironment copies process.env minus OpenAI keys, adds CODEX_PATH; acp.js spawns codex-acp with that env), src/agents/claude-files.js launchCommand (the user starts Claude Code from a printed command; POSIX could prefix an env var; PowerShell form keeps no interpolated values, PF-0148) and src/agents/terminal.js (openTerminal passes the console env).",
+      "evidence": [
+        "src/agents/codex.js",
+        "src/agents/claude-files.js"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T20:00:18.150Z",
+      "completedAt": "2026-12-01T20:00:18.150Z",
+      "summary": "Experiment in a throwaway repo (scratchpad isolation-exp): Claude Code 2.1.333 headless with YALLAFLOW_SESSION set in its launch env: printenv and sh -c 'printenv' run by its Bash tool both printed the value (random value, raw tool_use_result captured): the variable reaches commands and their children. Codex 0.172 exec: untested — its read-only bubblewrap sandbox fails on this host (bwrap loopback RTM_NEWADDR not permitted) before any command runs; a full-access retry was refused by the permission classifier and not attempted. Codex env forwarding is governed by shell_environment_policy (not configured here; default not verified). Conclusion: env-based session identity is viable for Claude Code and for console-launched sessions; Codex needs a host where its sandbox runs plus a shell_environment_policy check before relying on it. No execution-architecture change made.",
+      "evidence": [
+        "runtime:claude-code-env-propagation-observed",
+        "src/agents/codex.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T20:00:26.924Z",
+      "completedAt": "2026-12-01T20:00:26.924Z",
+      "summary": "Raw outputs re-checked: Claude runs show the launch value inside its commands (including a child shell); Codex runs show the sandbox failure, not an env result.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T20:00:26.924Z"
+}

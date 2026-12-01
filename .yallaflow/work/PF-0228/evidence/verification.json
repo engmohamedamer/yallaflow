@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/agent-contract.test.js test/agent-bootstrap.test.js test/snapshot-contract.test.js test/pilot-feedback.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/agent-contract.test.js",
+        "test/agent-bootstrap.test.js",
+        "test/snapshot-contract.test.js",
+        "test/pilot-feedback.test.js"
+      ],
+      "displayCommand": "node --test test/agent-contract.test.js test/agent-bootstrap.test.js test/snapshot-contract.test.js test/pilot-feedback.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T14:18:19.969Z",
+      "finishedAt": "2026-12-01T14:18:33.972Z",
+      "verifiedAt": "2026-12-01T14:18:33.972Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

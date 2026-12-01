@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/console-intelligence.test.js test/console-control-room.test.js test/console-knowledge.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/console-intelligence.test.js",
+        "test/console-control-room.test.js",
+        "test/console-knowledge.test.js"
+      ],
+      "displayCommand": "node --test test/console-intelligence.test.js test/console-control-room.test.js test/console-knowledge.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T21:42:26.116Z",
+      "finishedAt": "2026-12-01T21:42:30.841Z",
+      "verifiedAt": "2026-12-01T21:42:30.841Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

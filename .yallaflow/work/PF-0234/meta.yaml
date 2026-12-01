@@ -1,0 +1,43 @@
+{
+  "id": "PF-0234",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Knowledge review sessions: the REVIEW stage has no Flow station, and the agent contract does not name work/<id>/review.yaml as CLI-owned state (full-suite failures in flow-stations and state-ownership tests)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T16:49:19.347Z",
+  "updatedAt": "2026-12-01T16:50:20.994Z",
+  "title": "Knowledge review sessions: the REVIEW stage has no Flow station, and the agent contract does not name work/<id>/review.yaml as CLI-owned state (full-suite failures in flow-stations and state-ownership tests)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-01T16:49:19.424Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T16:50:20.994Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

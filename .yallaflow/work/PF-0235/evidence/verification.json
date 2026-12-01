@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "grep -q exp-claude /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/claude-run1.txt && grep -q 'pid=' /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/claude-run2.jsonl && grep -q 'RTM_NEWADDR' /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/codex-run1.jsonl",
+      "executionMode": "shell",
+      "executable": "grep -q exp-claude /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/claude-run1.txt && grep -q 'pid=' /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/claude-run2.jsonl && grep -q 'RTM_NEWADDR' /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/codex-run1.jsonl",
+      "args": [],
+      "displayCommand": "grep -q exp-claude /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/claude-run1.txt && grep -q 'pid=' /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/claude-run2.jsonl && grep -q 'RTM_NEWADDR' /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/c26a36ad-f720-41b5-9204-806277574595/scratchpad/isolation-exp/codex-run1.jsonl",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T20:00:26.731Z",
+      "finishedAt": "2026-12-01T20:00:26.745Z",
+      "verifiedAt": "2026-12-01T20:00:26.745Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

@@ -10,7 +10,10 @@ export const WORKFLOWS = {
   // v1.6.0: an approved data operation. PRECHECK establishes the exact target, the
   // read-only impact count and the backup/rollback plan (data-operation checkpoint);
   // PLAN is always a human gate (behavior/interaction.js ALWAYS_HUMAN_GATES).
-  operation: ['INTAKE', 'PRECHECK', 'PLAN', 'EXECUTION', 'VERIFICATION', 'DONE']
+  operation: ['INTAKE', 'PRECHECK', 'PLAN', 'EXECUTION', 'VERIFICATION', 'DONE'],
+  // v1.6.0 (PF-0231): a knowledge review session. REVIEW is where facts are confirmed,
+  // corrected, disputed or retired; VERIFICATION records the memory consistency check.
+  'knowledge-review': ['INTAKE', 'REVIEW', 'VERIFICATION', 'DONE']
 };
 
 // Pre-write stages whose exit requires a checkpoint for the operation workflow (the
@@ -21,9 +24,12 @@ const OPERATION_STAGE_SKILLS = Object.freeze({
   PLAN: 'implementation-planning'
 });
 
+const KNOWLEDGE_REVIEW_STAGE_SKILLS = Object.freeze({ INTAKE: 'context-discovery' });
+
 function stageSkillsFor(meta) {
   if (usesArchitecturalReadiness(meta)) return ARCHITECTURAL_STAGE_SKILLS;
   if ((meta.workflow ?? meta.type) === 'operation') return OPERATION_STAGE_SKILLS;
+  if ((meta.workflow ?? meta.type) === 'knowledge-review') return KNOWLEDGE_REVIEW_STAGE_SKILLS;
   return null;
 }
 

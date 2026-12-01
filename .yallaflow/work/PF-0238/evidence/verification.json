@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/console-intelligence.test.js",
+        "test/console-intelligence-routes.test.js",
+        "test/console-knowledge.test.js",
+        "test/session-rules.test.js",
+        "test/console-ia.test.js",
+        "test/console-facts.test.js",
+        "test/console-first-run.test.js",
+        "test/console-presentation.test.js",
+        "test/console-control-room.test.js",
+        "test/overview.test.js",
+        "test/agent-bootstrap.test.js",
+        "test/intelligence-derive.test.js",
+        "test/project-intelligence-core.test.js"
+      ],
+      "displayCommand": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T21:41:18.002Z",
+      "finishedAt": "2026-12-01T21:41:39.556Z",
+      "verifiedAt": "2026-12-01T21:41:39.556Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

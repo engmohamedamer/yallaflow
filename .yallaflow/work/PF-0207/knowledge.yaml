@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket provider coupling: the intake layer is provider-neutral (src/intake/providers/index.js registry with github, jira, azure-devops, tracker-api adapters and one normalized ticket shape), but the Tracker Inbox layer (src/tracker/*, commands/inbox.js, commands/tracker.js, console/inbox.js, console/autosync.js) supports only tracker-api: one tracker per project, one saved user connection per OS user (no connection id), numeric ticket ids, and links keyed by tracker origin plus ticket id. With only the user connection, boardId is null, so every project lists approved tickets from all boards the token's user belongs to. Adding an inbox provider requires generalizing this layer.",
+      "evidence": [
+        "src/intake/providers/index.js",
+        "src/tracker/config.js",
+        "src/tracker/connection.js",
+        "src/commands/inbox.js"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T10:43:09.042Z",
+      "factId": "CTX-0208",
+      "promotedAt": "2026-12-01T10:43:20.404Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T10:43:20.404Z",
+  "reviewedAt": "2026-12-01T10:43:20.404Z"
+}

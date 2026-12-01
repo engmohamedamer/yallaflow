@@ -14,6 +14,7 @@ const newWorkCommand = lazy('./commands/work.js', 'newWorkCommand');
 const snapshotCommand = lazy('./commands/snapshot.js', 'snapshotCommand');
 const workShowCommand = lazy('./commands/snapshot.js', 'workShowCommand');
 const overviewCommand = lazy('./commands/overview.js', 'overviewCommand');
+const intelligenceCommand = lazy('./commands/intelligence.js', 'intelligenceCommand');
 import { RUNTIME_USAGE } from './commands/runtime-usage.js';
 const runtimeCommand = lazy('./commands/runtime.js', 'runtimeCommand');
 import { NEW_USAGE } from './commands/new-usage.js';
@@ -32,6 +33,8 @@ const trackerReleaseCommand = lazy('./commands/tracker.js', 'trackerReleaseComma
 const trackerConnectCommand = lazy('./commands/tracker.js', 'trackerConnectCommand');
 const trackerDisconnectCommand = lazy('./commands/tracker.js', 'trackerDisconnectCommand');
 const trackerConnectionCommand = lazy('./commands/tracker.js', 'trackerConnectionCommand');
+const trackerMapCommand = lazy('./commands/tracker.js', 'trackerMapCommand');
+const trackerSourcesCommand = lazy('./commands/tracker.js', 'trackerSourcesCommand');
 const consoleProjectsCommand = lazy('./commands/console.js', 'consoleProjectsCommand');
 const advanceCommand = lazy('./commands/advance.js', 'advanceCommand');
 const verifyCommand = lazy('./commands/verify.js', 'verifyCommand');
@@ -44,6 +47,9 @@ const skillCommand = lazy('./commands/skill.js', 'skillCommand');
 const checkpointCommand = lazy('./commands/checkpoint.js', 'checkpointCommand');
 const reviseCheckpointCommand = lazy('./commands/checkpoint.js', 'reviseCheckpointCommand');
 const knowledgeCommand = lazy('./commands/knowledge.js', 'knowledgeCommand');
+const knowledgeSessionCommand = lazy('./commands/knowledge-session.js', 'knowledgeSessionCommand');
+const knowledgeReviewCommand = lazy('./commands/knowledge-session.js', 'knowledgeReviewCommand');
+const knowledgeIntelligenceCommand = lazy('./commands/knowledge-session.js', 'knowledgeIntelligenceCommand');
 const questionCommand = lazy('./commands/question.js', 'questionCommand');
 const readyCommand = lazy('./commands/ready.js', 'readyCommand');
 const intakeAddCommand = lazy('./commands/intake.js', 'intakeAddCommand');
@@ -63,10 +69,12 @@ const handoffCommand = lazy('./commands/handoff.js', 'handoffCommand');
 const requestReviseCommand = lazy('./commands/request.js', 'requestReviseCommand');
 const contextAdoptCommand = lazy('./commands/context.js', 'contextAdoptCommand');
 const contextAffectedCommand = lazy('./commands/context.js', 'contextAffectedCommand');
+const contextRelatedCommand = lazy('./commands/context.js', 'contextRelatedCommand');
 const contextHistoryCommand = lazy('./commands/context.js', 'contextHistoryCommand');
 const contextListCommand = lazy('./commands/context.js', 'contextListCommand');
 const contextRenderCommand = lazy('./commands/context.js', 'contextRenderCommand');
 const contextShowCommand = lazy('./commands/context.js', 'contextShowCommand');
+const contextDiffCommand = lazy('./commands/context.js', 'contextDiffCommand');
 const contextStatusCommand = lazy('./commands/context.js', 'contextStatusCommand');
 const limitationCommand = lazy('./commands/limitation.js', 'limitationCommand');
 const reconcileApplyCommand = lazy('./commands/reconcile.js', 'reconcileApplyCommand');
@@ -135,7 +143,7 @@ const WORK_LIFECYCLE_USAGE = 'yallaflow work show <work-id> [--json]\n  yallaflo
 const VALID_PROJECT_TYPES = new Set(['greenfield', 'brownfield']);
 
 function help() {
-  console.log(`YallaFlow foundation CLI\n\nGive AI your project, not just your prompt.\n\nUsage:\n  yallaflow init [--name NAME] [--type greenfield|brownfield] [--mode autonomous|adaptive|gated]\n  yallaflow start [request]\n  yallaflow start --keep-active -- <request>\n  yallaflow activate <work-id>\n  yallaflow request --help\n  yallaflow intake <file> [<file> ...] [--title TITLE]\n  yallaflow intake add <work-id> <file> [<file> ...] [--reason TEXT] [--before-start]\n  yallaflow intake ticket <payload-file|ticket-ref> [--provider github|jira|azure-devops|tracker-api] [--work <work-id>] [--reason TEXT] [--fetch [--attachments]] [--attachment <file>]... [--title TITLE] [--max-comments N]\n  yallaflow source --help\n  yallaflow route <work-id> --type TYPE --scope SCOPE --confidence LEVEL --reason REASON [--title TITLE]\n  yallaflow baseline --help\n  yallaflow guide [work-id]\n  yallaflow ready [work-id]\n  yallaflow skill <skill-id> [--work <work-id>]\n  yallaflow checkpoint --help\n  yallaflow question --help\n  yallaflow knowledge --help\n  yallaflow requirement --help\n  yallaflow convergence --help\n  yallaflow impact --help\n  yallaflow context --help\n  yallaflow upgrade status|plan\n  yallaflow health [--json]\n  yallaflow branches [--json]\n  yallaflow refresh check|preview|apply|restore|backups\n  yallaflow brief\n  yallaflow inspect\n  yallaflow limitation --help\n  yallaflow agent --help\n  yallaflow decompose --help\n  yallaflow progress <parent-id>\n  yallaflow next <parent-id>\n  yallaflow approve <work-id> --stage GATE [--note TEXT]\n  yallaflow feedback <work-id> --stage GATE --changes-requested [--note TEXT]\n  yallaflow handoff [work-id]\n  yallaflow feature <title> --scope SCOPE\n  yallaflow bug <title> --scope SCOPE\n  yallaflow investigate <title> --scope SCOPE\n  yallaflow change <title> --scope SCOPE\n  yallaflow refactor <title> --scope SCOPE\n  yallaflow release <title> --scope SCOPE\n  yallaflow operation <title> --scope SCOPE\n  yallaflow purpose --help\n  yallaflow finish [work-id] [--verbose]\n  yallaflow inbox list|pull ...  (Tracker Inbox: approved tickets)\n  yallaflow tracker status|sync|comment|transition|release <work-id>\n  yallaflow tracker connect|disconnect|connection  (your task-system link and token)\n  yallaflow qc --help\n  yallaflow demo --help\n  yallaflow shared --help\n  yallaflow status\n  yallaflow snapshot [--json]\n  yallaflow overview [--json]\n  yallaflow runtime --help\n  yallaflow new --help\n  yallaflow history --help\n  yallaflow console [--port N] [--no-open] [--project DIR]... [--read-only] [--agents]\n  yallaflow agents detect\n  yallaflow work show <work-id> [--json]\n  yallaflow work hold|resume|close <work-id> ...  (lifecycle: on hold, closed without delivery)\n  yallaflow resume [work-id]\n  yallaflow doctor [--clear-lock]\n  yallaflow advance [work-id]\n  yallaflow verify [work-id] -- <executable> [args...]\n  yallaflow verify [work-id] --shell "<command>"\n  yallaflow verify [work-id] --script <path>\n  yallaflow verify list [work-id]\n  yallaflow reopen <work-id> --to implementation|verification|review --reason REASON\n  yallaflow reopen <work-id> --reason REASON   (closed work)\n  yallaflow --version\n`);
+  console.log(`YallaFlow foundation CLI\n\nGive AI your project, not just your prompt.\n\nUsage:\n  yallaflow init [--name NAME] [--type greenfield|brownfield] [--mode autonomous|adaptive|gated]\n  yallaflow start [request]\n  yallaflow start --keep-active -- <request>\n  yallaflow activate <work-id>\n  yallaflow request --help\n  yallaflow intake <file> [<file> ...] [--title TITLE]\n  yallaflow intake add <work-id> <file> [<file> ...] [--reason TEXT] [--before-start]\n  yallaflow intake ticket <payload-file|ticket-ref> [--provider github|jira|azure-devops|tracker-api] [--work <work-id>] [--reason TEXT] [--fetch [--attachments]] [--attachment <file>]... [--title TITLE] [--max-comments N]\n  yallaflow source --help\n  yallaflow route <work-id> --type TYPE --scope SCOPE --confidence LEVEL --reason REASON [--title TITLE]\n  yallaflow baseline --help\n  yallaflow guide [work-id]\n  yallaflow ready [work-id]\n  yallaflow skill <skill-id> [--work <work-id>]\n  yallaflow checkpoint --help\n  yallaflow question --help\n  yallaflow knowledge --help\n  yallaflow requirement --help\n  yallaflow convergence --help\n  yallaflow impact --help\n  yallaflow context --help\n  yallaflow upgrade status|plan\n  yallaflow health [--json]\n  yallaflow branches [--json]\n  yallaflow refresh check|preview|apply|restore|backups\n  yallaflow brief\n  yallaflow inspect\n  yallaflow limitation --help\n  yallaflow agent --help\n  yallaflow decompose --help\n  yallaflow progress <parent-id>\n  yallaflow next <parent-id>\n  yallaflow approve <work-id> --stage GATE [--note TEXT]\n  yallaflow feedback <work-id> --stage GATE --changes-requested [--note TEXT]\n  yallaflow handoff [work-id]\n  yallaflow feature <title> --scope SCOPE\n  yallaflow bug <title> --scope SCOPE\n  yallaflow investigate <title> --scope SCOPE\n  yallaflow change <title> --scope SCOPE\n  yallaflow refactor <title> --scope SCOPE\n  yallaflow release <title> --scope SCOPE\n  yallaflow operation <title> --scope SCOPE\n  yallaflow purpose --help\n  yallaflow finish [work-id] [--verbose]\n  yallaflow inbox list|pull ...  (Tracker Inbox: approved tickets)\n  yallaflow tracker status|sync|comment|transition|release <work-id>\n  yallaflow tracker connect|disconnect|connection  (your task-system link and token)\n  yallaflow tracker map <board link>  (this project's board, shared in config.yaml)\n  yallaflow qc --help\n  yallaflow demo --help\n  yallaflow shared --help\n  yallaflow status\n  yallaflow snapshot [--json]\n  yallaflow overview [--json]\n  yallaflow intelligence [--json]\n  yallaflow runtime --help\n  yallaflow new --help\n  yallaflow history --help\n  yallaflow console [--port N] [--no-open] [--project DIR]... [--read-only] [--agents]\n  yallaflow agents detect\n  yallaflow work show <work-id> [--json]\n  yallaflow work hold|resume|close <work-id> ...  (lifecycle: on hold, closed without delivery)\n  yallaflow resume [work-id]\n  yallaflow doctor [--clear-lock]\n  yallaflow advance [work-id]\n  yallaflow verify [work-id] -- <executable> [args...]\n  yallaflow verify [work-id] --shell "<command>"\n  yallaflow verify [work-id] --script <path>\n  yallaflow verify list [work-id]\n  yallaflow reopen <work-id> --to implementation|verification|review --reason REASON\n  yallaflow reopen <work-id> --reason REASON   (closed work)\n  yallaflow --version\n`);
 }
 
 function decomposeHelp() {
@@ -147,7 +155,7 @@ function baselineHelp() {
 }
 
 const RECONCILE_USAGE = 'yallaflow context reconcile start\n  yallaflow context reconcile status [work-id]\n  yallaflow context reconcile show [work-id] [--candidate RC-####]\n  yallaflow context reconcile plan [work-id] --file <decisions.json>\n  yallaflow context reconcile preview [work-id]\n  yallaflow context reconcile approve [work-id] [--note TEXT]\n  yallaflow context reconcile feedback [work-id] --changes-requested [--note TEXT]\n  yallaflow context reconcile apply [work-id]';
-const CONTEXT_USAGE = `yallaflow context status\n  yallaflow context list [--area AREA] [--all]\n  yallaflow context show <CTX-id>\n  yallaflow context history <CTX-id>\n  yallaflow context affected [--since REF] [path ...]\n  yallaflow context adopt [--dry-run]\n  yallaflow context render\n  ${RECONCILE_USAGE}`;
+const CONTEXT_USAGE = `yallaflow context status\n  yallaflow context list [--area AREA] [--all] [--json]\n  yallaflow context show <CTX-id> [--json]\n  yallaflow context diff <CTX-id> <evidence-path> [--offset N] [--limit N] [--reveal] [--json]\n  yallaflow context history <CTX-id>\n  yallaflow context affected [--since REF] [path ...]\n  yallaflow context related <path> [<path>...] [--json]\n  yallaflow context adopt [--dry-run]\n  yallaflow context render\n  ${RECONCILE_USAGE}`;
 const SHARED_USAGE = 'yallaflow shared enable [--integration-branch BRANCH] [--dry-run]\n  yallaflow shared status [--verbose]\n  yallaflow shared check\n  yallaflow shared integrate [--dry-run] [--verbose]';
 const PURPOSE_USAGE = 'yallaflow purpose set [work-id] --objective TEXT [--mode bootstrap|intent|freshness] [--preserve TEXT]... [--focus TEXT]...\n  yallaflow purpose show [work-id]';
 const UPGRADE_USAGE = 'yallaflow upgrade status\n  yallaflow upgrade plan';
@@ -163,7 +171,7 @@ const DEMO_USAGE = 'yallaflow demo propose <work-id> --file <scope.json>\n  yall
 const LIMITATION_USAGE = 'yallaflow limitation add [work-id] --type TYPE --area AREA --summary TEXT --reason TEXT\n  yallaflow limitation list [work-id]';
 
 function contextHelp() {
-  console.log(`Usage:\n  ${CONTEXT_USAGE}\n\nProject memory lives in .yallaflow/context/index.yaml; context/*.md is its projection.\nEvolve facts through work: yallaflow knowledge propose ... --supersedes|--reconfirms|--disputes CTX-####\nLegacy v0.3.5 context becomes current truth only through a reviewed reconciliation: yallaflow context reconcile start\n`);
+  console.log(`Usage:\n  ${CONTEXT_USAGE}\n\nProject memory lives in .yallaflow/context/index.yaml; context/*.md is its projection.\nEvolve facts through work: yallaflow knowledge propose ... --supersedes|--reconfirms|--disputes|--retires CTX-####\nLegacy v0.3.5 context becomes current truth only through a reviewed reconciliation: yallaflow context reconcile start\n`);
 }
 
 function sharedHelp() {
@@ -223,7 +231,7 @@ function checkpointHelp() {
 }
 
 function knowledgeHelp() {
-  console.log(`Usage:\n  yallaflow knowledge propose [work-id] --kind KIND --source design-spec|implementation-runtime --summary TEXT --evidence REF\n      [--supersedes CTX-#### | --reconfirms CTX-#### | --disputes CTX-####]\n      [--confidence confirmed|inferred|unresolved] [--provenance repository|runtime|user-confirmed]\n  yallaflow knowledge list [work-id]\n  yallaflow knowledge promote [work-id] --candidate ID\n  yallaflow knowledge reject [work-id] --candidate ID --reason TEXT\n  yallaflow knowledge review [work-id] --none\n`);
+  console.log(`Usage:\n  yallaflow knowledge propose [work-id] --kind KIND --source design-spec|implementation-runtime --summary TEXT --evidence REF\n      [--supersedes CTX-#### | --reconfirms CTX-#### | --disputes CTX-#### | --retires CTX-####]\n      [--confidence confirmed|inferred|unresolved] [--provenance repository|runtime|user-confirmed]\n  yallaflow knowledge list [work-id]\n  yallaflow knowledge promote [work-id] --candidate ID\n  yallaflow knowledge reject [work-id] --candidate ID --reason TEXT\n  yallaflow knowledge review [work-id] --none\n\nKnowledge review sessions (one tracked session for one fact or many):\n  yallaflow knowledge session start [--title TEXT] [--fact CTX-####]... [--new]\n  yallaflow knowledge session add <session-id> --fact CTX-####\n  yallaflow knowledge session status [session-id] [--json]\n  yallaflow knowledge review-evidence <session-id> <CTX-id> <evidence-path> --revision <sha256> [--full|--attest]\n  yallaflow knowledge confirm <session-id> <CTX-id> [--note TEXT]\n  yallaflow knowledge correct <session-id> <CTX-id> --summary TEXT --evidence REF\n  yallaflow knowledge dispute <session-id> <CTX-id> --reason TEXT --evidence REF\n  yallaflow knowledge retire <session-id> <CTX-id> --reason TEXT [--evidence REF]\n  yallaflow knowledge session finish <session-id>\n\nProject intelligence (1.6.0): agents draft and propose; only a person approves or applies:\n  yallaflow knowledge session start --purpose intelligence [--json]\n  yallaflow knowledge draft <session-id> --file <body.json> [--supersedes CTX-####]   (business-flow, module or product body)\n  yallaflow knowledge approve-draft <session-id> <K-###>... [--note TEXT]\n  yallaflow knowledge reject-draft <session-id> <K-###> --reason TEXT\n  yallaflow knowledge review-plan [--stale] [--fact CTX-####]... [--area AREA] [--path PREFIX] [--json]\n  yallaflow knowledge propose-review <session-id> <CTX-id> --verdict valid|correct|dispute|retire --reasoning TEXT [--summary TEXT] [--evidence REF]...\n  yallaflow knowledge apply-proposal <session-id> <P-###>... [--note TEXT]\n  yallaflow knowledge decline-proposal <session-id> <P-###> --reason TEXT\nIn a Shared Project, the first retirement or structured change asks for --accept-minimum-version 1.6.0.\nBody format: docs/project-memory.md#structured-knowledge-160\n\nA fact whose evidence changed is confirmed only after every changed file was reviewed at its\ncurrent content (context diff gives the revision). A partial view does not count.\nRetire a fact that is no longer true and has no replacement; it stays in history only.\n`);
 }
 
 function questionHelp() {
@@ -248,6 +256,7 @@ const USAGE = {
   status: 'yallaflow status',
   snapshot: 'yallaflow snapshot [--json]',
   overview: 'yallaflow overview [--json]',
+  intelligence: 'yallaflow intelligence [--json]',
   runtime: RUNTIME_USAGE,
   new: NEW_USAGE,
   history: HISTORY_USAGE,
@@ -333,8 +342,9 @@ const NAMESPACE_ACTIONS = {
   },
   context: {
     status: 'yallaflow context status',
-    list: 'yallaflow context list [--area AREA] [--all]',
-    show: 'yallaflow context show <CTX-id>',
+    list: 'yallaflow context list [--area AREA] [--all] [--json]',
+    show: 'yallaflow context show <CTX-id> [--json]',
+    diff: 'yallaflow context diff <CTX-id> <evidence-path> [--offset N] [--limit N] [--reveal] [--json]',
     history: 'yallaflow context history <CTX-id>',
     affected: 'yallaflow context affected [--since REF] [path ...]',
     adopt: 'yallaflow context adopt [--dry-run]',
@@ -372,8 +382,8 @@ const NAMESPACE_ACTIONS = {
     assess: 'yallaflow impact assess <work-id> --file <impact.json>'
   },
   inbox: {
-    list: 'yallaflow inbox list [--json] [--limit N]',
-    pull: 'yallaflow inbox pull <ticket> [--title TITLE] [--json]'
+    list: 'yallaflow inbox list [--source ID] [--json] [--limit N]',
+    pull: 'yallaflow inbox pull <ticket> [--source ID] [--title TITLE] [--json]'
   },
   tracker: {
     status: 'yallaflow tracker status <work-id> [--json]',
@@ -383,7 +393,9 @@ const NAMESPACE_ACTIONS = {
     release: 'yallaflow tracker release <work-id> --reason TEXT',
     connect: 'yallaflow tracker connect <tracker link> [--name NAME]   (paste the token when asked, or pipe it on stdin)',
     disconnect: 'yallaflow tracker disconnect',
-    connection: 'yallaflow tracker connection [--json]'
+    connection: 'yallaflow tracker connection [--json]',
+    map: 'yallaflow tracker map <board link | board id> [--source ID] [--json]   (this project\'s board, saved in config.yaml; no token)',
+    sources: 'yallaflow tracker sources [--json]   (this project\'s ticket sources and their state; never a token)'
   },
   qc: {
     plan: 'yallaflow qc plan <work-id> --file <plan.json>',
@@ -415,11 +427,17 @@ const NAMESPACE_ACTIONS = {
     revise: 'yallaflow checkpoint revise [work-id] --skill SKILL --status STATUS --reason TEXT [--summary TEXT]'
   },
   knowledge: {
-    propose: 'yallaflow knowledge propose [work-id] --kind KIND --source design-spec|implementation-runtime --summary TEXT --evidence REF [--supersedes|--reconfirms|--disputes CTX-####] [--confidence LEVEL] [--provenance SOURCE]',
+    propose: 'yallaflow knowledge propose [work-id] --kind KIND --source design-spec|implementation-runtime --summary TEXT --evidence REF [--supersedes|--reconfirms|--disputes|--retires CTX-####] [--confidence LEVEL] [--provenance SOURCE]',
     list: 'yallaflow knowledge list [work-id]',
     promote: 'yallaflow knowledge promote [work-id] --candidate ID',
     reject: 'yallaflow knowledge reject [work-id] --candidate ID --reason TEXT',
-    review: 'yallaflow knowledge review [work-id] --none'
+    review: 'yallaflow knowledge review [work-id] --none',
+    session: 'yallaflow knowledge session start [--title TEXT] [--fact CTX-####]... [--new] | add <session-id> --fact CTX-#### | status [session-id] | finish <session-id>',
+    'review-evidence': 'yallaflow knowledge review-evidence <session-id> <CTX-id> <evidence-path> --revision <sha256> [--full|--attest] [--json]',
+    confirm: 'yallaflow knowledge confirm <session-id> <CTX-id> [--note TEXT] [--json]',
+    correct: 'yallaflow knowledge correct <session-id> <CTX-id> --summary TEXT --evidence REF [--evidence REF]... [--json]',
+    dispute: 'yallaflow knowledge dispute <session-id> <CTX-id> --reason TEXT --evidence REF [--evidence REF]... [--json]',
+    retire: 'yallaflow knowledge retire <session-id> <CTX-id> --reason TEXT [--evidence REF]... [--json]'
   },
   question: {
     add: 'yallaflow question add [work-id] --category business|architecture --text TEXT [--proposal TEXT] [--non-material]',
@@ -491,11 +509,11 @@ async function deliveryCommand(command, rest) {
 // yallaflow.minimumVersion). An older CLI stops before any project-state mutation;
 // read-only orientation, inspection, and integrity commands still run so the developer
 // sees why. YallaFlow never self-updates or downloads anything.
-const READ_ONLY_COMMANDS = new Set(['agents', 'snapshot', 'overview', 'console', 'brief', 'doctor', 'health', 'status', 'inspect', 'upgrade', 'handoff', 'resume', 'ready', 'guide', 'progress', 'next', 'finish', 'skill', 'source']);
+const READ_ONLY_COMMANDS = new Set(['agents', 'snapshot', 'overview', 'intelligence', 'console', 'brief', 'doctor', 'health', 'status', 'inspect', 'upgrade', 'handoff', 'resume', 'ready', 'guide', 'progress', 'next', 'finish', 'skill', 'source']);
 const READ_ONLY_ACTIONS = {
-  shared: ['status', 'check'], context: ['status', 'list', 'show', 'history', 'affected'], knowledge: ['list'], question: ['list'],
+  shared: ['status', 'check'], context: ['status', 'list', 'show', 'history', 'affected', 'diff', 'related'], knowledge: ['list', 'review-plan'], question: ['list'],
   verify: ['list'], baseline: ['status', 'show'], decompose: ['status'], requirement: ['list', 'show'], convergence: ['status', 'show'],
-  work: ['show'], impact: ['status'], limitation: ['list'], qc: ['status'], inbox: ['list'], tracker: ['status', 'connection'], demo: ['status'], purpose: ['show'], agent: ['status'],
+  work: ['show'], impact: ['status'], limitation: ['list'], qc: ['status'], inbox: ['list'], tracker: ['status', 'connection', 'sources'], demo: ['status'], purpose: ['show'], agent: ['status'],
   refresh: ['check', 'preview', 'backups']
 };
 
@@ -700,11 +718,11 @@ async function dispatch(command, rest) {
     const usage = NAMESPACE_ACTIONS.inbox[action];
     if (!usage) throw new Error(`Unknown inbox action: ${action}. Use ${Object.keys(NAMESPACE_ACTIONS.inbox).join(', ')}.`);
     if (action === 'list') {
-      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, limit: { type: 'string' } });
+      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, limit: { type: 'string' }, source: { type: 'string' } });
       if (positionals.length) throw new Error(`Usage: ${usage}`);
       return inboxListCommand(values);
     }
-    const { values, positionals } = parseOptions(actionArgs, { title: { type: 'string' }, json: { type: 'boolean' } });
+    const { values, positionals } = parseOptions(actionArgs, { title: { type: 'string' }, json: { type: 'boolean' }, source: { type: 'string' } });
     if (positionals.length !== 1) throw new Error(`Usage: ${usage}`);
     return inboxPullCommand(positionals[0], values);
   }
@@ -718,6 +736,16 @@ async function dispatch(command, rest) {
       if (positionals.length !== (action === 'connect' ? 1 : 0)) throw new Error(`Usage: ${usage}`);
       if (action === 'connect') return trackerConnectCommand(positionals[0], values);
       return action === 'disconnect' ? trackerDisconnectCommand() : trackerConnectionCommand(values);
+    }
+    if (action === 'sources') {
+      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' } });
+      if (positionals.length) throw new Error(`Usage: ${usage}`);
+      return trackerSourcesCommand(values);
+    }
+    if (action === 'map') {
+      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, source: { type: 'string' } });
+      if (positionals.length !== 1) throw new Error(`Usage: ${usage}`);
+      return trackerMapCommand(positionals[0], values);
     }
     const options = { status: { json: { type: 'boolean' } }, sync: { force: { type: 'boolean' } }, comment: { body: { type: 'string' } }, transition: { state: { type: 'string' } }, release: { reason: { type: 'string' } } }[action];
     const { values, positionals } = parseOptions(actionArgs, options);
@@ -829,8 +857,44 @@ async function dispatch(command, rest) {
     });
   }
   if (command === 'knowledge') {
-    const [action, ...actionArgs] = rest;
-    if (!action) throw new Error('Usage: yallaflow knowledge <propose|list|promote|reject|review> [work-id]');
+    const [action, ...rawArgs] = rest;
+    // PF-0237: --accept-minimum-version 1.6.0 confirms the Shared Project minimum-version raise.
+    const actionArgs = [];
+    for (let index = 0; index < rawArgs.length; index++) {
+      const arg = rawArgs[index];
+      if (arg === '--accept-minimum-version') { (await import('./shared/feature-minimum.js')).acceptFeatureMinimum(rawArgs[index + 1]); index += 1; continue; }
+      if (arg.startsWith('--accept-minimum-version=')) { (await import('./shared/feature-minimum.js')).acceptFeatureMinimum(arg.slice(25)); continue; }
+      actionArgs.push(arg);
+    }
+    if (!action) throw new Error('Usage: yallaflow knowledge <propose|list|promote|reject|review|session|review-evidence|confirm|correct|dispute|retire> [work-id]');
+    // PF-0231: knowledge review sessions (one tracked session for one fact or many).
+    if (action === 'session') {
+      const [sub, ...subArgs] = actionArgs;
+      const { values, positionals } = parseOptions(subArgs, { title: { type: 'string' }, fact: { type: 'string', multiple: true }, new: { type: 'boolean' }, purpose: { type: 'string' }, json: { type: 'boolean' } });
+      if (sub === 'start') {
+        if (positionals.length) throw new Error('Usage: yallaflow knowledge session start [--title TEXT] [--fact CTX-####]... [--new] [--json]');
+        return knowledgeSessionCommand('start', { title: values.title, facts: values.fact ?? [], fresh: values.new, purpose: values.purpose, json: values.json });
+      }
+      if (sub === 'add') {
+        if (positionals.length !== 1 || !values.fact?.length) throw new Error('Usage: yallaflow knowledge session add <session-id> --fact CTX-#### [--fact ...]');
+        return knowledgeSessionCommand('add', { workId: positionals[0], facts: values.fact, json: values.json });
+      }
+      if (sub === 'status' || sub === 'finish') {
+        if (positionals.length > 1 || (sub === 'finish' && positionals.length !== 1)) throw new Error(`Usage: yallaflow knowledge session ${sub} ${sub === 'finish' ? '<session-id>' : '[session-id]'} [--json]`);
+        return knowledgeSessionCommand(sub, { workId: positionals[0], purpose: values.purpose, json: values.json });
+      }
+      throw new Error('Usage: yallaflow knowledge session start|add|status|finish');
+    }
+    if (['draft', 'approve-draft', 'reject-draft', 'propose-review', 'apply-proposal', 'decline-proposal', 'review-plan'].includes(action)) {
+      const { values, positionals } = parseOptions(actionArgs, { file: { type: 'string' }, supersedes: { type: 'string' }, note: { type: 'string' }, reason: { type: 'string' }, verdict: { type: 'string' }, reasoning: { type: 'string' }, summary: { type: 'string' }, evidence: { type: 'string', multiple: true }, fact: { type: 'string', multiple: true }, area: { type: 'string' }, path: { type: 'string' }, 'evidence-path': { type: 'string' }, stale: { type: 'boolean' }, json: { type: 'boolean' } });
+      return knowledgeIntelligenceCommand(action, positionals, values);
+    }
+    if (['review-evidence', 'confirm', 'correct', 'dispute', 'retire'].includes(action)) {
+      const { values, positionals } = parseOptions(actionArgs, { revision: { type: 'string' }, full: { type: 'boolean' }, attest: { type: 'boolean' }, base: { type: 'string' }, note: { type: 'string' }, summary: { type: 'string' }, reason: { type: 'string' }, evidence: { type: 'string', multiple: true }, json: { type: 'boolean' } });
+      const want = action === 'review-evidence' ? 3 : 2;
+      if (positionals.length !== want) throw new Error(`Usage: ${USAGE.knowledge[action]}`);
+      return knowledgeReviewCommand(action, positionals[0], positionals[1], { path: positionals[2], ...values });
+    }
     if (action === 'propose') {
       const { values, positionals } = parseOptions(actionArgs, {
         kind: { type: 'string' },
@@ -845,6 +909,7 @@ async function dispatch(command, rest) {
         supersedes: { type: 'string' },
         reconfirms: { type: 'string' },
         disputes: { type: 'string' },
+        retires: { type: 'string' },
         confidence: { type: 'string' },
         provenance: { type: 'string' }
       });
@@ -862,6 +927,7 @@ async function dispatch(command, rest) {
         supersedes: values.supersedes,
         reconfirms: values.reconfirms,
         disputes: values.disputes,
+        retires: values.retires,
         confidence: values.confidence,
         provenance: values.provenance
       });
@@ -962,6 +1028,11 @@ async function dispatch(command, rest) {
     const { values, positionals } = parseOptions(rest, { json: { type: 'boolean' } });
     if (positionals.length) throw new Error('Usage: yallaflow overview [--json]');
     return overviewCommand({ json: values.json });
+  }
+  if (command === 'intelligence') {
+    const { values, positionals } = parseOptions(rest, { json: { type: 'boolean' } });
+    if (positionals.length) throw new Error('Usage: yallaflow intelligence [--json]');
+    return intelligenceCommand({ json: values.json });
   }
   if (command === 'snapshot') {
     const { values, positionals } = parseOptions(rest, { json: { type: 'boolean' } });
@@ -1123,14 +1194,24 @@ async function dispatch(command, rest) {
       return contextStatusCommand();
     }
     if (action === 'list') {
-      const { values, positionals } = parseOptions(actionArgs, { area: { type: 'string' }, all: { type: 'boolean' } });
-      if (positionals.length) throw new Error('Usage: yallaflow context list [--area AREA] [--all]');
-      return contextListCommand({ area: values.area, all: values.all });
+      const { values, positionals } = parseOptions(actionArgs, { area: { type: 'string' }, all: { type: 'boolean' }, json: { type: 'boolean' } });
+      if (positionals.length) throw new Error('Usage: yallaflow context list [--area AREA] [--all] [--json]');
+      return contextListCommand({ area: values.area, all: values.all, json: values.json });
     }
     if (action === 'show' || action === 'history') {
-      const { positionals } = parseOptions(actionArgs, {});
-      if (positionals.length !== 1) throw new Error(`Usage: yallaflow context ${action} <CTX-id>`);
-      return action === 'show' ? contextShowCommand(positionals[0]) : contextHistoryCommand(positionals[0]);
+      const { values, positionals } = parseOptions(actionArgs, action === 'show' ? { json: { type: 'boolean' } } : {});
+      if (positionals.length !== 1) throw new Error(`Usage: yallaflow context ${action} <CTX-id>${action === 'show' ? ' [--json]' : ''}`);
+      return action === 'show' ? contextShowCommand(positionals[0], { json: values.json }) : contextHistoryCommand(positionals[0]);
+    }
+    // PF-0230: the change of one evidence file since the fact's recorded revision (read-only).
+    if (action === 'diff') {
+      const { values, positionals } = parseOptions(actionArgs, { offset: { type: 'string' }, limit: { type: 'string' }, reveal: { type: 'boolean' }, json: { type: 'boolean' } });
+      if (positionals.length !== 2) throw new Error('Usage: yallaflow context diff <CTX-id> <evidence-path> [--offset N] [--limit N] [--reveal] [--json]');
+      return contextDiffCommand(positionals[0], positionals[1], { offset: values.offset, limit: values.limit, reveal: values.reveal, json: values.json });
+    }
+    if (action === 'related') {
+      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' } });
+      return contextRelatedCommand(positionals, { json: values.json });
     }
     if (action === 'affected') {
       const { values, positionals } = parseOptions(actionArgs, { since: { type: 'string' } });

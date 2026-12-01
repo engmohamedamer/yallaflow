@@ -17,7 +17,7 @@ import {
 import { generatedLegacySectionState, writeContextProjection } from '../context/projection.js';
 import { deriveProvenance, normalizeEvidenceRefs } from '../context/evidence.js';
 import { collectLegacyItems, pendingLegacyItems } from '../context/legacy.js';
-import { AREA_LABELS, CONTEXT_AREAS, CONTEXT_SCHEMA_V2, PROVENANCE_VALUES } from '../context/constants.js';
+import { AREA_LABELS, CONTEXT_AREAS, CONTEXT_SCHEMA_V2, PROVENANCE_VALUES, isActiveFact } from '../context/constants.js';
 import { KNOWLEDGE_POLICY_VERSION } from '../knowledge/constants.js';
 import { loadWorkLimitations, limitationsFilePath, nextLimitationId, normalizeLimitation, sameStatement, validateLimitation } from '../limitations/store.js';
 import { gateStatus, loadReviews, requestGateReview, setGateStatus } from '../reviews/store.js';
@@ -429,7 +429,7 @@ export async function previewReconciliation(root, requestedWorkId, now = new Dat
   const before = currentFacts(ledger).length;
   const { ledger: after, result: factOf } = await simulateContextLedger(ledger, application.mutator, { now, minSchema: CONTEXT_SCHEMA_V2 });
   const areas = CONTEXT_AREAS
-    .map((area) => ({ area, label: AREA_LABELS[area], current: after.facts.filter((fact) => fact.area === area && fact.state !== 'superseded').length }))
+    .map((area) => ({ area, label: AREA_LABELS[area], current: after.facts.filter((fact) => fact.area === area && isActiveFact(fact)).length }))
     .filter((entry) => entry.current);
   const markdown = await markdownImpact(root, application.todo);
   return {

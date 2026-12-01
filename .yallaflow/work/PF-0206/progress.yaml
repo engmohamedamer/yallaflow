@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 9
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:12:50.255Z",
+      "completedAt": "2026-12-01T10:12:50.255Z",
+      "summary": "viewMap builds phead + wsNext(nextStep ws) + wsSummary + Open work sec-h + filterBar; handlers keyed by data-q/data-f/data-ftype/data-ws-mode/data-ws-close; topbar has the global data-create; agent status in topbar inst and wsSummary uses running/agentsOn only",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:12:50.436Z",
+      "completedAt": "2026-12-01T10:12:50.436Z",
+      "summary": "Owner approved the preview with 8 refinements (one-line adaptive Next with full text reachable, rename All work, wider search, visible global create, agent status terms, remembered summary, long labels safe, nothing else changes)",
+      "evidence": [
+        "user:Approved. The new Workspace header and toolbar are a significant improvement."
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:12:50.608Z",
+      "completedAt": "2026-12-01T10:12:50.608Z",
+      "summary": "wsHead + wsToolbar in viewMap; compact nextStep variant for ws; agentState() used by topbar and summary; Work index label; CSS; targeted tests; screenshots AR/EN light/dark desktop/phone; npm pack + global install",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:23:55.035Z",
+      "completedAt": "2026-12-01T10:23:55.035Z",
+      "summary": "wsHead, wsToolbar, nextLine (one-line Next with badge per state and Details with full text), agentsStatus() for status bar and summary, Work index label, phone project-name cap, CSS; targeted tests; screenshots AR/EN light/dark desktop/tablet/phone",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:31:03.244Z",
+      "completedAt": "2026-12-01T10:31:03.244Z",
+      "summary": "Full suite passed (V-001); targeted console tests; browser checks AR light/dark and EN dark at 1440, 1920, 1024 and 390 wide with a long project and branch name",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T10:31:03.244Z"
+}

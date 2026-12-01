@@ -1,0 +1,43 @@
+{
+  "id": "PF-0216",
+  "type": "refactor",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Ticket source contract: a small TicketSource interface and registry (src/tracker/sources/) with the Tasks Sys protocol as its first source wrapping client.js; inbox and tracker commands call the source; no behaviour change (Phase 2 item 2)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T12:44:59.204Z",
+  "updatedAt": "2026-12-01T12:47:19.035Z",
+  "title": "Ticket source contract: a small TicketSource interface and registry (src/tracker/sources/) with the Tasks Sys protocol as its first source wrapping client.js; inbox and tracker commands call the source; no behaviour change (Phase 2 item 2)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow refactor --scope bounded`.",
+  "routedAt": "2026-12-01T12:44:59.283Z",
+  "workflow": "refactor",
+  "requiredCapabilities": [
+    "discover",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T12:47:19.035Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

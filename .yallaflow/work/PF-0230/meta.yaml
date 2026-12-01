@@ -1,0 +1,45 @@
+{
+  "id": "PF-0230",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Knowledge evidence reads: yallaflow context show --json (per-evidence status, change size, lineage, history) and context diff (a fact's evidence file since its recorded commit: local-first, secret values masked by default with an explicit reveal, .env and secret files refused, project-boundary and symlink checks, no binary text, 400-line pages with honest truncation, unavailable history said plainly) plus console read routes",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T14:20:42.230Z",
+  "updatedAt": "2026-12-01T14:26:43.398Z",
+  "title": "Knowledge evidence reads: yallaflow context show --json (per-evidence status, change size, lineage, history) and context diff (a fact's evidence file since its recorded commit: local-first, secret values masked by default with an explicit reveal, .env and secret files refused, project-boundary and symlink checks, no binary text, 400-line pages with honest truncation, unavailable history said plainly) plus console read routes",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope bounded`.",
+  "routedAt": "2026-12-01T14:20:42.307Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T14:26:43.398Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

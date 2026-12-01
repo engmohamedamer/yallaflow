@@ -1,0 +1,46 @@
+{
+  "id": "PF-0220",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Ticket Hub page in the console (owner-approved previews PF-0213): rename Approved tickets to Ticket Hub / مركز التذاكر, Tickets and Sources tabs, provider logos, per-source strip and states (connected, loading, error, needs token, needs board, not configured), source filter, provenance chips, a linked-work section from local records with sync status, Tasks Sys configuration separated from ticket work, future providers shown as not available, and a console ticket-readiness decision",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:09:04.643Z",
+  "updatedAt": "2026-12-01T13:19:08.562Z",
+  "title": "Ticket Hub page in the console (owner-approved previews PF-0213): rename Approved tickets to Ticket Hub / مركز التذاكر, Tickets and Sources tabs, provider logos, per-source strip and states (connected, loading, error, needs token, needs board, not configured), source filter, provenance chips, a linked-work section from local records with sync status, Tasks Sys configuration separated from ticket work, future providers shown as not available, and a console ticket-readiness decision",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope bounded`.",
+  "routedAt": "2026-12-01T13:09:04.720Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:19:08.562Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    }
+  ]
+}

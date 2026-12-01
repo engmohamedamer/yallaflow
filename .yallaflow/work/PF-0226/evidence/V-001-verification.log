@@ -1,0 +1,5 @@
+src/core/transitions.js:32:  const workId = requestedWorkId ?? state.activeWork;
+src/commands/checkpoint.js:9:  const workId = requestedWorkId ?? state.activeWork;
+src/commands/checkpoint.js:26:  const workId = requestedWorkId ?? state.activeWork;
+src/commands/verify.js:154:  const workId = requestedWorkId ?? state.activeWork;
+32:  const workId = requestedWorkId ?? state.activeWork;

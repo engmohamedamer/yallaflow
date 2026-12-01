@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-01T09:17:40.780Z",
+      "finishedAt": "2026-12-01T09:22:57.155Z",
+      "verifiedAt": "2026-12-01T09:22:57.155Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-01T09:23:26.704Z",
+      "finishedAt": "2026-12-01T09:28:45.053Z",
+      "verifiedAt": "2026-12-01T09:28:45.053Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T09:28:58.227Z",
+      "finishedAt": "2026-12-01T09:34:40.830Z",
+      "verifiedAt": "2026-12-01T09:34:40.830Z",
+      "log": "V-003-verification.log"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T15:52:07.232Z",
+      "completedAt": "2026-12-01T15:52:07.232Z",
+      "summary": "See Discovery: active-fact checks, compatibility mechanisms (schema refusal vs minimum version), shared integration",
+      "evidence": [
+        "src/context/ledger.js:60-66"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T15:52:07.602Z",
+      "completedAt": "2026-12-01T15:52:07.602Z",
+      "summary": "Owner decision 1: dedicated retired state with reason, actor, time, work item; excluded from active knowledge and agent context; explicit compatibility without forcing all projects to upgrade",
+      "evidence": [
+        "user:Introduce a dedicated retired state rather than representing retirement as replacement without a successor."
+      ]
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-12-01T15:52:07.797Z",
+      "completedAt": "2026-12-01T15:52:07.797Z",
+      "summary": "Compatibility options: (a) schema v3 only when content requires (chosen: existing refusal covers every memory reader, no forced upgrade); (b) project minimum version (rejected: blocks unrelated older-CLI work); (c) both (unnecessary). Representation: new state (owner decision) vs superseded without successor (rejected)",
+      "evidence": [
+        "src/core/lifecycle.js:59-141"
+      ]
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T15:52:07.996Z",
+      "completedAt": "2026-12-01T15:52:07.996Z",
+      "summary": "Specification in work.md; REQ-001..004, AC-001..006",
+      "evidence": [
+        "research/project-intelligence/phase-2-plan.md"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T15:53:17.428Z",
+      "completedAt": "2026-12-01T15:53:17.428Z",
+      "summary": "Implementation Plan in work.md",
+      "evidence": [
+        "research/project-intelligence/phase-2-plan.md"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:16:18.436Z",
+      "completedAt": "2026-12-01T16:29:10.413Z",
+      "summary": "Review fixes: overview maps baseline facts through factOrigins (works at v2/v3); planIntegration blocks a duplicate re-assertion of a fact another pending change supersedes, disputes or retires, and one work changing the same fact twice; integration refuses with a clear message instead of a TypeError; staging refuses a second change to the same fact from one work; a refused session change rejects its own candidate; retirement records require a well-formed work/candidate and a retired history event, and a non-retired fact may not carry one. Older-version handling of a staged retirement documented in CHANGELOG."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:29:10.859Z",
+      "completedAt": "2026-12-01T16:29:10.859Z",
+      "summary": "V-004 passed: 151 tests across 12 related suites, including the new review cases."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:29:11.533Z",
+      "completedAt": "2026-12-01T16:29:11.533Z",
+      "summary": "AC-001..AC-006 re-assessed after the review fixes: satisfied (V-004)."
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:29:17.677Z",
+      "completedAt": "2026-12-01T16:29:17.677Z",
+      "summary": "Independent review on an isolated copy found 6 items. Fixed: (1) overview baseline mapping lost at v3, (2) duplicate re-assertion vs a pending retire/supersede could crash or be silently retired, now a competing-update block, (3) one work staging two changes to a fact aborted integration, now refused at staging and blocked in the plan, (5) loose retirement validation. Documented: (4) YallaFlow 1.5.x does not cleanly refuse a staged retirement (CHANGELOG). Accepted by design: (6) retire evidence stays in knowledge.yaml; the ledger keeps reason, time, work and candidate as approved. Verified V-004."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Test 51 (no-network/Git scan), run in PF-0232's regression set, flagged code from the finished PF-0230 and PF-0231: src/context/evidence-view.js used a generic git(args) wrapper, and src/knowledge/session.js starts process.execPath. Fixed here: evidence-view now calls spawnSync('git', [...SAFE_GIT, '<read-only subcommand>', ...]) with literal argv (diff, cat-file, ls-files), and session.js was added to the reviewed DYNAMIC_PROGRAMS list in test-support/git-scan.js with a comment (it runs YallaFlow's own cli.js with the fixed read-only argv 'context status').",
+      "reason": "Both defects surfaced only in the security scan run during this item; fixing them in place keeps the guard green without reopening DONE items.",
+      "costIfWrong": "If the DYNAMIC_PROGRAMS addition is judged too broad, session.js can run the memory check in-process instead; no data or security boundary changes.",
+      "createdAt": "2026-12-01T16:15:35.289Z"
+    }
+  ],
+  "history": [
+    {
+      "skill": "implementation",
+      "from": "completed",
+      "to": "in_progress",
+      "reason": "Independent code review found bugs: the overview loses its baseline mapping once a v1 ledger becomes v3 (origin renamed to origins); shared integration can crash or silently retire a parallel duplicate assertion; one work can stage two changing relations to the same fact and abort integration; retirement records are validated too loosely.",
+      "changedAt": "2026-12-01T16:24:23.992Z"
+    },
+    {
+      "skill": "verification",
+      "from": "completed",
+      "to": "pending",
+      "reason": "Downstream of implementation revision: Independent code review found bugs: the overview loses its baseline mapping once a v1 ledger becomes v3 (origin renamed to origins); shared integration can crash or silently retire a parallel duplicate assertion; one work can stage two changing relations to the same fact and abort integration; retirement records are validated too loosely.",
+      "changedAt": "2026-12-01T16:24:23.992Z"
+    },
+    {
+      "skill": "delivery-convergence",
+      "from": "completed",
+      "to": "pending",
+      "reason": "Downstream of implementation revision: Independent code review found bugs: the overview loses its baseline mapping once a v1 ledger becomes v3 (origin renamed to origins); shared integration can crash or silently retire a parallel duplicate assertion; one work can stage two changing relations to the same fact and abort integration; retirement records are validated too loosely.",
+      "changedAt": "2026-12-01T16:24:23.992Z"
+    }
+  ],
+  "updatedAt": "2026-12-01T16:29:17.677Z"
+}

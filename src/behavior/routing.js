@@ -190,6 +190,10 @@ export async function routeWorkItem(root, workId, input) {
   // A pending intake created before the gate (or by an older YallaFlow) is not routed
   // into normal engineering work until project understanding is approved.
   await assertEngineeringWorkAllowed(root, { request: meta.rawRequest });
+  // PF-0219: a pulled ticket waiting for a person's ticket-readiness decision is not routed.
+  const { ticketReadinessBlocker } = await import('../tracker/readiness-gate.js');
+  const waiting = await ticketReadinessBlocker(root, workId);
+  if (waiting) throw Object.assign(new Error(waiting), { code: 'TICKET_READINESS_REQUIRED' });
 
   const now = new Date().toISOString();
   const behaviorContract = {

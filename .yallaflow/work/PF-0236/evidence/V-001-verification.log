@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: AC-001/AC-003: JS modules, detected edges with samples, declared vs imported packages, externals
+ok 1 - AC-001/AC-003: JS modules, detected edges with samples, declared vs imported packages, externals
+  ---
+  duration_ms: 50.421173
+  type: 'test'
+  ...
+# Subtest: AC-001/AC-002: Python relative and absolute imports, PHP PSR-4, and languages without import parsing
+ok 2 - AC-001/AC-002: Python relative and absolute imports, PHP PSR-4, and languages without import parsing
+  ---
+  duration_ms: 32.915143
+  type: 'test'
+  ...
+# Subtest: AC-004/AC-005: ignored directories, fixtures, symlinks and non-source files are never read; the walk reports truncation
+ok 3 - AC-004/AC-005: ignored directories, fixtures, symlinks and non-source files are never read; the walk reports truncation
+  ---
+  duration_ms: 13.90048
+  type: 'test'
+  ...
+# Subtest: overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+ok 4 - overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+  ---
+  duration_ms: 276.825733
+  type: 'test'
+  ...
+# Subtest: overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+ok 5 - overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+  ---
+  duration_ms: 640.405486
+  type: 'test'
+  ...
+# Subtest: overview: memory facts come with confidence and mechanical freshness
+ok 6 - overview: memory facts come with confidence and mechanical freshness
+  ---
+  duration_ms: 160.219213
+  type: 'test'
+  ...
+# Subtest: composeImages: tags, digests, quotes and variables
+ok 7 - composeImages: tags, digests, quotes and variables
+  ---
+  duration_ms: 0.93426
+  type: 'test'
+  ...
+# Subtest: console: GET overview is token-protected, read-only and returns the contract
+ok 8 - console: GET overview is token-protected, read-only and returns the contract
+  ---
+  duration_ms: 287.468989
+  type: 'test'
+  ...
+# Subtest: overview: need care counts each fact once, all eight areas are present, and the totals add up
+ok 9 - overview: need care counts each fact once, all eight areas are present, and the totals add up
+  ---
+  duration_ms: 471.274425
+  type: 'test'
+  ...
+# Subtest: console: the need-care number comes from the Core, and every area has a label
+ok 10 - console: the need-care number comes from the Core, and every area has a label
+  ---
+  duration_ms: 13.689901
+  type: 'test'
+  ...
+# Subtest: overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+ok 11 - overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+  ---
+  duration_ms: 382.401135
+  type: 'test'
+  ...
+# Subtest: overview: a .ts file count and the typescript dependency become one TypeScript row
+ok 12 - overview: a .ts file count and the typescript dependency become one TypeScript row
+  ---
+  duration_ms: 154.184695
+  type: 'test'
+  ...
+# Subtest: console: the stack reads merged components, names services, and never prints a missing count
+ok 13 - console: the stack reads merged components, names services, and never prints a missing count
+  ---
+  duration_ms: 16.279943
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2735.807787

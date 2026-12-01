@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:43:07.479Z",
+      "completedAt": "2026-12-01T12:43:07.653Z",
+      "summary": "inboxList calls findLinkedWork per ticket; each call re-reads every work/*/tracker.json (O(tickets x work)). client.ready caps limit at 50 (protocol max); the list never says when it was cut off."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:43:07.834Z",
+      "completedAt": "2026-12-01T12:43:08.019Z",
+      "summary": "One pass over work links per command (same behaviour); inbox list JSON gains 'more' (true when the tracker has more approved tickets than listed: limit+1 probe below the cap, or a full page at the 50 cap) and the text output says so."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:43:08.204Z",
+      "completedAt": "2026-12-01T12:43:08.395Z",
+      "summary": "ledger.js linkedWorkIndex(root, work) -> lookup(origin, id); findLinkedWork uses it; inbox.js list builds it once; client.ready returns tasks unchanged, list asks limit+1 when limit<50. Test in tracker-inbox.test.js."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:44:09.257Z",
+      "completedAt": "2026-12-01T12:44:09.441Z",
+      "summary": "ledger.js linkedWorkIndex (one pass; findLinkedWork delegates to it); inbox list builds it once, asks limit+1 (cap 50) and reports 'more' in JSON and text. Fake tracker honours limit; new test. Docs and CHANGELOG.",
+      "evidence": [
+        "src/commands/inbox.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:44:09.617Z",
+      "completedAt": "2026-12-01T12:44:09.806Z",
+      "summary": "tracker-inbox + autosync tests 25/25 (V-001).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T12:44:09.806Z"
+}

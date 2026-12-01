@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Fact browser (PF-0223, 1.6.0): yallaflow context list --json [--all] prints yallaflow.context-list/1 (each fact with freshness, changed/missing evidence paths, needs-care flags, evidence text, origins, supersession). The console route GET /api/p/<pid>/facts (src/console/facts.js) reads it through the runner and searches (text, evidence, origin work item), filters (status care|stale|unresolved|disputed|fresh|unknown|active|superseded|all, area) and pages (10/25/50/100) server-side; the Project knowledge page lists every fact through it instead of 12 per area.",
+      "evidence": [
+        "src/console/facts.js",
+        "src/commands/context.js",
+        "test/console-facts.test.js",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T13:49:24.862Z",
+      "factId": "CTX-0221",
+      "promotedAt": "2026-12-01T13:49:25.051Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T13:49:25.051Z",
+  "reviewedAt": "2026-12-01T13:49:25.051Z"
+}

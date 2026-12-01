@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket source connections (PF-0217): shared source entries live in .yallaflow/config.yaml requirements.sources[] ({id portable ^[a-z][a-z0-9-]{0,39}$, provider, baseUrl, name, scope {boardId}, readiness {kind}, writeBack, doneState, tokenVariable}; no credential fields; validated in src/shared/config.js) and the legacy requirements.providers[\"tracker-api\"] entry, read as source id 'tracker-api'. Personal tokens stay in the user credential file (src/tracker/connection.js loadCredentials): schema 1 = one tracker-api credential, schema 2 = credentials[] keyed by provider+origin, written only when a second origin is saved. src/tracker/connections.js resolveConnections(root, env) merges them into connections with state ready | needs-token | needs-scope | invalid (implicit tracker-api connection from a saved credential when the project names none); publicConnection never carries settings or tokens. CLI: yallaflow tracker sources [--json]; tracker map --source <id>.",
+      "evidence": [
+        "src/tracker/connections.js",
+        "src/tracker/connection.js",
+        "src/shared/config.js",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:55:02.856Z",
+      "factId": "CTX-0214",
+      "promotedAt": "2026-12-01T12:55:03.374Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T12:55:03.374Z",
+  "reviewedAt": "2026-12-01T12:55:03.374Z"
+}

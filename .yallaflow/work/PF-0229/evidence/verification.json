@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "grep -n 'assertLifecycleForCommand' src/cli.js && grep -n 'toolEnvironment(this.env)' src/agents/bridge.js && ! grep -rn 'YALLAFLOW_SESSION' src",
+      "executionMode": "shell",
+      "executable": "grep -n 'assertLifecycleForCommand' src/cli.js && grep -n 'toolEnvironment(this.env)' src/agents/bridge.js && ! grep -rn 'YALLAFLOW_SESSION' src",
+      "args": [],
+      "displayCommand": "grep -n 'assertLifecycleForCommand' src/cli.js && grep -n 'toolEnvironment(this.env)' src/agents/bridge.js && ! grep -rn 'YALLAFLOW_SESSION' src",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T14:19:56.682Z",
+      "finishedAt": "2026-12-01T14:19:56.699Z",
+      "verifiedAt": "2026-12-01T14:19:56.699Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

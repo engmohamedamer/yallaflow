@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Project knowledge counts (PF-0222, 1.6.0): overview --json memory keeps current = every active fact (schema 1) and adds facts, needsCare (each fact once: unresolved, disputed, may be stale or stale evidence, the brief NEEDS CARE rule), toRevalidate (context status revalidate rule) and superseded; areas cover all eight CONTEXT_AREAS with a per-area needsCare. The console's need-care badge and the CLI overview line use needsCare; flags are never added together because unresolved/disputed overlap freshness.",
+      "evidence": [
+        "src/overview/collect.js",
+        "test/overview.test.js",
+        "verification:V-002"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T13:49:20.195Z",
+      "factId": "CTX-0220",
+      "promotedAt": "2026-12-01T13:49:20.366Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T13:49:20.366Z",
+  "reviewedAt": "2026-12-01T13:49:20.366Z"
+}

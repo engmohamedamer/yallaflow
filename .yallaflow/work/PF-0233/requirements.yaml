@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "In Project knowledge, each active fact opens a review panel with its evidence, a View change diff (400-line pages, honest truncation, masked by default with an explicit Reveal), and its history.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "From the panel the developer can mark a change reviewed, confirm a fact as still true (guarded by the Core), correct, dispute or retire it; every write is recorded in one review session with console provenance.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "An open review session is shown in a tray on Project knowledge with its changes and a Finish action.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Knowledge review items stay off the Workspace board and list but appear in the work index, the Agent Control Center when an agent runs one, and Pending actions while a session waits for the developer.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "The panel loads the fact detail, shows each evidence file's status, loads a diff page by page, says how many lines remain unseen, shows masked counts, and Reveal shows the real values only after the developer asks.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "POST /api/p/<pid>/knowledge/<action> (review, confirm, correct, dispute, retire, finish) needs the token, the console Origin and JSON; it starts or reuses the session and runs the Core command with YALLAFLOW_DECISION_PROVENANCE; Core refusals come back as 409 with the Core message; a read-only or monitor console refuses it.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "Mark reviewed sends method full only after every page of the change was shown in this panel, otherwise the developer must tick an explicit attestation; Still true stays disabled with the reason while a changed file is not reviewed at its current revision.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "GET /api/p/<pid>/knowledge/session returns the open session or null; the tray shows its ID, facts and recorded changes, links to the item and offers Finish.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-004",
+      "statement": "A knowledge-review item does not appear on the Workspace board or list, appears in the work index with a Knowledge review type label, and an open session appears in Pending actions with a link to Project knowledge.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-001",
+      "statement": "The panel and tray work in Arabic RTL and English LTR, light and dark, and at phone width, verified in the actual writable console.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T16:22:07.281Z",
+      "updatedAt": "2026-12-01T16:22:07.281Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-01T16:22:07.281Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T16:22:07.281Z"
+}

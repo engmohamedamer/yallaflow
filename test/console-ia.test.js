@@ -32,7 +32,7 @@ test('AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More ent
   assert.match(topbar, /<button type="button" class="nv nv-you \$\{count \? 'has' : ''\}" data-bell aria-haspopup="dialog" aria-expanded="\$\{bellOpen\}"/, 'Needs you opens the existing panel');
   assert.ok(links.indexOf('#/map') < links.indexOf('#/team') && links.indexOf('#/team') < links.indexOf('#/run') && links.indexOf('#/run') < links.indexOf('#/verify') && links.indexOf('#/insights') < links.indexOf('#/settings'), 'PF-0198: Workspace, Agent Control Center, Runtime & services, then the supporting pages');
   assert.match(topbar, /navLink\('#\/map', 'workspace', A\('مساحة العمل', 'Workspace'\), \['map', 'lines', 'item'\]\.includes\(r\.v\)/, 'PF-0198: one Workspace entry covers the board, the full list and an open item');
-  assert.match(app, /<a class="btn" href="#\/lines">\$\{ic\('menu'\)\}\$\{A\('كل المهام', 'All work'\)\}<\/a>/, 'PF-0196: the full list stays one click away from Work');
+  assert.match(app, /<a class="wst-btn" href="#\/lines" aria-label="\$\{A\('فهرس المهام', 'Work index'\)\}"[^>]*>\$\{ic\('menu'\)\}<span class="wst-lbl">\$\{A\('فهرس المهام', 'Work index'\)\}<\/span><\/a>/, 'PF-0196/PF-0206: the full list stays one click away from the Workspace toolbar');
   assert.match(topbar, /<div class="side-proj"><details class="projmenu" data-popmenu>/, 'PF-0196: the project card switches projects from the sidebar');
   assert.doesNotMatch(app, /tab\('#\/agents'|tab\('#\/setup'|'Setup & run'\)|navLink\('#\/(?:agents|setup)'/);
   assert.match(topbar, /\$\{teamIndicator\(\)\}/, 'the team indicator sits beside the project switcher');
@@ -110,13 +110,16 @@ test('AC-003 (PF-0198): a Project page has its head and body, and no tab bar tha
   assert.doesNotMatch(app, /\.ptabs \[role="tab"\]|function projTabs/, 'the project tab bar and its key handler are gone');
 });
 
-test('AC-004: Overview is summary, needs care, areas and stack in two columns, one on phones', () => {
+test('AC-004 (PF-0238): Project knowledge is six sections as tabs at full width; the fact browser is Knowledge management', () => {
   const view = cut('  function viewOverview() {', '  // ---------- the Project destination (PF-0132)');
-  for (const part of ['class="panel ovsum"', 'id="ov-care"', 'id="ov-areas"', 'id="ov-stack"', 'class="pcols"', 'class="pside"', 'class="keynums"']) assert.ok(view.includes(part), part);
+  for (const part of ['role="tablist"', 'role="tab"', 'role="tabpanel"', 'data-pi-tab="${k}"', 'href="#/overview/${k}"', 'piReadiness()', 'piHealth(o)']) assert.ok(view.includes(part), part);
+  assert.match(app, /const PI_TABS = \['overview', 'architecture', 'flows', 'modules', 'stack', 'knowledge'\];/);
+  assert.match(cut('  function piKnowledge() {', '\n  }\n'), /\$\{factsBrowser\(\)\}/, 'the PF-0223 fact browser lives in Knowledge management');
+  assert.match(cut('  function factsBrowser() {', '\n  }\n'), /<section class="ovsec" id="ov-care"/, 'PF-0223: the needs-care section is the fact browser');
   assert.doesNotMatch(view, /gitLine\(/, 'team mode moved out of the Overview');
-  assert.match(css, /\.pcols \{ display: grid; grid-template-columns: minmax\(0, 1fr\) 340px;/);
-  assert.match(css, /@media \(max-width: 1000px\) \{ \.pcols \{ grid-template-columns: minmax\(0, 1fr\); \}/);
-  assert.match(css, /@media \(max-width: 760px\) \{ \.areas \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
+  assert.doesNotMatch(view, /class="pcols"|class="pside"/, 'no side column: the main content has the full width');
+  assert.match(css, /\.pi-tabs \{ display: flex;/);
+  assert.match(css, /@media \(max-width: 640px\) \{\n {2}\.pi-canvas\[data-pi-canvas\], \.pi-zoom \{ display: none; \}\n {2}\.pi-alist \{ display: grid;/, 'phones get a list instead of the map canvas');
   assert.match(css, /\.setnav \{ position: static; display: flex; flex-wrap: wrap;/, 'the Settings menu wraps on phones instead of scrolling sideways');
 });
 

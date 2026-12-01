@@ -1,0 +1,760 @@
+TAP version 13
+# Subtest: work-item actions run the canonical commands: same records as the CLI, Core refusals passed through
+ok 1 - work-item actions run the canonical commands: same records as the CLI, Core refusals passed through
+  ---
+  duration_ms: 5828.03628
+  type: 'test'
+  ...
+# Subtest: request edits use full text before work starts and refuse stale or invalid saves
+ok 2 - request edits use full text before work starts and refuse stale or invalid saves
+  ---
+  duration_ms: 2426.469993
+  type: 'test'
+  ...
+# Subtest: action input is validated and values never become options
+ok 3 - action input is validated and values never become options
+  ---
+  duration_ms: 909.192106
+  type: 'test'
+  ...
+# Subtest: security: token, Origin, content type and read-only consoles guard every action and decision
+ok 4 - security: token, Origin, content type and read-only consoles guard every action and decision
+  ---
+  duration_ms: 663.078576
+  type: 'test'
+  ...
+# Subtest: gate decisions: material shown first, exact confirmation, stale and duplicate protection, console provenance
+ok 5 - gate decisions: material shown first, exact confirmation, stale and duplicate protection, console provenance
+  ---
+  duration_ms: 5775.669936
+  type: 'test'
+  ...
+# Subtest: CLI decisions are recorded exactly as before (no provenance), and a bad provenance channel records nothing
+ok 6 - CLI decisions are recorded exactly as before (no provenance), and a bad provenance channel records nothing
+  ---
+  duration_ms: 3781.107065
+  type: 'test'
+  ...
+# Subtest: the Agent Workspace never reaches gate decisions, and agents never inherit the provenance channel
+ok 7 - the Agent Workspace never reaches gate decisions, and agents never inherit the provenance channel
+  ---
+  duration_ms: 5.775934
+  type: 'test'
+  ...
+# Subtest: review findings: re-deciding after "request changes", request ids per gate, malformed bodies, provenance limits, strict doctor
+ok 8 - review findings: re-deciding after "request changes", request ids per gate, malformed bodies, provenance limits, strict doctor
+  ---
+  duration_ms: 5140.921236
+  type: 'test'
+  ...
+# Subtest: revision attachments preserve bytes, deduplicate retries and respect request-edit and HTTP guards
+ok 9 - revision attachments preserve bytes, deduplicate retries and respect request-edit and HTTP guards
+  ---
+  duration_ms: 3509.936896
+  type: 'test'
+  ...
+# Subtest: revision upload rechecks eligibility in the CLI if work starts after its queued check
+ok 10 - revision upload rechecks eligibility in the CLI if work starts after its queued check
+  ---
+  duration_ms: 1162.85346
+  type: 'test'
+  ...
+# Subtest: gate decisions: a required gate that was never requested can be decided while the item waits on it
+ok 11 - gate decisions: a required gate that was never requested can be decided while the item waits on it
+  ---
+  duration_ms: 3779.67338
+  type: 'test'
+  ...
+# Subtest: AC-009: a working session with no event for 10 minutes reads "Quiet for N min"; a later event clears it
+ok 12 - AC-009: a working session with no event for 10 minutes reads "Quiet for N min"; a later event clears it
+  ---
+  duration_ms: 11.184737
+  type: 'test'
+  ...
+# Subtest: AC-009: a starting session with no event for 2 minutes reads "Not responding yet"; labels take no action
+ok 13 - AC-009: a starting session with no event for 2 minutes reads "Not responding yet"; labels take no action
+  ---
+  duration_ms: 3.242144
+  type: 'test'
+  ...
+# Subtest: AC-008: an item's branch and worktree come from recorded data only, and are absent when unknown
+ok 14 - AC-008: an item's branch and worktree come from recorded data only, and are absent when unknown
+  ---
+  duration_ms: 9.178431
+  type: 'test'
+  ...
+# Subtest: AC-003/AC-010: graph nodes are buttons with accessible names; links are decorative and drawn edge to edge
+ok 15 - AC-003/AC-010: graph nodes are buttons with accessible names; links are decorative and drawn edge to edge
+  ---
+  duration_ms: 5.326482
+  type: 'test'
+  ...
+# Subtest: AC-006/AC-011: the redesigned pages add no API call and show environment names only
+ok 16 - AC-006/AC-011: the redesigned pages add no API call and show environment names only
+  ---
+  duration_ms: 2.220821
+  type: 'test'
+  ...
+# Subtest: AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace
+ok 17 - AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace
+  ---
+  duration_ms: 2.351309
+  type: 'test'
+  ...
+# Subtest: AC-007: a board card opens the quick look; Open full page and focus return are kept
+ok 18 - AC-007: a board card opens the quick look; Open full page and focus return are kept
+  ---
+  duration_ms: 2.034517
+  type: 'test'
+  ...
+# Subtest: PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust and readiness, the quick look is not a fake modal
+ok 19 - PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust and readiness, the quick look is not a fake modal
+  ---
+  duration_ms: 4.249165
+  type: 'test'
+  ...
+# Subtest: PF-0201: app.css has balanced braces (a stray brace once dropped the summary row style)
+ok 20 - PF-0201: app.css has balanced braces (a stray brace once dropped the summary row style)
+  ---
+  duration_ms: 58.912329
+  type: 'test'
+  ...
+# Subtest: PF-0201: the next step and the summary close like notifications; a new next step shows again
+ok 21 - PF-0201: the next step and the summary close like notifications; a new next step shows again
+  ---
+  duration_ms: 2.16852
+  type: 'test'
+  ...
+# Subtest: PF-0204: the chat shows animated dots with a short working line, folds the rules, and the item page gives way to the open chat
+ok 22 - PF-0204: the chat shows animated dots with a short working line, folds the rules, and the item page gives way to the open chat
+  ---
+  duration_ms: 1.294632
+  type: 'test'
+  ...
+# Subtest: PF-0206: an idle agent reads "Ready · idle"; Off, Not connected, Needs setup, Working, Waiting and Error are told apart
+ok 23 - PF-0206: an idle agent reads "Ready · idle"; Off, Not connected, Needs setup, Working, Waiting and Error are told apart
+  ---
+  duration_ms: 26.562266
+  type: 'test'
+  ...
+# Subtest: PF-0206: the Workspace toolbar keeps every filter, drops the page Create button, and survives long names
+ok 24 - PF-0206: the Workspace toolbar keeps every filter, drops the page Create button, and survives long names
+  ---
+  duration_ms: 3.708709
+  type: 'test'
+  ...
+# Subtest: PF-0206: the Workspace next step is one line whose state, full text and reason stay reachable
+ok 25 - PF-0206: the Workspace next step is one line whose state, full text and reason stay reachable
+  ---
+  duration_ms: 2.956644
+  type: 'test'
+  ...
+# Subtest: the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+ok 26 - the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+  ---
+  duration_ms: 76.627615
+  type: 'test'
+  ...
+# Subtest: Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+ok 27 - Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+  ---
+  duration_ms: 26.323752
+  type: 'test'
+  ...
+# Subtest: read-only consoles and monitored projects see the decisions without any action
+ok 28 - read-only consoles and monitored projects see the decisions without any action
+  ---
+  duration_ms: 8.877987
+  type: 'test'
+  ...
+# Subtest: the agents timeline draws spans by status only, with a legend and a remembered toggle
+ok 29 - the agents timeline draws spans by status only, with a legend and a remembered toggle
+  ---
+  duration_ms: 43.24983
+  type: 'test'
+  ...
+# Subtest: Getting started lists the readiness steps and stays dismissed once dismissed
+ok 30 - Getting started lists the readiness steps and stays dismissed once dismissed
+  ---
+  duration_ms: 13.239898
+  type: 'test'
+  ...
+# Subtest: the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+ok 31 - the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+  ---
+  duration_ms: 34.311405
+  type: 'test'
+  ...
+# Subtest: the work list beside the item marks the open item, filters, and says each state in words
+ok 32 - the work list beside the item marks the open item, filters, and says each state in words
+  ---
+  duration_ms: 7.91087
+  type: 'test'
+  ...
+# Subtest: the now banner says whose turn it is and offers the existing action; read-only shows none
+ok 33 - the now banner says whose turn it is and offers the existing action; read-only shows none
+  ---
+  duration_ms: 7.132404
+  type: 'test'
+  ...
+# Subtest: work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+ok 34 - work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+  ---
+  duration_ms: 11.421639
+  type: 'test'
+  ...
+# Subtest: a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+ok 35 - a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+  ---
+  duration_ms: 7.695202
+  type: 'test'
+  ...
+# Subtest: the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+ok 36 - the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+  ---
+  duration_ms: 28.185466
+  type: 'test'
+  ...
+# Subtest: the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+ok 37 - the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+  ---
+  duration_ms: 26.122707
+  type: 'test'
+  ...
+# Subtest: Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+ok 38 - Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+  ---
+  duration_ms: 12.149153
+  type: 'test'
+  ...
+# Subtest: services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+ok 39 - services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+  ---
+  duration_ms: 8.12963
+  type: 'test'
+  ...
+# Subtest: Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+ok 40 - Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+  ---
+  duration_ms: 14.901788
+  type: 'test'
+  ...
+# Subtest: the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+ok 41 - the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+  ---
+  duration_ms: 13.83183
+  type: 'test'
+  ...
+# Subtest: Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+ok 42 - Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+  ---
+  duration_ms: 21.037552
+  type: 'test'
+  ...
+# Subtest: review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+ok 43 - review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+  ---
+  duration_ms: 4.007059
+  type: 'test'
+  ...
+# Subtest: Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+ok 44 - Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+  ---
+  duration_ms: 1.043084
+  type: 'test'
+  ...
+# Subtest: work detail carries the baseline draft once it is drafted, and only for a baseline
+ok 45 - work detail carries the baseline draft once it is drafted, and only for a baseline
+  ---
+  duration_ms: 924.721063
+  type: 'test'
+  ...
+# Subtest: Review the draft shows the facts by area, what is unresolved and what was not inspected
+ok 46 - Review the draft shows the facts by area, what is unresolved and what was not inspected
+  ---
+  duration_ms: 11.116082
+  type: 'test'
+  ...
+# Subtest: the draft panel: nothing without a draft, no decision when read-only, folded once approved
+ok 47 - the draft panel: nothing without a draft, no decision when read-only, folded once approved
+  ---
+  duration_ms: 12.849
+  type: 'test'
+  ...
+# Subtest: while a required step is open, the optional run step is not offered beside it
+ok 48 - while a required step is open, the optional run step is not offered beside it
+  ---
+  duration_ms: 5.429898
+  type: 'test'
+  ...
+# Subtest: once nothing required is left, the Overview card offers running the app, marked optional once
+ok 49 - once nothing required is left, the Overview card offers running the app, marked optional once
+  ---
+  duration_ms: 3.060094
+  type: 'test'
+  ...
+# Subtest: readiness counts a stack running outside YallaFlow as running
+ok 50 - readiness counts a stack running outside YallaFlow as running
+  ---
+  duration_ms: 61.689504
+  type: 'test'
+  ...
+# Subtest: a trusted service already running outside YallaFlow reads as running, with Start off and why
+ok 51 - a trusted service already running outside YallaFlow reads as running, with Start off and why
+  ---
+  duration_ms: 12.125262
+  type: 'test'
+  ...
+# Subtest: a stopped trusted service keeps Start; a foreign port is still warned about
+ok 52 - a stopped trusted service keeps Start; a foreign port is still warned about
+  ---
+  duration_ms: 6.337379
+  type: 'test'
+  ...
+# Subtest: the project control follows the state: Start when stopped, Stop when running, both when partly up
+ok 53 - the project control follows the state: Start when stopped, Stop when running, both when partly up
+  ---
+  duration_ms: 15.330779
+  type: 'test'
+  ...
+# Subtest: a service row offers one Start or Stop that follows its state; Restart only while it runs
+ok 54 - a service row offers one Start or Stop that follows its state; Restart only while it runs
+  ---
+  duration_ms: 11.182722
+  type: 'test'
+  ...
+# Subtest: a service waiting in the approval card has no second Review and trust on its row
+ok 55 - a service waiting in the approval card has no second Review and trust on its row
+  ---
+  duration_ms: 9.69361
+  type: 'test'
+  ...
+# Subtest: approving a stack that already runs outside YallaFlow is one action that starts nothing
+ok 56 - approving a stack that already runs outside YallaFlow is one action that starts nothing
+  ---
+  duration_ms: 8.169641
+  type: 'test'
+  ...
+# Subtest: a stopped service keeps Approve and start, and starting reports through Start project
+ok 57 - a stopped service keeps Approve and start, and starting reports through Start project
+  ---
+  duration_ms: 3.312162
+  type: 'test'
+  ...
+# Subtest: the understanding ask carries the first request, and it is forgotten once understanding is under way
+ok 58 - the understanding ask carries the first request, and it is forgotten once understanding is under way
+  ---
+  duration_ms: 12.788136
+  type: 'test'
+  ...
+# Subtest: the understanding line shows its step, facts so far, last activity and whether an agent is working
+ok 59 - the understanding line shows its step, facts so far, last activity and whether an agent is working
+  ---
+  duration_ms: 17.497206
+  type: 'test'
+  ...
+# Subtest: the review shows the brief first, with citations, an inferred tag, honest coverage, and the fact list folded beneath
+ok 60 - the review shows the brief first, with citations, an inferred tag, honest coverage, and the fact list folded beneath
+  ---
+  duration_ms: 16.941603
+  type: 'test'
+  ...
+# Subtest: a draft without a brief looks exactly as before
+ok 61 - a draft without a brief looks exactly as before
+  ---
+  duration_ms: 3.23201
+  type: 'test'
+  ...
+# Subtest: the page opens a cited fact and starts a change request from a line
+ok 62 - the page opens a cited fact and starts a change request from a line
+  ---
+  duration_ms: 3.68515
+  type: 'test'
+  ...
+# Subtest: on the Overview the brief cites project-memory facts and marks lines whose facts need care
+ok 63 - on the Overview the brief cites project-memory facts and marks lines whose facts need care
+  ---
+  duration_ms: 6.426487
+  type: 'test'
+  ...
+# Subtest: Start here: the own request first, then suggestions with their reason and facts; a click only fills Create work
+ok 64 - Start here: the own request first, then suggestions with their reason and facts; a click only fills Create work
+  ---
+  duration_ms: 26.034283
+  type: 'test'
+  ...
+# Subtest: suggestions that match existing work are hidden; the Workspace panel steps aside once other work exists
+ok 65 - suggestions that match existing work are hidden; the Workspace panel steps aside once other work exists
+  ---
+  duration_ms: 20.190719
+  type: 'test'
+  ...
+# Subtest: nothing reliable to suggest: a plain empty state and the own-task action; hidden in read-only and before approval
+ok 66 - nothing reliable to suggest: a plain empty state and the own-task action; hidden in read-only and before approval
+  ---
+  duration_ms: 9.610618
+  type: 'test'
+  ...
+# Subtest: the draft review lists the proposed first tasks, read-only
+ok 67 - the draft review lists the proposed first tasks, read-only
+  ---
+  duration_ms: 11.084112
+  type: 'test'
+  ...
+# Subtest: an approval is seen without a reload: the cached overview is read again until understanding is established
+ok 68 - an approval is seen without a reload: the cached overview is read again until understanding is established
+  ---
+  duration_ms: 0.801371
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More entry; no Agents or Setup & run tab
+ok 69 - AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More entry; no Agents or Setup & run tab
+  ---
+  duration_ms: 7.996691
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-003: old routes and in-page anchors land on their new home
+ok 70 - AC-002/AC-003: old routes and in-page anchors land on their new home
+  ---
+  duration_ms: 30.324311
+  type: 'test'
+  ...
+# Subtest: AC-002: the bell still counts agent requests and leads to the Projects inbox
+ok 71 - AC-002: the bell still counts agent requests and leads to the Projects inbox
+  ---
+  duration_ms: 1.953403
+  type: 'test'
+  ...
+# Subtest: AC-001: Projects shows the Needs-you inbox above the cards and each card lists only its own lanes
+ok 72 - AC-001: Projects shows the Needs-you inbox above the cards and each card lists only its own lanes
+  ---
+  duration_ms: 9.92292
+  type: 'test'
+  ...
+# Subtest: AC-003 (PF-0198): a Project page has its head and body, and no tab bar that repeats the sidebar
+ok 73 - AC-003 (PF-0198): a Project page has its head and body, and no tab bar that repeats the sidebar
+  ---
+  duration_ms: 6.450756
+  type: 'test'
+  ...
+# Subtest: AC-004: Overview is summary, needs care, areas and stack in two columns, one on phones
+ok 74 - AC-004: Overview is summary, needs care, areas and stack in two columns, one on phones
+  ---
+  duration_ms: 1.221042
+  type: 'test'
+  ...
+# Subtest: AC-005: a failed service is one line with View log, Ask the agent to fix and Start again
+ok 75 - AC-005: a failed service is one line with View log, Ask the agent to fix and Start again
+  ---
+  duration_ms: 17.349482
+  type: 'test'
+  ...
+# Subtest: AC-006: the header shows Team or Solo with the branch, amber when Solo off the integration branch
+ok 76 - AC-006: the header shows Team or Solo with the branch, amber when Solo off the integration branch
+  ---
+  duration_ms: 28.636377
+  type: 'test'
+  ...
+# Subtest: AC-006: the New Project success step offers team mode as optional, with the confirmed flow
+ok 77 - AC-006: the New Project success step offers team mode as optional, with the confirmed flow
+  ---
+  duration_ms: 17.015616
+  type: 'test'
+  ...
+# Subtest: AC-007: every new label has Arabic and English; light and dark use the shared tokens
+ok 78 - AC-007: every new label has Arabic and English; light and dark use the shared tokens
+  ---
+  duration_ms: 4.454208
+  type: 'test'
+  ...
+# Subtest: PF-0209: the request is shown as a document — paragraphs, lists, code and IDs — and nothing in it becomes markup
+ok 79 - PF-0209: the request is shown as a document — paragraphs, lists, code and IDs — and nothing in it becomes markup
+  ---
+  duration_ms: 14.362068
+  type: 'test'
+  ...
+# Subtest: PF-0209: the Request tab opens first, then requirements, decisions, verification, attachments, memory and history
+ok 80 - PF-0209: the Request tab opens first, then requirements, decisions, verification, attachments, memory and history
+  ---
+  duration_ms: 1.240319
+  type: 'test'
+  ...
+# Subtest: PF-0209: the Request tab carries the request, its attachments, how it was understood and the decisions — each once
+ok 81 - PF-0209: the Request tab carries the request, its attachments, how it was understood and the decisions — each once
+  ---
+  duration_ms: 6.780307
+  type: 'test'
+  ...
+# Subtest: PF-0209: criteria are grouped under their requirement, with a satisfied count and a Not satisfied filter
+ok 82 - PF-0209: criteria are grouped under their requirement, with a satisfied count and a Not satisfied filter
+  ---
+  duration_ms: 4.895044
+  type: 'test'
+  ...
+# Subtest: PF-0209: decisions and questions are cards; a waiting gate and an open question keep their existing actions
+ok 83 - PF-0209: decisions and questions are cards; a waiting gate and an open question keep their existing actions
+  ---
+  duration_ms: 6.643185
+  type: 'test'
+  ...
+# Subtest: PF-0209: the gallery shows thumbnails for images only, through the existing original-file endpoint, with a size cap
+ok 84 - PF-0209: the gallery shows thumbnails for images only, through the existing original-file endpoint, with a size cap
+  ---
+  duration_ms: 4.56886
+  type: 'test'
+  ...
+# Subtest: PF-0209: the lightbox steps through images, keeps focus inside, and Esc returns focus to the opener
+ok 85 - PF-0209: the lightbox steps through images, keeps focus inside, and Esc returns focus to the opener
+  ---
+  duration_ms: 1.035425
+  type: 'test'
+  ...
+# Subtest: PF-0209: one column with a collapsible navigator, a one-line title, and the timeline folded under the stepper
+ok 86 - PF-0209: one column with a collapsible navigator, a one-line title, and the timeline folded under the stepper
+  ---
+  duration_ms: 1.994888
+  type: 'test'
+  ...
+# Subtest: console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+ok 87 - console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+  ---
+  duration_ms: 2393.506786
+  type: 'test'
+  ...
+# Subtest: console: a decision is refused for a ticket that does not wait for one
+ok 88 - console: a decision is refused for a ticket that does not wait for one
+  ---
+  duration_ms: 648.477654
+  type: 'test'
+  ...
+# Subtest: the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+ok 89 - the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+  ---
+  duration_ms: 29.148618
+  type: 'test'
+  ...
+# Subtest: a DONE or closed item is due once; other stages, released tickets and write-back off are not
+ok 90 - a DONE or closed item is due once; other stages, released tickets and write-back off are not
+  ---
+  duration_ms: 3.177148
+  type: 'test'
+  ...
+# Subtest: the console runs tracker sync once for a DONE item and does not retry a failure by itself
+ok 91 - the console runs tracker sync once for a DONE item and does not retry a failure by itself
+  ---
+  duration_ms: 350.169177
+  type: 'test'
+  ...
+# Subtest: a work item that is not DONE is left alone
+ok 92 - a work item that is not DONE is left alone
+  ---
+  duration_ms: 161.168949
+  type: 'test'
+  ...
+# Subtest: the server wires it for managed projects only, and the page shows the outcome
+ok 93 - the server wires it for managed projects only, and the page shows the outcome
+  ---
+  duration_ms: 46.85771
+  type: 'test'
+  ...
+# Subtest: the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+ok 94 - the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+  ---
+  duration_ms: 83.434138
+  type: 'test'
+  ...
+# Subtest: config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+ok 95 - config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+  ---
+  duration_ms: 5.034116
+  type: 'test'
+  ...
+# Subtest: resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+ok 96 - resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+  ---
+  duration_ms: 378.287939
+  type: 'test'
+  ...
+# Subtest: tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+ok 97 - tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+  ---
+  duration_ms: 2665.326838
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 98 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 792.10973
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 99 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 8.521121
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 100 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 19.206859
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 101 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 16.048134
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 102 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 8000.371791
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 103 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 1167.933077
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 104 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 831.050654
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 105 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 1309.59643
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 106 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 1308.905818
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 107 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2834.475634
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 108 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 1020.720988
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 109 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 777.671182
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 110 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 1237.045431
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 111 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 727.887017
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 112 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 239.646757
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 113 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 1994.318162
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 114 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 1208.133961
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 115 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1577.712198
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 116 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 2604.320021
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 117 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 4335.442182
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 118 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1860.66742
+  type: 'test'
+  ...
+# Subtest: several sources: listed side by side, a failing one never hides the others, pulls name their source
+ok 119 - several sources: listed side by side, a failing one never hides the others, pulls name their source
+  ---
+  duration_ms: 2391.369875
+  type: 'test'
+  ...
+# Subtest: decideReadiness: enforced, accepted, needs-human and not-ready
+ok 120 - decideReadiness: enforced, accepted, needs-human and not-ready
+  ---
+  duration_ms: 3.830471
+  type: 'test'
+  ...
+# Subtest: configured readiness: a human-set label is accepted without being called approved; an automation-set or unknown marker waits for a person
+ok 121 - configured readiness: a human-set label is accepted without being called approved; an automation-set or unknown marker waits for a person
+  ---
+  duration_ms: 3453.747101
+  type: 'test'
+  ...
+# Subtest: human-in-yallaflow policy: every configured ticket waits for a person, even with a human actor
+ok 122 - human-in-yallaflow policy: every configured ticket waits for a person, even with a human actor
+  ---
+  duration_ms: 450.639595
+  type: 'test'
+  ...
+# Subtest: the registry names Tasks Sys with enforced approval and an atomic claim
+ok 123 - the registry names Tasks Sys with enforced approval and an atomic claim
+  ---
+  duration_ms: 12.271866
+  type: 'test'
+  ...
+# Subtest: readiness, identity and scope come from the tracker payload
+ok 124 - readiness, identity and scope come from the tracker payload
+  ---
+  duration_ms: 1.749773
+  type: 'test'
+  ...
+# Subtest: a missing capability is refused with a plain reason
+ok 125 - a missing capability is refused with a plain reason
+  ---
+  duration_ms: 10.027629
+  type: 'test'
+  ...
+1..125
+# tests 125
+# suites 0
+# pass 125
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37011.932927

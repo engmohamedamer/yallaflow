@@ -126,6 +126,12 @@ function nextObjective(workflow, stage) {
       VERIFICATION: 'Run the verification query and record the result.',
       DONE: 'Report the outcome and the backup location.'
     },
+    'knowledge-review': {
+      INTAKE: 'Name the facts this review session covers.',
+      REVIEW: 'Review each fact: view changed evidence, then confirm, correct, dispute or retire it (yallaflow knowledge ...).',
+      VERIFICATION: 'Finish the session: yallaflow knowledge session finish records the memory consistency check.',
+      DONE: 'The review session is complete.'
+    },
     investigation: {
       INTAKE: 'Define the investigation question.',
       QUESTION: 'Make the investigation question precise and answerable.',

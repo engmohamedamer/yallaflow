@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/console-ticket-hub.test.js",
+        "test/tracker-inbox.test.js",
+        "test/tracker-readiness.test.js",
+        "test/tracker-connections.test.js",
+        "test/tracker-sources.test.js",
+        "test/console-tracker-autosync.test.js",
+        "test/console-control-room.test.js",
+        "test/console-command-center.test.js",
+        "test/console-ia.test.js",
+        "test/console-item-page.test.js",
+        "test/console-actions.test.js",
+        "test/console-first-run.test.js"
+      ],
+      "displayCommand": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-01T13:17:04.738Z",
+      "finishedAt": "2026-12-01T13:17:40.866Z",
+      "verifiedAt": "2026-12-01T13:17:40.866Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/console-ticket-hub.test.js",
+        "test/tracker-inbox.test.js",
+        "test/tracker-readiness.test.js",
+        "test/tracker-connections.test.js",
+        "test/tracker-sources.test.js",
+        "test/console-tracker-autosync.test.js",
+        "test/console-control-room.test.js",
+        "test/console-command-center.test.js",
+        "test/console-ia.test.js",
+        "test/console-item-page.test.js",
+        "test/console-actions.test.js",
+        "test/console-first-run.test.js"
+      ],
+      "displayCommand": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T13:18:03.125Z",
+      "finishedAt": "2026-12-01T13:18:40.217Z",
+      "verifiedAt": "2026-12-01T13:18:40.217Z",
+      "log": "V-002-verification.log"
+    }
+  ]
+}

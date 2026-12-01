@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "f=research/ticket-hub/tasks-sys-protocol-v1.1.md; for h in \"## Change 1\" \"## Change 2\" \"## What does not change\" \"## Version signal\"; do grep -q \"^$h\" $f || exit 1; done; test -z \"$(git -C ~/Amasi/DockerApps/tasks status --porcelain 2>/dev/null)\" || git -C ~/Amasi/DockerApps/tasks status --porcelain | head -3",
+      "executionMode": "shell",
+      "executable": "f=research/ticket-hub/tasks-sys-protocol-v1.1.md; for h in \"## Change 1\" \"## Change 2\" \"## What does not change\" \"## Version signal\"; do grep -q \"^$h\" $f || exit 1; done; test -z \"$(git -C ~/Amasi/DockerApps/tasks status --porcelain 2>/dev/null)\" || git -C ~/Amasi/DockerApps/tasks status --porcelain | head -3",
+      "args": [],
+      "displayCommand": "f=research/ticket-hub/tasks-sys-protocol-v1.1.md; for h in \"## Change 1\" \"## Change 2\" \"## What does not change\" \"## Version signal\"; do grep -q \"^$h\" $f || exit 1; done; test -z \"$(git -C ~/Amasi/DockerApps/tasks status --porcelain 2>/dev/null)\" || git -C ~/Amasi/DockerApps/tasks status --porcelain | head -3",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T13:20:00.039Z",
+      "finishedAt": "2026-12-01T13:20:00.130Z",
+      "verifiedAt": "2026-12-01T13:20:00.130Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

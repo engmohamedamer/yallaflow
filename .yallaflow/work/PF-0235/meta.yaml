@@ -1,0 +1,33 @@
+{
+  "id": "PF-0235",
+  "type": "investigation",
+  "scope": "spike",
+  "routingStatus": "routed",
+  "rawRequest": "Session identity experiment: does an environment variable set by the launcher reach yallaflow commands that Claude Code and Codex run (no execution-architecture change)",
+  "status": "DONE",
+  "readOnly": true,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T18:06:56.606Z",
+  "updatedAt": "2026-12-01T20:00:32.854Z",
+  "title": "Session identity experiment: does an environment variable set by the launcher reach yallaflow commands that Claude Code and Codex run (no execution-architecture change)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow investigate --scope spike`.",
+  "routedAt": "2026-12-01T18:06:56.678Z",
+  "workflow": "investigation",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "verification"
+    ]
+  }
+}

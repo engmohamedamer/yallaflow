@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:28:39.401Z",
+      "completedAt": "2026-12-01T14:28:39.401Z",
+      "summary": "See Discovery: knowledge store/promotion gating, ledger reconfirm/supersede/dispute, type/policy/workflow registries, createRoutedWork keepActive, PF-0230 revision",
+      "evidence": [
+        "src/knowledge/store.js:196"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:28:39.765Z",
+      "completedAt": "2026-12-01T14:28:39.765Z",
+      "summary": "Owner decisions 2026-12-01: lightweight tracked knowledge-review type, one session for one or many facts, guard in Core bound to evidence revision, reject if evidence changed again",
+      "evidence": [
+        "user:Enforce the guard in the Core, not just the Console."
+      ]
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:28:39.934Z",
+      "completedAt": "2026-12-01T14:28:39.934Z",
+      "summary": "Options: (a) new work type with existing capabilities (chosen: registry stays v10, tracked like any work); (b) reuse investigation (rejected: wrong stages and title semantics); (c) separate review store (rejected: second source of truth). Acks bound to current-file sha256 from context diff; actions via existing propose/promote",
+      "evidence": [
+        "src/behavior/policy.js"
+      ]
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:28:40.120Z",
+      "completedAt": "2026-12-01T14:28:40.120Z",
+      "summary": "Specification in work.md (Functional Requirements, Data, Validation, Security); REQ-001..004 / AC-001..006",
+      "evidence": [
+        "research/project-intelligence/phase-2-plan.md"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T15:53:15.540Z",
+      "completedAt": "2026-12-01T15:53:15.540Z",
+      "summary": "Implementation Plan in work.md",
+      "evidence": [
+        "research/project-intelligence/phase-2-plan.md"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:05:44.583Z",
+      "completedAt": "2026-12-01T16:05:44.583Z",
+      "summary": "Added the knowledge-review work type (bounded, INTAKE→REVIEW→VERIFICATION→DONE, read-only), src/knowledge/session.js (start/reuse without taking the active item, review.yaml, revision-bound acknowledgements, Core confirm guard, correct, dispute, finish with a context-status memory check, status), CLI subcommands and help, ownership entry, tests test/knowledge-review-session.test.js, and docs (project-memory.md, cli.md)."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:06:19.964Z",
+      "completedAt": "2026-12-01T16:06:19.964Z",
+      "summary": "V-001 passed: knowledge-review-session (5), direct-commands, context-evidence-view and agent-contract suites, 0 failures."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:06:31.530Z",
+      "completedAt": "2026-12-01T16:06:31.530Z",
+      "summary": "AC-001..AC-006 satisfied against V-001; no unrequested behavior."
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:07:37.689Z",
+      "completedAt": "2026-12-01T16:07:37.689Z",
+      "summary": "Self-review of session.js, the CLI layer and the tests. Fixed: notes are now redacted before they are stored in review.yaml; the confirmation cites only reviews that match current content; finishing a DONE session is refused. Accepted: a millisecond window between the guard's hash check and the re-citing of evidence (the reconfirmed evidence then records the newer hash, and freshness shows it). Verified again as V-002."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T16:07:37.689Z"
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:22:08.115Z",
+      "completedAt": "2026-12-01T13:22:08.115Z",
+      "summary": "Reproduced read-only: collectOverview memory current 144 (includes disputed), console careCount 130 vs Core needsCare 129 (CTX-0046 unresolved + may-be-stale counted twice), overview areas omit convention and business-rule (51 counted facts never listed)",
+      "evidence": [
+        "src/overview/collect.js:65-86"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:22:08.531Z",
+      "completedAt": "2026-12-01T13:22:08.531Z",
+      "summary": "Root cause: the page sums independent counters (app.js careCount) while flags overlap; collect.js counts current as every non-superseded fact and limits areas to SUMMARY_AREAS. Fix: Core computes needsCare once per fact (same rule as summary.needsCare), current/disputed like summarizeProjectContext, toRevalidate like needsRevalidation, all CONTEXT_AREAS; page uses those numbers",
+      "evidence": [
+        "src/context/summary.js:89"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:32:21.367Z",
+      "completedAt": "2026-12-01T13:32:21.367Z",
+      "summary": "see work item; Core + console + tests",
+      "evidence": [
+        "src/overview/collect.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:49:20.037Z",
+      "completedAt": "2026-12-01T13:49:20.037Z",
+      "summary": "Full suite passed (V-002: 1617 pass, 0 fail) plus targeted tests and browser checks on this repository (AR/EN, desktop and phone)",
+      "evidence": [
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "V-001 on PF-0222 was recorded by another console session (yallaflow-81) by mistake: it runs test/shared-project.test.js 51/no-network for that session's PF-0225 and is unrelated to this work item",
+      "reason": "The other session reported targeting PF-0222 instead of its own PF-0225; the evidence ledger is append-only, so the run stays and is explained here",
+      "costIfWrong": "A reader could take V-001 as evidence about the counts fix; this item's own verification is V-002 or later",
+      "createdAt": "2026-12-01T13:32:21.208Z"
+    },
+    {
+      "decision": "The implementation checkpoint carries a placeholder summary ('see work item; Core + console + tests') from a batch command; the detailed summary sent afterwards was not recorded. Actual implementation: src/overview/collect.js counts needsCare once per fact and toRevalidate as context status, adds facts and superseded, sends all eight areas (schema-1 fields only added; current keeps its meaning); the CLI overview line and the console (careCount from needsCare, AREA_ORDER with conventions and business rules) use those numbers; tests in test/overview.test.js",
+      "reason": "Keep the record accurate without reverting the stage",
+      "costIfWrong": "A reader relying only on the checkpoint summary would not know what changed",
+      "createdAt": "2026-12-01T13:33:11.802Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T13:49:20.037Z"
+}

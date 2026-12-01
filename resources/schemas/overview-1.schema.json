@@ -46,13 +46,18 @@
       "required": ["available", "current", "fresh", "mayBeStale", "staleEvidence", "unknown", "disputed", "unresolved"],
       "properties": {
         "available": { "type": "boolean" },
-        "current": { "type": "integer", "minimum": 0 },
+        "current": { "type": "integer", "minimum": 0, "description": "Every active fact (not superseded or retired), disputed included. `context status` calls current only the facts in the current state: that is current - disputed." },
         "fresh": { "type": "integer", "minimum": 0 },
         "mayBeStale": { "type": "integer", "minimum": 0 },
         "staleEvidence": { "type": "integer", "minimum": 0 },
         "unknown": { "type": "integer", "minimum": 0 },
         "disputed": { "type": "integer", "minimum": 0 },
         "unresolved": { "type": "integer", "minimum": 0 },
+        "facts": { "type": "integer", "minimum": 0, "description": "1.6.0 (PF-0222): every active fact (= current). fresh + mayBeStale + staleEvidence + unknown = facts." },
+        "needsCare": { "type": "integer", "minimum": 0, "description": "1.6.0 (PF-0222): facts that need care, each counted once: unresolved, disputed, may be stale or stale evidence (the NEEDS CARE rule of brief)." },
+        "toRevalidate": { "type": "integer", "minimum": 0, "description": "1.6.0 (PF-0222): disputed, may-be-stale or stale-evidence facts (the revalidate list of context status)." },
+        "superseded": { "type": "integer", "minimum": 0, "description": "1.6.0 (PF-0222): superseded facts kept as history." },
+        "retired": { "type": "integer", "minimum": 0, "description": "1.6.0 (PF-0232): retired facts (no longer true, no successor) kept as history." },
         "error": { "type": ["string", "null"] }
       }
     },
@@ -83,7 +88,9 @@
         "tech-stack": { "$ref": "#/$defs/area" },
         "database": { "$ref": "#/$defs/area" },
         "integration": { "$ref": "#/$defs/area" },
-        "environment": { "$ref": "#/$defs/area" }
+        "environment": { "$ref": "#/$defs/area" },
+        "convention": { "$ref": "#/$defs/area", "description": "1.6.0 (PF-0222)" },
+        "business-rule": { "$ref": "#/$defs/area", "description": "1.6.0 (PF-0222)" }
       }
     },
     "stack": {
@@ -106,6 +113,11 @@
             }
           }
         },
+        "components": {
+          "type": "array",
+          "description": "1.6.0 (PF-0224): one row per technology (component and kind) with every source that names it; test-fixture paths are left out. count is the source-file count for a language, or null when only a dependency names it.",
+          "items": { "type": "object", "required": ["component", "kind", "basis", "declared", "count", "sources"], "properties": { "component": { "type": "string" }, "kind": { "type": "string" }, "basis": { "enum": ["declared", "detected", "inferred"] }, "declared": { "type": "array", "items": { "type": "string" } }, "count": { "type": ["integer", "null"], "minimum": 0 }, "sources": { "type": "array", "items": { "type": "object", "properties": { "path": { "type": ["string", "null"] }, "locator": { "type": ["string", "null"] } } } } } }
+        },
         "unread": {
           "type": "array",
           "items": { "type": "object", "required": ["path", "reason"], "properties": { "path": { "type": "string" }, "reason": { "type": "string" } } }
@@ -123,7 +135,8 @@
           "ecosystems": { "type": "array", "items": { "type": "string" } },
           "frameworks": { "type": "array", "items": { "type": "string" } },
           "lockfiles": { "type": "array", "items": { "type": "string" } },
-          "conflicts": { "type": "array", "items": { "type": "string" } }
+          "conflicts": { "type": "array", "items": { "type": "string" } },
+          "fixture": { "const": true, "description": "1.6.0 (PF-0224): the manifest sits in a test-fixture folder; it is a sample, not a module of this project." }
         }
       }
     },
@@ -148,6 +161,7 @@
       "required": ["total", "facts"],
       "properties": {
         "total": { "type": "integer", "minimum": 0 },
+        "needsCare": { "type": "integer", "minimum": 0, "description": "1.6.0 (PF-0222): facts in this area that need care, each counted once." },
         "facts": {
           "type": "array",
           "items": {

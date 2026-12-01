@@ -1,0 +1,1486 @@
+TAP version 13
+# Subtest: a new workspace gets a versioned, current agent contract and no warnings
+ok 1 - a new workspace gets a versioned, current agent contract and no warnings
+  ---
+  duration_ms: 1409.218465
+  type: 'test'
+  ...
+# Subtest: an unmodified v0.3.5 AGENT.md is detected read-only and replaced only by refresh
+ok 2 - an unmodified v0.3.5 AGENT.md is detected read-only and replaced only by refresh
+  ---
+  duration_ms: 1979.739817
+  type: 'test'
+  ...
+# Subtest: an unmodified v0.1–v0.3.4 AGENT.md is detected read-only and replaced only by refresh
+ok 3 - an unmodified v0.1–v0.3.4 AGENT.md is detected read-only and replaced only by refresh
+  ---
+  duration_ms: 1898.104704
+  type: 'test'
+  ...
+# Subtest: a customized pre-v0.3.6 AGENT.md is never silently replaced; --preserve-existing keeps it verbatim
+ok 4 - a customized pre-v0.3.6 AGENT.md is never silently replaced; --preserve-existing keeps it verbatim
+  ---
+  duration_ms: 1332.700116
+  type: 'test'
+  ...
+# Subtest: an outdated managed block is updated in place; content outside the block is untouched
+ok 5 - an outdated managed block is updated in place; content outside the block is untouched
+  ---
+  duration_ms: 867.838943
+  type: 'test'
+  ...
+# Subtest: hand edits inside the managed block are detected and preserved, never overwritten
+ok 6 - hand edits inside the managed block are detected and preserved, never overwritten
+  ---
+  duration_ms: 822.866344
+  type: 'test'
+  ...
+# Subtest: a contract from a newer YallaFlow is not downgraded
+ok 7 - a contract from a newer YallaFlow is not downgraded
+  ---
+  duration_ms: 606.035958
+  type: 'test'
+  ...
+# Subtest: a missing AGENT.md is recreated by refresh
+ok 8 - a missing AGENT.md is recreated by refresh
+  ---
+  duration_ms: 630.303918
+  type: 'test'
+  ...
+# Subtest: agent contract (v2+) teaches scope-required direct commands
+ok 9 - agent contract (v2+) teaches scope-required direct commands
+  ---
+  duration_ms: 1.354183
+  type: 'test'
+  ...
+# Subtest: a v1 managed contract is reported outdated, read-only, by agent status, status, and doctor
+ok 10 - a v1 managed contract is reported outdated, read-only, by agent status, status, and doctor
+  ---
+  duration_ms: 1368.193479
+  type: 'test'
+  ...
+# Subtest: refresh upgrades a v1 block to the installed contract in place, preserves custom instructions, and is idempotent
+ok 11 - refresh upgrades a v1 block to the installed contract in place, preserves custom instructions, and is idempotent
+  ---
+  duration_ms: 787.593248
+  type: 'test'
+  ...
+# Subtest: a hand-edited v1 block is still never overwritten without --preserve-existing
+ok 12 - a hand-edited v1 block is still never overwritten without --preserve-existing
+  ---
+  duration_ms: 734.166795
+  type: 'test'
+  ...
+# Subtest: the installed CLI refuses to downgrade a newer contract
+ok 13 - the installed CLI refuses to downgrade a newer contract
+  ---
+  duration_ms: 558.466887
+  type: 'test'
+  ...
+# Subtest: agent contract (v3+) teaches reconciliation, immutable history, and state ownership
+ok 14 - agent contract (v3+) teaches reconciliation, immutable history, and state ownership
+  ---
+  duration_ms: 1.399251
+  type: 'test'
+  ...
+# Subtest: a real v0.3.6 (v2) managed block upgrades to the installed contract in place and keeps project text
+ok 15 - a real v0.3.6 (v2) managed block upgrades to the installed contract in place and keeps project text
+  ---
+  duration_ms: 887.432104
+  type: 'test'
+  ...
+# Subtest: agent contract v4+ teaches requirement identity, convergence, and change impact
+ok 16 - agent contract v4+ teaches requirement identity, convergence, and change impact
+  ---
+  duration_ms: 1.252215
+  type: 'test'
+  ...
+# Subtest: a real v0.3.7 (v3) managed block upgrades to the current contract in place and keeps project text
+ok 17 - a real v0.3.7 (v3) managed block upgrades to the current contract in place and keeps project text
+  ---
+  duration_ms: 1059.543717
+  type: 'test'
+  ...
+# Subtest: v0.3.9: agent contract v5 teaches Brownfield onboarding, the app-code vs read-only distinction, documents, NEEDS CARE, and Git-free freshness
+ok 18 - v0.3.9: agent contract v5 teaches Brownfield onboarding, the app-code vs read-only distinction, documents, NEEDS CARE, and Git-free freshness
+  ---
+  duration_ms: 1.371218
+  type: 'test'
+  ...
+# Subtest: v0.3.9: a real v0.3.8 (v4) managed block is reported outdated, never rewritten on read, and upgrades to v5 only on explicit refresh
+ok 19 - v0.3.9: a real v0.3.8 (v4) managed block is reported outdated, never rewritten on read, and upgrades to v5 only on explicit refresh
+  ---
+  duration_ms: 3073.067368
+  type: 'test'
+  ...
+# Subtest: agent contract: work item identity — capture the printed ID, never guess, name the item when sessions share a checkout
+ok 20 - agent contract: work item identity — capture the printed ID, never guess, name the item when sessions share a checkout
+  ---
+  duration_ms: 0.808261
+  type: 'test'
+  ...
+# Subtest: a valid brief is stored with the draft, normalized, and never becomes project memory
+ok 21 - a valid brief is stored with the draft, normalized, and never becomes project memory
+  ---
+  duration_ms: 278.050166
+  type: 'test'
+  ...
+# Subtest: a draft without a brief is exactly as valid as before, and a redraft can add, change or drop it
+ok 22 - a draft without a brief is exactly as valid as before, and a redraft can add, change or drop it
+  ---
+  duration_ms: 121.44844
+  type: 'test'
+  ...
+# Subtest: every line must cite this draft: unknown ids, no citation and wrong shapes are rejected, and nothing is written
+ok 23 - every line must cite this draft: unknown ids, no citation and wrong shapes are rejected, and nothing is written
+  ---
+  duration_ms: 98.322942
+  type: 'test'
+  ...
+# Subtest: CLI: the agent is told how to write the brief; baseline show prints it first with its citations
+ok 24 - CLI: the agent is told how to write the brief; baseline show prints it first with its citations
+  ---
+  duration_ms: 2667.376146
+  type: 'test'
+  ...
+# Subtest: the Overview carries the approved brief with the current facts it cites; a changed file marks its line
+ok 25 - the Overview carries the approved brief with the current facts it cites; a changed file marks its line
+  ---
+  duration_ms: 374.773676
+  type: 'test'
+  ...
+# Subtest: a baseline approved without a brief adds nothing to the Overview
+ok 26 - a baseline approved without a brief adds nothing to the Overview
+  ---
+  duration_ms: 184.379378
+  type: 'test'
+  ...
+# Subtest: suggestions are stored with the draft only when each one cites the draft and says why
+ok 27 - suggestions are stored with the draft only when each one cites the draft and says why
+  ---
+  duration_ms: 132.230773
+  type: 'test'
+  ...
+# Subtest: after approval: the own request first, suggestions through current facts, nothing in project memory, and it ends once work exists
+ok 28 - after approval: the own request first, suggestions through current facts, nothing in project memory, and it ends once work exists
+  ---
+  duration_ms: 1873.510589
+  type: 'test'
+  ...
+# Subtest: a brownfield baseline can be started with no active work
+ok 29 - a brownfield baseline can be started with no active work
+  ---
+  duration_ms: 112.453411
+  type: 'test'
+  ...
+# Subtest: baseline discovery is read-only
+ok 30 - baseline discovery is read-only
+  ---
+  duration_ms: 402.644408
+  type: 'test'
+  ...
+# Subtest: baseline reuses normal YallaFlow work primitives (checkpoint, work item, progress ledger)
+ok 31 - baseline reuses normal YallaFlow work primitives (checkpoint, work item, progress ledger)
+  ---
+  duration_ms: 67.334254
+  type: 'test'
+  ...
+# Subtest: draft requires the repository-baseline checkpoint to be completed first
+ok 32 - draft requires the repository-baseline checkpoint to be completed first
+  ---
+  duration_ms: 62.961888
+  type: 'test'
+  ...
+# Subtest: a confirmed fact requires evidence
+ok 33 - a confirmed fact requires evidence
+  ---
+  duration_ms: 62.260922
+  type: 'test'
+  ...
+# Subtest: an inferred fact requires evidence
+ok 34 - an inferred fact requires evidence
+  ---
+  duration_ms: 56.028524
+  type: 'test'
+  ...
+# Subtest: an unresolved fact is representable
+ok 35 - an unresolved fact is representable
+  ---
+  duration_ms: 48.991015
+  type: 'test'
+  ...
+# Subtest: repository/runtime/user-confirmed provenance is preserved
+ok 36 - repository/runtime/user-confirmed provenance is preserved
+  ---
+  duration_ms: 39.403184
+  type: 'test'
+  ...
+# Subtest: a draft baseline does not mutate durable project context until approved
+ok 37 - a draft baseline does not mutate durable project context until approved
+  ---
+  duration_ms: 55.154078
+  type: 'test'
+  ...
+# Subtest: baseline approval promotes drafted facts into durable project docs
+ok 38 - baseline approval promotes drafted facts into durable project docs
+  ---
+  duration_ms: 124.178073
+  type: 'test'
+  ...
+# Subtest: changes-requested does not promote a stale draft
+ok 39 - changes-requested does not promote a stale draft
+  ---
+  duration_ms: 348.840377
+  type: 'test'
+  ...
+# Subtest: PROJECT.md is updated after approval
+ok 40 - PROJECT.md is updated after approval
+  ---
+  duration_ms: 132.817215
+  type: 'test'
+  ...
+# Subtest: context docs are populated after approval, and prior deterministic content is preserved
+ok 41 - context docs are populated after approval, and prior deterministic content is preserved
+  ---
+  duration_ms: 479.316179
+  type: 'test'
+  ...
+# Subtest: a fresh agent can consume an approved baseline without rediscovery
+ok 42 - a fresh agent can consume an approved baseline without rediscovery
+  ---
+  duration_ms: 647.034722
+  type: 'test'
+  ...
+# Subtest: baseline never treats prior chat/conversation text as evidence — evidence must be explicit references
+ok 43 - baseline never treats prior chat/conversation text as evidence — evidence must be explicit references
+  ---
+  duration_ms: 82.513863
+  type: 'test'
+  ...
+# Subtest: greenfield projects are unaffected by the baseline subsystem
+ok 44 - greenfield projects are unaffected by the baseline subsystem
+  ---
+  duration_ms: 305.365117
+  type: 'test'
+  ...
+# Subtest: starting a baseline after one is already approved is refused, with no workspace mutation
+ok 45 - starting a baseline after one is already approved is refused, with no workspace mutation
+  ---
+  duration_ms: 164.176763
+  type: 'test'
+  ...
+# Subtest: CLI: baseline start after approval is refused with an actionable message
+ok 46 - CLI: baseline start after approval is refused with an actionable message
+  ---
+  duration_ms: 2120.715869
+  type: 'test'
+  ...
+# Subtest: CLI: baseline start is idempotent and resumes the existing work item
+ok 47 - CLI: baseline start is idempotent and resumes the existing work item
+  ---
+  duration_ms: 747.138581
+  type: 'test'
+  ...
+# Subtest: CLI: full baseline flow end to end from a real JSON file
+ok 48 - CLI: full baseline flow end to end from a real JSON file
+  ---
+  duration_ms: 2199.370098
+  type: 'test'
+  ...
+# Subtest: context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+ok 49 - context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+  ---
+  duration_ms: 842.961283
+  type: 'test'
+  ...
+# Subtest: fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+ok 50 - fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+  ---
+  duration_ms: 385.70977
+  type: 'test'
+  ...
+# Subtest: console GET /facts: token required, paged and filtered, read-only
+ok 51 - console GET /facts: token required, paged and filtered, read-only
+  ---
+  duration_ms: 702.329392
+  type: 'test'
+  ...
+# Subtest: console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+ok 52 - console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+  ---
+  duration_ms: 32.93392
+  type: 'test'
+  ...
+# Subtest: overview: feature branch without Shared Mode — branch, detected integration branch, Turn on; CLI JSON unchanged
+ok 53 - overview: feature branch without Shared Mode — branch, detected integration branch, Turn on; CLI JSON unchanged
+  ---
+  duration_ms: 3677.532779
+  type: 'test'
+  ...
+# Subtest: overview: a lane project reports its own branch, is never offered Turn on, and cannot enable or preview
+ok 54 - overview: a lane project reports its own branch, is never offered Turn on, and cannot enable or preview
+  ---
+  duration_ms: 2030.529184
+  type: 'test'
+  ...
+# Subtest: ui: Overview line and New Work hint compare only against a known integration branch
+ok 55 - ui: Overview line and New Work hint compare only against a known integration branch
+  ---
+  duration_ms: 178.696726
+  type: 'test'
+  ...
+# Subtest: ui: one Shared enable panel, and work IDs stay whole beside their titles
+ok 56 - ui: one Shared enable panel, and work IDs stay whole beside their titles
+  ---
+  duration_ms: 18.846951
+  type: 'test'
+  ...
+# Subtest: doctor: duplicate fact IDs are diagnosed read-only; a healthy workspace prints no diagnosis
+ok 57 - doctor: duplicate fact IDs are diagnosed read-only; a healthy workspace prints no diagnosis
+  ---
+  duration_ms: 1008.823653
+  type: 'test'
+  ...
+# Subtest: a v0.3.5 workspace is fully readable and never migrated on read
+ok 58 - a v0.3.5 workspace is fully readable and never migrated on read
+  ---
+  duration_ms: 4180.277399
+  type: 'test'
+  ...
+# Subtest: context status explains unadopted legacy context without creating anything
+ok 59 - context status explains unadopted legacy context without creating anything
+  ---
+  duration_ms: 798.180257
+  type: 'test'
+  ...
+# Subtest: a new promotion in an unadopted v0.3.5 workspace creates the ledger lazily and leaves legacy sections intact
+ok 60 - a new promotion in an unadopted v0.3.5 workspace creates the ledger lazily and leaves legacy sections intact
+  ---
+  duration_ms: 973.320636
+  type: 'test'
+  ...
+# Subtest: blind multi-item context adopt is refused with zero mutation and points to reconciliation
+ok 61 - blind multi-item context adopt is refused with zero mutation and points to reconciliation
+  ---
+  duration_ms: 1082.059128
+  type: 'test'
+  ...
+# Subtest: provably trivial adoption (one legacy item, no current facts) still works as in v0.3.6
+ok 62 - provably trivial adoption (one legacy item, no current facts) still works as in v0.3.6
+  ---
+  duration_ms: 1520.068714
+  type: 'test'
+  ...
+# Subtest: reconciliation imports legacy facts as distinct NEW facts, retires legacy sections, and never touches work records
+ok 63 - reconciliation imports legacy facts as distinct NEW facts, retires legacy sections, and never touches work records
+  ---
+  duration_ms: 3065.004695
+  type: 'test'
+  ...
+# Subtest: reconciliation leaves a hand-edited legacy section in place, reports it, and doctor asks for review
+ok 64 - reconciliation leaves a hand-edited legacy section in place, reports it, and doctor asks for review
+  ---
+  duration_ms: 3056.361195
+  type: 'test'
+  ...
+# Subtest: a reconciled legacy fact can then be superseded through normal work
+ok 65 - a reconciled legacy fact can then be superseded through normal work
+  ---
+  duration_ms: 2945.585851
+  type: 'test'
+  ...
+# Subtest: v0.3.5 knowledge candidates without v0.3.6 fields still validate and list
+ok 66 - v0.3.5 knowledge candidates without v0.3.6 fields still validate and list
+  ---
+  duration_ms: 538.218043
+  type: 'test'
+  ...
+# Subtest: a healthy ledger passes doctor
+ok 67 - a healthy ledger passes doctor
+  ---
+  duration_ms: 868.324733
+  type: 'test'
+  ...
+# Subtest: supersedes pointing at an unknown fact is an ERROR
+ok 68 - supersedes pointing at an unknown fact is an ERROR
+  ---
+  duration_ms: 613.218579
+  type: 'test'
+  ...
+# Subtest: duplicate IDs, impossible states, and a superseded-yet-current fact are detected
+ok 69 - duplicate IDs, impossible states, and a superseded-yet-current fact are detected
+  ---
+  duration_ms: 785.057597
+  type: 'test'
+  ...
+# Subtest: malformed evidence metadata and provenance are detected
+ok 70 - malformed evidence metadata and provenance are detected
+  ---
+  duration_ms: 780.277879
+  type: 'test'
+  ...
+# Subtest: a disputed fact without a dispute record, and a missing origin work item, are detected
+ok 71 - a disputed fact without a dispute record, and a missing origin work item, are detected
+  ---
+  duration_ms: 810.97288
+  type: 'test'
+  ...
+# Subtest: a superseded fact still rendered as current is projection drift
+ok 72 - a superseded fact still rendered as current is projection drift
+  ---
+  duration_ms: 1693.169238
+  type: 'test'
+  ...
+# Subtest: human edits outside the managed block are not drift
+ok 73 - human edits outside the managed block are not drift
+  ---
+  duration_ms: 767.567108
+  type: 'test'
+  ...
+# Subtest: a discovery limitation promoted as a fact is detected
+ok 74 - a discovery limitation promoted as a fact is detected
+  ---
+  duration_ms: 822.153677
+  type: 'test'
+  ...
+# Subtest: stale context is a warning, never structural corruption
+ok 75 - stale context is a warning, never structural corruption
+  ---
+  duration_ms: 759.172215
+  type: 'test'
+  ...
+# Subtest: validateContextLedger detects supersession cycles
+ok 76 - validateContextLedger detects supersession cycles
+  ---
+  duration_ms: 1.981041
+  type: 'test'
+  ...
+# Subtest: mutations refuse to build on a corrupt ledger
+ok 77 - mutations refuse to build on a corrupt ledger
+  ---
+  duration_ms: 369.546822
+  type: 'test'
+  ...
+# Subtest: AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+ok 78 - AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+  ---
+  duration_ms: 798.729672
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+ok 79 - AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+  ---
+  duration_ms: 1437.230341
+  type: 'test'
+  ...
+# Subtest: AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+ok 80 - AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+  ---
+  duration_ms: 3533.259016
+  type: 'test'
+  ...
+# Subtest: AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+ok 81 - AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+  ---
+  duration_ms: 1715.985925
+  type: 'test'
+  ...
+# Subtest: unchanged evidence path remains fresh
+ok 82 - unchanged evidence path remains fresh
+  ---
+  duration_ms: 433.639421
+  type: 'test'
+  ...
+# Subtest: changed evidence path makes the fact may-be-stale — and never auto-supersedes or edits it
+ok 83 - changed evidence path makes the fact may-be-stale — and never auto-supersedes or edits it
+  ---
+  duration_ms: 1902.422638
+  type: 'test'
+  ...
+# Subtest: committing the change still reports may-be-stale (evidence differs from the verified content)
+ok 84 - committing the change still reports may-be-stale (evidence differs from the verified content)
+  ---
+  duration_ms: 373.906267
+  type: 'test'
+  ...
+# Subtest: deleted evidence path is reported as stale evidence
+ok 85 - deleted evidence path is reported as stale evidence
+  ---
+  duration_ms: 749.401295
+  type: 'test'
+  ...
+# Subtest: a fact without any verification point reports unknown freshness
+ok 86 - a fact without any verification point reports unknown freshness
+  ---
+  duration_ms: 555.327654
+  type: 'test'
+  ...
+# Subtest: outside Git, content hashes still provide mechanical freshness; no commit is recorded
+ok 87 - outside Git, content hashes still provide mechanical freshness; no commit is recorded
+  ---
+  duration_ms: 191.252864
+  type: 'test'
+  ...
+# Subtest: directory evidence uses Git diff against the recorded commit
+ok 88 - directory evidence uses Git diff against the recorded commit
+  ---
+  duration_ms: 314.690761
+  type: 'test'
+  ...
+# Subtest: reconfirm after targeted revalidation makes a stale fact fresh again
+ok 89 - reconfirm after targeted revalidation makes a stale fact fresh again
+  ---
+  duration_ms: 360.306672
+  type: 'test'
+  ...
+# Subtest: superseded facts are historical and excluded from freshness warnings
+ok 90 - superseded facts are historical and excluded from freshness warnings
+  ---
+  duration_ms: 1012.207089
+  type: 'test'
+  ...
+# Subtest: change impact maps changed paths to facts mechanically (context affected)
+ok 91 - change impact maps changed paths to facts mechanically (context affected)
+  ---
+  duration_ms: 1451.951043
+  type: 'test'
+  ...
+# Subtest: handoff surfaces stale facts that this work relates to
+ok 92 - handoff surfaces stale facts that this work relates to
+  ---
+  duration_ms: 1048.552442
+  type: 'test'
+  ...
+# Subtest: ledger transitions are atomic: an invalid transition writes nothing
+ok 93 - ledger transitions are atomic: an invalid transition writes nothing
+  ---
+  duration_ms: 337.423065
+  type: 'test'
+  ...
+# Subtest: the canonical context ledger is created by the first promotion and never by reads
+ok 94 - the canonical context ledger is created by the first promotion and never by reads
+  ---
+  duration_ms: 2317.192781
+  type: 'test'
+  ...
+# Subtest: facts receive stable, sequential CTX IDs that never change on later promotions
+ok 95 - facts receive stable, sequential CTX IDs that never change on later promotions
+  ---
+  duration_ms: 383.343623
+  type: 'test'
+  ...
+# Subtest: confidence (confirmed/inferred/unresolved) is separate from semantic state (current)
+ok 96 - confidence (confirmed/inferred/unresolved) is separate from semantic state (current)
+  ---
+  duration_ms: 445.585609
+  type: 'test'
+  ...
+# Subtest: provenance, originating work, and structured evidence are preserved
+ok 97 - provenance, originating work, and structured evidence are preserved
+  ---
+  duration_ms: 333.359891
+  type: 'test'
+  ...
+# Subtest: evidence records location and hash only — secret file contents are never copied into the ledger
+ok 98 - evidence records location and hash only — secret file contents are never copied into the ledger
+  ---
+  duration_ms: 366.582929
+  type: 'test'
+  ...
+# Subtest: verification:V-\#\#\# evidence must reference a real verification run of the work item
+ok 99 - verification:V-\#\#\# evidence must reference a real verification run of the work item
+  ---
+  duration_ms: 332.803067
+  type: 'test'
+  ...
+# Subtest: promotion updates the Markdown projection and leaves human content untouched
+ok 100 - promotion updates the Markdown projection and leaves human content untouched
+  ---
+  duration_ms: 313.542864
+  type: 'test'
+  ...
+# Subtest: the originating work item remains unchanged by later project-memory evolution
+ok 101 - the originating work item remains unchanged by later project-memory evolution
+  ---
+  duration_ms: 472.532602
+  type: 'test'
+  ...
+# Subtest: a second unrelated fact appends safely without disturbing the first
+ok 102 - a second unrelated fact appends safely without disturbing the first
+  ---
+  duration_ms: 434.914147
+  type: 'test'
+  ...
+# Subtest: supersede: old fact becomes historical, new fact current, lineage consistent both ways
+ok 103 - supersede: old fact becomes historical, new fact current, lineage consistent both ways
+  ---
+  duration_ms: 719.41744
+  type: 'test'
+  ...
+# Subtest: supersede rejects unknown, malformed, and already-superseded targets
+ok 104 - supersede rejects unknown, malformed, and already-superseded targets
+  ---
+  duration_ms: 422.128505
+  type: 'test'
+  ...
+# Subtest: two candidates cannot both supersede the same fact (no duplicate current identity)
+ok 105 - two candidates cannot both supersede the same fact (no duplicate current identity)
+  ---
+  duration_ms: 454.17622
+  type: 'test'
+  ...
+# Subtest: knowledge evolution requires resolvable evidence, not a bare free-text reference
+ok 106 - knowledge evolution requires resolvable evidence, not a bare free-text reference
+  ---
+  duration_ms: 322.801163
+  type: 'test'
+  ...
+# Subtest: reconfirm keeps the same fact identity, refreshes evidence, and creates no duplicate
+ok 107 - reconfirm keeps the same fact identity, refreshes evidence, and creates no duplicate
+  ---
+  duration_ms: 494.153195
+  type: 'test'
+  ...
+# Subtest: reconfirm must use the fact's own kind
+ok 108 - reconfirm must use the fact's own kind
+  ---
+  duration_ms: 358.26542
+  type: 'test'
+  ...
+# Subtest: dispute marks the fact disputed, retains conflicting evidence, and surfaces uncertainty in Markdown
+ok 109 - dispute marks the fact disputed, retains conflicting evidence, and surfaces uncertainty in Markdown
+  ---
+  duration_ms: 630.250226
+  type: 'test'
+  ...
+# Subtest: a disputed fact cannot be disputed again, and resolution preserves dispute history
+ok 110 - a disputed fact cannot be disputed again, and resolution preserves dispute history
+  ---
+  duration_ms: 410.294672
+  type: 'test'
+  ...
+# Subtest: reconfirming a disputed fact settles it back to current
+ok 111 - reconfirming a disputed fact settles it back to current
+  ---
+  duration_ms: 506.578895
+  type: 'test'
+  ...
+# Subtest: decision (ADR) candidates cannot carry context-fact relations
+ok 112 - decision (ADR) candidates cannot carry context-fact relations
+  ---
+  duration_ms: 217.049955
+  type: 'test'
+  ...
+# Subtest: CLI: knowledge propose --supersedes, context show, list, and history expose lineage
+ok 113 - CLI: knowledge propose --supersedes, context show, list, and history expose lineage
+  ---
+  duration_ms: 2568.587856
+  type: 'test'
+  ...
+# Subtest: CLI: context status summarizes areas and is strictly read-only
+ok 114 - CLI: context status summarizes areas and is strictly read-only
+  ---
+  duration_ms: 792.253915
+  type: 'test'
+  ...
+# Subtest: context help never mutates state
+ok 115 - context help never mutates state
+  ---
+  duration_ms: 682.209376
+  type: 'test'
+  ...
+# Subtest: ledger commits although projection fails; doctor detects drift; render repairs; retry adds nothing
+ok 116 - ledger commits although projection fails; doctor detects drift; render repairs; retry adds nothing
+  ---
+  duration_ms: 2993.968285
+  type: 'test'
+  ...
+# Subtest: a failed supersede keeps full lineage; retry after repair creates no extra fact or history
+ok 117 - a failed supersede keeps full lineage; retry after repair creates no extra fact or history
+  ---
+  duration_ms: 856.820395
+  type: 'test'
+  ...
+# Subtest: a failed reconfirm is not applied twice on retry
+ok 118 - a failed reconfirm is not applied twice on retry
+  ---
+  duration_ms: 357.503966
+  type: 'test'
+  ...
+# Subtest: a failed baseline approval keeps its facts; retry approves without duplicating them
+ok 119 - a failed baseline approval keeps its facts; retry approves without duplicating them
+  ---
+  duration_ms: 642.801315
+  type: 'test'
+  ...
+# Subtest: a real v0.3.6 v1 ledger is read as-is, and stays v1 through ordinary v0.3.7 work
+ok 120 - a real v0.3.6 v1 ledger is read as-is, and stays v1 through ordinary v0.3.7 work
+  ---
+  duration_ms: 6818.97791
+  type: 'test'
+  ...
+# Subtest: reconciling a real v0.3.6 fact writes valid v2: origin becomes origins[0], no duplicates, stable key order
+ok 121 - reconciling a real v0.3.6 fact writes valid v2: origin becomes origins[0], no duplicates, stable key order
+  ---
+  duration_ms: 3519.664404
+  type: 'test'
+  ...
+# Subtest: v2 round-trips: a no-op mutation and later ordinary work keep v2 and every prior fact unchanged
+ok 122 - v2 round-trips: a no-op mutation and later ordinary work keep v2 and every prior fact unchanged
+  ---
+  duration_ms: 2107.367821
+  type: 'test'
+  ...
+# Subtest: doctor catches malformed and divergent provenance for both schemas
+ok 123 - doctor catches malformed and divergent provenance for both schemas
+  ---
+  duration_ms: 4240.423443
+  type: 'test'
+  ...
+# Subtest: a ledger from a newer YallaFlow is refused up front, reported by upgrade status/brief, and never modified
+ok 124 - a ledger from a newer YallaFlow is refused up front, reported by upgrade status/brief, and never modified
+  ---
+  duration_ms: 2737.336695
+  type: 'test'
+  ...
+# Subtest: mixed versions: v0.3.6 keeps reading v1 ledgers v0.3.7 writes, and refuses v2 on its schemaVersion check
+ok 125 - mixed versions: v0.3.6 keeps reading v1 ledgers v0.3.7 writes, and refuses v2 on its schemaVersion check
+  ---
+  duration_ms: 9958.131691
+  type: 'test'
+  ...
+# Subtest: direct feature --scope bounded creates routed work with a pinned Behavior Contract
+ok 126 - direct feature --scope bounded creates routed work with a pinned Behavior Contract
+  ---
+  duration_ms: 642.366176
+  type: 'test'
+  ...
+# Subtest: direct investigate --scope bounded is read-only with a pinned read-only contract
+ok 127 - direct investigate --scope bounded is read-only with a pinned read-only contract
+  ---
+  duration_ms: 923.194969
+  type: 'test'
+  ...
+# Subtest: direct bug --scope spike gets the read-only investigation workflow contract
+ok 128 - direct bug --scope spike gets the read-only investigation workflow contract
+  ---
+  duration_ms: 628.845644
+  type: 'test'
+  ...
+# Subtest: every direct type/scope uses the canonical policy: governed fields equal start → route
+ok 129 - every direct type/scope uses the canonical policy: governed fields equal start → route
+  ---
+  duration_ms: 24004.176973
+  type: 'test'
+  ...
+# Subtest: guide works immediately on direct-created work
+ok 130 - guide works immediately on direct-created work
+  ---
+  duration_ms: 737.15881
+  type: 'test'
+  ...
+# Subtest: verification and knowledge gates are identical to routed work, and doctor is healthy after correct completion
+ok 131 - verification and knowledge gates are identical to routed work, and doctor is healthy after correct completion
+  ---
+  duration_ms: 5315.278225
+  type: 'test'
+  ...
+# Subtest: a direct command without --scope creates nothing and mutates zero workspace state
+ok 132 - a direct command without --scope creates nothing and mutates zero workspace state
+  ---
+  duration_ms: 1739.608623
+  type: 'test'
+  ...
+# Subtest: old contract-less legacy work remains readable
+ok 133 - old contract-less legacy work remains readable
+  ---
+  duration_ms: 1658.474259
+  type: 'test'
+  ...
+# Subtest: no v0.3.6 creation path can produce contract-less work
+ok 134 - no v0.3.6 creation path can produce contract-less work
+  ---
+  duration_ms: 2875.601624
+  type: 'test'
+  ...
+# Subtest: handoff works for active work
+ok 135 - handoff works for active work
+  ---
+  duration_ms: 498.292524
+  type: 'test'
+  ...
+# Subtest: handoff works for DONE work
+ok 136 - handoff works for DONE work
+  ---
+  duration_ms: 662.251853
+  type: 'test'
+  ...
+# Subtest: handoff works for an explicit non-active work ID and is read-only
+ok 137 - handoff works for an explicit non-active work ID and is read-only
+  ---
+  duration_ms: 497.621355
+  type: 'test'
+  ...
+# Subtest: handoff includes blockers, open questions, and review-gate state
+ok 138 - handoff includes blockers, open questions, and review-gate state
+  ---
+  duration_ms: 482.914288
+  type: 'test'
+  ...
+# Subtest: parent handoff includes child progress, dependencies, and traceability gaps
+ok 139 - parent handoff includes child progress, dependencies, and traceability gaps
+  ---
+  duration_ms: 582.273616
+  type: 'test'
+  ...
+# Subtest: handoff never mutates workspace state or Git
+ok 140 - handoff never mutates workspace state or Git
+  ---
+  duration_ms: 400.669528
+  type: 'test'
+  ...
+# Subtest: AC-001/AC-006: retiring records the state, reason, work and history; invalid retires and later transitions are refused
+ok 141 - AC-001/AC-006: retiring records the state, reason, work and history; invalid retires and later transitions are refused
+  ---
+  duration_ms: 5046.359595
+  type: 'test'
+  ...
+# Subtest: AC-002: a retired fact leaves active knowledge everywhere and stays in history
+ok 142 - AC-002: a retired fact leaves active knowledge everywhere and stays in history
+  ---
+  duration_ms: 5332.481818
+  type: 'test'
+  ...
+# Subtest: AC-003/AC-004: the ledger stays v1 until a retirement, then v3; YallaFlow 1.5.5 refuses v3; config.yaml is untouched
+ok 143 - AC-003/AC-004: the ledger stays v1 until a retirement, then v3; YallaFlow 1.5.5 refuses v3; config.yaml is untouched
+  ---
+  duration_ms: 3413.149309
+  type: 'test'
+  ...
+# Subtest: AC-005: on a Shared Project feature branch the retirement is staged, integrates as retired, and is blocked when the fact changed
+ok 144 - AC-005: on a Shared Project feature branch the retirement is staged, integrates as retired, and is blocked when the fact changed
+  ---
+  duration_ms: 4347.335204
+  type: 'test'
+  ...
+# Subtest: AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+ok 145 - AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+  ---
+  duration_ms: 2465.243701
+  type: 'test'
+  ...
+# Subtest: AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+ok 146 - AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+  ---
+  duration_ms: 5430.599758
+  type: 'test'
+  ...
+# Subtest: AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+ok 147 - AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+  ---
+  duration_ms: 3811.840211
+  type: 'test'
+  ...
+# Subtest: AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+ok 148 - AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+  ---
+  duration_ms: 3835.751268
+  type: 'test'
+  ...
+# Subtest: AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+ok 149 - AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+  ---
+  duration_ms: 2740.021698
+  type: 'test'
+  ...
+# Subtest: proposes a work-scoped knowledge candidate
+ok 150 - proposes a work-scoped knowledge candidate
+  ---
+  duration_ms: 171.984701
+  type: 'test'
+  ...
+# Subtest: candidate survives restart and can be listed by the CLI
+ok 151 - candidate survives restart and can be listed by the CLI
+  ---
+  duration_ms: 634.171925
+  type: 'test'
+  ...
+# Subtest: knowledge list distinguishes pending review with no candidates
+ok 152 - knowledge list distinguishes pending review with no candidates
+  ---
+  duration_ms: 359.175006
+  type: 'test'
+  ...
+# Subtest: promotes architecture knowledge to project context
+ok 153 - promotes architecture knowledge to project context
+  ---
+  duration_ms: 252.340127
+  type: 'test'
+  ...
+# Subtest: promotes OSS CORS integration knowledge without execution noise
+ok 154 - promotes OSS CORS integration knowledge without execution noise
+  ---
+  duration_ms: 332.786661
+  type: 'test'
+  ...
+# Subtest: rejects a temporary knowledge candidate with a reason
+ok 155 - rejects a temporary knowledge candidate with a reason
+  ---
+  duration_ms: 235.705817
+  type: 'test'
+  ...
+# Subtest: rejected candidate cannot be promoted
+ok 156 - rejected candidate cannot be promoted
+  ---
+  duration_ms: 313.349975
+  type: 'test'
+  ...
+# Subtest: duplicate promotion of the same candidate is prevented
+ok 157 - duplicate promotion of the same candidate is prevented
+  ---
+  duration_ms: 295.093779
+  type: 'test'
+  ...
+# Subtest: unknown knowledge kind is rejected deterministically
+ok 158 - unknown knowledge kind is rejected deterministically
+  ---
+  duration_ms: 74.02364
+  type: 'test'
+  ...
+# Subtest: candidate evidence persists across reload
+ok 159 - candidate evidence persists across reload
+  ---
+  duration_ms: 108.41751
+  type: 'test'
+  ...
+# Subtest: knowledge review --none records reviewed-none explicitly
+ok 160 - knowledge review --none records reviewed-none explicitly
+  ---
+  duration_ms: 203.628808
+  type: 'test'
+  ...
+# Subtest: pending review is distinct from reviewed with no candidates
+ok 161 - pending review is distinct from reviewed with no candidates
+  ---
+  duration_ms: 310.224932
+  type: 'test'
+  ...
+# Subtest: resume shows pending knowledge review near completion
+ok 162 - resume shows pending knowledge review near completion
+  ---
+  duration_ms: 539.049342
+  type: 'test'
+  ...
+# Subtest: guide reminds near-complete work without creating knowledge automatically
+ok 163 - guide reminds near-complete work without creating knowledge automatically
+  ---
+  duration_ms: 505.42266
+  type: 'test'
+  ...
+# Subtest: knowledge list, guide, and resume reads never create knowledge.yaml
+ok 164 - knowledge list, guide, and resume reads never create knowledge.yaml
+  ---
+  duration_ms: 1022.817494
+  type: 'test'
+  ...
+# Subtest: promoted context knowledge contains source-work traceability
+ok 165 - promoted context knowledge contains source-work traceability
+  ---
+  duration_ms: 286.745375
+  type: 'test'
+  ...
+# Subtest: decision promotion creates an ADR with supplied semantics
+ok 166 - decision promotion creates an ADR with supplied semantics
+  ---
+  duration_ms: 289.215352
+  type: 'test'
+  ...
+# Subtest: promoted ADR retains source work and knowledge identity
+ok 167 - promoted ADR retains source work and knowledge identity
+  ---
+  duration_ms: 372.318405
+  type: 'test'
+  ...
+# Subtest: local ruling can seed an ADR candidate without being mutated
+ok 168 - local ruling can seed an ADR candidate without being mutated
+  ---
+  duration_ms: 205.953568
+  type: 'test'
+  ...
+# Subtest: legacy work loads without knowledge state or a required policy
+ok 169 - legacy work loads without knowledge state or a required policy
+  ---
+  duration_ms: 72.580515
+  type: 'test'
+  ...
+# Subtest: legacy work is not retroactively blocked at DONE
+ok 170 - legacy work is not retroactively blocked at DONE
+  ---
+  duration_ms: 226.509123
+  type: 'test'
+  ...
+# Subtest: new-policy work requires knowledge review before DONE
+ok 171 - new-policy work requires knowledge review before DONE
+  ---
+  duration_ms: 582.770116
+  type: 'test'
+  ...
+# Subtest: knowledge state is never duplicated into state/current
+ok 172 - knowledge state is never duplicated into state/current
+  ---
+  duration_ms: 58.682042
+  type: 'test'
+  ...
+# Subtest: overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+ok 173 - overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+  ---
+  duration_ms: 539.933014
+  type: 'test'
+  ...
+# Subtest: overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+ok 174 - overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+  ---
+  duration_ms: 1432.575397
+  type: 'test'
+  ...
+# Subtest: overview: memory facts come with confidence and mechanical freshness
+ok 175 - overview: memory facts come with confidence and mechanical freshness
+  ---
+  duration_ms: 303.133174
+  type: 'test'
+  ...
+# Subtest: composeImages: tags, digests, quotes and variables
+ok 176 - composeImages: tags, digests, quotes and variables
+  ---
+  duration_ms: 2.598775
+  type: 'test'
+  ...
+# Subtest: console: GET overview is token-protected, read-only and returns the contract
+ok 177 - console: GET overview is token-protected, read-only and returns the contract
+  ---
+  duration_ms: 664.990877
+  type: 'test'
+  ...
+# Subtest: overview: need care counts each fact once, all eight areas are present, and the totals add up
+ok 178 - overview: need care counts each fact once, all eight areas are present, and the totals add up
+  ---
+  duration_ms: 938.443966
+  type: 'test'
+  ...
+# Subtest: console: the need-care number comes from the Core, and every area has a label
+ok 179 - console: the need-care number comes from the Core, and every area has a label
+  ---
+  duration_ms: 22.212604
+  type: 'test'
+  ...
+# Subtest: overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+ok 180 - overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+  ---
+  duration_ms: 760.565249
+  type: 'test'
+  ...
+# Subtest: overview: a .ts file count and the typescript dependency become one TypeScript row
+ok 181 - overview: a .ts file count and the typescript dependency become one TypeScript row
+  ---
+  duration_ms: 359.018497
+  type: 'test'
+  ...
+# Subtest: console: the stack reads merged components, names services, and never prints a missing count
+ok 182 - console: the stack reads merged components, names services, and never prints a missing count
+  ---
+  duration_ms: 18.054242
+  type: 'test'
+  ...
+# Subtest: 1–4. start detects every legacy item as a candidate and preserves its full origin
+ok 183 - 1–4. start detects every legacy item as a candidate and preserves its full origin
+  ---
+  duration_ms: 613.024425
+  type: 'test'
+  ...
+# Subtest: 2. RC IDs are stable: identical workspaces produce identical candidates, and start is idempotent
+ok 184 - 2. RC IDs are stable: identical workspaces produce identical candidates, and start is idempotent
+  ---
+  duration_ms: 1300.348557
+  type: 'test'
+  ...
+# Subtest: 5–6. an existing v0.3.6 ledger is supported; start and preview never touch memory, legacy docs, or history
+ok 185 - 5–6. an existing v0.3.6 ledger is supported; start and preview never touch memory, legacy docs, or history
+  ---
+  duration_ms: 1597.585721
+  type: 'test'
+  ...
+# Subtest: start is refused, with no mutation, when nothing legacy is pending
+ok 186 - start is refused, with no mutation, when nothing legacy is pending
+  ---
+  duration_ms: 338.081718
+  type: 'test'
+  ...
+# Subtest: 17 (exact duplicates). identical area + normalized text + evidence is flagged, never discarded
+ok 187 - 17 (exact duplicates). identical area + normalized text + evidence is flagged, never discarded
+  ---
+  duration_ms: 567.84228
+  type: 'test'
+  ...
+# Subtest: 7 + 11 + 14. NEW creates one fact; MERGE_WITH yields one semantic fact carrying both origins
+ok 188 - 7 + 11 + 14. NEW creates one fact; MERGE_WITH yields one semantic fact carrying both origins
+  ---
+  duration_ms: 824.732479
+  type: 'test'
+  ...
+# Subtest: 15. a three-way merge (chained merge-with / reconfirms) preserves every origin on one fact
+ok 189 - 15. a three-way merge (chained merge-with / reconfirms) preserves every origin on one fact
+  ---
+  duration_ms: 416.848006
+  type: 'test'
+  ...
+# Subtest: 8 + 38 + 39 + 41. RECONFIRMS / MERGE_WITH into an existing CTX add provenance only; its evidence, freshness, and history stay valid
+ok 190 - 8 + 38 + 39 + 41. RECONFIRMS / MERGE_WITH into an existing CTX add provenance only; its evidence, freshness, and history stay valid
+  ---
+  duration_ms: 822.882632
+  type: 'test'
+  ...
+# Subtest: 9 + 40. SUPERSEDES an existing CTX: the legacy candidate becomes current, CTX-0001 becomes lineage
+ok 191 - 9 + 40. SUPERSEDES an existing CTX: the legacy candidate becomes current, CTX-0001 becomes lineage
+  ---
+  duration_ms: 871.408971
+  type: 'test'
+  ...
+# Subtest: SUPERSEDES between candidates keeps both as lineage (refinement recorded as supersession)
+ok 192 - SUPERSEDES between candidates keeps both as lineage (refinement recorded as supersession)
+  ---
+  duration_ms: 456.454805
+  type: 'test'
+  ...
+# Subtest: 10. DISPUTES an existing CTX marks it disputed with the conflicting evidence; the candidate is not a fact
+ok 193 - 10. DISPUTES an existing CTX marks it disputed with the conflicting evidence; the candidate is not a fact
+  ---
+  duration_ms: 1218.572144
+  type: 'test'
+  ...
+# Subtest: 12. SKIP requires a reason and never enters project memory
+ok 194 - 12. SKIP requires a reason and never enters project memory
+  ---
+  duration_ms: 295.981344
+  type: 'test'
+  ...
+# Subtest: 13. LIMITATION requires a type, is recorded as a work-scoped limitation, and never enters project memory
+ok 195 - 13. LIMITATION requires a type, is recorded as a work-scoped limitation, and never enters project memory
+  ---
+  duration_ms: 1067.704499
+  type: 'test'
+  ...
+# Subtest: 16–17. single-origin v1 facts stay valid; duplicate origins are rejected within and across facts
+ok 196 - 16–17. single-origin v1 facts stay valid; duplicate origins are rejected within and across facts
+  ---
+  duration_ms: 461.302695
+  type: 'test'
+  ...
+# Subtest: 18–23. unknown RC/CTX, cycles, self-merge, conflicting and dangling relations are rejected with zero mutation
+ok 197 - 18–23. unknown RC/CTX, cycles, self-merge, conflicting and dangling relations are rejected with zero mutation
+  ---
+  duration_ms: 5573.225425
+  type: 'test'
+  ...
+# Subtest: 23. a hand-corrupted plan cannot be applied and nothing is mutated
+ok 198 - 23. a hand-corrupted plan cannot be applied and nothing is mutated
+  ---
+  duration_ms: 860.613594
+  type: 'test'
+  ...
+# Subtest: 24–26. only an approved plan applies; changes-requested blocks; approval needs the checkpoint
+ok 199 - 24–26. only an approved plan applies; changes-requested blocks; approval needs the checkpoint
+  ---
+  duration_ms: 353.224208
+  type: 'test'
+  ...
+# Subtest: 27. an approved plan changed afterward requires re-review (via plan, or tampered by hand)
+ok 200 - 27. an approved plan changed afterward requires re-review (via plan, or tampered by hand)
+  ---
+  duration_ms: 530.215258
+  type: 'test'
+  ...
+# Subtest: 28–31. preview is read-only and shows counts, resulting facts, merges, skips, limitations, and pending items
+ok 201 - 28–31. preview is read-only and shows counts, resulting facts, merges, skips, limitations, and pending items
+  ---
+  duration_ms: 429.302385
+  type: 'test'
+  ...
+# Subtest: 32–34. repeated apply is idempotent: no duplicate facts, origins, or history
+ok 202 - 32–34. repeated apply is idempotent: no duplicate facts, origins, or history
+  ---
+  duration_ms: 433.372222
+  type: 'test'
+  ...
+# Subtest: 35–36. a projection failure leaves canonical memory intact; render repairs; retry finishes without duplicates
+ok 203 - 35–36. a projection failure leaves canonical memory intact; render repairs; retry finishes without duplicates
+  ---
+  duration_ms: 1377.851918
+  type: 'test'
+  ...
+# Subtest: 37. no half-applied merge group: a failed ledger write applies nothing; the retry applies the whole group
+ok 204 - 37. no half-applied merge group: a failed ledger write applies nothing; the retry applies the whole group
+  ---
+  duration_ms: 129.988828
+  type: 'test'
+  ...
+# Subtest: 16 (questions). an ambiguous pair stays pending with a question while the approved subset applies
+ok 205 - 16 (questions). an ambiguous pair stays pending with a question while the approved subset applies
+  ---
+  duration_ms: 1676.400852
+  type: 'test'
+  ...
+# Subtest: applied decisions are history: they cannot be changed afterward
+ok 206 - applied decisions are history: they cannot be changed afterward
+  ---
+  duration_ms: 202.489053
+  type: 'test'
+  ...
+# Subtest: 42–45. reconciled sections stop being parallel truth, are archived verbatim, and hand-edited ones are kept for review
+ok 207 - 42–45. reconciled sections stop being parallel truth, are archived verbatim, and hand-edited ones are kept for review
+  ---
+  duration_ms: 917.296577
+  type: 'test'
+  ...
+# Subtest: doctor: missing origins, orphaned plans, broken lineage, and a second open reconciliation are errors
+ok 208 - doctor: missing origins, orphaned plans, broken lineage, and a second open reconciliation are errors
+  ---
+  duration_ms: 1582.057598
+  type: 'test'
+  ...
+# Subtest: resolvePlan reports relations the ledger has moved past as state issues, not structural errors
+ok 209 - resolvePlan reports relations the ledger has moved past as state issues, not structural errors
+  ---
+  duration_ms: 153.75371
+  type: 'test'
+  ...
+# Subtest: help for every reconcile action never mutates, even on an approved plan
+ok 210 - help for every reconcile action never mutates, even on an approved plan
+  ---
+  duration_ms: 1414.190975
+  type: 'test'
+  ...
+# Subtest: a reconciliation work item cannot be advanced to DONE around its plan
+ok 211 - a reconciliation work item cannot be advanced to DONE around its plan
+  ---
+  duration_ms: 509.956829
+  type: 'test'
+  ...
+# Subtest: 8/9/11. shared enable is explicit, records policy and version, never commits or pushes
+ok 212 - 8/9/11. shared enable is explicit, records policy and version, never commits or pushes
+  ---
+  duration_ms: 3648.669668
+  type: 'test'
+  ...
+# Subtest: 10. an unhealthy or non-Git workspace cannot enable sharing, and nothing changes
+ok 213 - 10. an unhealthy or non-Git workspace cannot enable sharing, and nothing changes
+  ---
+  duration_ms: 1577.403337
+  type: 'test'
+  ...
+# Subtest: 11. an incompatible YallaFlow stops before any project-state mutation; read-only orientation still explains why
+ok 214 - 11. an incompatible YallaFlow stops before any project-state mutation; read-only orientation still explains why
+  ---
+  duration_ms: 4730.184283
+  type: 'test'
+  ...
+# Subtest: 12/52. a single-user workspace is unchanged until sharing is enabled: same IDs, no memory records, reads write nothing
+ok 215 - 12/52. a single-user workspace is unchanged until sharing is enabled: same IDs, no memory records, reads write nothing
+  ---
+  duration_ms: 4875.367821
+  type: 'test'
+  ...
+# Subtest: 13/14/16. two branches from the same base create work and sources without ID or path collision, and merge cleanly
+ok 216 - 13/14/16. two branches from the same base create work and sources without ID or path collision, and merge cleanly
+  ---
+  duration_ms: 3223.28632
+  type: 'test'
+  ...
+# Subtest: 15. legacy PF-\#\#\#\# and SRC-\#\#\#\# stay readable and keep allocating in single-user mode; both forms coexist
+ok 217 - 15. legacy PF-\#\#\#\# and SRC-\#\#\#\# stay readable and keep allocating in single-user mode; both forms coexist
+  ---
+  duration_ms: 1267.956729
+  type: 'test'
+  ...
+# Subtest: checkout tags: 10 Crockford-base32 characters, an unbiased byte mapping, drawn from crypto.randomBytes
+ok 218 - checkout tags: 10 Crockford-base32 characters, an unbiased byte mapping, drawn from crypto.randomBytes
+  ---
+  duration_ms: 8.119419
+  type: 'test'
+  ...
+# Subtest: high-volume deterministic non-reuse: one checkout allocating thousands of IDs across branch switches never repeats a number
+ok 219 - high-volume deterministic non-reuse: one checkout allocating thousands of IDs across branch switches never repeats a number
+  ---
+  duration_ms: 4666.481706
+  type: 'test'
+  ...
+# Subtest: a copied checkout gets a fresh clone tag; the identity is local, gitignored, and needs no join command
+ok 220 - a copied checkout gets a fresh clone tag; the identity is local, gitignored, and needs no join command
+  ---
+  duration_ms: 2504.553004
+  type: 'test'
+  ...
+# Subtest: one checkout never reuses an ID across branch switches or stashes
+ok 221 - one checkout never reuses an ID across branch switches or stashes
+  ---
+  duration_ms: 1548.394329
+  type: 'test'
+  ...
+# Subtest: 17. every global namespace is branch-safe after a multi-branch merge; work-scoped IDs are safe by scope
+ok 222 - 17. every global namespace is branch-safe after a multi-branch merge; work-scoped IDs are safe by scope
+  ---
+  duration_ms: 2887.293137
+  type: 'test'
+  ...
+# Subtest: 18/19/20/21. work captures its memory base; unchanged, unrelated, and referenced changes are told apart
+ok 223 - 18/19/20/21. work captures its memory base; unchanged, unrelated, and referenced changes are told apart
+  ---
+  duration_ms: 1404.651737
+  type: 'test'
+  ...
+# Subtest: 22. without Git the memory base is still a deterministic content fingerprint
+ok 224 - 22. without Git the memory base is still a deterministic content fingerprint
+  ---
+  duration_ms: 97.655123
+  type: 'test'
+  ...
+# Subtest: 23/24/25/26. on a feature branch knowledge is staged work-locally; canonical memory is untouched; DONE and handoff stay coherent
+ok 225 - 23/24/25/26. on a feature branch knowledge is staged work-locally; canonical memory is untouched; DONE and handoff stay coherent
+  ---
+  duration_ms: 4066.071623
+  type: 'test'
+  ...
+# Subtest: a relation proposed against a fact that changes before promotion is refused at staging (revalidate first)
+ok 226 - a relation proposed against a fact that changes before promotion is refused at staging (revalidate first)
+  ---
+  duration_ms: 1723.042748
+  type: 'test'
+  ...
+# Subtest: 27/28/29/30/35. safe new facts, reconfirmations, supersessions, and exact duplicates integrate with full provenance
+ok 227 - 27/28/29/30/35. safe new facts, reconfirmations, supersessions, and exact duplicates integrate with full provenance
+  ---
+  duration_ms: 5030.949993
+  type: 'test'
+  ...
+# Subtest: 31/40. conflicting parallel supersessions block, never overwrite, and memory stays healthy until reconciled
+ok 228 - 31/40. conflicting parallel supersessions block, never overwrite, and memory stays healthy until reconciled
+  ---
+  duration_ms: 4980.432029
+  type: 'test'
+  ...
+# Subtest: 32. a stale base on a feature branch is detected before push, with developer-facing guidance
+ok 229 - 32. a stale base on a feature branch is detected before push, with developer-facing guidance
+  ---
+  duration_ms: 3717.03841
+  type: 'test'
+  ...
+# Subtest: 33/34. integration retry is idempotent and an interrupted or failed integration is never half-applied
+ok 230 - 33/34. integration retry is idempotent and an interrupted or failed integration is never half-applied
+  ---
+  duration_ms: 3758.662571
+  type: 'test'
+  ...
+# Subtest: integration is deterministic: two maintainers integrating the same merge produce identical files
+ok 231 - integration is deterministic: two maintainers integrating the same merge produce identical files
+  ---
+  duration_ms: 2195.804154
+  type: 'test'
+  ...
+# Subtest: doctor detects unsafe shared state: legacy IDs after sharing, local state committed or misplaced, bad metadata, missing CTX, missing provenance
+ok 232 - doctor detects unsafe shared state: legacy IDs after sharing, local state committed or misplaced, bad metadata, missing CTX, missing provenance
+  ---
+  duration_ms: 2886.974557
+  type: 'test'
+  ...
+# Subtest: 47/48/49/50/51. shared check is read-only, provider-neutral, passes a safe branch, and fails a stale one with actionable output
+ok 233 - 47/48/49/50/51. shared check is read-only, provider-neutral, passes a safe branch, and fails a stale one with actionable output
+  ---
+  duration_ms: 2588.248759
+  type: 'test'
+  ...
+# Subtest: 51b/git-scan: the Git scan catches every invocation form, every forbidden subcommand, and git-ops shapes outside the approved set
+ok 234 - 51b/git-scan: the Git scan catches every invocation form, every forbidden subcommand, and git-ops shapes outside the approved set
+  ---
+  duration_ms: 10.286024
+  type: 'test'
+  ...
+# Subtest: 51/no-network: YallaFlow source never invokes mutating or network Git subcommands and calls no LLM provider
+ok 235 - 51/no-network: YallaFlow source never invokes mutating or network Git subcommands and calls no LLM provider
+  ---
+  duration_ms: 271.036678
+  type: 'test'
+  ...
+# Subtest: 42/43/44/45. the adapter orients automatically; finish speaks outcome language and keeps the audit in --verbose
+ok 236 - 42/43/44/45. the adapter orients automatically; finish speaks outcome language and keeps the audit in --verbose
+  ---
+  duration_ms: 2645.181318
+  type: 'test'
+  ...
+# Subtest: 53/54. single-user baseline, freshness, reconciliation helpers and durable sources behave as before
+ok 237 - 53/54. single-user baseline, freshness, reconciliation helpers and durable sources behave as before
+  ---
+  duration_ms: 1099.532203
+  type: 'test'
+  ...
+# Subtest: read commands never write in a Shared Project — not even a fresh clone's local identity
+ok 238 - read commands never write in a Shared Project — not even a fresh clone's local identity
+  ---
+  duration_ms: 10881.536267
+  type: 'test'
+  ...
+# Subtest: 46. upgrade status, upgrade plan, and brief are strictly read-only
+ok 239 - 46. upgrade status, upgrade plan, and brief are strictly read-only
+  ---
+  duration_ms: 2663.380429
+  type: 'test'
+  ...
+# Subtest: 47. a v0.3.5 workspace: refresh the unversioned agent guidance, then reconcile legacy context
+ok 240 - 47. a v0.3.5 workspace: refresh the unversioned agent guidance, then reconcile legacy context
+  ---
+  duration_ms: 1618.007486
+  type: 'test'
+  ...
+# Subtest: 48. a v0.3.6 workspace (v2 contract, one CTX fact, legacy facts pending): refresh → reconcile
+ok 241 - 48. a v0.3.6 workspace (v2 contract, one CTX fact, legacy facts pending): refresh → reconcile
+  ---
+  duration_ms: 3455.262868
+  type: 'test'
+  ...
+# Subtest: 49. a fully current workspace reports no upgrade action
+ok 242 - 49. a fully current workspace reports no upgrade action
+  ---
+  duration_ms: 835.557081
+  type: 'test'
+  ...
+# Subtest: 50 + 52. brief is a concise, project-first orientation: bounded current facts, no legacy dump, sources surfaced
+ok 243 - 50 + 52. brief is a concise, project-first orientation: bounded current facts, no legacy dump, sources surfaced
+  ---
+  duration_ms: 1292.62127
+  type: 'test'
+  ...
+# Subtest: 51. brief surfaces the active work item and points to resume
+ok 244 - 51. brief surfaces the active work item and points to resume
+  ---
+  duration_ms: 746.667263
+  type: 'test'
+  ...
+# Subtest: 53. brief and handoff/resume surface reconciliation progress and blockers without dumping candidates
+ok 245 - 53. brief and handoff/resume surface reconciliation progress and blockers without dumping candidates
+  ---
+  duration_ms: 2375.827033
+  type: 'test'
+  ...
+# Subtest: brief outside a workspace explains that YallaFlow is not initialized
+ok 246 - brief outside a workspace explains that YallaFlow is not initialized
+  ---
+  duration_ms: 237.597093
+  type: 'test'
+  ...
+1..246
+# tests 246
+# suites 0
+# pass 246
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102818.617215

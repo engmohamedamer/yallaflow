@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console work item page (PF-0209, 1.6.0): one main column (viewItem: itemHead with a one-line title and Full title, itemFlow = horizontal station stepper whose steps open the station hand-off via data-art plus the checkpoint trace folded in <details data-sx=itrace>, itemControl = nowBanner + Agent & execution + actionBar), then detailsSection with the Request tab first (requestPanel: richText-formatted request, ticketBlock, attachments strip, requirements, decisions), Requirements & criteria grouped by requirement, Decisions & questions cards, Verification, Attachments gallery, Memory, History (+QC, Ticket). The Open work list (itemListPane) is a collapsible side panel remembered in store 'itemNav'. Attachment thumbnails load only for png/jpeg/gif/webp up to 8 MB through the existing /api/p/<pid>/sources/<id>/original endpoint as blob URLs; images open a lightbox (role=dialog, arrows follow the text direction, focus kept inside, Esc returns focus), other files open the existing file drawer. richText escapes everything first and only adds <p>, lists, <code> and ID tags.",
+      "evidence": [
+        "resources/console/app.js",
+        "test/console-item-page.test.js"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:06:48.532Z",
+      "factId": "CTX-0209",
+      "promotedAt": "2026-12-01T12:06:48.723Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T12:06:48.723Z",
+  "reviewedAt": "2026-12-01T12:06:48.723Z"
+}

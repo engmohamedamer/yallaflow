@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "specification": {
+      "status": "approved",
+      "respondedAt": "2026-12-01T19:14:14.842Z",
+      "note": "Approved by the owner in the agent session (AskUserQuestion): \"Approve spec and plan\"",
+      "history": [
+        {
+          "status": "approved",
+          "at": "2026-12-01T19:14:14.842Z",
+          "note": "Approved by the owner in the agent session (AskUserQuestion): \"Approve spec and plan\""
+        }
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "respondedAt": "2026-12-01T19:14:15.723Z",
+      "note": "Approved by the owner in the agent session (AskUserQuestion): \"Approve spec and plan\"",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-12-01T19:14:15.587Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-01T19:14:15.723Z",
+          "note": "Approved by the owner in the agent session (AskUserQuestion): \"Approve spec and plan\""
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-12-01T19:14:15.723Z"
+}

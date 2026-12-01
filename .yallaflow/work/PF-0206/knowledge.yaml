@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Console agent status words (PF-0206): agentsStatus() in resources/console/app.js is the one source for the status bar and the Workspace summary: 'Agent Workspace off' only when agents are turned off in the console; 'Not connected' (chosen Claude Code not connected), 'Needs setup' (no ready agent), 'Working', 'Waiting for your approval/reply', 'Paused · usage limit', 'Agent error', 'Checking…' before the agent state loads, and 'Ready · idle' for a ready agent with nothing to do — an idle agent is never called off or offline. The chat dock keeps its own per-item agentState(it).",
+      "evidence": [
+        "resources/console/app.js",
+        "test/console-command-center.test.js"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T10:31:03.468Z",
+      "factId": "CTX-0207",
+      "promotedAt": "2026-12-01T10:31:03.702Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T10:31:03.702Z",
+  "reviewedAt": "2026-12-01T10:31:03.702Z"
+}

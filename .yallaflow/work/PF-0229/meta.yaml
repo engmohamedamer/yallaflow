@@ -1,0 +1,33 @@
+{
+  "id": "PF-0229",
+  "type": "investigation",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "Session isolation technical investigation: stable session identity across agents and CLI processes, session-to-work-item binding, per-session active work, ownership and handoff, cross-session mutation warnings, collaboration, restart and recovery, worktrees and lanes, parallel and queued execution, manual CLI compatibility, and the execution manager and AgentBridge boundaries; proposal only, no architecture change",
+  "status": "DONE",
+  "readOnly": true,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T14:16:42.898Z",
+  "updatedAt": "2026-12-01T14:19:57.227Z",
+  "title": "Session isolation technical investigation: stable session identity across agents and CLI processes, session-to-work-item binding, per-session active work, ownership and handoff, cross-session mutation warnings, collaboration, restart and recovery, worktrees and lanes, parallel and queued execution, manual CLI compatibility, and the execution manager and AgentBridge boundaries; proposal only, no architecture change",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow investigate --scope architectural`.",
+  "routedAt": "2026-12-01T14:16:42.976Z",
+  "workflow": "investigation",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "verification"
+    ]
+  }
+}

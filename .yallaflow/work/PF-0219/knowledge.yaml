@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Ticket readiness (PF-0219): a ticket source's readiness is either enforced (the tracker decides who may approve and YallaFlow's token cannot; Tasks Sys) or configured (a status, label or field the project chose; recorded with actor and evidence and never called approved). src/tracker/readiness.js decideReadiness returns enforced | accepted | needs-human | not-ready; configured readiness needs a person's 'ticket-readiness' gate decision (yallaflow approve <id> --stage ticket-readiness) when the source's readiness.approval is human-in-yallaflow, when the marker was set by the automation identity (source whoami), or when no actor is known. inbox pull records link.approval {kind, status, by, at, evidence, reason}, requests the gate, and routeWorkItem refuses (guide names it) until approved, in every interaction mode. Agents never approve this gate themselves.",
+      "evidence": [
+        "src/tracker/readiness.js",
+        "src/tracker/readiness-gate.js",
+        "src/behavior/routing.js",
+        "verification:V-002"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T13:08:19.395Z",
+      "factId": "CTX-0217",
+      "promotedAt": "2026-12-01T13:08:19.564Z",
+      "target": "context/business-rules.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T13:08:19.564Z",
+  "reviewedAt": "2026-12-01T13:08:19.564Z"
+}

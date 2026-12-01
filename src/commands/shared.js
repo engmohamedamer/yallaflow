@@ -4,6 +4,7 @@ import { exists, readText, writeText } from '../utils/fs.js';
 import { readYaml, writeYaml } from '../core/yaml.js';
 import { findProjectRoot, getConfig, getCurrentState, listWork, workspacePath } from '../core/workspace.js';
 import { loadContextLedger, probeContextSchema } from '../context/ledger.js';
+import { isActiveFact } from '../context/constants.js';
 import { collectDoctorReport } from './doctor.js';
 import { inspectAllBootstraps, BOOTSTRAP_PROVIDERS } from '../agent/bootstrap.js';
 import { assessProjectUnderstanding, UNDERSTANDING } from '../baseline/understanding.js';
@@ -139,7 +140,7 @@ export async function sharedStatusCommand({ verbose = false } = {}) {
   const state = await getCurrentState(root);
   const { plan } = await planSharedIntegration(root);
   const integrity = await collectSharedIntegrity(root);
-  const live = ledger.facts.filter((fact) => fact.state !== 'superseded').length;
+  const live = ledger.facts.filter(isActiveFact).length;
 
   console.log(`Integration branch: ${policy.integrationBranch} · current branch: ${branch ?? 'detached HEAD'}${branch === policy.integrationBranch ? ' (integration branch)' : ''}`);
   console.log(describeCompatibility(compat));

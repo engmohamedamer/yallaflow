@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T16:42:40.195Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "summary": "API behavior is covered by test/console-knowledge.test.js (V-001); the page was exercised in a writable console on a disposable demo project.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "The panel loads fact detail and evidence status, pages a 1204-line diff 400 at a time with the unseen count, shows 1 masked value, and Reveal/Hide switch the real value on request",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:53c102a645bc64f512092757016f4b48afbf9af0ec2c981530fb072ed28b077e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "writable console on a demo project, 2026-12-01: CTX-0002 diff showed Lines 1-400 of 1204 and 804 not shown yet; CTX-0001 masked API_KEY until Reveal"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-knowledge.test.js test/console-facts.test.js test/context-evidence-view.test.js test/knowledge-review-session.test.js test/knowledge-retire.test.js test/console-command-center.test.js test/console-control-room.test.js test/console-ia.test.js test/console-presentation.test.js test/console-first-run.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0233",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Token, Origin and JSON are required; unknown actions 405; bad bodies 400 before any session starts; Core refusals 409 with the Core message; read-only console refuses; console provenance recorded",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/console-knowledge.test.js",
+              "contentHash": "sha256:913e16479a7d6a6c5c8dd7e78ed83106ae976cacbf6e0dd73be42bd2df17a4f8",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/knowledge.js",
+              "contentHash": "sha256:3fca3cbbe5eb3489b581102228e194dc1e6f7510c18025592a58be87eb63adc5",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-knowledge.test.js test/console-facts.test.js test/context-evidence-view.test.js test/knowledge-review-session.test.js test/knowledge-retire.test.js test/console-command-center.test.js test/console-control-room.test.js test/console-ia.test.js test/console-presentation.test.js test/console-first-run.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0233",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Full review offered only after the last page; before that only an explicit attestation; Still true disabled with the reason until reviewed; the Core guard still decides",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:53c102a645bc64f512092757016f4b48afbf9af0ec2c981530fb072ed28b077e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "writable console, 2026-12-01: after paging rules.js to 1204 of 1204 the button became I reviewed the whole change; confirm then made CTX-0002 FRESH"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-knowledge.test.js test/console-facts.test.js test/context-evidence-view.test.js test/knowledge-review-session.test.js test/knowledge-retire.test.js test/console-command-center.test.js test/console-control-room.test.js test/console-ia.test.js test/console-presentation.test.js test/console-first-run.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0233",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "The session route returns the open session or null; the tray showed PF-0002 with facts and changes, linked the item, and Finish completed it with a memory check",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/console-knowledge.test.js",
+              "contentHash": "sha256:913e16479a7d6a6c5c8dd7e78ed83106ae976cacbf6e0dd73be42bd2df17a4f8",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "writable console, 2026-12-01: tray showed PF-0002, 2 facts, 2 changes; Finish review moved PF-0002 to DONE with V-001 context status"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-knowledge.test.js test/console-facts.test.js test/context-evidence-view.test.js test/knowledge-review-session.test.js test/knowledge-retire.test.js test/console-command-center.test.js test/console-control-room.test.js test/console-ia.test.js test/console-presentation.test.js test/console-first-run.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0233",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "The board showed only PF-0001 while PF-0002 was open; the work index listed PF-0002 as knowledge review; Pending actions listed it",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:53c102a645bc64f512092757016f4b48afbf9af0ec2c981530fb072ed28b077e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "writable console, 2026-12-01: board PF-0001 only; work index PF-0002 knowledge review; Pending actions showed a project knowledge review waits for you"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "Checked Arabic RTL light and dark, English LTR light and dark, desktop 1440px and phone 390px with no horizontal page overflow",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:e41dace1a0d6965862bac8ac0936ffe4541d12eed47488c865e6a9d90a89b1b3",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "writable console screenshots 2026-12-01: AR light desktop and phone, AR dark desktop, EN dark desktop and phone, EN light desktop; scrollWidth 390 at 390px"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "The sidebar Workspace badge and project card open count now count board work only, so they agree with the board",
+          "reason": "Otherwise the badge counted a review session that the board does not show",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:53c102a645bc64f512092757016f4b48afbf9af0ec2c981530fb072ed28b077e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-01T16:42:40.195Z"
+}

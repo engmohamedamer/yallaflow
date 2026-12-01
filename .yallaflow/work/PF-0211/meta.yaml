@@ -1,0 +1,47 @@
+{
+  "id": "PF-0211",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Tracker Inbox lists and pulls approved tickets from every board the token can see when the project has no board mapping; require a shared project board mapping and fail safely",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T12:10:57.779Z",
+  "updatedAt": "2026-12-01T12:22:02.908Z",
+  "title": "Tracker Inbox lists and pulls approved tickets from every board the token can see when the project has no board mapping; require a shared project board mapping and fail safely",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-01T12:10:57.862Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T12:22:02.908Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004",
+        "V-005"
+      ]
+    }
+  ]
+}

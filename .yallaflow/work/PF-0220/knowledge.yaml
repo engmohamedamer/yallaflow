@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Console Ticket Hub (PF-0220): the former Approved tickets page is the Ticket Hub (مركز التذاكر) at #/tickets (Tickets tab) and #/tickets/sources (Sources tab: setup apart from ticket work). It reads /api/p/:id/inbox, /tracker/connection (sources with state) and /tracker/linked (src/console/inbox.js readLinked: pulled tickets from local tracker.json, meta and reviews, never the network). A ticket-readiness decision from the console is POST /work/:id/tracker/readiness, running yallaflow approve|feedback --stage ticket-readiness with console decision provenance, only with a note and confirmed: true. Provider marks are inlined in app.js on a --logo-plate token; future providers (GitHub Issues, Jira, Azure DevOps Boards, GitLab Issues) are aria-disabled cards without controls.",
+      "evidence": [
+        "resources/console/app.js",
+        "src/console/inbox.js",
+        "src/console/server.js",
+        "verification:V-002"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T13:19:07.618Z",
+      "factId": "CTX-0218",
+      "promotedAt": "2026-12-01T13:19:07.814Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T13:19:07.814Z",
+  "reviewedAt": "2026-12-01T13:19:07.814Z"
+}

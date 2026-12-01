@@ -1,6 +1,6 @@
 import { loadContextLedger } from './ledger.js';
 import { ledgerFreshness, needsRevalidation } from './freshness.js';
-import { AREA_LABELS, CONTEXT_AREAS, FRESHNESS } from './constants.js';
+import { AREA_LABELS, CONTEXT_AREAS, FRESHNESS, isActiveFact } from './constants.js';
 import { findActiveReconciliation, pendingLegacyCandidates } from '../reconciliation/store.js';
 
 // Shared, read-only project-memory summary used by `context status`, `handoff`, and
@@ -13,13 +13,14 @@ export async function summarizeProjectContext(root) {
   for (const area of CONTEXT_AREAS) {
     const facts = ledger.facts.filter((fact) => fact.area === area);
     if (!facts.length) continue;
-    const live = facts.filter((fact) => fact.state !== 'superseded');
+    const live = facts.filter(isActiveFact);
     areas.push({
       area,
       label: AREA_LABELS[area],
       current: facts.filter((fact) => fact.state === 'current').length,
       disputed: facts.filter((fact) => fact.state === 'disputed').length,
       superseded: facts.filter((fact) => fact.state === 'superseded').length,
+      retired: facts.filter((fact) => fact.state === 'retired').length,
       unresolved: live.filter((fact) => fact.confidence === 'unresolved').length,
       mayBeStale: live.filter((fact) => freshness.get(fact.id).status === FRESHNESS.MAY_BE_STALE).length,
       staleEvidence: live.filter((fact) => freshness.get(fact.id).status === FRESHNESS.STALE_EVIDENCE).length,
@@ -31,6 +32,7 @@ export async function summarizeProjectContext(root) {
     current: sum('current'),
     disputed: sum('disputed'),
     superseded: sum('superseded'),
+    retired: sum('retired'),
     unresolved: sum('unresolved'),
     mayBeStale: sum('mayBeStale'),
     staleEvidence: sum('staleEvidence'),
@@ -90,7 +92,7 @@ export function needsCare(summary) {
   if (!summary.exists) return [];
   const entries = [];
   for (const fact of summary.ledger.facts) {
-    if (fact.state === 'superseded') continue;
+    if (!isActiveFact(fact)) continue;
     const freshness = summary.freshness.get(fact.id);
     const flags = [];
     if (fact.confidence === 'unresolved') flags.push('UNRESOLVED');

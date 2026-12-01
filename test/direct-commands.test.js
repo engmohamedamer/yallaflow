@@ -111,7 +111,8 @@ test('direct bug --scope spike gets the read-only investigation workflow contrac
 });
 
 test('every direct type/scope uses the canonical policy: governed fields equal start → route', async () => {
-  for (const type of WORK_TYPES) {
+  // PF-0231: knowledge-review has no direct command; `knowledge session start` creates it.
+  for (const type of WORK_TYPES.filter((t) => t !== 'knowledge-review')) {
     for (const scope of SCOPES) {
       let supported = true;
       try { resolveWorkflowPolicy(type, scope); } catch { supported = false; }
@@ -194,7 +195,7 @@ test('no v0.3.6 creation path can produce contract-less work', async () => {
   assert.equal(workspace.createWorkItem, undefined); // the legacy creator is gone from product code
   const root = await freshRoot();
   const ids = [];
-  for (const type of WORK_TYPES) ids.push((await direct(root, type, `Direct ${type}`, 'bounded')).id);
+  for (const type of WORK_TYPES.filter((t) => t !== 'knowledge-review')) ids.push((await direct(root, type, `Direct ${type}`, 'bounded')).id); // PF-0231: no direct command
   ids.push((await startRoute(root, 'feature', 'Routed feature', 'bounded')).id);
   await writeFile(path.join(root, 'req.md'), '# Requirement\n');
   const intakeId = /Work created: (PF-\d+)/.exec(run(root, ['intake', 'req.md']).stdout)[1];

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Work item isolation (PF-0226, 2026-12-01): YallaFlow has no session-to-work-item binding. CLI commands act on any explicit work id (advanceActiveWork src/core/transitions.js:29, checkpoint, verify, rulings, knowledge) and, without an id, on state.activeWork, which is one value per checkout shared by every session in it. Work ids are sequential per checkout (nextWorkId src/core/workspace.js:147). Protection is limited to lifecycle guards, stage gates, DONE refusing advance and append-only ledgers; the console agent bridge binds a session to a work item (src/agents/bridge.js:707) but does not pass that binding to the CLI. Agents must use the id a command printed, never a guessed next id.",
+      "evidence": [
+        "src/core/transitions.js",
+        "src/core/workspace.js",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T13:34:03.938Z",
+      "factId": "CTX-0219",
+      "promotedAt": "2026-12-01T13:34:04.241Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T13:34:04.241Z",
+  "reviewedAt": "2026-12-01T13:34:04.241Z"
+}

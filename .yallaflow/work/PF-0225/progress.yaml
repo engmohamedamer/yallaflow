@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:27:20.368Z",
+      "completedAt": "2026-12-01T13:27:20.565Z",
+      "summary": "test/shared-project.test.js '51/no-network' scans src for https?:// literals outside src/intake/providers and src/tracker (console allows only http://127.0.0.1). PF-0211 added the example link https-colon-slash-slash tasks.example.com/boards/2 to two error messages (commands/tracker.js parseBoardInput, console/inbox.js mapTrackerBoardFromConsole). No network call is involved."
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:27:20.740Z",
+      "completedAt": "2026-12-01T13:27:20.952Z",
+      "summary": "Reproduced with the single test (V-001 failed: tracker.js and inbox.js network/provider reference). Root cause: URL literals in message text. Fix: describe the link without a literal URL.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:28:49.166Z",
+      "completedAt": "2026-12-01T13:28:49.341Z",
+      "summary": "Replaced the example https URL in the two board-link error messages (commands/tracker.js parseBoardInput, console/inbox.js mapTrackerBoardFromConsole) with a description of the link.",
+      "evidence": [
+        "src/commands/tracker.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:28:49.766Z",
+      "completedAt": "2026-12-01T13:28:49.940Z",
+      "summary": "No-network scan and tracker/console tests 56/56 (V-002).",
+      "evidence": [
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "While routing this item, verification run V-001 was mistakenly also recorded on PF-0222 (another session's work item) because the id was assumed instead of read from the route output",
+      "reason": "Disclosed to the other session and the owner; the evidence ledger is append-only, so the stray run was not deleted",
+      "costIfWrong": "PF-0222 shows an unrelated failed V-001 until its owner explains it; no code or checkpoint of PF-0222 changed",
+      "createdAt": "2026-12-01T13:28:48.984Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T13:28:49.940Z"
+}

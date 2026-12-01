@@ -1,0 +1,4 @@
+525:async function assertLifecycleForCommand(command, rest) {
+585:    await assertLifecycleForCommand(command, rest);
+594:    await assertLifecycleForCommand(command, rest);
+764:      const env = await toolEnvironment(this.env);

@@ -2,9 +2,10 @@ import path from 'node:path';
 import { exists, readText, writeText } from '../utils/fs.js';
 import { workspacePath } from '../core/workspace.js';
 import { CONTEXT_HEADINGS, CONTEXT_TARGETS } from '../knowledge/constants.js';
+import { renderBody } from '../knowledge/structured.js';
 import { formatEvidence } from './evidence.js';
 import { factOrigins } from './ledger.js';
-import { CONTEXT_AREAS } from './constants.js';
+import { CONTEXT_AREAS, isActiveFact } from './constants.js';
 import { WORK_ID_SOURCE } from '../core/ids.js';
 import { redactSecrets } from '../security/redact.js';
 
@@ -80,6 +81,7 @@ function renderFact(fact) {
   if (fact.supersedes?.length) lines.push(`- **Supersedes:** ${fact.supersedes.join(', ')}`);
   lines.push(`- **Verified:** ${fact.verifiedAt}${fact.verifiedAtCommit ? ` (commit ${fact.verifiedAtCommit.slice(0, 7)})` : ''}`);
   if (fact.note) lines.push(`- **Note:** ${fact.note}`);
+  if (fact.body) lines.push(...renderBody(fact.body));
   lines.push('- **Evidence:**', ...fact.evidence.map((entry) => `  - ${formatEvidence(entry)}`));
   if (disputed) {
     const raisedBy = fact.dispute.raisedBy ?? {};
@@ -153,7 +155,7 @@ function escapeRegExp(value) {
 }
 
 export function ledgerHasKnowledge(ledger) {
-  return ledger.facts.some((fact) => fact.state !== 'superseded');
+  return ledger.facts.some(isActiveFact);
 }
 
 async function retireProjectPlaceholders(root, ledger) {
@@ -174,7 +176,7 @@ function separatorFor(content) {
 // ledger renders, and must never display a superseded fact.
 export async function projectionIssues(root, ledger) {
   const issues = [];
-  const superseded = new Set(ledger.facts.filter((fact) => fact.state === 'superseded').map((fact) => fact.id));
+  const historical = new Map(ledger.facts.filter((fact) => !isActiveFact(fact)).map((fact) => [fact.id, fact.state]));
   for (const area of CONTEXT_AREAS) {
     const file = contextDocPath(root, area);
     const relative = CONTEXT_TARGETS[area];
@@ -190,7 +192,7 @@ export async function projectionIssues(root, ledger) {
       continue;
     }
     for (const match of block.text.matchAll(FACT_MARKER)) {
-      if (superseded.has(match[1])) issues.push(`${relative} still projects superseded fact ${match[1]} as current knowledge.`);
+      if (historical.has(match[1])) issues.push(`${relative} still projects ${historical.get(match[1])} fact ${match[1]} as current knowledge.`);
     }
     if (block.text !== renderAreaBlock(ledger, area)) {
       issues.push(`${relative}'s managed project-context block differs from the canonical ledger (projection drift). Run \`yallaflow context render\` to regenerate it.`);

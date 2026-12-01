@@ -11,12 +11,14 @@ import { CONFIDENCE_LEVELS, PROVENANCE_VALUES, RELATION_TYPES } from '../context
 import { loadWorkLimitations, sameStatement } from '../limitations/store.js';
 import { isSharedWorkspace } from '../core/workspace.js';
 import { factFingerprint } from '../shared/fingerprint.js';
+import { STRUCTURED_AREAS, validateBody } from './structured.js';
 import {
   CANDIDATE_STATUSES,
   KNOWLEDGE_KINDS,
   KNOWLEDGE_POLICY_VERSION,
   KNOWLEDGE_SCHEMA_V1,
   KNOWLEDGE_SCHEMA_V2,
+  KNOWLEDGE_SCHEMA_V3,
   KNOWLEDGE_SCHEMA_VERSION,
   SUPPORTED_KNOWLEDGE_SCHEMAS,
   KNOWLEDGE_SOURCES,
@@ -30,7 +32,9 @@ const CANDIDATE_FIELDS = new Set([
   // v0.3.6 living project memory (all optional; absent on earlier candidates):
   'confidence', 'provenance', 'relation', 'factId',
   // v0.3.10 Shared Projects: when a reviewed context candidate was staged as a memory delta.
-  'stagedAt'
+  'stagedAt',
+  // PF-0237 (1.6.0): the structured body of a product, module or business-flow candidate.
+  'body'
 ]);
 // factFingerprint (v0.3.10, Shared Projects only): the related fact exactly as the Agent
 // saw it when proposing, so integration can tell whether it changed in parallel.
@@ -78,6 +82,13 @@ export async function proposeKnowledge(root, workId, input, now = new Date().toI
   if (!KNOWLEDGE_KINDS.includes(input.kind)) {
     throw new Error(`kind must be one of: ${KNOWLEDGE_KINDS.join(', ')}; received ${JSON.stringify(input.kind)}.`);
   }
+  // PF-0237: a structured body is validated and redacted; its references are the evidence.
+  let body;
+  if (input.body !== undefined) {
+    body = validateBody(input.body, { area: input.kind }).body;
+  } else if (STRUCTURED_AREAS.includes(input.kind)) {
+    throw new Error(`${input.kind} knowledge needs a structured body (yallaflow knowledge draft <session> --file <body.json>).`);
+  }
   const summary = normalizeSummary(input.summary);
   const evidence = normalizeEvidence(input.evidence);
   if (!evidence.length) throw new Error('Knowledge candidates require at least one non-empty --evidence reference.');
@@ -98,7 +109,7 @@ export async function proposeKnowledge(root, workId, input, now = new Date().toI
   await assertNotDiscoveryLimitation(root, meta.id, summary);
   const hasRelationInput = RELATION_TYPES.some((type) => input[type] !== undefined);
   if ((hasRelationInput || input.confidence || input.provenance) && input.kind === 'decision') {
-    throw new Error('--supersedes/--reconfirms/--disputes, --confidence, and --provenance apply to project context facts, not decision (ADR) candidates.');
+    throw new Error('--supersedes/--reconfirms/--disputes/--retires, --confidence, and --provenance apply to project context facts, not decision (ADR) candidates.');
   }
   const relation = await resolveRelation(root, input);
 
@@ -112,11 +123,12 @@ export async function proposeKnowledge(root, workId, input, now = new Date().toI
     ...(input.confidence ? { confidence: input.confidence } : {}),
     ...(input.provenance ? { provenance: input.provenance } : {}),
     ...(relation ? { relation } : {}),
+    ...(body ? { body } : {}),
     status: 'proposed',
     createdAt: now
   };
   if (relation && relation.type !== 'supersedes' && relation.area !== input.kind) {
-    throw new Error(`${relation.factId} is ${relation.area} knowledge; a candidate that ${relation.type === 'reconfirms' ? 'reconfirms' : 'disputes'} it must use --kind ${relation.area}.`);
+    throw new Error(`${relation.factId} is ${relation.area} knowledge; a candidate that ${relation.type} it must use --kind ${relation.area}.`);
   }
   if (relation) delete relation.area;
   if (input.kind === 'decision') {
@@ -133,13 +145,14 @@ export async function proposeKnowledge(root, workId, input, now = new Date().toI
   return { meta, policy: loaded.policy, candidate, ledger: loaded.ledger };
 }
 
-export async function rejectKnowledge(root, workId, candidateId, reason, now = new Date().toISOString()) {
+export async function rejectKnowledge(root, workId, candidateId, reason, now = new Date().toISOString(), { draftDecision = false } = {}) {
   const meta = await loadWorkMeta(root, workId);
   if (!isNonEmptyString(reason)) throw new Error('Rejecting a knowledge candidate requires a non-empty --reason.');
   const loaded = await loadWorkKnowledge(root, meta);
   const candidate = requireCandidate(loaded.ledger, candidateId);
   await assertKnowledgeReviewAllowed(root, meta, candidate);
   if (candidate.status === 'promoted') throw new Error(`Candidate ${candidateId} is already promoted and cannot be rejected.`);
+  if (candidate.body && !draftDecision) throw new Error(`${candidateId} is a structured draft; reject it with yallaflow knowledge reject-draft ${workId} ${candidateId} --reason TEXT.`);
   // A staged candidate (Shared Projects) can still be withdrawn before integration —
   // the reconciliation path when the fact it relates to changed in parallel.
   if (candidate.status === 'staged') delete candidate.stagedAt;
@@ -188,6 +201,7 @@ export function isKnowledgeReviewRelevant(meta, stage, loaded, readiness = null)
 
 export function isKnowledgeReviewStage(meta, stage = meta.status) {
   const workflow = meta.workflow ?? meta.type;
+  if (workflow === 'knowledge-review') return ['REVIEW', 'VERIFICATION', 'DONE'].includes(stage); // PF-0231
   return workflow === 'investigation'
     ? ['CONCLUSION', 'DONE'].includes(stage)
     : ['VERIFICATION', 'DONE'].includes(stage);
@@ -207,7 +221,8 @@ export async function assertKnowledgeReviewAllowed(root, meta, candidate = null)
   if (!isKnowledgeReviewStage(meta)) {
     throw new Error(`Knowledge review for ${meta.id} is available near completion, not at workflow stage ${meta.status ?? 'none'}.`);
   }
-  if ((meta.workflow ?? meta.type) !== 'investigation') {
+  // A review session changes no code: its verification is the memory check at finish (PF-0231).
+  if (!['investigation', 'knowledge-review'].includes(meta.workflow ?? meta.type)) {
     const verification = await latestVerification(root, meta.id);
     if (!verification?.success) {
       throw new Error('Knowledge disposition requires fresh successful verification evidence. Run `yallaflow verify -- <command>` first.');
@@ -235,12 +250,18 @@ export function updateReviewStatus(ledger, now) {
 
 // Written at the lowest schema that can represent it, never below what it already is.
 export async function writeKnowledgeLedger(root, workId, ledger) {
-  if (requiresKnowledgeSchemaV2(ledger) && ledger.version < KNOWLEDGE_SCHEMA_V2) ledger.version = KNOWLEDGE_SCHEMA_V2;
+  if (requiresKnowledgeSchemaV3(ledger) && ledger.version < KNOWLEDGE_SCHEMA_V3) ledger.version = KNOWLEDGE_SCHEMA_V3;
+  else if (requiresKnowledgeSchemaV2(ledger) && ledger.version < KNOWLEDGE_SCHEMA_V2) ledger.version = KNOWLEDGE_SCHEMA_V2;
   validateKnowledgeLedger(ledger, workId);
   await writeYaml(knowledgeFilePath(root, workId), ledger);
 }
 
 // Shapes the frozen v0.3.9 reader cannot read (see knowledge/constants.js).
+// PF-0237: shapes YallaFlow before 1.6.0 cannot read (structured bodies, new kinds, retire).
+export function requiresKnowledgeSchemaV3(ledger) {
+  return (ledger.candidates ?? []).some((candidate) => candidate?.body !== undefined || STRUCTURED_AREAS.includes(candidate?.kind) || candidate?.relation?.type === 'retires');
+}
+
 export function requiresKnowledgeSchemaV2(ledger) {
   return (ledger.candidates ?? []).some((candidate) => candidate?.status === 'staged' || candidate?.stagedAt !== undefined || candidate?.relation?.factFingerprint !== undefined);
 }
@@ -348,7 +369,7 @@ async function resolveDecisionDetails(root, meta, input) {
 async function resolveRelation(root, input) {
   const declared = RELATION_TYPES.filter((type) => input[type] !== undefined);
   if (!declared.length) return null;
-  if (declared.length > 1) throw new Error('Use only one of --supersedes, --reconfirms, or --disputes per candidate.');
+  if (declared.length > 1) throw new Error('Use only one of --supersedes, --reconfirms, --disputes, or --retires per candidate.');
   const type = declared[0];
   const factId = typeof input[type] === 'string' ? input[type].trim() : input[type];
   const { ledger } = await loadContextLedger(root);
@@ -356,7 +377,7 @@ async function resolveRelation(root, input) {
   if (!fact) throw new Error(`--${type} ${factId}: project context fact ${factId} was not found. Run \`yallaflow context status\` to list current facts.`);
   const allowed = type === 'disputes' ? ['current'] : ['current', 'disputed'];
   if (!allowed.includes(fact.state)) {
-    throw new Error(`--${type} ${factId}: ${factId} is ${fact.state}${fact.supersededBy ? ` (superseded by ${fact.supersededBy})` : ''} and cannot be ${type === 'supersedes' ? 'superseded' : type === 'reconfirms' ? 'reconfirmed' : 'disputed'}.`);
+    throw new Error(`--${type} ${factId}: ${factId} is ${fact.state}${fact.supersededBy ? ` (superseded by ${fact.supersededBy})` : ''} and cannot be ${{ supersedes: 'superseded', reconfirms: 'reconfirmed', disputes: 'disputed', retires: 'retired' }[type]}.`);
   }
   return { type, factId, area: fact.area, ...(await isSharedWorkspace(root) ? { factFingerprint: factFingerprint(fact) } : {}) };
 }
@@ -406,6 +427,14 @@ function validateCandidate(candidate) {
       throw new Error(`Knowledge candidate ${candidate.id} has an invalid relation.`);
     }
     if (candidate.kind === 'decision') throw new Error(`Decision candidate ${candidate.id} cannot relate to a project context fact.`);
+  }
+  if (candidate.body !== undefined) {
+    if (candidate.kind === 'decision') throw new Error(`Decision candidate ${candidate.id} cannot carry a structured body.`);
+    try {
+      validateBody(candidate.body, { area: candidate.kind });
+    } catch (error) {
+      throw new Error(`Knowledge candidate ${candidate.id}: ${error.message}`);
+    }
   }
   if (candidate.factId !== undefined && (candidate.status !== 'promoted' || !/^CTX-\d{4,}$/.test(candidate.factId))) {
     throw new Error(`Knowledge candidate ${candidate.id} has an invalid factId.`);

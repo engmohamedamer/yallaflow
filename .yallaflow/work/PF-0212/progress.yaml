@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:22:59.514Z",
+      "completedAt": "2026-12-01T12:22:59.688Z",
+      "summary": "Inputs: PF-0207 report (research/ticket-hub/README.md), PF-0210/PF-0211 changes, owner decisions of 2026-12-01 (option B, hybrid config, enforced vs configured readiness, provider order, no webhooks/polling/bidirectional sync)."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:22:59.862Z",
+      "completedAt": "2026-12-01T12:23:00.046Z",
+      "summary": "One plan document research/ticket-hub/phase-2-plan.md: contract, registry, hybrid connection model with portable shared mapping, capabilities, readiness policies incl. human approval inside YallaFlow, migration/compat, pagination, duplicate prevention, tests, sequencing, decisions. No code."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:23:00.239Z",
+      "completedAt": "2026-12-01T12:23:00.452Z",
+      "summary": "Write the single file; check it has the required sections and no secrets."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:24:00.800Z",
+      "completedAt": "2026-12-01T12:24:00.980Z",
+      "summary": "Wrote research/ticket-hub/phase-2-plan.md (contract, layout, hybrid connections, readiness/approval gate, identity and duplicate prevention, pagination, migration, ordered work items, tests, decisions).",
+      "evidence": [
+        "research/ticket-hub/phase-2-plan.md"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:24:01.668Z",
+      "completedAt": "2026-12-01T12:24:01.855Z",
+      "summary": "Section check passed; no secret-like values.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T12:24:01.855Z"
+}

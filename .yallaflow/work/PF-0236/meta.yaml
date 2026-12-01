@@ -1,0 +1,45 @@
+{
+  "id": "PF-0236",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Derived project intelligence: modules and dependencies from source imports, architecture graph with relationship basis, consolidated technology stack (declared vs used), fact-to-module links (read-only yallaflow intelligence --json)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T18:06:56.998Z",
+  "updatedAt": "2026-12-01T18:10:51.860Z",
+  "title": "Derived project intelligence: modules and dependencies from source imports, architecture graph with relationship basis, consolidated technology stack (declared vs used), fact-to-module links (read-only yallaflow intelligence --json)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope bounded`.",
+  "routedAt": "2026-12-01T18:06:57.074Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T18:10:51.860Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

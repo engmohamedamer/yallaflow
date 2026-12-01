@@ -292,4 +292,51 @@
   - src/agents/bridge.js (repository @ 967244f)
   - npm test (passed) (runtime, PF-0202 V-001)
 
+<!-- yallaflow-fact:CTX-0217 -->
+### CTX-0217 — Ticket readiness (PF-0219): a ticket source's readiness is either enforced (the tracker decides who may approve and YallaFlow's token cannot; Tasks Sys) or configured (a status, label or field the project chose; recorded with actor and evidence and never called approved). src/tracker/readiness.js decideReadiness returns enforced | accepted | needs-human | not-ready; configured readiness needs a person's 'ticket-readiness' gate decision (yallaflow approve <id> --stage ticket-readiness) when the source's readiness.approval is human-in-yallaflow, when the marker was set by the automation identity (source whoami), or when no actor is known. inbox pull records link.approval {kind, status, by, at, evidence, reason}, requests the gate, and routeWorkItem refuses (guide names it) until approved, in every interaction mode. Agents never approve this gate themselves.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0219
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T13:08:19.564Z
+- **Verified:** 2026-12-01T13:08:19.564Z (commit bbecef1)
+- **Evidence:**
+  - src/tracker/readiness.js (repository @ bbecef1)
+  - src/tracker/readiness-gate.js (repository @ bbecef1)
+  - src/behavior/routing.js (repository @ bbecef1)
+  - node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/ticket-intake.test.js test/intake.test.js (passed) (runtime, PF-0219 V-002)
+
+<!-- yallaflow-fact:CTX-0225 -->
+### CTX-0225 — Stale facts are reconfirmed in a knowledge-review session (a bounded, read-only work type that never takes the active work item). knowledge confirm is refused until every changed repository evidence file has a full or attested review bound to its current sha256; a file that changes again needs a new review, and missing evidence must be corrected or retired. Sessions keep hashes and paths in work/<id>/review.yaml, never file content.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0231
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T16:07:45.815Z
+- **Verified:** 2026-12-01T16:07:45.815Z (commit bbecef1)
+- **Evidence:**
+  - src/knowledge/session.js (repository @ bbecef1)
+  - test/knowledge-review-session.test.js (repository @ bbecef1)
+  - node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed) (runtime, PF-0231 V-002)
+
+<!-- yallaflow-fact:CTX-0226 -->
+### CTX-0226 — A fact that is no longer true and has no replacement is retired (state retired, retired {reason, at, workId, candidateId}, a retired history event). Retired facts are history only: isActiveFact excludes them from every count, projection and agent context. The context ledger moves to schema v3 only when a fact is retired, so older YallaFlow versions refuse it instead of misreading it; the project minimum version is not raised.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0232
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T16:29:20.662Z
+- **Verified:** 2026-12-01T16:29:20.662Z (commit bbecef1)
+- **Evidence:**
+  - src/context/constants.js (repository @ bbecef1)
+  - src/context/ledger.js (repository @ bbecef1)
+  - test/knowledge-retire.test.js (repository @ bbecef1)
+  - node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed) (runtime, PF-0232 V-004)
+
 <!-- yallaflow-context:end -->

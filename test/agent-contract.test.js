@@ -288,3 +288,15 @@ test('v0.3.9: a real v0.3.8 (v4) managed block is reported outdated, never rewri
   assert.equal(await readFile(file, 'utf8'), `${renderAgentContractBlock()}${extra}`);
   assert.equal((await inspectAgentContract(root)).state, 'current');
 });
+
+// PF-0228 (owner-approved recommendation A from PF-0226): agents name work items by the ID a
+// command printed, never a guessed one, and do not lean on the shared active item.
+test('agent contract: work item identity — capture the printed ID, never guess, name the item when sessions share a checkout', async () => {
+  const { agentContractBody } = await import('../src/agent/contract.js');
+  const body = agentContractBody();
+  assert.match(body, /Work item identity\. Every command that creates a work item \(yallaflow start, the direct classified commands, file intake, intake ticket, inbox pull\) prints its ID/);
+  assert.match(body, /Capture that exact ID and pass it explicitly to every later command for the item/);
+  assert.match(body, /Never guess or derive a work item ID/);
+  assert.match(body, /The checkout's active work item is shared by every session in that checkout/);
+  assert.match(body, /record a ruling on that item that explains the mistaken write; never edit its records by hand/);
+});

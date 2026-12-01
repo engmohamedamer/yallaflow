@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T16:06:31.124Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "summary": "Every criterion is covered by test/knowledge-review-session.test.js, run as V-001.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "session start creates a knowledge-review item in REVIEW, prints its ID, leaves state/current.yaml unchanged, reuses the open session; guide says NOT AUTHORIZED",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/session.js",
+              "contentHash": "sha256:d99824117668f1f2f7cf63cdb62688bf25cf5d4e8f592611e0088dc93d7146e1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "confirm refused without review, after a partial view, after the file changed again, and for missing evidence; full and attest count; a stale revision is refused",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/session.js",
+              "contentHash": "sha256:d99824117668f1f2f7cf63cdb62688bf25cf5d4e8f592611e0088dc93d7146e1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "after confirm the fact is fresh with a reconfirmed event naming the session and the old evidence in history; correct supersedes; dispute disputes",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "review.yaml holds acknowledgements and actions with time and console provenance (identity not verified); no file content stored",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "finish refuses an empty session, otherwise records a passing context status run and moves to DONE",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "on a Shared Project feature branch the confirm is staged and canonical history is unchanged",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    },
+    {
+      "id": "CV-002",
+      "recordedAt": "2026-12-01T16:07:37.285Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "summary": "Every criterion is covered by test/knowledge-review-session.test.js, run as V-002.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "session start creates a knowledge-review item in REVIEW, prints its ID, leaves state/current.yaml unchanged, reuses the open session; guide says NOT AUTHORIZED",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/session.js",
+              "contentHash": "sha256:30f10a9858a607aa6266fd9198b348f480fc94fdd33932a868d42be262531b4e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "confirm refused without review, after a partial view, after the file changed again, and for missing evidence; full and attest count; a stale revision is refused",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/knowledge/session.js",
+              "contentHash": "sha256:30f10a9858a607aa6266fd9198b348f480fc94fdd33932a868d42be262531b4e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "after confirm the fact is fresh with a reconfirmed event naming the session and the old evidence in history; correct supersedes; dispute disputes",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "review.yaml holds acknowledgements and actions with time and console provenance (identity not verified); no file content stored",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "finish refuses an empty session, otherwise records a passing context status run and moves to DONE",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "on a Shared Project feature branch the confirm is staged and canonical history is unchanged",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-review-session.test.js",
+              "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed)",
+              "workId": "PF-0231",
+              "verificationRunId": "V-002"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-01T16:07:37.285Z"
+}

@@ -18,6 +18,7 @@ import { validateTicket } from '../src/intake/providers/ticket.js';
 import { cliPath, createdWork, driveChangeToDone, freshProject, readWorkspaceText, run } from '../test-support/optional.js';
 
 const TOKEN = 'tracker-secret-token-7f3a9c';
+const MEMBER_BOARDS = [2, 3];
 
 function runAsync(root, args, env = {}) {
   return new Promise((resolve) => {
@@ -51,11 +52,15 @@ async function fakeTracker() {
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : null;
     const url = new URL(req.url, base);
-    calls.push({ method: req.method, path: url.pathname, body, auth: req.headers.authorization });
+    calls.push({ method: req.method, path: url.pathname, query: url.search, body, auth: req.headers.authorization });
     const send = (status, json, type = 'application/json') => { res.writeHead(status, { 'content-type': type }); res.end(typeof json === 'string' ? json : JSON.stringify(json)); };
     if (req.headers.authorization !== `Bearer ${TOKEN}`) return send(401, { error: 'Unauthenticated.', code: 'unauthenticated' });
     if (req.method === 'GET' && url.pathname === '/api/engineering/ready') {
-      return send(200, { tasks: [...tasks.values()].filter((task) => task.approval && !task.claim && !task.is_archived && task.column.workflow_role === 'ready') });
+      // Like Tasks Sys: board_id must be a board the token's user is a member of (2 and 3 here).
+      const board = url.searchParams.get('board_id');
+      if (board && !MEMBER_BOARDS.includes(Number(board))) return send(404, { error: 'Board not found.', code: 'not_found' });
+      const limit = Number(url.searchParams.get('limit') ?? 25);
+      return send(200, { tasks: [...tasks.values()].filter((task) => task.approval && !task.claim && !task.is_archived && task.column.workflow_role === 'ready' && (!board || task.board.id === Number(board))).slice(0, limit) });
     }
     const match = /^\/api\/engineering\/tasks\/(\d+)(?:\/(claim|comments|transition|release|attachments\/(\d+)))?$/.exec(url.pathname);
     const task = match && tasks.get(Number(match[1]));
@@ -95,7 +100,7 @@ test('without a configured tracker the inbox refuses before any network access',
   const root = await freshProject();
   const result = await runAsync(root, ['inbox', 'list']);
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /No tracker is connected[\s\S]*Configure[\s\S]*tracker-api/);
+  assert.match(result.stderr, /No tracker is connected[\s\S]*Ticket Hub → Sources[\s\S]*tracker-api/);
 });
 
 test('config validation: baseUrl required, no credentials in it, known done states', () => {
@@ -206,7 +211,7 @@ test('a lost claim race creates nothing; a failure after the claim releases it',
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base, writeBack: true });
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
     tracker.tasks.set(430, ticket(430, { forceClaimConflict: true }));
     const before = await workCount(root);
     const lost = await runAsync(root, ['inbox', 'pull', '430']);
@@ -230,7 +235,7 @@ test('write-back off: pull does not claim, and tracker writes are refused with t
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base });
+    await configure(root, { baseUrl: tracker.base, boardId: 2 });
     tracker.tasks.set(440, ticket(440));
     const pull = await runAsync(root, ['inbox', 'pull', '440']);
     assert.equal(pull.status, 0, pull.stderr);
@@ -249,7 +254,7 @@ test('release hands the ticket back and records the event; later writes are refu
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base, writeBack: true });
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
     tracker.tasks.set(450, ticket(450));
     const workId = JSON.parse((await runAsync(root, ['inbox', 'pull', '450', '--json'])).stdout).pulled.work;
     const release = await runAsync(root, ['tracker', 'release', workId, '--reason', 'Out of scope for this sprint']);
@@ -270,7 +275,7 @@ test('a failed tracker call is recorded and leaves the work item unchanged', asy
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base, writeBack: true });
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
     tracker.tasks.set(460, ticket(460));
     const workId = JSON.parse((await runAsync(root, ['inbox', 'pull', '460', '--json'])).stdout).pulled.work;
     const meta = await readYaml(path.join(workspacePath(root), 'work', workId, 'meta.yaml'));
@@ -301,7 +306,7 @@ test('console: the Approved tickets page reads the inbox and pulls through the C
     const unconfigured = await (await fetch(`${server.url}api/p/${id}/inbox`, { headers: auth(server) })).json();
     assert.equal(unconfigured.error.code, 'TRACKER_NOT_CONFIGURED');
 
-    await configure(root, { baseUrl: tracker.base, writeBack: true });
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
     tracker.tasks.set(470, ticket(470));
     const inbox = await (await fetch(`${server.url}api/p/${id}/inbox`, { headers: auth(server) })).json();
     assert.deepEqual(inbox.tickets.map((row) => row.id), [470]);
@@ -332,7 +337,7 @@ test('review fixes: a pull link on another host is refused before any network ca
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base, writeBack: true });
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
     tracker.tasks.set(470, ticket(470));
     const result = await runAsync(root, ['inbox', 'pull', 'https://other.example/boards/2?task=470']);
     assert.notEqual(result.status, 0);
@@ -349,7 +354,7 @@ test('review fixes: the release after a failed pull sends a fixed text, never lo
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base, writeBack: true });
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
     tracker.tasks.set(471, ticket(471, { title: '' }));
     const failed = await runAsync(root, ['inbox', 'pull', '471']);
     assert.notEqual(failed.status, 0);
@@ -367,7 +372,7 @@ test('review fixes: ticket links that are not http(s) on the tracker origin are 
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base, writeBack: true });
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
     tracker.tasks.set(472, ticket(472, { url: 'javascript:alert(1)' }));
     tracker.tasks.set(473, ticket(473, { url: 'https://phish.example/boards/2?task=473' }));
     tracker.tasks.set(474, ticket(474, { url: `${tracker.base}/boards/2?task=474` }));
@@ -386,7 +391,7 @@ test('review fixes: two pulls of one ticket at once create one work item even wi
   const tracker = await fakeTracker();
   try {
     const root = await freshProject();
-    await configure(root, { baseUrl: tracker.base });
+    await configure(root, { baseUrl: tracker.base, boardId: 2 });
     tracker.tasks.set(475, ticket(475));
     const before = await workCount(root);
     const results = await Promise.all([runAsync(root, ['inbox', 'pull', '475']), runAsync(root, ['inbox', 'pull', '475'])]);
@@ -461,6 +466,15 @@ test('connect: a wrong token is refused and nothing is saved; a right one is sav
     const root = await freshProject();
     tracker.tasks.set(480, ticket(480));
     const noEnv = { ...env, YALLAFLOW_TRACKER_TOKEN: '' };
+    // PF-0211: a saved connection alone lists nothing until the project is linked to a board.
+    const readyCalls = () => tracker.calls.filter((call) => call.path === '/api/engineering/ready').length;
+    const before = readyCalls();
+    const unmapped = await runAsync(root, ['inbox', 'list', '--json'], noEnv);
+    assert.notEqual(unmapped.status, 0);
+    assert.equal(JSON.parse(unmapped.stdout).error.code, 'TRACKER_BOARD_REQUIRED');
+    assert.equal(readyCalls(), before, 'no tracker call without a board');
+    const map = await runAsync(root, ['tracker', 'map', `${tracker.base}/boards/2`], noEnv);
+    assert.equal(map.status, 0, map.stderr);
     const list = await runAsync(root, ['inbox', 'list', '--json'], noEnv);
     assert.equal(list.status, 0, list.stderr);
     const parsed = JSON.parse(list.stdout);
@@ -499,7 +513,7 @@ test('connect from the CLI reads the token from stdin; connection shows no token
     assert.equal(JSON.parse((await runWithStdin(root, ['tracker', 'connection', '--json'], '', env)).stdout).connected, false);
     const list = await runAsync(root, ['inbox', 'list'], env);
     assert.notEqual(list.status, 0);
-    assert.match(list.stderr, /Configure/);
+    assert.match(list.stderr, /Ticket Hub → Sources/);
   } finally {
     await tracker.close();
   }
@@ -532,13 +546,34 @@ test('console: Configure saves the link and token, never returns the token, and 
     assert.equal(JSON.parse(info).connected, true);
 
     tracker.tasks.set(490, ticket(490));
+    // PF-0211: connected but not linked to a board → refused, never every board.
+    const unmapped = await (await fetch(`${server.url}api/p/${id}/inbox`, { headers: auth(server) })).json();
+    assert.equal(unmapped.error.code, 'TRACKER_BOARD_REQUIRED');
+    assert.deepEqual(unmapped.tickets, []);
+    assert.equal((await post(server, id, 'map', { board: '--help' })).status, 422, 'an option-looking board is refused');
+    const notMember = await post(server, id, 'map', { board: `${tracker.base}/boards/99` });
+    assert.equal(notMember.status, 409);
+    assert.match(await notMember.text(), /not a member|not found/);
+    const mapped = await post(server, id, 'map', { board: `${tracker.base}/boards/2` });
+    const mappedText = await mapped.text();
+    assert.equal(mapped.status, 200, mappedText);
+    assert.equal(JSON.parse(mappedText).mapped.boardId, 2);
+    assert.ok(!mappedText.includes(TOKEN));
     const inbox = await (await fetch(`${server.url}api/p/${id}/inbox`, { headers: auth(server) })).json();
     assert.deepEqual(inbox.tickets.map((row) => row.id), [490]);
+    assert.equal(JSON.parse(await (await fetch(`${server.url}api/p/${id}/tracker/connection`, { headers: auth(server) })).text()).boardId, 2);
+    assert.equal((await post(readOnly, await projectOf(readOnly), 'map', { board: `${tracker.base}/boards/2` })).status, 405);
 
     const roId = await projectOf(readOnly);
     assert.equal((await post(readOnly, roId, 'connect', { url: tracker.base, token: TOKEN })).status, 405);
     assert.equal((await post(server, id, 'disconnect', {})).status, 200);
-    assert.equal((await (await fetch(`${server.url}api/p/${id}/tracker/connection`, { headers: auth(server) })).json()).connected, false);
+    // The personal token is gone; the shared board mapping in config.yaml stays for the team.
+    const after = await (await fetch(`${server.url}api/p/${id}/tracker/connection`, { headers: auth(server) })).json();
+    assert.equal(after.user, null);
+    assert.equal(after.source, 'project');
+    assert.equal(after.boardId, 2);
+    const noToken = await (await fetch(`${server.url}api/p/${id}/inbox`, { headers: auth(server) })).json();
+    assert.equal(noToken.error.code, 'TRACKER_TOKEN_MISSING');
   } finally {
     await server.close();
     await readOnly.close();
@@ -546,5 +581,200 @@ test('console: Configure saves the link and token, never returns the token, and 
     for (const [key, value] of [['YALLAFLOW_TRACKER_TOKEN', saved.token], ['YALLAFLOW_TRACKER_CONNECTION', saved.conn]]) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
+  }
+});
+
+// PF-0210: attachments were silently skipped when the token came from the developer's saved
+// connection (console Configure / `tracker connect`) instead of the environment variable.
+test('attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it', async () => {
+  const { connectTracker } = await import('../src/commands/tracker.js');
+  const tracker = await fakeTracker();
+  const env = { YALLAFLOW_TRACKER_CONNECTION: await connectionFile() };
+  const noEnv = { ...env, YALLAFLOW_TRACKER_TOKEN: '' };
+  const attachment = (id) => ({ attachments: [{ id: 9, name: 'shot.png', mime_type: 'image/png', size: 7, download_url: `${tracker.base}/api/engineering/tasks/${id}/attachments/9` }] });
+  try {
+    await connectTracker({ url: tracker.base, token: TOKEN, env });
+    for (const [id, withEntry] of [[601, false], [602, true]]) {
+      const root = await freshProject();
+      if (withEntry) await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
+      else assert.equal((await runAsync(root, ['tracker', 'map', `${tracker.base}/boards/2`], noEnv)).status, 0);
+      tracker.tasks.set(id, ticket(id, attachment(id)));
+      const pull = await runAsync(root, ['inbox', 'pull', String(id), '--json'], noEnv);
+      assert.equal(pull.status, 0, pull.stderr);
+      assert.equal(JSON.parse(pull.stdout).pulled.attachments.length, 1, `ticket ${id}: the attachment is preserved as a source`);
+      const download = tracker.calls.find((call) => call.path === `/api/engineering/tasks/${id}/attachments/9`);
+      assert.equal(download?.auth, `Bearer ${TOKEN}`, 'the saved token is sent to the tracker origin');
+      assert.ok(!(await readWorkspaceText(root)).includes(TOKEN), 'the token never reaches .yallaflow');
+    }
+    const root = await freshProject();
+    tracker.tasks.set(603, ticket(603, attachment(603)));
+    const fetched = await runAsync(root, ['intake', 'ticket', 'tracker:603', '--fetch', '--attachments'], noEnv);
+    assert.equal(fetched.status, 0, fetched.stderr);
+    assert.ok(tracker.calls.some((call) => call.path === '/api/engineering/tasks/603/attachments/9' && call.auth === `Bearer ${TOKEN}`));
+    assert.ok(!fetched.stdout.includes(TOKEN));
+  } finally {
+    await tracker.close();
+  }
+});
+
+// PF-0211: a project lists and pulls only from the board it is linked to in config.yaml.
+test('board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled', async () => {
+  const { connectTracker } = await import('../src/commands/tracker.js');
+  const tracker = await fakeTracker();
+  const env = { YALLAFLOW_TRACKER_CONNECTION: await connectionFile() };
+  const noEnv = { ...env, YALLAFLOW_TRACKER_TOKEN: '' };
+  const onBoard = (id, board) => ticket(id, { key: `${board}-${id}`, board: { id: board, name: `Board ${board}` } });
+  const readyCalls = () => tracker.calls.filter((call) => call.path === '/api/engineering/ready');
+  try {
+    tracker.tasks.set(701, onBoard(701, 2));
+    tracker.tasks.set(702, onBoard(702, 3));
+
+    // An existing config.yaml entry without a board (env token): refused, nothing sent.
+    const legacy = await freshProject();
+    await configure(legacy, { baseUrl: tracker.base, name: 'Tasks', doneState: 'done', writeBack: false });
+    const before = readyCalls().length;
+    for (const args of [['inbox', 'list', '--json'], ['inbox', 'pull', '701', '--json']]) {
+      const refused = await runAsync(legacy, args);
+      assert.notEqual(refused.status, 0);
+      assert.equal(JSON.parse(refused.stdout).error.code, 'TRACKER_BOARD_REQUIRED');
+    }
+    assert.equal(tracker.calls.length, before, 'no tracker call at all without a board');
+    assert.equal(await workCount(legacy), 0);
+
+    // Mapping keeps the entry's other settings, writes no token, and validates.
+    const map = await runAsync(legacy, ['tracker', 'map', '2']);
+    assert.equal(map.status, 0, map.stderr);
+    const entry = (await readYaml(path.join(workspacePath(legacy), 'config.yaml'))).requirements.providers['tracker-api'];
+    assert.deepEqual(entry, { baseUrl: tracker.base, name: 'Tasks', doneState: 'done', writeBack: false, boardId: 2 });
+    assert.ok(!(await readWorkspaceText(legacy)).includes(TOKEN));
+    assert.equal(run(legacy, ['doctor']).status, 0);
+
+    // A board the token cannot see is refused and nothing changes.
+    const notMember = await runAsync(legacy, ['tracker', 'map', `${tracker.base}/boards/99`]);
+    assert.notEqual(notMember.status, 0);
+    assert.match(notMember.stderr, /not a member/);
+    assert.equal((await readYaml(path.join(workspacePath(legacy), 'config.yaml'))).requirements.providers['tracker-api'].boardId, 2);
+    assert.equal((await runAsync(legacy, ['tracker', 'map', '--', '-x'])).status === 0, false);
+
+    // Two local projects with the same saved connection, linked to different boards.
+    await connectTracker({ url: tracker.base, token: TOKEN, env });
+    const projectA = await freshProject();
+    const projectB = await freshProject();
+    assert.equal((await runAsync(projectA, ['tracker', 'map', `${tracker.base}/boards/2`], noEnv)).status, 0);
+    assert.equal((await runAsync(projectB, ['tracker', 'map', `${tracker.base}/boards/3`], noEnv)).status, 0);
+    const listA = JSON.parse((await runAsync(projectA, ['inbox', 'list', '--json'], noEnv)).stdout);
+    const listB = JSON.parse((await runAsync(projectB, ['inbox', 'list', '--json'], noEnv)).stdout);
+    assert.deepEqual(listA.tickets.map((row) => row.id), [701]);
+    assert.deepEqual(listB.tickets.map((row) => row.id), [702]);
+    assert.equal(listA.tracker.boardId, 2);
+    assert.deepEqual(readyCalls().slice(-2).map((call) => new URLSearchParams(call.query).get('board_id')), ['2', '3'], 'each project asks the tracker for its own board only');
+
+    // Pulling a ticket from another board is refused before the claim; nothing is created.
+    const claimsBefore = tracker.calls.filter((call) => call.path.endsWith('/claim')).length;
+    const wrong = await runAsync(projectA, ['inbox', 'pull', '702', '--json'], noEnv);
+    assert.notEqual(wrong.status, 0);
+    assert.equal(JSON.parse(wrong.stdout).error.code, 'TRACKER_BOARD_MISMATCH');
+    assert.equal(tracker.calls.filter((call) => call.path.endsWith('/claim')).length, claimsBefore);
+    assert.equal(await workCount(projectA), 0);
+    assert.equal(tracker.tasks.get(702).claim, null);
+
+    // The right board still pulls, with the saved token (no reconnect after mapping).
+    const right = await runAsync(projectB, ['inbox', 'pull', '702', '--json'], noEnv);
+    assert.equal(right.status, 0, right.stderr);
+    assert.equal(JSON.parse(right.stdout).pulled.claimed, true);
+    const connection = JSON.parse((await runAsync(projectB, ['tracker', 'connection', '--json'], noEnv)).stdout);
+    assert.equal(connection.boardId, 3);
+    assert.ok(!JSON.stringify(connection).includes(TOKEN));
+  } finally {
+    await tracker.close();
+  }
+});
+
+// PF-0215: the list says when the tracker holds more approved tickets than it shows, and
+// linked work is found with one pass over the work items.
+test('inbox list reports more waiting tickets and still names linked work', async () => {
+  const tracker = await fakeTracker();
+  try {
+    const root = await freshProject();
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: true });
+    for (const id of [801, 802, 803]) tracker.tasks.set(id, ticket(id));
+    const short = JSON.parse((await runAsync(root, ['inbox', 'list', '--json', '--limit', '2'])).stdout);
+    assert.deepEqual(short.tickets.map((row) => row.id), [801, 802]);
+    assert.equal(short.more, true);
+    const ready = tracker.calls.filter((call) => call.path === '/api/engineering/ready').at(-1);
+    assert.equal(new URLSearchParams(ready.query).get('limit'), '3', 'one more than shown is asked for');
+    const text = await runAsync(root, ['inbox', 'list', '--limit', '2']);
+    assert.match(text.stdout, /More approved tickets are waiting/);
+    const all = JSON.parse((await runAsync(root, ['inbox', 'list', '--json'])).stdout);
+    assert.equal(all.more, false);
+    assert.equal(all.tickets.length, 3);
+
+    // Linked work still shows on the ticket it belongs to (write-back off keeps it listed).
+    await configure(root, { baseUrl: tracker.base, boardId: 2, writeBack: false });
+    const pull = await runAsync(root, ['inbox', 'pull', '802', '--json']);
+    assert.equal(pull.status, 0, pull.stderr);
+    const workId = JSON.parse(pull.stdout).pulled.work;
+    const linked = JSON.parse((await runAsync(root, ['inbox', 'list', '--json'])).stdout);
+    assert.deepEqual(linked.tickets.map((row) => [row.id, row.linkedWork.map((entry) => entry.id)]), [[801, []], [802, [workId]], [803, []]]);
+  } finally {
+    await tracker.close();
+  }
+});
+
+// PF-0218: a project with several ticket sources lists them side by side, pulls by source,
+// records the source on the link, and writes back through that source.
+test('several sources: listed side by side, a failing one never hides the others, pulls name their source', async () => {
+  const { connectionForLink } = await import('../src/tracker/connections.js');
+  const tracker = await fakeTracker();
+  const onBoard = (id, board) => ticket(id, { key: `${board}-${id}`, board: { id: board, name: `Board ${board}` } });
+  try {
+    tracker.tasks.set(901, onBoard(901, 2));
+    tracker.tasks.set(902, onBoard(902, 3));
+    const root = await freshProject();
+    const file = path.join(workspacePath(root), 'config.yaml');
+    const config = await readYaml(file);
+    config.requirements = {
+      providers: { 'tracker-api': { baseUrl: tracker.base, name: 'Payments', boardId: 2, writeBack: true } },
+      sources: [{ id: 'mobile', provider: 'tracker-api', baseUrl: tracker.base, name: 'Mobile', scope: { boardId: 3 }, readiness: { kind: 'enforced' }, writeBack: true }]
+    };
+    await writeYaml(file, config);
+
+    const list = JSON.parse((await runAsync(root, ['inbox', 'list', '--json'])).stdout);
+    assert.deepEqual(list.tickets.map((row) => [row.source, row.id]), [['tracker-api', 901], ['mobile', 902]]);
+    assert.deepEqual(list.sources.map((source) => [source.id, source.state, source.count, source.error]), [['tracker-api', 'ready', 1, null], ['mobile', 'ready', 1, null]]);
+    assert.ok(!JSON.stringify(list).includes(TOKEN));
+    const one = JSON.parse((await runAsync(root, ['inbox', 'list', '--json', '--source', 'mobile'])).stdout);
+    assert.deepEqual(one.tickets.map((row) => row.id), [902]);
+
+    const unnamed = await runAsync(root, ['inbox', 'pull', '902', '--json']);
+    assert.equal(JSON.parse(unnamed.stdout).error.code, 'TRACKER_SOURCE_REQUIRED');
+    const wrongBoard = await runAsync(root, ['inbox', 'pull', '901', '--source', 'mobile', '--json']);
+    assert.equal(JSON.parse(wrongBoard.stdout).error.code, 'TRACKER_BOARD_MISMATCH');
+    const pull = await runAsync(root, ['inbox', 'pull', '902', '--source', 'mobile', '--json']);
+    assert.equal(pull.status, 0, pull.stderr);
+    const workId = JSON.parse(pull.stdout).pulled.work;
+    const link = await trackerLink(root, workId);
+    assert.equal(link.schemaVersion, 1, 'links stay readable by older versions');
+    assert.deepEqual(link.source, { id: 'mobile', provider: 'tracker-api' });
+    assert.equal(link.ticket.externalId, '902');
+    const comment = await runAsync(root, ['tracker', 'comment', workId, '--body', 'Started on the fix.']);
+    assert.equal(comment.status, 0, comment.stderr);
+    assert.equal(tracker.tasks.get(902).comments.at(-1).body, 'Started on the fix.');
+
+    // A source the token cannot read is reported beside the others; the list still succeeds.
+    config.requirements.sources.push({ id: 'archive', provider: 'tracker-api', baseUrl: tracker.base, scope: { boardId: 99 }, readiness: { kind: 'enforced' } });
+    await writeYaml(file, config);
+    const partial = await runAsync(root, ['inbox', 'list', '--json']);
+    assert.equal(partial.status, 0, partial.stderr);
+    const parsed = JSON.parse(partial.stdout);
+    assert.deepEqual(parsed.tickets.map((row) => row.id), [901]);
+    assert.equal(parsed.sources.find((source) => source.id === 'archive').error.code, 'not_found');
+
+    // An older link (no source id) still finds its connection by the tracker's origin.
+    const connections = [{ id: 'tracker-api', provider: 'tracker-api', origin: tracker.base }, { id: 'mobile', provider: 'tracker-api', origin: 'https://other.example.com' }];
+    assert.equal(connectionForLink(connections, { provider: 'tracker-api', tracker: { origin: tracker.base } })?.id, 'tracker-api');
+    assert.equal(connectionForLink(connections, { source: { id: 'mobile' }, tracker: { origin: tracker.base } }), null, 'a source that moved to another tracker is not written to');
+  } finally {
+    await tracker.close();
   }
 });

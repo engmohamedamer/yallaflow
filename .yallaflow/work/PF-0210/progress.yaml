@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:11:44.155Z",
+      "completedAt": "2026-12-01T12:11:44.359Z",
+      "summary": "Pull path: commands/inbox.js inboxPull passes prefetched {config: rawConfig, credential: tokenVariable}; commands/intake.js downloadAttachments calls adapter.attachmentRequest(ref,{env,config}); intake/providers/tracker-api.js attachmentRequest builds origin from config.baseUrl and token from env only; fetchTicket/settingsFor use only config. Saved token lives in tracker/config.js savedTokens WeakMap via loadTrackerConfig.",
+      "evidence": [
+        "src/intake/providers/tracker-api.js"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:11:44.569Z",
+      "completedAt": "2026-12-01T12:11:44.765Z",
+      "summary": "Root cause: tracker-api attachmentRequest ignores the user connection. User connection only: config {} -> new URL('') throws Invalid URL -> every attachment recorded not downloaded. Project config + saved token, no env: request has no Authorization -> 401 -> not downloaded. Reproduced V-001 (user) and V-002 (project): pull exits 0 with 0 of 1 attachments. Same gap makes intake ticket tracker:N --fetch ignore the saved connection.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:13:26.492Z",
+      "completedAt": "2026-12-01T12:13:26.679Z",
+      "summary": "Added resolveTrackerSettings(entry, env) in src/tracker/config.js (loadTrackerConfig now delegates to it). tracker-api adapter settingsFor/fetchTicket/attachmentRequest resolve settings and token through it (env var first, then saved token for the same origin); attachmentRequest is async and downloadAttachments awaits it. Regression test added in test/tracker-inbox.test.js. docs/tracker-inbox.md Security and CHANGELOG updated.",
+      "evidence": [
+        "src/intake/providers/tracker-api.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:13:26.864Z",
+      "completedAt": "2026-12-01T12:13:27.052Z",
+      "summary": "Reproduction now passes for user-connection and project-config paths (V-003, V-004); tracker-inbox, ticket-intake, intake and autosync tests 94/94 (V-005).",
+      "evidence": [
+        "verification:V-005"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T12:13:27.052Z"
+}

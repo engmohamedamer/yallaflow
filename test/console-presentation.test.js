@@ -115,23 +115,4 @@ test('create uploads pasted files through the existing bound request endpoint', 
 });
 
 
-test('overview previews keep full facts available under View more, including after redraw', () => {
-  const { context: c } = harness();
-  c.projectOverview = { pid: 'project', data: {
-    project: { kind: 'brownfield', name: 'Demo' }, understanding: {},
-    memory: { available: true, current: 4, fresh: 4, mayBeStale: 0, staleEvidence: 0, unknown: 0 },
-    areas: { project: { total: 4, facts: [1, 2, 3, 4].map((id) => ({ id: `CTX-${id}`, summary: id === 1 ? 'Long detail. '.repeat(30) + 'END' : `Fact ${id}`, freshness: 'fresh', confidence: 'confirmed' })) } },
-    stack: { entries: [], unread: [] }, modules: [], coverage: { available: true, scannedEntries: 0, sourceFiles: 0, manifests: 0 }
-  } };
-  c.FRESH_TEXT = { fresh: 'Fresh' }; c.understandingCard = () => ''; c.devPanel = () => ''; c.gitLine = () => ''; c.readinessCard = () => ''; // PF-0123: the readiness card has its own tests
-  // PF-0132: the Overview is a tab of the Project page (its head reads these).
-  Object.assign(c, { UNDERSTANDING_TEXT: { PROJECT_UNDERSTANDING_UNAVAILABLE: { tone: 'fail', title: { en: 'Unavailable' } } }, projects: [], readiness: null, snap: null, runtime: null, setupInfo: null, readOnly: false, setupPending: () => false });
-  vm.runInContext(cut('  function viewOverview()', '  // ---------- new-project Overview'), c);
-  const html = c.viewOverview();
-  assert.match(html, /data-overview="project:CTX-1" ><summary>/);
-  assert.match(html, /END<\/p>/, 'full long content is preserved');
-  assert.ok(html.indexOf('Fact 3') < html.indexOf('class="disclosure area-more"'));
-  assert.ok(html.indexOf('Fact 4') > html.indexOf('class="disclosure area-more"'));
-  vm.runInContext("overviewExpanded.add('project:project')", c);
-  assert.match(c.viewOverview(), /data-overview="project:project" open>/);
-});
+// PF-0238: the Overview's long-fact previews are tested with the Project Intelligence Center (console-intelligence.test.js).

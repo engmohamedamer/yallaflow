@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/knowledge-review-session.test.js",
+        "test/direct-commands.test.js",
+        "test/context-evidence-view.test.js",
+        "test/agent-contract.test.js"
+      ],
+      "displayCommand": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js test/agent-contract.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T16:05:44.766Z",
+      "finishedAt": "2026-12-01T16:06:13.491Z",
+      "verifiedAt": "2026-12-01T16:06:13.491Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/knowledge-review-session.test.js",
+        "test/direct-commands.test.js",
+        "test/context-evidence-view.test.js"
+      ],
+      "displayCommand": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T16:07:11.131Z",
+      "finishedAt": "2026-12-01T16:07:37.097Z",
+      "verifiedAt": "2026-12-01T16:07:37.097Z",
+      "log": "V-002-verification.log"
+    }
+  ]
+}

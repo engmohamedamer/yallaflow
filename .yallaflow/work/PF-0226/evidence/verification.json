@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "grep -n 'requestedWorkId ?? state.activeWork' src/core/transitions.js src/commands/checkpoint.js src/commands/verify.js && grep -n 'const workId = requestedWorkId ?? state.activeWork' src/core/transitions.js; ! grep -rnE 'createdBySession|sessionOwner|claimedBySession' src/core src/commands",
+      "executionMode": "shell",
+      "executable": "grep -n 'requestedWorkId ?? state.activeWork' src/core/transitions.js src/commands/checkpoint.js src/commands/verify.js && grep -n 'const workId = requestedWorkId ?? state.activeWork' src/core/transitions.js; ! grep -rnE 'createdBySession|sessionOwner|claimedBySession' src/core src/commands",
+      "args": [],
+      "displayCommand": "grep -n 'requestedWorkId ?? state.activeWork' src/core/transitions.js src/commands/checkpoint.js src/commands/verify.js && grep -n 'const workId = requestedWorkId ?? state.activeWork' src/core/transitions.js; ! grep -rnE 'createdBySession|sessionOwner|claimedBySession' src/core src/commands",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T13:34:03.239Z",
+      "finishedAt": "2026-12-01T13:34:03.263Z",
+      "verifiedAt": "2026-12-01T13:34:03.263Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

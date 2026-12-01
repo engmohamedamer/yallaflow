@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T21:41:54.646Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Six tabs with deep links; compact readiness line; full width (browser check, screenshots 20-*.png).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:588d6064028d425f6e4ecd17d2979ffe79e37eb3c2dbe8d474cf7fbbf40f4926",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Overview shows the approved product body (users, capabilities, applications, constraints) and health; empty state offers generation (screenshots 01, 50).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:588d6064028d425f6e4ecd17d2979ffe79e37eb3c2dbe8d474cf7fbbf40f4926",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Architecture SVG with basis legend, zoom, keyboard, inspector, Mermaid; approved modules merge folders (screenshots 51-53).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intelligence/collect.js",
+              "contentHash": "sha256:ce183cfd46fb1eb2fcda8909ebe26b7a24e14fd2bbdaaeac66b8bfd05b9fb279",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:588d6064028d425f6e4ecd17d2979ffe79e37eb3c2dbe8d474cf7fbbf40f4926",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Flows list, lane diagram, per-step evidence and changed-step marker, approve/reject, Mermaid (screenshots 02, 03, 32).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:588d6064028d425f6e4ecd17d2979ffe79e37eb3c2dbe8d474cf7fbbf40f4926",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Approved business modules apart from detected folders with details and actions (screenshot 50-modules).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:588d6064028d425f6e4ecd17d2979ffe79e37eb3c2dbe8d474cf7fbbf40f4926",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "Stack grouped by kind; dependencies with imported/declared/unknown; evidence disclosures (20-stack).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:588d6064028d425f6e4ecd17d2979ffe79e37eb3c2dbe8d474cf7fbbf40f4926",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "Knowledge rows lead with statement and why; diff folded; review panel kept (04).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:588d6064028d425f6e4ecd17d2979ffe79e37eb3c2dbe8d474cf7fbbf40f4926",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "Selection and scopes, plan with files-read-once and estimate, delivery, polling, apply/decline single and batch (06, 05, 07; routes test).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/console-intelligence-routes.test.js",
+              "contentHash": "sha256:8457eefc3805b31cc0699b8dcd7e12bcad2f30c29b3a38f707864c680dfb2484",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-009",
+          "status": "satisfied",
+          "reason": "ask creates a tracked session and delivers or offers the request to copy; never on page open (31; routes test).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/console/intelligence.js",
+              "contentHash": "sha256:6bd82828d824b30d10ad427887a04a363bc94bffdf646e6a48c9c8fe64bf8a4a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-010",
+          "status": "satisfied",
+          "reason": "Token, Origin, JSON, read-only refusal, provenance; minimum-version confirm box (routes tests, console-intelligence tests).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/console-intelligence-routes.test.js",
+              "contentHash": "sha256:8457eefc3805b31cc0699b8dcd7e12bcad2f30c29b3a38f707864c680dfb2484",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-intelligence.test.js",
+              "contentHash": "sha256:c84adfe23e31db075749b14d56e49ecf42e0affaa182dc8abd1f8580113dcedd",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-011",
+          "status": "satisfied",
+          "reason": "Arabic RTL and English LTR, light and dark, 1440 and 390 px without horizontal scroll; empty, partial, stale, generating, failed and reviewed states (40-*, 20-*).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:973545aa9784267f9e52b88062c4d7b91129fbd5d81e8d3f4138f483c9ac6b6d",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-intelligence.test.js test/console-intelligence-routes.test.js test/console-knowledge.test.js test/session-rules.test.js test/console-ia.test.js test/console-facts.test.js test/console-first-run.test.js test/console-presentation.test.js test/console-control-room.test.js test/overview.test.js test/agent-bootstrap.test.js test/intelligence-derive.test.js test/project-intelligence-core.test.js (passed)",
+              "workId": "PF-0238",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "Agent permission rule now covers the agent-side intelligence commands",
+          "reason": "Required for agents to work without a prompt per read; every decision and --reveal still ask.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agents/grants.js",
+              "contentHash": "sha256:da3e49710cb7e1b78d5495515206422a4d18d36ec7d20ecdb57365182c0e7ed7",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/session-rules.test.js",
+              "contentHash": "sha256:03396c40b3c359560a9252397896c2811d5b4cc80e17766ca9a5c8f6d8689b91",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-01T21:41:54.646Z"
+}

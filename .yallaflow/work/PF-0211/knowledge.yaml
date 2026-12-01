@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Tracker Inbox (1.6.0): approved tickets come from any Engineering Tracker Protocol server via the tracker-api provider, scoped to one board per project: inbox list and inbox pull require requirements.providers[\"tracker-api\"].boardId in the shared config.yaml and refuse with TRACKER_BOARD_REQUIRED before any network call (never every board the token can see); pull refuses a ticket from another board (TRACKER_BOARD_MISMATCH) before claiming. yallaflow tracker map <board link|id> (console: Choose this project's board) checks the board with the developer's token and writes only that entry (baseUrl, boardId, writeBack), never a token. inbox pull claims first, then imports through intakeTicketCommand with a prefetched payload; tracker.json is written inside the intake's workspace lock (onCreated) and linked work is re-checked there (beforePersist). Tracker write commands run one per work item (.yallaflow/local/tracker-ops/<work-id>) and merge into the current tracker.json with mergeTrackerUpdate; network calls never run under the workspace lock. finish only reads tracker.json. Duplicate protection is local (open linked work in this checkout) plus the tracker's atomic claim only when writeBack is on.",
+      "evidence": [
+        "src/commands/inbox.js",
+        "src/commands/tracker.js",
+        "src/tracker/ledger.js",
+        "verification:V-005"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0201"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:22:01.406Z",
+      "factId": "CTX-0211",
+      "promotedAt": "2026-12-01T12:22:01.803Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket provider coupling: the intake layer is provider-neutral (src/intake/providers/index.js registry with github, jira, azure-devops, tracker-api adapters and one normalized ticket shape), but the Tracker Inbox layer (src/tracker/*, commands/inbox.js, commands/tracker.js, console/inbox.js, console/autosync.js) supports only tracker-api: one tracker and one board per project (config.yaml), one saved user connection per OS user (no connection id), numeric ticket ids, and links keyed by tracker origin plus ticket id. Adding an inbox provider requires generalizing this layer.",
+      "evidence": [
+        "src/intake/providers/index.js",
+        "src/tracker/config.js",
+        "src/tracker/connection.js",
+        "src/commands/inbox.js"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0208"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:22:01.608Z",
+      "factId": "CTX-0212",
+      "promotedAt": "2026-12-01T12:22:02.353Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T12:22:02.353Z",
+  "reviewedAt": "2026-12-01T12:22:02.353Z"
+}

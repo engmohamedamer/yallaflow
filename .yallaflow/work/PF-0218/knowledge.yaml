@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Tracker Inbox (1.6.0): approved tickets come from the project's ticket sources (src/tracker/connections.js resolveConnections: requirements.sources[] and the legacy providers[\"tracker-api\"] entry), each scoped to one board: a source without a board refuses with TRACKER_BOARD_REQUIRED before any network call, and pull refuses a ticket from another board (TRACKER_BOARD_MISMATCH) before claiming. inbox list lists every source (rows carry source; a failing source is reported in sources[] and never hides the others); inbox pull needs --source when there are several. Links in work/<id>/tracker.json (schemaVersion 1) record source {id, provider} and ticket.externalId; tracker writes, finish's follow-up and console auto-sync resolve a link's connection with connectionForLink (source id, else provider+origin for older links). Pull claims first, imports through intakeTicketCommand with a prefetched payload, writes tracker.json inside the intake lock (onCreated) after re-checking linked work (beforePersist). Duplicate protection: local open-linked-work check, plus the tracker's atomic claim only when writeBack is on.",
+      "evidence": [
+        "src/commands/inbox.js",
+        "src/tracker/connections.js",
+        "src/tracker/ledger.js",
+        "verification:V-001"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0211"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:59:13.465Z",
+      "factId": "CTX-0215",
+      "promotedAt": "2026-12-01T12:59:14.156Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket provider coupling: the intake layer is provider-neutral (src/intake/providers/index.js registry with github, jira, azure-devops, tracker-api adapters and one normalized ticket shape). The Tracker Inbox reaches trackers only through ticket source modules (src/tracker/sources/) and resolved connections (src/tracker/connections.js), so a project can have several sources with portable ids; but the only source module is tracker-api (Tasks Sys), ticket ids it handles are numeric, and duplicate checks key on tracker origin plus ticket id. Adding another provider means a new source module (and its readiness policy), not changes to the Inbox commands.",
+      "evidence": [
+        "src/tracker/sources/index.js",
+        "src/tracker/connections.js",
+        "src/intake/providers/index.js"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0212"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:59:13.662Z",
+      "factId": "CTX-0216",
+      "promotedAt": "2026-12-01T12:59:14.841Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T12:59:14.841Z",
+  "reviewedAt": "2026-12-01T12:59:14.841Z"
+}

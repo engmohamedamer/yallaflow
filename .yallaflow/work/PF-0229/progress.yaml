@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:19:54.751Z",
+      "completedAt": "2026-12-01T14:19:54.751Z",
+      "summary": "Session identity, binding, activeWork readers/writers, ownership, mutation surface, lanes, recovery and compatibility mapped with citations; proposal recorded in work.md Findings",
+      "evidence": [
+        "src/cli.js:525-538"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:19:55.716Z",
+      "completedAt": "2026-12-01T14:19:55.716Z",
+      "summary": "Root cause class: no session identity reaches the CLI and implicit ids resolve to a checkout-wide activeWork; proposal targets inferred ids first",
+      "evidence": [
+        "src/core/transitions.js:29-45"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:19:56.882Z",
+      "completedAt": "2026-12-01T14:19:56.882Z",
+      "summary": "Re-checked the central guard location and that no session variable exists in src",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T14:19:56.882Z"
+}

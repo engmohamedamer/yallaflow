@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "YallaFlow derives a read-only, deterministic view of the project's modules, dependencies, architecture nodes and technology stack from the repository, without storing it and without AI.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:08:08.134Z",
+      "updatedAt": "2026-12-01T18:08:08.134Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "yallaflow intelligence --json returns modules grouped by source root, each with file count, languages, entry points, dependencies and dependents derived from imports (JS/TS, Python, PHP PSR-4, Go), with every edge labelled detected and carrying sample files.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:08:08.134Z",
+      "updatedAt": "2026-12-01T18:08:08.134Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "Languages without import parsing still list their modules and are reported as having no dependency data; nothing is fabricated.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:08:08.134Z",
+      "updatedAt": "2026-12-01T18:08:08.134Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-001",
+      "statement": "The consolidated stack distinguishes declared dependencies from ones imported by source (used), lists datastores, caches, queues, search and integrations detected from compose images and known SDK packages, and has no duplicates or undefined counts.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:08:08.134Z",
+      "updatedAt": "2026-12-01T18:08:08.134Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-001",
+      "statement": "Facts are linked to modules by their evidence paths; test fixtures, ignored directories and symlinks are skipped; .env and non-source files are never read.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:08:08.134Z",
+      "updatedAt": "2026-12-01T18:08:08.134Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-001",
+      "statement": "The walk is bounded (file count and size caps) and reports truncation.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:08:08.134Z",
+      "updatedAt": "2026-12-01T18:08:08.134Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T18:08:08.134Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T18:08:08.134Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T18:08:08.134Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T18:08:08.134Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T18:08:08.134Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-01T18:08:08.134Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T18:08:08.134Z"
+}

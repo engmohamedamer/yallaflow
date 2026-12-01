@@ -1,0 +1,45 @@
+{
+  "id": "PF-0228",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Agent contract: agents never guess work item IDs; they capture and reuse the exact ID printed by the creating command and pass it explicitly, and do not rely on the checkout's shared active work item when several sessions work concurrently (owner-approved recommendation A from PF-0226)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T14:16:42.477Z",
+  "updatedAt": "2026-12-01T14:18:35.167Z",
+  "title": "Agent contract: agents never guess work item IDs; they capture and reuse the exact ID printed by the creating command and pass it explicitly, and do not rely on the checkout's shared active work item when several sessions work concurrently (owner-approved recommendation A from PF-0226)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T14:16:42.559Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T14:18:35.167Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

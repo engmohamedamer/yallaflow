@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/project-intelligence-core.test.js",
+        "test/intelligence-derive.test.js",
+        "test/knowledge-retire.test.js",
+        "test/agent-contract.test.js",
+        "test/state-ownership.test.js",
+        "test/shared-project.test.js",
+        "test/cli.test.js",
+        "test/pilot-hardening.test.js",
+        "test/context-schema.test.js",
+        "test/context-ledger.test.js",
+        "test/console-knowledge.test.js"
+      ],
+      "displayCommand": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T19:45:51.429Z",
+      "finishedAt": "2026-12-01T19:47:17.061Z",
+      "verifiedAt": "2026-12-01T19:47:17.061Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/project-intelligence-core.test.js",
+        "test/intelligence-derive.test.js",
+        "test/knowledge-retire.test.js",
+        "test/agent-contract.test.js",
+        "test/state-ownership.test.js",
+        "test/shared-project.test.js",
+        "test/cli.test.js",
+        "test/pilot-hardening.test.js",
+        "test/context-schema.test.js",
+        "test/context-ledger.test.js",
+        "test/console-knowledge.test.js",
+        "test/console-intelligence-routes.test.js"
+      ],
+      "displayCommand": "node --test test/project-intelligence-core.test.js test/intelligence-derive.test.js test/knowledge-retire.test.js test/agent-contract.test.js test/state-ownership.test.js test/shared-project.test.js test/cli.test.js test/pilot-hardening.test.js test/context-schema.test.js test/context-ledger.test.js test/console-knowledge.test.js test/console-intelligence-routes.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T19:57:37.751Z",
+      "finishedAt": "2026-12-01T19:58:55.065Z",
+      "verifiedAt": "2026-12-01T19:58:55.065Z",
+      "log": "V-002-verification.log"
+    }
+  ]
+}

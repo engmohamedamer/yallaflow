@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:14:26.802Z",
+      "completedAt": "2026-12-01T12:14:27.013Z",
+      "summary": "Board scoping lives only in config.yaml requirements.providers[tracker-api].boardId (optional). resolveTrackerSettings builds user-connection settings with boardId null; client.ready sends board_id only when set; Tasks Sys ready() then returns approved tickets from every board the token user is a member of (boardMemberships); show() returns board.id, so pull can check it. inboxPull fetches any ticket by id with no board check. config.yaml is human-owned but written by narrow commands (branches configure writes only its block) — the model for a tracker map command.",
+      "evidence": [
+        "src/tracker/config.js"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:14:27.226Z",
+      "completedAt": "2026-12-01T12:14:27.444Z",
+      "summary": "Root cause: no required project-to-board mapping. With the saved connection (or a config entry without boardId) inbox list calls /ready without board_id and lists every accessible board; inbox pull accepts a ticket from any board. Reproduced V-001: unmapped project listed Board 2 and Board 3. Fix plan: inbox list/pull refuse with TRACKER_BOARD_REQUIRED (before any network call) unless the shared config.yaml entry has boardId; pull refuses TRACKER_BOARD_MISMATCH before claiming when the ticket's board differs; list drops rows from other boards; new 'yallaflow tracker map <board link|id>' checks the board with the developer's token and writes only requirements.providers[tracker-api] {baseUrl, boardId, writeBack} (no token); console shows a Choose board card that runs it; saved tokens are kept, so nobody reconnects.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:22:00.247Z",
+      "completedAt": "2026-12-01T12:22:00.460Z",
+      "summary": "inbox list/pull require settings.boardId (requireBoard, TRACKER_BOARD_REQUIRED before any network call); pull refuses TRACKER_BOARD_MISMATCH before claiming; list drops rows from other boards. New 'yallaflow tracker map <board link|id> [--json]' (parseBoardInput, mapTrackerBoard): checks the board with the developer's token (not a member -> refused, nothing written), writes only requirements.providers[tracker-api] {baseUrl, boardId, writeBack (kept or true)} under the workspace lock after validateProjectConfig; no token. describeConnection reports boardId; tracker connect no longer reports a cross-board count. Console: POST tracker/map route (write route, read-only refused, option-like input refused) and a Choose this project's board card. Docs (tracker-inbox.md hybrid shared/personal setup, migration, local vs atomic duplicate protection; cli.md), CHANGELOG, and the unreleased v13 contract Tracker Inbox text updated. Tests updated for mapping and a board-isolation regression test added.",
+      "evidence": [
+        "src/commands/inbox.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:22:00.681Z",
+      "completedAt": "2026-12-01T12:22:00.900Z",
+      "summary": "Reproduction now refuses (V-002); tracker/console/intake/contract tests 95/95 (V-003), 153/153 (V-004), 132/132 (V-005).",
+      "evidence": [
+        "verification:V-005"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T12:22:00.900Z"
+}

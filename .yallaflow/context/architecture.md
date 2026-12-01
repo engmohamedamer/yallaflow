@@ -1115,38 +1115,6 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - docs/agents.md (repository @ 5b9190c)
   - node --test test/session-rules.test.js (passed) (runtime, PF-0195 V-010)
 
-<!-- yallaflow-fact:CTX-0201 -->
-### CTX-0201 — Tracker Inbox (1.6.0): approved tickets come from any Engineering Tracker Protocol server via the tracker-api provider (config.yaml requirements.providers["tracker-api"], token only from an env var, origin-pinned, no redirects). inbox pull claims first, then imports through intakeTicketCommand with a prefetched payload; tracker.json is written inside the intake's workspace lock (onCreated) and linked work is re-checked there (beforePersist). Tracker write commands run one per work item (.yallaflow/local/tracker-ops/<work-id> marker) and merge their events/claim/lastSync into the current tracker.json with mergeTrackerUpdate; network calls never run under the workspace lock. finish only reads tracker.json.
-
-- **State:** current
-- **Confidence:** confirmed
-- **Provenance:** repository
-- **Source work:** PF-0199
-- **Knowledge ID:** K-001
-- **Promoted at:** 2026-11-30T22:07:01.967Z
-- **Verified:** 2026-11-30T22:07:01.967Z (commit 5feed79)
-- **Evidence:**
-  - src/commands/inbox.js (repository @ 5feed79)
-  - src/tracker/ledger.js (repository @ 5feed79)
-  - src/commands/tracker.js (repository @ 5feed79)
-  - npm run check (passed) (runtime, PF-0199 V-002)
-
-<!-- yallaflow-fact:CTX-0203 -->
-### CTX-0203 — Tracker connection (1.6.0): besides a project's config.yaml requirements.providers["tracker-api"] entry, each developer can save their own task-system link and token once (console Approved tickets → Tasks Sys → Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). loadTrackerConfig uses it when the project has no entry (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.
-
-- **State:** current
-- **Confidence:** confirmed
-- **Provenance:** repository
-- **Source work:** PF-0200
-- **Knowledge ID:** K-001
-- **Promoted at:** 2026-11-30T23:04:54.693Z
-- **Verified:** 2026-11-30T23:04:54.693Z (commit 047690f)
-- **Evidence:**
-  - src/tracker/connection.js (repository @ 047690f)
-  - src/tracker/config.js (repository @ 047690f)
-  - src/console/inbox.js (repository @ 047690f)
-  - npm run check (passed) (runtime, PF-0200 V-004)
-
 <!-- yallaflow-fact:CTX-0204 -->
 ### CTX-0204 — Console information architecture (PF-0198, Command Center direction B, planned 1.6.0): topbar(r) in resources/console/app.js renders a sidebar with a project card (switcher) on top, a core group Workspace #/map (also current on #/lines and #/item), Agent Control Center #/team (teamLabel(), one name whether agents are on or off) and Runtime & services #/run, then a Supporting group Pending actions (the Needs-you panel), Verification #/verify, Project knowledge #/overview, Analytics #/insights and Settings, with All projects in the footer; project pages have no tab bar (projectPage = head + body). Phones use five bottom tabs (Workspace, Agents, Runtime, Pending, More). #/team leads with a relationship map (agents on this machine → sessions → items/queue chain → worktrees) and #/run with a Canvas | List switch (service zones and dependsOn arrows; List is the health table): both are .gcanvas hosts of focusable [data-gnode] buttons whose links are drawn by placeGraphLinks() into an aria-hidden SVG after every render and resize, with an inspector (gsel/gtab per page) that reuses existing renderers and handlers (decisionCard, sessionRules, rosterActions, xLane, wtCard, serviceCard). Workspace leads with a compact next-action bar and wsSummary(); every station has the same fixed width (.map grid repeat(7, minmax(0, 1fr))) and every column stretches to the tallest (owner decisions 2026-12-01); the next-action bar and the summary row can be closed (the next action comes back when it changes); a board card opens a quick-look drawer (itemQuick). The item page is lifecycle rail + list, control column (itemControl), detail. workPlace() shows branch/worktree only from recorded data; liveness() labels sessions Quiet for N min (10) or Not responding yet (2) without acting. No server, approval, trust, queue or merge rule changed.
 
@@ -1162,5 +1130,237 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - resources/console/app.js (repository @ 967244f)
   - resources/console/app.css (repository @ 967244f)
   - npm test (passed) (runtime, PF-0201 V-001)
+
+<!-- yallaflow-fact:CTX-0206 -->
+### CTX-0206 — Console ticket auto-sync (PF-0205, 1.6.0): a running, writable console runs 'yallaflow tracker sync <id>' itself (src/console/autosync.js, through the project's write queue) when a pulled work item is DONE (open) or closed and tracker.json's lastSync does not record that state, the item still holds the ticket, and write-back is on for the same origin. It checks at start, on project add and after every workspace change (managed projects only, never lanes or read-only consoles); each item+state is tried once per console run, a failure is broadcast as a 'tracker' event and not retried until the state changes or the developer presses Update the ticket now; intermediate stages are never posted. finish and the CLI stay unchanged.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0205
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T09:35:14.912Z
+- **Verified:** 2026-12-01T09:35:14.912Z (commit bbecef1)
+- **Evidence:**
+  - src/console/autosync.js (repository @ bbecef1)
+  - src/console/server.js (repository @ bbecef1)
+  - test/console-tracker-autosync.test.js (repository @ bbecef1)
+
+<!-- yallaflow-fact:CTX-0209 -->
+### CTX-0209 — Console work item page (PF-0209, 1.6.0): one main column (viewItem: itemHead with a one-line title and Full title, itemFlow = horizontal station stepper whose steps open the station hand-off via data-art plus the checkpoint trace folded in <details data-sx=itrace>, itemControl = nowBanner + Agent & execution + actionBar), then detailsSection with the Request tab first (requestPanel: richText-formatted request, ticketBlock, attachments strip, requirements, decisions), Requirements & criteria grouped by requirement, Decisions & questions cards, Verification, Attachments gallery, Memory, History (+QC, Ticket). The Open work list (itemListPane) is a collapsible side panel remembered in store 'itemNav'. Attachment thumbnails load only for png/jpeg/gif/webp up to 8 MB through the existing /api/p/<pid>/sources/<id>/original endpoint as blob URLs; images open a lightbox (role=dialog, arrows follow the text direction, focus kept inside, Esc returns focus), other files open the existing file drawer. richText escapes everything first and only adds <p>, lists, <code> and ID tags.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0209
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T12:06:48.723Z
+- **Verified:** 2026-12-01T12:06:48.723Z (commit bbecef1)
+- **Evidence:**
+  - resources/console/app.js (repository @ bbecef1)
+  - test/console-item-page.test.js (repository @ bbecef1)
+
+<!-- yallaflow-fact:CTX-0210 -->
+### CTX-0210 — Tracker connection (1.6.0): besides a project's config.yaml requirements.providers["tracker-api"] entry, each developer can save their own task-system link and token once (console Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). resolveTrackerSettings(entry, env) in src/tracker/config.js is the single resolution used by loadTrackerConfig and by the tracker-api intake adapter (fetch and attachment downloads): the project entry wins, otherwise the saved connection (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0210
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T12:13:34.326Z
+- **Supersedes:** CTX-0203
+- **Verified:** 2026-12-01T12:13:34.326Z (commit bbecef1)
+- **Evidence:**
+  - src/tracker/config.js (repository @ bbecef1)
+  - src/intake/providers/tracker-api.js (repository @ bbecef1)
+  - src/tracker/connection.js (repository @ bbecef1)
+  - node --test test/tracker-inbox.test.js test/ticket-intake.test.js test/console-tracker-autosync.test.js test/intake.test.js (passed) (runtime, PF-0210 V-005)
+
+<!-- yallaflow-fact:CTX-0213 -->
+### CTX-0213 — Ticket sources (PF-0216): the Tracker Inbox reaches a tracker only through a source module registered in src/tracker/sources/index.js (SOURCES, sourceById, requireCapability). A source declares id, label, capabilities {list, claim atomic|best-effort|false, comment, transition states, release, attachments, readiness enforced|configured, actor, cursor} and readyCap, and implements listReady, getTicket, readinessOf, externalId, scopeOf/inScope and the writes it supports; a missing capability is refused (TRACKER_NOT_SUPPORTED), never emulated. Normalization stays in the intake adapter of the same id. The only source is tracker-api (Tasks Sys: enforced approval, atomic claim, 50-ticket ready cap).
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0216
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T12:47:18.498Z
+- **Verified:** 2026-12-01T12:47:18.498Z (commit bbecef1)
+- **Evidence:**
+  - src/tracker/sources/index.js (repository @ bbecef1)
+  - src/tracker/sources/tracker-api.js (repository @ bbecef1)
+  - node --test test/tracker-sources.test.js test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/console-control-room.test.js (passed) (runtime, PF-0216 V-001)
+
+<!-- yallaflow-fact:CTX-0214 -->
+### CTX-0214 — Ticket source connections (PF-0217): shared source entries live in .yallaflow/config.yaml requirements.sources[] ({id portable ^[a-z][a-z0-9-]{0,39}$, provider, baseUrl, name, scope {boardId}, readiness {kind}, writeBack, doneState, tokenVariable}; no credential fields; validated in src/shared/config.js) and the legacy requirements.providers["tracker-api"] entry, read as source id 'tracker-api'. Personal tokens stay in the user credential file (src/tracker/connection.js loadCredentials): schema 1 = one tracker-api credential, schema 2 = credentials[] keyed by provider+origin, written only when a second origin is saved. src/tracker/connections.js resolveConnections(root, env) merges them into connections with state ready | needs-token | needs-scope | invalid (implicit tracker-api connection from a saved credential when the project names none); publicConnection never carries settings or tokens. CLI: yallaflow tracker sources [--json]; tracker map --source <id>.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0217
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T12:55:03.374Z
+- **Verified:** 2026-12-01T12:55:03.374Z (commit bbecef1)
+- **Evidence:**
+  - src/tracker/connections.js (repository @ bbecef1)
+  - src/tracker/connection.js (repository @ bbecef1)
+  - src/shared/config.js (repository @ bbecef1)
+  - node --test test/tracker-connections.test.js test/tracker-sources.test.js test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/v110-compatibility.test.js (passed) (runtime, PF-0217 V-001)
+
+<!-- yallaflow-fact:CTX-0215 -->
+### CTX-0215 — Tracker Inbox (1.6.0): approved tickets come from the project's ticket sources (src/tracker/connections.js resolveConnections: requirements.sources[] and the legacy providers["tracker-api"] entry), each scoped to one board: a source without a board refuses with TRACKER_BOARD_REQUIRED before any network call, and pull refuses a ticket from another board (TRACKER_BOARD_MISMATCH) before claiming. inbox list lists every source (rows carry source; a failing source is reported in sources[] and never hides the others); inbox pull needs --source when there are several. Links in work/<id>/tracker.json (schemaVersion 1) record source {id, provider} and ticket.externalId; tracker writes, finish's follow-up and console auto-sync resolve a link's connection with connectionForLink (source id, else provider+origin for older links). Pull claims first, imports through intakeTicketCommand with a prefetched payload, writes tracker.json inside the intake lock (onCreated) after re-checking linked work (beforePersist). Duplicate protection: local open-linked-work check, plus the tracker's atomic claim only when writeBack is on.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0218
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T12:59:14.156Z
+- **Supersedes:** CTX-0211
+- **Verified:** 2026-12-01T12:59:14.156Z (commit bbecef1)
+- **Evidence:**
+  - src/commands/inbox.js (repository @ bbecef1)
+  - src/tracker/connections.js (repository @ bbecef1)
+  - src/tracker/ledger.js (repository @ bbecef1)
+  - node --test test/tracker-inbox.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/console-control-room.test.js test/state-ownership.test.js test/recursive-help-safety.test.js (passed) (runtime, PF-0218 V-001)
+
+<!-- yallaflow-fact:CTX-0216 -->
+### CTX-0216 — Ticket provider coupling: the intake layer is provider-neutral (src/intake/providers/index.js registry with github, jira, azure-devops, tracker-api adapters and one normalized ticket shape). The Tracker Inbox reaches trackers only through ticket source modules (src/tracker/sources/) and resolved connections (src/tracker/connections.js), so a project can have several sources with portable ids; but the only source module is tracker-api (Tasks Sys), ticket ids it handles are numeric, and duplicate checks key on tracker origin plus ticket id. Adding another provider means a new source module (and its readiness policy), not changes to the Inbox commands.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0218
+- **Knowledge ID:** K-002
+- **Promoted at:** 2026-12-01T12:59:14.841Z
+- **Supersedes:** CTX-0212
+- **Verified:** 2026-12-01T12:59:14.841Z (commit bbecef1)
+- **Evidence:**
+  - src/tracker/sources/index.js (repository @ bbecef1)
+  - src/tracker/connections.js (repository @ bbecef1)
+  - src/intake/providers/index.js (repository @ bbecef1)
+
+<!-- yallaflow-fact:CTX-0218 -->
+### CTX-0218 — Console Ticket Hub (PF-0220): the former Approved tickets page is the Ticket Hub (مركز التذاكر) at #/tickets (Tickets tab) and #/tickets/sources (Sources tab: setup apart from ticket work). It reads /api/p/:id/inbox, /tracker/connection (sources with state) and /tracker/linked (src/console/inbox.js readLinked: pulled tickets from local tracker.json, meta and reviews, never the network). A ticket-readiness decision from the console is POST /work/:id/tracker/readiness, running yallaflow approve|feedback --stage ticket-readiness with console decision provenance, only with a note and confirmed: true. Provider marks are inlined in app.js on a --logo-plate token; future providers (GitHub Issues, Jira, Azure DevOps Boards, GitLab Issues) are aria-disabled cards without controls.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0220
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T13:19:07.814Z
+- **Verified:** 2026-12-01T13:19:07.814Z (commit bbecef1)
+- **Evidence:**
+  - resources/console/app.js (repository @ bbecef1)
+  - src/console/inbox.js (repository @ bbecef1)
+  - src/console/server.js (repository @ bbecef1)
+  - node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js (passed) (runtime, PF-0220 V-002)
+
+<!-- yallaflow-fact:CTX-0219 -->
+### CTX-0219 — Work item isolation (PF-0226, 2026-12-01): YallaFlow has no session-to-work-item binding. CLI commands act on any explicit work id (advanceActiveWork src/core/transitions.js:29, checkpoint, verify, rulings, knowledge) and, without an id, on state.activeWork, which is one value per checkout shared by every session in it. Work ids are sequential per checkout (nextWorkId src/core/workspace.js:147). Protection is limited to lifecycle guards, stage gates, DONE refusing advance and append-only ledgers; the console agent bridge binds a session to a work item (src/agents/bridge.js:707) but does not pass that binding to the CLI. Agents must use the id a command printed, never a guessed next id.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0226
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T13:34:04.241Z
+- **Verified:** 2026-12-01T13:34:04.241Z (commit bbecef1)
+- **Evidence:**
+  - src/core/transitions.js (repository @ bbecef1)
+  - src/core/workspace.js (repository @ bbecef1)
+  - grep -n 'requestedWorkId ?? state.activeWork' src/core/transitions.js src/commands/checkpoint.js src/commands/verify.js && grep -n 'const workId = requestedWorkId ?? state.activeWork' src/core/transitions.js; ! grep -rnE 'createdBySession|sessionOwner|claimedBySession' src/core src/commands (passed) (runtime, PF-0226 V-001)
+
+<!-- yallaflow-fact:CTX-0220 -->
+### CTX-0220 — Project knowledge counts (PF-0222, 1.6.0): overview --json memory keeps current = every active fact (schema 1) and adds facts, needsCare (each fact once: unresolved, disputed, may be stale or stale evidence, the brief NEEDS CARE rule), toRevalidate (context status revalidate rule) and superseded; areas cover all eight CONTEXT_AREAS with a per-area needsCare. The console's need-care badge and the CLI overview line use needsCare; flags are never added together because unresolved/disputed overlap freshness.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0222
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T13:49:20.366Z
+- **Verified:** 2026-12-01T13:49:20.366Z (commit bbecef1)
+- **Evidence:**
+  - src/overview/collect.js (repository @ bbecef1)
+  - test/overview.test.js (repository @ bbecef1)
+  - npm test (passed) (runtime, PF-0222 V-002)
+
+<!-- yallaflow-fact:CTX-0221 -->
+### CTX-0221 — Fact browser (PF-0223, 1.6.0): yallaflow context list --json [--all] prints yallaflow.context-list/1 (each fact with freshness, changed/missing evidence paths, needs-care flags, evidence text, origins, supersession). The console route GET /api/p/<pid>/facts (src/console/facts.js) reads it through the runner and searches (text, evidence, origin work item), filters (status care|stale|unresolved|disputed|fresh|unknown|active|superseded|all, area) and pages (10/25/50/100) server-side; the Project knowledge page lists every fact through it instead of 12 per area.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0223
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T13:49:25.051Z
+- **Verified:** 2026-12-01T13:49:25.051Z (commit bbecef1)
+- **Evidence:**
+  - src/console/facts.js (repository @ bbecef1)
+  - src/commands/context.js (repository @ bbecef1)
+  - test/console-facts.test.js (repository @ bbecef1)
+  - npm test (passed) (runtime, PF-0223 V-001)
+
+<!-- yallaflow-fact:CTX-0222 -->
+### CTX-0222 — Stack view (PF-0224, 1.6.0): detectStack keeps one raw entry per source (Setup diffs scans by kind+component+path); overview --json adds stack.components, one row per component and kind with every source, declared versions and a file count that is null when only a dependency names a language, excluding test-fixture paths, and marks fixture manifests as modules[].fixture. Console and CLI read components, so no technology repeats and no count prints as undefined.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0224
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T13:49:29.558Z
+- **Verified:** 2026-12-01T13:49:29.558Z (commit bbecef1)
+- **Evidence:**
+  - src/overview/collect.js (repository @ bbecef1)
+  - test/overview.test.js (repository @ bbecef1)
+  - npm test (passed) (runtime, PF-0224 V-001)
+
+<!-- yallaflow-fact:CTX-0224 -->
+### CTX-0224 — Evidence review reads (PF-0230, 1.6.0): yallaflow context show <CTX> --json (yallaflow.fact-detail/1: per-evidence status, base commit, recorded hash, +/- lines, lineage, history) and yallaflow context diff <CTX> <path> [--offset] [--reveal] --json (yallaflow.evidence-diff/1) in src/context/evidence-view.js. Local-first: real content for the developer, secret-looking values masked by default and shown with an explicit reveal, never persisted or logged; still refused: paths that are not the fact's repository evidence, '..' and symlinks resolving outside the project, secret files (SECRET_FILE, the Review & Merge rule: .env*, .pem/.key/.p12/.pfx, SSH keys) and binary content; 400-line pages with truncated/remaining; missing revision or a commit absent from Git is reported and the current file shown instead. Each result carries revision {base, recordedHash, currentHash, diffHash} for binding a review. Console: GET /api/p/<pid>/facts/<CTX> and /facts/<CTX>/diff (Cache-Control no-store).
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0230
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T14:26:42.866Z
+- **Verified:** 2026-12-01T14:26:42.866Z (commit bbecef1)
+- **Evidence:**
+  - src/context/evidence-view.js (repository @ bbecef1)
+  - test/context-evidence-view.test.js (repository @ bbecef1)
+  - node --test test/context-evidence-view.test.js test/console-facts.test.js test/overview.test.js (passed) (runtime, PF-0230 V-001)
+
+<!-- yallaflow-fact:CTX-0228 -->
+### CTX-0228 — Project Intelligence (1.6.0): business flows, modules and the product overview are ordinary project facts (areas business-flow and module; product on project) with a validated structured body (src/knowledge/structured.js). Agents only draft them in a knowledge session with purpose intelligence (knowledge draft); a person approves (approve-draft) or rejects (reject-draft); promote/reject refuse drafts. Agent review proposals (knowledge propose-review) are bound to the SHA-256 of every evidence file the agent read and to the fact fingerprint; apply-proposal refuses one whose fact or evidence changed, and an applied valid proposal counts as the review of the changed files. review-plan groups facts by shared changed evidence so each file is read once.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0238
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T21:42:12.911Z
+- **Verified:** 2026-12-01T21:42:12.911Z (commit bbecef1)
+- **Evidence:**
+  - src/knowledge/structured.js#validateBody (repository @ bbecef1)
+  - src/knowledge/session.js#applyProposals (repository @ bbecef1)
+  - src/knowledge/review-plan.js#reviewPlan (repository @ bbecef1)
+
+<!-- yallaflow-fact:CTX-0229 -->
+### CTX-0229 — Derived project intelligence is computed on read and never stored: yallaflow intelligence --json walks source files (bounded, ignoring vendor/build/fixtures/symlinks, never .env), groups modules by source root, derives module dependencies from imports (JS/TS, Python, PHP PSR-4, Go), declared versus imported dependencies and known datastores/integrations, and joins them with project memory (health, structured facts with per-step freshness, an architecture graph whose relationships carry a basis: detected, verified, inferred, unresolved). The console reads it through GET /api/p/<pid>/intelligence and sends agent requests only through an explicit POST knowledge/ask.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0238
+- **Knowledge ID:** K-002
+- **Promoted at:** 2026-12-01T21:42:13.446Z
+- **Verified:** 2026-12-01T21:42:13.446Z (commit bbecef1)
+- **Evidence:**
+  - src/intelligence/derive.js#deriveIntelligence (repository @ bbecef1)
+  - src/intelligence/collect.js#collectIntelligence (repository @ bbecef1)
+  - src/console/intelligence.js#prepareAgentRequest (repository @ bbecef1)
 
 <!-- yallaflow-context:end -->

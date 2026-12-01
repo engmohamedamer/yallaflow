@@ -1,5 +1,5 @@
 import { loadProjectConfig } from '../shared/config.js';
-import { loadConnection } from './connection.js';
+import { loadCredentials } from './connection.js';
 
 // Tracker Inbox configuration (1.6.0, PF-0199). The tracker is a developer decision kept in
 // the human-owned .yallaflow/config.yaml, never something a ticket or a URL can choose:
@@ -32,7 +32,7 @@ export const CONFIG_SNIPPET = `"requirements": { "providers": { "${TRACKER_PROVI
 // Validates a raw provider entry. Returns the normalized settings; throws TrackerError.
 export function normalizeTrackerConfig(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    throw new TrackerError('TRACKER_NOT_CONFIGURED', `No tracker is connected. Open Approved tickets in the console and choose Configure (or run: yallaflow tracker connect <tracker link>), or add it to .yallaflow/config.yaml:\n  ${CONFIG_SNIPPET}`);
+    throw new TrackerError('TRACKER_NOT_CONFIGURED', `No tracker is connected. Open Ticket Hub → Sources in the console and choose Connect (or run: yallaflow tracker connect <tracker link>), or add it to .yallaflow/config.yaml:\n  ${CONFIG_SNIPPET}`);
   }
   let url;
   try {
@@ -71,17 +71,30 @@ const savedTokens = new WeakMap();
 // environment variable, when set, still takes precedence over it.
 export async function loadTrackerConfig(root, env = process.env) {
   const config = await loadProjectConfig(root).catch(() => ({}));
-  const entry = config?.requirements?.providers?.[TRACKER_PROVIDER];
-  const connection = await loadConnection(env);
+  const legacy = config?.requirements?.providers?.[TRACKER_PROVIDER];
+  // PF-0217: a project that lists its tracker only in requirements.sources[] uses the first
+  // Tasks Sys source there (several sources are chosen by id in the Inbox commands).
+  const listed = (Array.isArray(config?.requirements?.sources) ? config.requirements.sources : []).find((entry) => entry?.provider === TRACKER_PROVIDER);
+  if (!legacy && listed) {
+    const { id: _id, provider: _provider, scope, readiness: _readiness, ...rest } = listed;
+    return resolveTrackerSettings({ ...rest, ...(scope?.boardId !== undefined ? { boardId: scope.boardId } : {}) }, env);
+  }
+  return resolveTrackerSettings(legacy, env);
+}
+
+// The same resolution from a raw config.yaml entry (or none), for callers that have the
+// entry but not the project root: the tracker-api intake adapter (`intake ticket
+// tracker:<n> --fetch`, attachment downloads during `inbox pull`). PF-0210: without it those
+// paths ignored the developer's saved connection.
+export async function resolveTrackerSettings(entry, env = process.env) {
+  // PF-0217: saved credentials are keyed by provider and tracker origin.
+  const credentials = (await loadCredentials(env)).filter((item) => item.provider === TRACKER_PROVIDER);
   let settings;
   if (entry) settings = normalizeTrackerConfig(entry);
-  else if (connection) settings = Object.freeze({ ...normalizeTrackerConfig({ baseUrl: connection.baseUrl, name: connection.name ?? undefined, writeBack: true }), connected: true });
+  else if (credentials.length) settings = Object.freeze({ ...normalizeTrackerConfig({ baseUrl: credentials[0].baseUrl, name: credentials[0].name ?? undefined, writeBack: true }), connected: true });
   else settings = normalizeTrackerConfig(entry);
-  if (connection) {
-    let origin = null;
-    try { origin = new URL(connection.baseUrl).origin; } catch { /* ignored */ }
-    if (origin === settings.origin) savedTokens.set(settings, connection.token);
-  }
+  const saved = credentials.find((item) => item.origin === settings.origin);
+  if (saved) savedTokens.set(settings, saved.token);
   return settings;
 }
 
@@ -97,5 +110,5 @@ export function trackerToken(settings, env = process.env) {
   if (typeof value === 'string' && value.trim()) return value.trim();
   const saved = savedTokens.get(settings);
   if (saved) return saved;
-  throw new TrackerError('TRACKER_TOKEN_MISSING', `No tracker token. Open Approved tickets in the console and choose Configure (or run: yallaflow tracker connect ${settings.baseUrl}), or set the environment variable ${settings.tokenVariable}.`);
+  throw new TrackerError('TRACKER_TOKEN_MISSING', `No tracker token. Open Ticket Hub → Sources in the console and choose Connect (or run: yallaflow tracker connect ${settings.baseUrl}), or set the environment variable ${settings.tokenVariable}.`);
 }

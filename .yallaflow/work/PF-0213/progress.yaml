@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:23:00.656Z",
+      "completedAt": "2026-12-01T12:23:00.842Z",
+      "summary": "Design source: production console (resources/console/app.css, app.js shell and viewTickets) = approved Command Center direction B as refined in PF-0206/PF-0209. Phase 1 added the board card."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:23:01.035Z",
+      "completedAt": "2026-12-01T12:23:01.235Z",
+      "summary": "Static previews only under research/ticket-hub/previews/: Ticket Hub (EN 'Ticket Hub', AR 'مركز التذاكر'), provider strip with logos, separate provider configuration, states: disconnected, configured (needs token), connected, loading, error, missing project mapping, illustrative multi-provider; unavailable providers clearly non-functional; light/dark and Arabic RTL. No console code changes."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:23:01.452Z",
+      "completedAt": "2026-12-01T12:23:01.663Z",
+      "summary": "Build one preview page with a state switcher reusing the real app.css; screenshot each state with Playwright for review."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:33:09.962Z",
+      "completedAt": "2026-12-01T12:33:10.152Z",
+      "summary": "Built research/ticket-hub/previews/ (index.html on the production app.css/tw.css, preview.js with the console's own shell icons and fixture data, preview.css with th-* additions using console tokens, provider logos, README). Nine states: connected, loading, error, missing mapping, needs-token, disconnected, sources tab, configure, illustrative multi-provider; EN/AR and light/dark. Screenshots in shots/ (all states EN light, plus AR, dark and mobile samples). No console code changed.",
+      "evidence": [
+        "research/ticket-hub/previews/index.html"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:33:10.927Z",
+      "completedAt": "2026-12-01T12:33:11.129Z",
+      "summary": "All nine states rendered in a headless browser with no console errors and were screenshotted; preview.js parses, fetches nothing; no console files changed by this item.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T12:33:11.129Z"
+}

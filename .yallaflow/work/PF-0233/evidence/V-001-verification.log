@@ -1,0 +1,736 @@
+TAP version 13
+# Subtest: AC-009: a working session with no event for 10 minutes reads "Quiet for N min"; a later event clears it
+ok 1 - AC-009: a working session with no event for 10 minutes reads "Quiet for N min"; a later event clears it
+  ---
+  duration_ms: 11.488192
+  type: 'test'
+  ...
+# Subtest: AC-009: a starting session with no event for 2 minutes reads "Not responding yet"; labels take no action
+ok 2 - AC-009: a starting session with no event for 2 minutes reads "Not responding yet"; labels take no action
+  ---
+  duration_ms: 4.582791
+  type: 'test'
+  ...
+# Subtest: AC-008: an item's branch and worktree come from recorded data only, and are absent when unknown
+ok 3 - AC-008: an item's branch and worktree come from recorded data only, and are absent when unknown
+  ---
+  duration_ms: 9.702392
+  type: 'test'
+  ...
+# Subtest: AC-003/AC-010: graph nodes are buttons with accessible names; links are decorative and drawn edge to edge
+ok 4 - AC-003/AC-010: graph nodes are buttons with accessible names; links are decorative and drawn edge to edge
+  ---
+  duration_ms: 4.649767
+  type: 'test'
+  ...
+# Subtest: AC-006/AC-011: the redesigned pages add no API call and show environment names only
+ok 5 - AC-006/AC-011: the redesigned pages add no API call and show environment names only
+  ---
+  duration_ms: 2.070054
+  type: 'test'
+  ...
+# Subtest: AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace
+ok 6 - AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace
+  ---
+  duration_ms: 2.243184
+  type: 'test'
+  ...
+# Subtest: AC-007: a board card opens the quick look; Open full page and focus return are kept
+ok 7 - AC-007: a board card opens the quick look; Open full page and focus return are kept
+  ---
+  duration_ms: 2.134923
+  type: 'test'
+  ...
+# Subtest: PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust and readiness, the quick look is not a fake modal
+ok 8 - PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust and readiness, the quick look is not a fake modal
+  ---
+  duration_ms: 4.307538
+  type: 'test'
+  ...
+# Subtest: PF-0201: app.css has balanced braces (a stray brace once dropped the summary row style)
+ok 9 - PF-0201: app.css has balanced braces (a stray brace once dropped the summary row style)
+  ---
+  duration_ms: 41.431812
+  type: 'test'
+  ...
+# Subtest: PF-0201: the next step and the summary close like notifications; a new next step shows again
+ok 10 - PF-0201: the next step and the summary close like notifications; a new next step shows again
+  ---
+  duration_ms: 2.294947
+  type: 'test'
+  ...
+# Subtest: PF-0204: the chat shows animated dots with a short working line, folds the rules, and the item page gives way to the open chat
+ok 11 - PF-0204: the chat shows animated dots with a short working line, folds the rules, and the item page gives way to the open chat
+  ---
+  duration_ms: 1.574303
+  type: 'test'
+  ...
+# Subtest: PF-0206: an idle agent reads "Ready · idle"; Off, Not connected, Needs setup, Working, Waiting and Error are told apart
+ok 12 - PF-0206: an idle agent reads "Ready · idle"; Off, Not connected, Needs setup, Working, Waiting and Error are told apart
+  ---
+  duration_ms: 19.332277
+  type: 'test'
+  ...
+# Subtest: PF-0206: the Workspace toolbar keeps every filter, drops the page Create button, and survives long names
+ok 13 - PF-0206: the Workspace toolbar keeps every filter, drops the page Create button, and survives long names
+  ---
+  duration_ms: 2.831497
+  type: 'test'
+  ...
+# Subtest: PF-0206: the Workspace next step is one line whose state, full text and reason stay reachable
+ok 14 - PF-0206: the Workspace next step is one line whose state, full text and reason stay reachable
+  ---
+  duration_ms: 1.857437
+  type: 'test'
+  ...
+# Subtest: the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+ok 15 - the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+  ---
+  duration_ms: 63.401332
+  type: 'test'
+  ...
+# Subtest: Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+ok 16 - Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+  ---
+  duration_ms: 18.710193
+  type: 'test'
+  ...
+# Subtest: read-only consoles and monitored projects see the decisions without any action
+ok 17 - read-only consoles and monitored projects see the decisions without any action
+  ---
+  duration_ms: 8.45211
+  type: 'test'
+  ...
+# Subtest: the agents timeline draws spans by status only, with a legend and a remembered toggle
+ok 18 - the agents timeline draws spans by status only, with a legend and a remembered toggle
+  ---
+  duration_ms: 71.205796
+  type: 'test'
+  ...
+# Subtest: Getting started lists the readiness steps and stays dismissed once dismissed
+ok 19 - Getting started lists the readiness steps and stays dismissed once dismissed
+  ---
+  duration_ms: 12.809499
+  type: 'test'
+  ...
+# Subtest: the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+ok 20 - the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+  ---
+  duration_ms: 17.240308
+  type: 'test'
+  ...
+# Subtest: the work list beside the item marks the open item, filters, and says each state in words
+ok 21 - the work list beside the item marks the open item, filters, and says each state in words
+  ---
+  duration_ms: 5.901867
+  type: 'test'
+  ...
+# Subtest: the now banner says whose turn it is and offers the existing action; read-only shows none
+ok 22 - the now banner says whose turn it is and offers the existing action; read-only shows none
+  ---
+  duration_ms: 6.301195
+  type: 'test'
+  ...
+# Subtest: work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+ok 23 - work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+  ---
+  duration_ms: 13.862874
+  type: 'test'
+  ...
+# Subtest: a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+ok 24 - a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+  ---
+  duration_ms: 8.076099
+  type: 'test'
+  ...
+# Subtest: the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+ok 25 - the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+  ---
+  duration_ms: 22.653661
+  type: 'test'
+  ...
+# Subtest: the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+ok 26 - the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+  ---
+  duration_ms: 23.078311
+  type: 'test'
+  ...
+# Subtest: Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+ok 27 - Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+  ---
+  duration_ms: 11.390746
+  type: 'test'
+  ...
+# Subtest: services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+ok 28 - services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+  ---
+  duration_ms: 7.674561
+  type: 'test'
+  ...
+# Subtest: Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+ok 29 - Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+  ---
+  duration_ms: 14.246645
+  type: 'test'
+  ...
+# Subtest: the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+ok 30 - the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+  ---
+  duration_ms: 14.476155
+  type: 'test'
+  ...
+# Subtest: Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+ok 31 - Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+  ---
+  duration_ms: 15.218854
+  type: 'test'
+  ...
+# Subtest: review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+ok 32 - review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+  ---
+  duration_ms: 4.245481
+  type: 'test'
+  ...
+# Subtest: Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+ok 33 - Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+  ---
+  duration_ms: 0.990226
+  type: 'test'
+  ...
+# Subtest: context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+ok 34 - context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+  ---
+  duration_ms: 973.077442
+  type: 'test'
+  ...
+# Subtest: fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+ok 35 - fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+  ---
+  duration_ms: 346.280534
+  type: 'test'
+  ...
+# Subtest: console GET /facts: token required, paged and filtered, read-only
+ok 36 - console GET /facts: token required, paged and filtered, read-only
+  ---
+  duration_ms: 544.830607
+  type: 'test'
+  ...
+# Subtest: console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+ok 37 - console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+  ---
+  duration_ms: 33.448754
+  type: 'test'
+  ...
+# Subtest: work detail carries the baseline draft once it is drafted, and only for a baseline
+ok 38 - work detail carries the baseline draft once it is drafted, and only for a baseline
+  ---
+  duration_ms: 737.248654
+  type: 'test'
+  ...
+# Subtest: Review the draft shows the facts by area, what is unresolved and what was not inspected
+ok 39 - Review the draft shows the facts by area, what is unresolved and what was not inspected
+  ---
+  duration_ms: 7.9502
+  type: 'test'
+  ...
+# Subtest: the draft panel: nothing without a draft, no decision when read-only, folded once approved
+ok 40 - the draft panel: nothing without a draft, no decision when read-only, folded once approved
+  ---
+  duration_ms: 9.956782
+  type: 'test'
+  ...
+# Subtest: while a required step is open, the optional run step is not offered beside it
+ok 41 - while a required step is open, the optional run step is not offered beside it
+  ---
+  duration_ms: 5.452475
+  type: 'test'
+  ...
+# Subtest: once nothing required is left, the Overview card offers running the app, marked optional once
+ok 42 - once nothing required is left, the Overview card offers running the app, marked optional once
+  ---
+  duration_ms: 1.970538
+  type: 'test'
+  ...
+# Subtest: readiness counts a stack running outside YallaFlow as running
+ok 43 - readiness counts a stack running outside YallaFlow as running
+  ---
+  duration_ms: 34.896458
+  type: 'test'
+  ...
+# Subtest: a trusted service already running outside YallaFlow reads as running, with Start off and why
+ok 44 - a trusted service already running outside YallaFlow reads as running, with Start off and why
+  ---
+  duration_ms: 13.410667
+  type: 'test'
+  ...
+# Subtest: a stopped trusted service keeps Start; a foreign port is still warned about
+ok 45 - a stopped trusted service keeps Start; a foreign port is still warned about
+  ---
+  duration_ms: 6.910529
+  type: 'test'
+  ...
+# Subtest: the project control follows the state: Start when stopped, Stop when running, both when partly up
+ok 46 - the project control follows the state: Start when stopped, Stop when running, both when partly up
+  ---
+  duration_ms: 15.576068
+  type: 'test'
+  ...
+# Subtest: a service row offers one Start or Stop that follows its state; Restart only while it runs
+ok 47 - a service row offers one Start or Stop that follows its state; Restart only while it runs
+  ---
+  duration_ms: 10.673412
+  type: 'test'
+  ...
+# Subtest: a service waiting in the approval card has no second Review and trust on its row
+ok 48 - a service waiting in the approval card has no second Review and trust on its row
+  ---
+  duration_ms: 12.193716
+  type: 'test'
+  ...
+# Subtest: approving a stack that already runs outside YallaFlow is one action that starts nothing
+ok 49 - approving a stack that already runs outside YallaFlow is one action that starts nothing
+  ---
+  duration_ms: 8.74381
+  type: 'test'
+  ...
+# Subtest: a stopped service keeps Approve and start, and starting reports through Start project
+ok 50 - a stopped service keeps Approve and start, and starting reports through Start project
+  ---
+  duration_ms: 5.676272
+  type: 'test'
+  ...
+# Subtest: the understanding ask carries the first request, and it is forgotten once understanding is under way
+ok 51 - the understanding ask carries the first request, and it is forgotten once understanding is under way
+  ---
+  duration_ms: 11.11494
+  type: 'test'
+  ...
+# Subtest: the understanding line shows its step, facts so far, last activity and whether an agent is working
+ok 52 - the understanding line shows its step, facts so far, last activity and whether an agent is working
+  ---
+  duration_ms: 22.69919
+  type: 'test'
+  ...
+# Subtest: the review shows the brief first, with citations, an inferred tag, honest coverage, and the fact list folded beneath
+ok 53 - the review shows the brief first, with citations, an inferred tag, honest coverage, and the fact list folded beneath
+  ---
+  duration_ms: 22.109316
+  type: 'test'
+  ...
+# Subtest: a draft without a brief looks exactly as before
+ok 54 - a draft without a brief looks exactly as before
+  ---
+  duration_ms: 2.984773
+  type: 'test'
+  ...
+# Subtest: the page opens a cited fact and starts a change request from a line
+ok 55 - the page opens a cited fact and starts a change request from a line
+  ---
+  duration_ms: 2.709152
+  type: 'test'
+  ...
+# Subtest: on the Overview the brief cites project-memory facts and marks lines whose facts need care
+ok 56 - on the Overview the brief cites project-memory facts and marks lines whose facts need care
+  ---
+  duration_ms: 17.396372
+  type: 'test'
+  ...
+# Subtest: Start here: the own request first, then suggestions with their reason and facts; a click only fills Create work
+ok 57 - Start here: the own request first, then suggestions with their reason and facts; a click only fills Create work
+  ---
+  duration_ms: 17.238529
+  type: 'test'
+  ...
+# Subtest: suggestions that match existing work are hidden; the Workspace panel steps aside once other work exists
+ok 58 - suggestions that match existing work are hidden; the Workspace panel steps aside once other work exists
+  ---
+  duration_ms: 18.993573
+  type: 'test'
+  ...
+# Subtest: nothing reliable to suggest: a plain empty state and the own-task action; hidden in read-only and before approval
+ok 59 - nothing reliable to suggest: a plain empty state and the own-task action; hidden in read-only and before approval
+  ---
+  duration_ms: 10.258082
+  type: 'test'
+  ...
+# Subtest: the draft review lists the proposed first tasks, read-only
+ok 60 - the draft review lists the proposed first tasks, read-only
+  ---
+  duration_ms: 7.294219
+  type: 'test'
+  ...
+# Subtest: an approval is seen without a reload: the cached overview is read again until understanding is established
+ok 61 - an approval is seen without a reload: the cached overview is read again until understanding is established
+  ---
+  duration_ms: 0.816428
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More entry; no Agents or Setup & run tab
+ok 62 - AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More entry; no Agents or Setup & run tab
+  ---
+  duration_ms: 8.911594
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-003: old routes and in-page anchors land on their new home
+ok 63 - AC-002/AC-003: old routes and in-page anchors land on their new home
+  ---
+  duration_ms: 31.950426
+  type: 'test'
+  ...
+# Subtest: AC-002: the bell still counts agent requests and leads to the Projects inbox
+ok 64 - AC-002: the bell still counts agent requests and leads to the Projects inbox
+  ---
+  duration_ms: 2.057439
+  type: 'test'
+  ...
+# Subtest: AC-001: Projects shows the Needs-you inbox above the cards and each card lists only its own lanes
+ok 65 - AC-001: Projects shows the Needs-you inbox above the cards and each card lists only its own lanes
+  ---
+  duration_ms: 11.637234
+  type: 'test'
+  ...
+# Subtest: AC-003 (PF-0198): a Project page has its head and body, and no tab bar that repeats the sidebar
+ok 66 - AC-003 (PF-0198): a Project page has its head and body, and no tab bar that repeats the sidebar
+  ---
+  duration_ms: 7.144237
+  type: 'test'
+  ...
+# Subtest: AC-004: Overview is summary, needs care, areas and stack in two columns, one on phones
+ok 67 - AC-004: Overview is summary, needs care, areas and stack in two columns, one on phones
+  ---
+  duration_ms: 1.645397
+  type: 'test'
+  ...
+# Subtest: AC-005: a failed service is one line with View log, Ask the agent to fix and Start again
+ok 68 - AC-005: a failed service is one line with View log, Ask the agent to fix and Start again
+  ---
+  duration_ms: 18.020824
+  type: 'test'
+  ...
+# Subtest: AC-006: the header shows Team or Solo with the branch, amber when Solo off the integration branch
+ok 69 - AC-006: the header shows Team or Solo with the branch, amber when Solo off the integration branch
+  ---
+  duration_ms: 23.201149
+  type: 'test'
+  ...
+# Subtest: AC-006: the New Project success step offers team mode as optional, with the confirmed flow
+ok 70 - AC-006: the New Project success step offers team mode as optional, with the confirmed flow
+  ---
+  duration_ms: 15.290712
+  type: 'test'
+  ...
+# Subtest: AC-007: every new label has Arabic and English; light and dark use the shared tokens
+ok 71 - AC-007: every new label has Arabic and English; light and dark use the shared tokens
+  ---
+  duration_ms: 3.43974
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-004: knowledge actions need the token, the Origin and JSON; they start one session, record console provenance and return Core refusals
+ok 72 - AC-002/AC-004: knowledge actions need the token, the Origin and JSON; they start one session, record console provenance and return Core refusals
+  ---
+  duration_ms: 5187.105333
+  type: 'test'
+  ...
+# Subtest: AC-002: a read-only console refuses knowledge actions
+ok 73 - AC-002: a read-only console refuses knowledge actions
+  ---
+  duration_ms: 910.740199
+  type: 'test'
+  ...
+# Subtest: agent text formats headings, lists, code, links, tables and Arabic without executable HTML
+ok 74 - agent text formats headings, lists, code, links, tables and Arabic without executable HTML
+  ---
+  duration_ms: 21.282951
+  type: 'test'
+  ...
+# Subtest: paste preserves ordinary text, queues real screenshot bytes, removes previews and releases URLs
+ok 75 - paste preserves ordinary text, queues real screenshot bytes, removes previews and releases URLs
+  ---
+  duration_ms: 8.000058
+  type: 'test'
+  ...
+# Subtest: file selection and paste combine; unsupported, empty and oversized files are explained
+ok 76 - file selection and paste combine; unsupported, empty and oversized files are explained
+  ---
+  duration_ms: 7.44893
+  type: 'test'
+  ...
+# Subtest: revision partial failure keeps pending files and retries without duplicating text or successful uploads
+ok 77 - revision partial failure keeps pending files and retries without duplicating text or successful uploads
+  ---
+  duration_ms: 6.406509
+  type: 'test'
+  ...
+# Subtest: create uploads pasted files through the existing bound request endpoint
+ok 78 - create uploads pasted files through the existing bound request endpoint
+  ---
+  duration_ms: 6.466803
+  type: 'test'
+  ...
+# Subtest: overview previews keep full facts available under View more, including after redraw
+ok 79 - overview previews keep full facts available under View more, including after redraw
+  ---
+  duration_ms: 9.437753
+  type: 'test'
+  ...
+# Subtest: AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+ok 80 - AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+  ---
+  duration_ms: 771.029283
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+ok 81 - AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+  ---
+  duration_ms: 1306.136583
+  type: 'test'
+  ...
+# Subtest: AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+ok 82 - AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+  ---
+  duration_ms: 2777.705202
+  type: 'test'
+  ...
+# Subtest: AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+ok 83 - AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+  ---
+  duration_ms: 1209.939118
+  type: 'test'
+  ...
+# Subtest: AC-001/AC-006: retiring records the state, reason, work and history; invalid retires and later transitions are refused
+ok 84 - AC-001/AC-006: retiring records the state, reason, work and history; invalid retires and later transitions are refused
+  ---
+  duration_ms: 4954.917204
+  type: 'test'
+  ...
+# Subtest: AC-002: a retired fact leaves active knowledge everywhere and stays in history
+ok 85 - AC-002: a retired fact leaves active knowledge everywhere and stays in history
+  ---
+  duration_ms: 3636.841118
+  type: 'test'
+  ...
+# Subtest: AC-003/AC-004: the ledger stays v1 until a retirement, then v3; YallaFlow 1.5.5 refuses v3; config.yaml is untouched
+ok 86 - AC-003/AC-004: the ledger stays v1 until a retirement, then v3; YallaFlow 1.5.5 refuses v3; config.yaml is untouched
+  ---
+  duration_ms: 2285.019004
+  type: 'test'
+  ...
+# Subtest: AC-005: on a Shared Project feature branch the retirement is staged, integrates as retired, and is blocked when the fact changed
+ok 87 - AC-005: on a Shared Project feature branch the retirement is staged, integrates as retired, and is blocked when the fact changed
+  ---
+  duration_ms: 2760.18698
+  type: 'test'
+  ...
+# Subtest: review: one work cannot stage two changes to one fact; a duplicate of a retired fact competes with the retirement
+ok 88 - review: one work cannot stage two changes to one fact; a duplicate of a retired fact competes with the retirement
+  ---
+  duration_ms: 1624.669784
+  type: 'test'
+  ...
+# Subtest: review: retirement records are validated strictly
+ok 89 - review: retirement records are validated strictly
+  ---
+  duration_ms: 1043.219979
+  type: 'test'
+  ...
+# Subtest: AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+ok 90 - AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+  ---
+  duration_ms: 2270.426188
+  type: 'test'
+  ...
+# Subtest: AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+ok 91 - AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+  ---
+  duration_ms: 4137.997071
+  type: 'test'
+  ...
+# Subtest: AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+ok 92 - AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+  ---
+  duration_ms: 2561.601196
+  type: 'test'
+  ...
+# Subtest: AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+ok 93 - AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+  ---
+  duration_ms: 2319.085316
+  type: 'test'
+  ...
+# Subtest: AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+ok 94 - AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+  ---
+  duration_ms: 1906.615518
+  type: 'test'
+  ...
+# Subtest: 8/9/11. shared enable is explicit, records policy and version, never commits or pushes
+ok 95 - 8/9/11. shared enable is explicit, records policy and version, never commits or pushes
+  ---
+  duration_ms: 3033.995094
+  type: 'test'
+  ...
+# Subtest: 10. an unhealthy or non-Git workspace cannot enable sharing, and nothing changes
+ok 96 - 10. an unhealthy or non-Git workspace cannot enable sharing, and nothing changes
+  ---
+  duration_ms: 1232.229632
+  type: 'test'
+  ...
+# Subtest: 11. an incompatible YallaFlow stops before any project-state mutation; read-only orientation still explains why
+ok 97 - 11. an incompatible YallaFlow stops before any project-state mutation; read-only orientation still explains why
+  ---
+  duration_ms: 3362.98203
+  type: 'test'
+  ...
+# Subtest: 12/52. a single-user workspace is unchanged until sharing is enabled: same IDs, no memory records, reads write nothing
+ok 98 - 12/52. a single-user workspace is unchanged until sharing is enabled: same IDs, no memory records, reads write nothing
+  ---
+  duration_ms: 3684.564029
+  type: 'test'
+  ...
+# Subtest: 13/14/16. two branches from the same base create work and sources without ID or path collision, and merge cleanly
+ok 99 - 13/14/16. two branches from the same base create work and sources without ID or path collision, and merge cleanly
+  ---
+  duration_ms: 3141.542827
+  type: 'test'
+  ...
+# Subtest: 15. legacy PF-\#\#\#\# and SRC-\#\#\#\# stay readable and keep allocating in single-user mode; both forms coexist
+ok 100 - 15. legacy PF-\#\#\#\# and SRC-\#\#\#\# stay readable and keep allocating in single-user mode; both forms coexist
+  ---
+  duration_ms: 1227.140083
+  type: 'test'
+  ...
+# Subtest: checkout tags: 10 Crockford-base32 characters, an unbiased byte mapping, drawn from crypto.randomBytes
+ok 101 - checkout tags: 10 Crockford-base32 characters, an unbiased byte mapping, drawn from crypto.randomBytes
+  ---
+  duration_ms: 8.321233
+  type: 'test'
+  ...
+# Subtest: high-volume deterministic non-reuse: one checkout allocating thousands of IDs across branch switches never repeats a number
+ok 102 - high-volume deterministic non-reuse: one checkout allocating thousands of IDs across branch switches never repeats a number
+  ---
+  duration_ms: 3650.395902
+  type: 'test'
+  ...
+# Subtest: a copied checkout gets a fresh clone tag; the identity is local, gitignored, and needs no join command
+ok 103 - a copied checkout gets a fresh clone tag; the identity is local, gitignored, and needs no join command
+  ---
+  duration_ms: 2505.693077
+  type: 'test'
+  ...
+# Subtest: one checkout never reuses an ID across branch switches or stashes
+ok 104 - one checkout never reuses an ID across branch switches or stashes
+  ---
+  duration_ms: 1615.658689
+  type: 'test'
+  ...
+# Subtest: 17. every global namespace is branch-safe after a multi-branch merge; work-scoped IDs are safe by scope
+ok 105 - 17. every global namespace is branch-safe after a multi-branch merge; work-scoped IDs are safe by scope
+  ---
+  duration_ms: 3016.765019
+  type: 'test'
+  ...
+# Subtest: 18/19/20/21. work captures its memory base; unchanged, unrelated, and referenced changes are told apart
+ok 106 - 18/19/20/21. work captures its memory base; unchanged, unrelated, and referenced changes are told apart
+  ---
+  duration_ms: 1506.502995
+  type: 'test'
+  ...
+# Subtest: 22. without Git the memory base is still a deterministic content fingerprint
+ok 107 - 22. without Git the memory base is still a deterministic content fingerprint
+  ---
+  duration_ms: 98.65406
+  type: 'test'
+  ...
+# Subtest: 23/24/25/26. on a feature branch knowledge is staged work-locally; canonical memory is untouched; DONE and handoff stay coherent
+ok 108 - 23/24/25/26. on a feature branch knowledge is staged work-locally; canonical memory is untouched; DONE and handoff stay coherent
+  ---
+  duration_ms: 2962.388854
+  type: 'test'
+  ...
+# Subtest: a relation proposed against a fact that changes before promotion is refused at staging (revalidate first)
+ok 109 - a relation proposed against a fact that changes before promotion is refused at staging (revalidate first)
+  ---
+  duration_ms: 1263.703793
+  type: 'test'
+  ...
+# Subtest: 27/28/29/30/35. safe new facts, reconfirmations, supersessions, and exact duplicates integrate with full provenance
+ok 110 - 27/28/29/30/35. safe new facts, reconfirmations, supersessions, and exact duplicates integrate with full provenance
+  ---
+  duration_ms: 5284.347699
+  type: 'test'
+  ...
+# Subtest: 31/40. conflicting parallel supersessions block, never overwrite, and memory stays healthy until reconciled
+ok 111 - 31/40. conflicting parallel supersessions block, never overwrite, and memory stays healthy until reconciled
+  ---
+  duration_ms: 5232.728659
+  type: 'test'
+  ...
+# Subtest: 32. a stale base on a feature branch is detected before push, with developer-facing guidance
+ok 112 - 32. a stale base on a feature branch is detected before push, with developer-facing guidance
+  ---
+  duration_ms: 3848.776104
+  type: 'test'
+  ...
+# Subtest: 33/34. integration retry is idempotent and an interrupted or failed integration is never half-applied
+ok 113 - 33/34. integration retry is idempotent and an interrupted or failed integration is never half-applied
+  ---
+  duration_ms: 3902.401551
+  type: 'test'
+  ...
+# Subtest: integration is deterministic: two maintainers integrating the same merge produce identical files
+ok 114 - integration is deterministic: two maintainers integrating the same merge produce identical files
+  ---
+  duration_ms: 2337.801917
+  type: 'test'
+  ...
+# Subtest: doctor detects unsafe shared state: legacy IDs after sharing, local state committed or misplaced, bad metadata, missing CTX, missing provenance
+ok 115 - doctor detects unsafe shared state: legacy IDs after sharing, local state committed or misplaced, bad metadata, missing CTX, missing provenance
+  ---
+  duration_ms: 3031.929988
+  type: 'test'
+  ...
+# Subtest: 47/48/49/50/51. shared check is read-only, provider-neutral, passes a safe branch, and fails a stale one with actionable output
+ok 116 - 47/48/49/50/51. shared check is read-only, provider-neutral, passes a safe branch, and fails a stale one with actionable output
+  ---
+  duration_ms: 2714.416372
+  type: 'test'
+  ...
+# Subtest: 51b/git-scan: the Git scan catches every invocation form, every forbidden subcommand, and git-ops shapes outside the approved set
+ok 117 - 51b/git-scan: the Git scan catches every invocation form, every forbidden subcommand, and git-ops shapes outside the approved set
+  ---
+  duration_ms: 11.144012
+  type: 'test'
+  ...
+# Subtest: 51/no-network: YallaFlow source never invokes mutating or network Git subcommands and calls no LLM provider
+ok 118 - 51/no-network: YallaFlow source never invokes mutating or network Git subcommands and calls no LLM provider
+  ---
+  duration_ms: 295.016799
+  type: 'test'
+  ...
+# Subtest: 42/43/44/45. the adapter orients automatically; finish speaks outcome language and keeps the audit in --verbose
+ok 119 - 42/43/44/45. the adapter orients automatically; finish speaks outcome language and keeps the audit in --verbose
+  ---
+  duration_ms: 2738.542663
+  type: 'test'
+  ...
+# Subtest: 53/54. single-user baseline, freshness, reconciliation helpers and durable sources behave as before
+ok 120 - 53/54. single-user baseline, freshness, reconciliation helpers and durable sources behave as before
+  ---
+  duration_ms: 1160.65064
+  type: 'test'
+  ...
+# Subtest: read commands never write in a Shared Project — not even a fresh clone's local identity
+ok 121 - read commands never write in a Shared Project — not even a fresh clone's local identity
+  ---
+  duration_ms: 10863.089267
+  type: 'test'
+  ...
+1..121
+# tests 121
+# suites 0
+# pass 121
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74652.907969

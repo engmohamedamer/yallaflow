@@ -18,7 +18,7 @@ const iso = (minAgo) => new Date(Date.now() - minAgo * 60000).toISOString();
 function room(over = {}) {
   const lang = over.lang ?? 'en';
   const saved = new Map(Object.entries(over.saved ?? {}));
-  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), 
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), kItemState: () => null, sessFor: () => null, // PF-0239: knowledge sessions have their own tests
     lang, pid: 'p1', projects: [{ id: 'p1', name: 'Shop', mode: 'manage' }, { id: 'p2', name: 'Blog', mode: 'manage' }], consoleReadOnly: false, readOnly: false, agentsOn: true,
     execView: { inbox: [], limits: [], lanes: [] }, execError: null, agent: null, runtime: null, readiness: null, snap: { project: { name: 'Shop', activeWork: null }, items: [] }, overview: null,
     projectOverview: null, machineInfo: null, reduced: true,
@@ -51,7 +51,9 @@ test('the next step follows recorded state: oldest decision, then a failed check
   assert.match(first, /Review the specification of PF-0001/, 'the oldest waiting decision comes first');
   assert.match(first, /data-gate="specification" data-gate-item="PF-0001"/, 'the existing gate dialog (note and tick) is the action');
   assert.match(first, /data-next-why aria-expanded="false"/);
-  assert.match(first, /<p class="nba-why" id="nba-why-ws" hidden>/);
+  assert.match(first, /<div class="nl-more" id="nba-why-ws" hidden><p class="nl-full">/, 'PF-0206: Details shows the full text, the wait and the reason');
+  assert.match(first, /<p class="nl-t" title="Review the specification of PF-0001/, 'PF-0206: the truncated line carries its full text');
+  assert.match(first, /<span class="nl-k">[\s\S]*?Your decision<\/span>/, 'PF-0206: the badge names the state');
   assert.match(room({ ctx: { snap: { project: {}, items: [failing] } } }).fx.nextStep('ws'), /data-next="fail"[\s\S]*Fix the failed check of PF-0009[\s\S]*href="#\/item\/PF-0009"/);
   const ready = room({ ctx: { readiness: { pid: 'p1', data: { level: 'incomplete', steps: [{ id: 'initialized', status: 'done' }, { id: 'runtime', status: 'not-configured', optional: true }, { id: 'agent', status: 'missing', blocks: ['agentSession'] }] } }, snap: { project: {}, items: [item({})] } } });
   assert.match(ready.fx.nextStep('ws'), /data-next="readiness"[\s\S]*Choose this project&#39;s agent[\s\S]*data-readiness-action="agent"/, 'an optional step never leads; the readiness action is reused');
@@ -61,8 +63,8 @@ test('the next step follows recorded state: oldest decision, then a failed check
   assert.match(next, /<code class="ltr">yallaflow advance PF-0004<\/code>/, 'Why this? names the recorded next action');
   const calm = room().fx.nextStep('ws');
   assert.match(calm, /data-next="none"[\s\S]*Nothing needs you/);
-  assert.match(calm, /data-create/, 'an empty, writable project offers Create work');
-  assert.doesNotMatch(room({ ctx: { readOnly: true } }).fx.nextStep('ws'), /data-create/);
+  assert.doesNotMatch(calm, /data-create/, 'PF-0206: the Workspace relies on the global Create work button');
+  assert.match(room().fx.nextStep('home'), /data-create|data-next="none"/);
 });
 
 test('Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths', () => {
@@ -141,7 +143,7 @@ test('Getting started lists the readiness steps and stays dismissed once dismiss
 // ---------- PF-0191 (stage 4): the work item — list pane, now banner, checkpoint trace, receipts ----------
 function itemRoom(over = {}) {
   const lang = over.lang ?? 'en';
-  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), 
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), kItemState: () => null, sessFor: () => null, // PF-0239: knowledge sessions have their own tests
     lang, pid: 'p1', readOnly: false, agentsOn: true, agent: null, snap: { project: { name: 'Shop' }, items: [] },
     A: (ar, en) => (lang === 'ar' ? ar : en), esc, L: (v) => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en), iso: esc,
     ic: (n) => `<svg data-ic="${n}"></svg>`, wcode: (id) => `<bdi class="ltr">${esc(id)}</bdi>`, chip: (s) => `<span class="chip ${s}">${s}</span>`,
@@ -152,10 +154,10 @@ function itemRoom(over = {}) {
     GATE_AR: { specification: { ar: 'المواصفات', en: 'specification' } }, PROVIDER: { codex: 'Codex', claude: 'Claude Code' },
     formula: () => 'Each station = 20%.', nowText: (it) => it.now ?? 'now text', blockerText: (t) => t, agentOnItem: () => null,
     itemActions: (it) => (context.readOnly ? [] : it.waitingFor?.kind === 'question' ? ['answer', 'hold'] : ['hold']),
-    items: () => context.snap.items, fwd: () => '→', ...over.ctx
+    items: () => context.snap.items, fwd: () => '→', sxOpen: () => '', ...over.ctx
   });
   vm.runInContext(`${cut('  // ---------- PF-0191 (stage 4): Control Room+ work item', '  // ---------- item ----------')}
-this.fx = { itemListPane, nowBanner, traceRows, traceView, tracePanel, stationChips, set: (o) => { if ('ilq' in o) ilq = o.ilq; } };`, context);
+this.fx = { itemListPane, nowBanner, traceRows, traceView, itemFlow, itemSteps, stationChips, set: (o) => { if ('ilq' in o) ilq = o.ilq; } };`, context);
   return context;
 }
 const at = (min) => new Date(Date.now() - min * 60000).toISOString();
@@ -191,11 +193,15 @@ test('the checkpoint trace draws only recorded checkpoints, gates, runs and hist
   assert.doesNotMatch(html, /\b(you|codex|Codex|Claude)\b(?![^<]*waiting)/, 'no invented actors');
   assert.doesNotMatch(html, /[+−]\d+/, 'no invented counts');
   assert.match(ctx.fx.traceView({ routing: 'pending', state: 'new' }, { checkpoints: [], gates: [], verification: [], history: [] }), /not classified yet/);
-  const panel = ctx.fx.tracePanel({ id: 'PF-0001', state: 'active', cur: 1, completion: 37, stations: [{ status: 'done' }, { status: 'active' }, { status: 'todo' }, { status: 'na' }, { status: 'todo' }] }, d);
-  assert.match(panel, /<li class="done" ><span class="ch-g" aria-hidden="true">✓<\/span>Understand/);
-  assert.match(panel, /<li class="cur" aria-current="step"><span class="ch-g" aria-hidden="true">●<\/span>Decide/, 'the current station is marked, in text too');
-  assert.match(panel, /<b>37%<\/b>/, 'the completion stays, in the trace header');
+  // PF-0209: a horizontal stepper (each step still opens the station's hand-off) with the trace folded under it.
+  const panel = ctx.fx.itemFlow({ id: 'PF-0001', type: 'feature', state: 'active', cur: 1, completion: 37, stations: [{ status: 'done' }, { status: 'active' }, { status: 'todo' }, { status: 'na' }, { status: 'todo' }] }, d);
+  assert.match(panel, /<li class="is-done" ><button type="button" class="is-b" data-art="0"[^>]*><span class="is-g" aria-hidden="true">✓<\/span><span class="is-l">Understand<\/span><span class="sr-only"> · done<\/span>/);
+  assert.match(panel, /<li class="is-cur" aria-current="step"><button type="button" class="is-b" data-art="1"[^>]*><span class="is-g" aria-hidden="true">●<\/span><span class="is-l">Decide/, 'the current station is marked, in text too');
+  assert.match(panel, /<li class="is-na" >[\s\S]*?not needed/, 'a skipped station says so');
+  assert.match(panel, /<b>37%<\/b>/, 'the completion stays, once');
   assert.match(panel, /title="Each station = 20%\."/);
+  assert.match(panel, /<details class="if-tl" data-sx="itrace" ><summary>Timeline & checkpoints <span class="muted">· 4 checkpoints · 2 checks<\/span><\/summary>[\s\S]*class="trace"/, 'the trace sits in an expandable section');
+  assert.match(ctx.fx.itemSteps({ id: 'PF-0001', type: 'feature', state: 'you', cur: 1, stations: [{ status: 'done' }, { status: 'you' }] }), /<li class="is-you" aria-current="step">[\s\S]*?◆/, 'a step waiting for you is marked as yours');
   assert.match(css, /\.tr-row \{/);
   assert.match(css, /@media \(max-width: 640px\) \{[\s\S]*\.tr-txt \{ position: static;/, 'phones stack the trace text under the bar');
 });
@@ -214,7 +220,8 @@ test('the work list beside the item marks the open item, filters, and says each 
   assert.deepEqual([...ctx.fx.itemListPane('PF-0002').matchAll(/data-ilist-item="([^"]+)"/g)].map((m) => m[1]), ['PF-0002']);
   ctx.fx.set({ ilq: 'zzz' });
   assert.match(ctx.fx.itemListPane('PF-0002'), /No matching work item/);
-  assert.match(css, /@media \(max-width: 1100px\) \{\s*\.isplit \{ grid-template-columns: minmax\(0, 1fr\); \}\s*\.ilist \{ display: none; \}/, 'tablets and phones hide the list pane');
+  assert.match(app, /<div class="iv-nav" id="ilist-pane" \$\{itemNav \? '' : 'hidden'\}>\$\{itemListPane\(it\.id\)\}<\/div>/, 'PF-0209: the list folds away behind Open work');
+  assert.match(app, /if \(t\.hasAttribute\('data-inav'\)\) \{ itemNav = !itemNav; store\.set\('itemNav', itemNav\);/, 'and the choice is remembered');
   assert.match(app, /else if \(e\.target\.matches\('\[data-ilq\]'\)\) \{ ilq = e\.target\.value; render\(\); \}/);
 });
 
@@ -278,7 +285,7 @@ test('a permission request in the conversation is an inline decision card on the
 function agentsPage(over = {}) {
   const lang = over.lang ?? 'en';
   const saved = new Map(Object.entries(over.saved ?? {}));
-  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), 
+  const context = vm.createContext({ ruleButtons: () => '', sessionRules: () => '',  toolTitle: (t) => String(t ?? ''), kItemState: () => null, sessFor: () => null, // PF-0239: knowledge sessions have their own tests
     lang, pid: 'p1', agentsOn: true, readOnly: false, execView: { lanes: [], inbox: [] }, execError: null, team: { git: true, worktrees: [], overlaps: [] }, snap: { project: { name: 'Shop' } },
     agent: null, selecting: false, selected: [], location: { hash: '' },
     store: { get: (k, d) => (saved.has(k) ? saved.get(k) : d), set: (k, v) => saved.set(k, v) }, document: { addEventListener() {}, querySelector: () => null }, render() {}, setTimeout: () => 1,
@@ -514,6 +521,7 @@ test('Workspace opens on the board (PF-0198: after the compact next-action bar a
   assert.match(app, /let wsMode = store\.get\('wsMode', 'board'\) === 'list' \? 'list' : 'board';/);
   const start = app.indexOf('function viewMap()');
   const body = app.slice(start, app.indexOf('\n  }\n', start));
-  assert.match(body, /return head \+ wsNext\(\) \+ \(store\.get\('wsSumHidden', false\) === true \? '' : wsSummary\(\)\) \+ strip \+ open \+ `<div class="g-main ws-below"><div class="gcol">\$\{wsStrips\(\)\}/);
+  assert.match(body, /return head \+ wsNext\(\) \+ strip \+ open \+ `<div class="g-main ws-below"><div class="gcol">\$\{wsStrips\(\)\}/);
+  assert.match(body, /\$\{wsToolbar\(seg\)\}\$\{store\.get\('wsSumHidden', false\) === true \? '' : wsSummary\(\)\}/, 'PF-0206: the toolbar, then the remembered summary row');
   assert.match(body, /const strip = wsMode === 'board' \? '' : stationStrip\('wide'\);/, 'the board columns carry the counts');
 });

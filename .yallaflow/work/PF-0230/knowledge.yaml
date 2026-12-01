@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Evidence review reads (PF-0230, 1.6.0): yallaflow context show <CTX> --json (yallaflow.fact-detail/1: per-evidence status, base commit, recorded hash, +/- lines, lineage, history) and yallaflow context diff <CTX> <path> [--offset] [--reveal] --json (yallaflow.evidence-diff/1) in src/context/evidence-view.js. Local-first: real content for the developer, secret-looking values masked by default and shown with an explicit reveal, never persisted or logged; still refused: paths that are not the fact's repository evidence, '..' and symlinks resolving outside the project, secret files (SECRET_FILE, the Review & Merge rule: .env*, .pem/.key/.p12/.pfx, SSH keys) and binary content; 400-line pages with truncated/remaining; missing revision or a commit absent from Git is reported and the current file shown instead. Each result carries revision {base, recordedHash, currentHash, diffHash} for binding a review. Console: GET /api/p/<pid>/facts/<CTX> and /facts/<CTX>/diff (Cache-Control no-store).",
+      "evidence": [
+        "src/context/evidence-view.js",
+        "test/context-evidence-view.test.js",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T14:26:42.683Z",
+      "factId": "CTX-0224",
+      "promotedAt": "2026-12-01T14:26:42.866Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T14:26:42.866Z",
+  "reviewedAt": "2026-12-01T14:26:42.866Z"
+}

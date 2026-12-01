@@ -1,0 +1,45 @@
+{
+  "id": "PF-0227",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Project Intelligence Phase 2 plan and revised release scope: detailed design for actionable knowledge management (confirm with evidence review, correct, dispute, retire, evidence and history, tracked knowledge review sessions), the symbol-level evidence study, the release split and the decisions still needing approval, under research/project-intelligence/",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:34:55.618Z",
+  "updatedAt": "2026-12-01T13:36:15.232Z",
+  "title": "Project Intelligence Phase 2 plan and revised release scope: detailed design for actionable knowledge management (confirm with evidence review, correct, dispute, retire, evidence and history, tracked knowledge review sessions), the symbol-level evidence study, the release split and the decisions still needing approval, under research/project-intelligence/",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T13:34:55.890Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:36:15.232Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:26:40.342Z",
+      "completedAt": "2026-12-01T13:26:40.342Z",
+      "summary": "context list prints text only (src/commands/context.js:72, cli.js:1139); the overview sends 12 facts per area (collect.js PER_AREA_LIMIT) so 51+ counted facts are unreachable from the console; no console route lists facts; runner.readFresh runs read-only CLI JSON",
+      "evidence": [
+        "src/commands/context.js:72"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:26:40.645Z",
+      "completedAt": "2026-12-01T13:26:40.645Z",
+      "summary": "Owner (Phase 1): expose all knowledge areas and facts with appropriate pagination, search and filtering; read-only in this item",
+      "evidence": [
+        "user:Expose all knowledge areas and facts. Implement appropriate pagination, search, and filtering."
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:26:40.947Z",
+      "completedAt": "2026-12-01T13:26:40.947Z",
+      "summary": "Core: context list --json (schema yallaflow.context-list/1: facts with freshness, changed/missing, care flags, evidence text, origins, supersession). Console: src/console/facts.js filter+paginate, GET /api/p/<pid>/facts?q&area&status&page; page: fact browser (search, area, status, pages) replacing the 12-per-area care table. Tests: CLI json, filter module, route, page",
+      "evidence": [
+        "src/console/server.js"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:32:21.533Z",
+      "completedAt": "2026-12-01T13:32:21.533Z",
+      "summary": "see work item; Core + console + tests",
+      "evidence": [
+        "src/overview/collect.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:49:24.702Z",
+      "completedAt": "2026-12-01T13:49:24.702Z",
+      "summary": "Full suite passed (V-001: 1617 pass, 0 fail) plus targeted tests and browser checks on this repository (AR/EN, desktop and phone)",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "The implementation checkpoint carries a placeholder summary ('see work item; Core + console + tests') from a batch command; the detailed summary sent afterwards was not recorded. Actual implementation: yallaflow context list --json (yallaflow.context-list/1) in src/commands/context.js and src/cli.js; src/console/facts.js (factQuery, filterFacts, readFacts) and GET /api/p/<pid>/facts; the Project knowledge fact browser (search, status, area, pages, evidence, origins) replaces the 12-per-area care table; test/console-facts.test.js",
+      "reason": "Keep the record accurate without reverting the stage",
+      "costIfWrong": "A reader relying only on the checkpoint summary would not know what changed",
+      "createdAt": "2026-12-01T13:33:12.042Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T13:49:24.702Z"
+}

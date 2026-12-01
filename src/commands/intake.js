@@ -187,7 +187,13 @@ export async function intakeTicketCommand(input, options = {}) {
     adapter = providerById(providerId);
     if (options.provider && isNormalizedTicket(raw) && raw.provider !== options.provider) throw new Error(`The normalized ticket says provider ${raw.provider}, not ${options.provider}.`);
   }
-  const ticket = validateTicket(isNormalizedTicket(raw) ? raw : adapter.normalize(raw), PROVIDER_IDS);
+  const normalized = isNormalizedTicket(raw) ? raw : adapter.normalize(raw);
+  // PF-0219: `inbox pull` passes its readiness decision, so the stored ticket says whether it
+  // was an enforced approval or configured readiness (never "approved" for the latter).
+  const decided = options.prefetched?.approval;
+  // A marker without a time is recorded with the pull time, and the evidence says so.
+  const evidence = [decided?.evidence, decided && !decided.at ? 'the tracker gave no time; the pull time is shown' : null].filter(Boolean).join('; ');
+  const ticket = validateTicket(decided ? { ...normalized, approval: { by: decided.by ?? null, at: decided.at ?? new Date().toISOString(), kind: decided.kind, ...(evidence ? { evidence } : {}) } } : normalized, PROVIDER_IDS);
 
   const notDownloaded = [];
   if (options.attachments) {
@@ -302,7 +308,7 @@ async function downloadAttachments(adapter, fetched, ticket, notDownloaded) {
   try {
     for (const entry of candidates) {
       try {
-        const request = adapter.attachmentRequest(fetched.ref, { env: process.env, config: fetched.config });
+        const request = await adapter.attachmentRequest(fetched.ref, { env: process.env, config: fetched.config });
         const url = new URL(entry.url);
         // Only the tracker's own origin (with credentials) or the provider's own public
         // attachment hosts (without) — never a host a ticket author chose.

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "f=research/ticket-hub/README.md; test \"$(grep -c \"^## [0-9]*\\.\" $f)\" -eq 11 && test \"$(grep -c \"^\\`\\`\\`mermaid\" $f)\" -eq 3 && ! grep -q PLACEHOLDER $f && ! grep -qiE \"token[=:] *[A-Za-z0-9|]{20,}\" $f",
+      "executionMode": "shell",
+      "executable": "f=research/ticket-hub/README.md; test \"$(grep -c \"^## [0-9]*\\.\" $f)\" -eq 11 && test \"$(grep -c \"^\\`\\`\\`mermaid\" $f)\" -eq 3 && ! grep -q PLACEHOLDER $f && ! grep -qiE \"token[=:] *[A-Za-z0-9|]{20,}\" $f",
+      "args": [],
+      "displayCommand": "f=research/ticket-hub/README.md; test \"$(grep -c \"^## [0-9]*\\.\" $f)\" -eq 11 && test \"$(grep -c \"^\\`\\`\\`mermaid\" $f)\" -eq 3 && ! grep -q PLACEHOLDER $f && ! grep -qiE \"token[=:] *[A-Za-z0-9|]{20,}\" $f",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T10:43:31.803Z",
+      "finishedAt": "2026-12-01T10:43:31.819Z",
+      "verifiedAt": "2026-12-01T10:43:31.819Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "PF-0225",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "No-network source scan fails: PF-0211 board-link error messages in src/commands/tracker.js and src/console/inbox.js contain an example https URL literal, which the shared-project no-network test forbids outside the provider layer",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:26:38.981Z",
+  "updatedAt": "2026-12-01T13:28:50.448Z",
+  "title": "No-network source scan fails: PF-0211 board-link error messages in src/commands/tracker.js and src/console/inbox.js contain an example https URL literal, which the shared-project no-network test forbids outside the provider layer",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-01T13:26:39.072Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:28:50.448Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    }
+  ]
+}

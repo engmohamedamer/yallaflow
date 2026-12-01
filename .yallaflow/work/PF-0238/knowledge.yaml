@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Project Intelligence (1.6.0): business flows, modules and the product overview are ordinary project facts (areas business-flow and module; product on project) with a validated structured body (src/knowledge/structured.js). Agents only draft them in a knowledge session with purpose intelligence (knowledge draft); a person approves (approve-draft) or rejects (reject-draft); promote/reject refuse drafts. Agent review proposals (knowledge propose-review) are bound to the SHA-256 of every evidence file the agent read and to the fact fingerprint; apply-proposal refuses one whose fact or evidence changed, and an applied valid proposal counts as the review of the changed files. review-plan groups facts by shared changed evidence so each file is read once.",
+      "evidence": [
+        "src/knowledge/structured.js#validateBody",
+        "src/knowledge/session.js#applyProposals",
+        "src/knowledge/review-plan.js#reviewPlan"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T21:42:07.831Z",
+      "factId": "CTX-0228",
+      "promotedAt": "2026-12-01T21:42:12.911Z",
+      "target": "context/architecture.md"
+    },
+    {
+      "id": "K-002",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Derived project intelligence is computed on read and never stored: yallaflow intelligence --json walks source files (bounded, ignoring vendor/build/fixtures/symlinks, never .env), groups modules by source root, derives module dependencies from imports (JS/TS, Python, PHP PSR-4, Go), declared versus imported dependencies and known datastores/integrations, and joins them with project memory (health, structured facts with per-step freshness, an architecture graph whose relationships carry a basis: detected, verified, inferred, unresolved). The console reads it through GET /api/p/<pid>/intelligence and sends agent requests only through an explicit POST knowledge/ask.",
+      "evidence": [
+        "src/intelligence/derive.js#deriveIntelligence",
+        "src/intelligence/collect.js#collectIntelligence",
+        "src/console/intelligence.js#prepareAgentRequest"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T21:42:08.014Z",
+      "factId": "CTX-0229",
+      "promotedAt": "2026-12-01T21:42:13.446Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T21:42:13.446Z",
+  "reviewedAt": "2026-12-01T21:42:13.446Z"
+}

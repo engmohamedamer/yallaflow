@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T13:18:59.448Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "summary": "Checked in code, tests and a real console run (scratch project, fake tracker, Arabic RTL): two sources, a pull from the second source, the linked list with a failed update, the Sources tab, first-run connect and board mapping.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Sidebar, mobile sheet, page title and crumb say Ticket Hub / مركز التذاكر; #/tickets renders the Tickets tab and #/tickets/sources the Sources tab with the two-step Tasks Sys setup, apart from the list.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:9fd2e922d17d153e3462a37d906a10c26ce203f97457800246ec1b47d70de24b",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-ticket-hub.test.js",
+              "contentHash": "sha256:31f30ad59295e7db5ca310ff92767e54b888549ddc51525e6dfd4d2d6c1e15e6",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js (passed)",
+              "workId": "PF-0220",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "runtime",
+              "description": "real console showed both tabs at #/tickets and #/tickets/sources"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "The strip lists every source with logo, name, board and state; loading skeleton, unreachable/token-refused, needs-token, board-needed and not-configured states render; the source filter with counts appears with two sources; a failing source gets its own note while others list.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:9fd2e922d17d153e3462a37d906a10c26ce203f97457800246ec1b47d70de24b",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:70f2f372e78a3b836a71a2b90c054becfa6f21ab472fea79a6518c1fa2422aa5",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "two-source project listed Payments and Mobile with per-source counts; unmapped project showed the board card; empty project showed Connect a ticket source"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js (passed)",
+              "workId": "PF-0220",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Rows carry an Enforced chip (or Configured, never 'approved'); the Linked section reads /tracker/linked (local records) with work item, stage and last update, Retry for a failed update, and a Decide readiness form that needs a note and confirmation and records a console decision.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "contentHash": "sha256:83e091ec6878d209c7a181208213af44eb383bc773d79b6963c579ba3c67bfb3",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/server.js",
+              "contentHash": "sha256:4a9b8ec6feb592398ef1d60a67bb0e0e5e4229f9acc564beab8fca0f9a50e1f3",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/console-ticket-hub.test.js",
+              "contentHash": "sha256:31f30ad59295e7db5ca310ff92767e54b888549ddc51525e6dfd4d2d6c1e15e6",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "linked ticket #38 showed 'Ticket update failed' with Retry"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js (passed)",
+              "workId": "PF-0220",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "The four future providers render as aria-disabled cards with a Not available yet badge and no buttons, inputs or links (test and runtime count 0 controls); pull, Configure, map, write-back and read-only refusals pass their existing tests.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/console-ticket-hub.test.js",
+              "contentHash": "sha256:31f30ad59295e7db5ca310ff92767e54b888549ddc51525e6dfd4d2d6c1e15e6",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:0f137ccb4f162123f4fe57f460ee91bf2ea82236e5623ff357c68bc9855a41ce",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "Sources tab had 4 future cards with 0 buttons or inputs"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js (passed)",
+              "workId": "PF-0220",
+              "verificationRunId": "V-002"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "Two theme tokens (--logo-plate, --logo-plate-ink) with the same value in light and dark",
+          "reason": "The console's rule is that colours come from tokens; provider marks need a white plate in both themes to keep their brand colours (as in the approved preview).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:70f2f372e78a3b836a71a2b90c054becfa6f21ab472fea79a6518c1fa2422aa5",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-01T13:18:59.448Z"
+}

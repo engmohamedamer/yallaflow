@@ -24,9 +24,12 @@ export function describeRef(ref) {
   return `tracker:${ref.taskId}`;
 }
 
-async function settingsFor(ref, config) {
-  const { normalizeTrackerConfig } = await import('../../tracker/config.js');
-  const settings = normalizeTrackerConfig(config && Object.keys(config).length ? config : undefined);
+// The configured tracker, resolved exactly as the Tracker Inbox does it (PF-0210): the
+// project's config.yaml entry, otherwise the developer's saved connection; the token is the
+// environment variable when set, otherwise the saved token for that same origin.
+async function settingsFor(ref, config, env) {
+  const { resolveTrackerSettings } = await import('../../tracker/config.js');
+  const settings = await resolveTrackerSettings(config && Object.keys(config).length ? config : undefined, env);
   // A web URL names a tracker; the token still goes only to the configured one.
   if (ref.webOrigin && ref.webOrigin !== settings.origin) {
     throw new Error(`${label}: ${ref.webOrigin} is not the configured tracker (${settings.origin}). YallaFlow never sends a token to a host taken only from a ticket URL.`);
@@ -35,17 +38,21 @@ async function settingsFor(ref, config) {
 }
 
 export async function fetchTicket(ref, { env = process.env, config = {}, fetchImpl } = {}) {
-  const settings = await settingsFor(ref, config);
+  const settings = await settingsFor(ref, config, env);
   const { createTrackerClient } = await import('../../tracker/client.js');
   const payload = await createTrackerClient(settings, { env, fetchImpl }).task(ref.taskId);
   return { payload, credential: settings.tokenVariable };
 }
 
-export function attachmentRequest(ref, { env = process.env, config = {} } = {}) {
-  const base = new URL(String(config.baseUrl ?? ''));
-  const variable = config.tokenVariable ?? credentialVariables[0];
-  const token = typeof env[variable] === 'string' ? env[variable].trim() : '';
-  return { headers: token ? { Authorization: `Bearer ${token}` } : {}, allowedOrigin: base.origin };
+// Attachments are downloaded from the tracker's own origin with the same token as the ticket
+// (environment variable or the saved connection). No token: the request goes without one
+// and the tracker's refusal is recorded as "not downloaded".
+export async function attachmentRequest(ref, { env = process.env, config = {} } = {}) {
+  const { trackerToken } = await import('../../tracker/config.js');
+  const settings = await settingsFor(ref, config, env);
+  let token = null;
+  try { token = trackerToken(settings, env); } catch { token = null; }
+  return { headers: token ? { Authorization: `Bearer ${token}` } : {}, allowedOrigin: settings.origin };
 }
 
 export function normalize(raw) {

@@ -36,6 +36,11 @@ const POLICIES = {
   operation: {
     bounded: ['discover', 'operate', 'plan', 'implement', 'verify'],
     architectural: ['discover', 'operate', 'plan', 'implement', 'verify', 'review']
+  },
+  // v1.6.0 (PF-0231): a knowledge review session changes project memory only, through the
+  // knowledge commands; it never edits code. Bounded only: one session, one or many facts.
+  'knowledge-review': {
+    bounded: ['discover', 'verify']
   }
 };
 
@@ -54,6 +59,9 @@ export function resolveWorkflowPolicy(workType, scope) {
       'route it as operation + bounded (or architectural for wide or cross-system changes); a read-only question about the data is investigation + spike.'
     );
   }
+  if (!requiredCapabilities && workType === 'knowledge-review') {
+    throw new Error('Unsupported routing combination: knowledge-review + ' + scope + '. A knowledge review session is always bounded; start one with yallaflow knowledge session start.');
+  }
   if (!requiredCapabilities) {
     throw new Error(
       `Unsupported routing combination: ${workType} + ${scope}. ` +
@@ -61,8 +69,8 @@ export function resolveWorkflowPolicy(workType, scope) {
     );
   }
 
-  const readOnly = workType === 'investigation' || (workType === 'bug' && scope === 'spike');
-  const workflow = readOnly ? 'investigation' : workType;
+  const readOnly = workType === 'investigation' || workType === 'knowledge-review' || (workType === 'bug' && scope === 'spike');
+  const workflow = workType === 'knowledge-review' ? 'knowledge-review' : readOnly ? 'investigation' : workType;
   return {
     workflow,
     initialStage: 'INTAKE',

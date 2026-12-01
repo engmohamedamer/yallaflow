@@ -1,0 +1,54 @@
+{
+  "id": "PF-0231",
+  "type": "feature",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "Knowledge review sessions: a lightweight tracked knowledge-review work type (one session for one or many facts, off the Workspace board), knowledge confirm with a Core guard bound to reviewed evidence fingerprints (rejected if evidence changed again), knowledge correct and dispute through the existing replacement and dispute mechanisms",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T14:20:42.642Z",
+  "updatedAt": "2026-12-01T16:07:46.327Z",
+  "title": "Knowledge review sessions: a lightweight tracked knowledge-review work type (one session for one or many facts, off the Workspace board), knowledge confirm with a Core guard bound to reviewed evidence fingerprints (rejected if evidence changed again), knowledge correct and dispute through the existing replacement and dispute mechanisms",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope architectural`.",
+  "routedAt": "2026-12-01T14:20:42.718Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "brainstorm",
+    "specify",
+    "plan",
+    "implement",
+    "verify",
+    "converge",
+    "review"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "design-exploration",
+      "specification",
+      "implementation-planning",
+      "implementation",
+      "verification",
+      "delivery-convergence",
+      "code-review"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T16:07:46.327Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    }
+  ]
+}

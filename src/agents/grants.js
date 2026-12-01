@@ -203,10 +203,12 @@ export function isReadOnlyArgv(argv, place) {
 // Only commands an agent runs to do and record its own work. Commands that decide for the
 // developer (approve, feedback, answer, resolve, hold, close, reopen), set up or change the
 // project or the console, or copy files in (intake) always ask.
-const YF_ANY = new Set(['status', 'brief', 'guide', 'resume', 'handoff', 'skill', 'inspect', 'snapshot', 'overview', 'progress', 'next', 'ready', 'checkpoint', 'advance', 'finish', 'route', 'start', 'activate', 'feature', 'bug', 'change', 'investigate', 'refactor', 'release', 'operation', '--version', '-v', '--help', '-h']);
+const YF_ANY = new Set(['intelligence', 'status', 'brief', 'guide', 'resume', 'handoff', 'skill', 'inspect', 'snapshot', 'overview', 'progress', 'next', 'ready', 'checkpoint', 'advance', 'finish', 'route', 'start', 'activate', 'feature', 'bug', 'change', 'investigate', 'refactor', 'release', 'operation', '--version', '-v', '--help', '-h']);
 const YF_SUB = {
   limitation: ['add', 'list'],
-  knowledge: ['propose', 'promote', 'reject', 'review', 'list', 'show'],
+  // PF-0238: an agent records drafts and review proposals and reads plans; approving drafts and
+  // applying, declining or rejecting proposals is the developer's and always asks.
+  knowledge: ['propose', 'promote', 'reject', 'review', 'list', 'show', 'draft', 'propose-review', 'review-plan'],
   requirement: ['record', 'list', 'show'],
   convergence: ['record', 'status', 'show'],
   impact: ['status', 'assess'],
@@ -217,7 +219,7 @@ const YF_SUB = {
   tracker: ['status'],
   question: ['add', 'list'],
   baseline: ['start', 'draft', 'show', 'status'],
-  context: ['status', 'affected', 'show'],
+  context: ['status', 'affected', 'show', 'list', 'history', 'diff', 'related'],
   source: ['show', 'list'],
   // PF-0202: read-only checks, and the agent's own runtime proposal (saving, trusting, starting
   // and stopping services stay the developer's).
@@ -239,6 +241,10 @@ function yallaflowHelp(argv) {
 function yallaflowAllowed(argv, place) {
   const [, command, action] = argv;
   const runtimePlan = command === 'runtime' && action === 'plan' && ['show', 'propose'].includes(argv[3]);
+  // PF-0238: masked diffs only; revealing secret values to an agent always asks.
+  if (command === 'context' && action === 'diff' && argv.some((arg) => arg === '--reveal' || arg.startsWith('--reveal='))) return false;
+  // PF-0238: `knowledge session status` only reads.
+  if (command === 'knowledge' && action === 'session' && argv[3] === 'status') return true;
   if (!(YF_ANY.has(command) || (YF_SUB[command] ?? []).includes(action) || YF_READ[command]?.(argv.slice(2)) || runtimePlan || yallaflowHelp(argv))) return false;
   // Files given to a command (--file x.json) must be inside the project or temporary folder.
   for (let i = 2; i < argv.length; i++) {

@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T13:06:35.371Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "summary": "Each criterion checked against the code and the tests that exercise it.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "inbox pull keeps the tracker approval check and atomic claim; the decision for tracker-api is always enforced, recorded on the link (approval.kind enforced, by, at) and in the ticket metadata, and no gate is requested. All earlier tracker-inbox tests pass unchanged.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:394db097d226a9c0c6a0761fb27782104cfd087a1ec16b7338f5e59a5d48040e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/tracker-api.js",
+              "contentHash": "sha256:0d60b8cac03bd8385d3ec0828e7a5c8fdb85adc0c5045ea19e2e8954d3af037b",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/readiness.js",
+              "contentHash": "sha256:d009617804403038f716d812cd835c48e248fae32a6000b77ab4b0bb76ce5b69",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/reconciliation.test.js test/console-actions.test.js test/agent-contract.test.js test/state-ownership.test.js test/cli-help-safety.test.js test/review-modes.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Configured readiness is recorded as kind configured with actor and evidence on the link and source metadata; the rendered source says 'Ready for development (configured rule, not an approval)' and the test asserts 'Approved for development' never appears; describeReadiness never says Approved for configured.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intake/providers/ticket.js",
+              "contentHash": "sha256:5b65dd54cde6bf796fc843a96914078f71afbfee92dda55a0eec7fccd8f5cee3",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/intake.js",
+              "contentHash": "sha256:6f6b7aff1908defdb4467b08d470e79b0c02923e416cb7fe2789121562d0cfd3",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-readiness.test.js",
+              "contentHash": "sha256:4461a8c2a302925a2e8c363e9219db8a21157c49a32ac2a27a102c4e56b70355",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/reconciliation.test.js test/console-actions.test.js test/agent-contract.test.js test/state-ownership.test.js test/cli-help-safety.test.js test/review-modes.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "A marker set by the automation identity (whoami) or with no actor gives needs-human: the ticket-readiness gate is requested, routeWorkItem refuses in every mode and guide names the blocker, and routing works only after yallaflow approve --stage ticket-readiness; tested for both cases.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/readiness-gate.js",
+              "contentHash": "sha256:16aabbd3c306efd0c10cd360149acb4f819bab9add627597feda4868491bde17",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/behavior/routing.js",
+              "contentHash": "sha256:a91e8a191f496b3613048f584585b7d0cff76e98c6c55f51a274d48540e492dd",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/guide.js",
+              "contentHash": "sha256:def55262e5c028335a72dd672750f64304da0a2cd2e6934b8fc2962f9984054f",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-readiness.test.js",
+              "contentHash": "sha256:4461a8c2a302925a2e8c363e9219db8a21157c49a32ac2a27a102c4e56b70355",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/reconciliation.test.js test/console-actions.test.js test/agent-contract.test.js test/state-ownership.test.js test/cli-help-safety.test.js test/review-modes.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "With readiness.approval human-in-yallaflow, decideReadiness returns needs-human even for a human actor; the policy test pulls such a ticket and routing is refused.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/readiness.js",
+              "contentHash": "sha256:d009617804403038f716d812cd835c48e248fae32a6000b77ab4b0bb76ce5b69",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-readiness.test.js",
+              "contentHash": "sha256:4461a8c2a302925a2e8c363e9219db8a21157c49a32ac2a27a102c4e56b70355",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/reconciliation.test.js test/console-actions.test.js test/agent-contract.test.js test/state-ownership.test.js test/cli-help-safety.test.js test/review-modes.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "registerSource test seam and optional resolveSettings/whoami/hasCredential in the source contract",
+          "reason": "Needed to exercise configured readiness without shipping a provider (the owner asked not to implement providers yet); the seam is documented as test-only and no provider ships through it; resolveSettings/whoami are the extension points a future provider needs anyway.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/index.js",
+              "contentHash": "sha256:89ac70910c564299a8058983345ea2771f963f1e47b06c5d5770483f0e3aa866",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/connections.js",
+              "contentHash": "sha256:6b5e7836f5c280a90fa03997d425d6428bd0971653280ce0bae3c8f59b4988e2",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            }
+          ]
+        },
+        {
+          "id": "UR-002",
+          "disposition": "accepted",
+          "summary": "Agent contract v13 line telling agents never to approve ticket-readiness or route the item before the developer decides",
+          "reason": "Makes REQ-003 (no self-approval) explicit to agents; v13 is unreleased.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agent/contract.js",
+              "contentHash": "sha256:6435a83041e316acbf58b77ab2534e7b842761d4f78546ade18e1c54a8ab8255",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CV-002",
+      "recordedAt": "2026-12-01T13:08:11.925Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "summary": "Re-assessed after the code-review fix (a configured marker without a time); evidence refreshed with V-002.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "inbox pull keeps the tracker approval check and atomic claim; the decision for tracker-api is always enforced, recorded on the link (approval.kind enforced, by, at) and in the ticket metadata, and no gate is requested. All earlier tracker-inbox tests pass unchanged.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:394db097d226a9c0c6a0761fb27782104cfd087a1ec16b7338f5e59a5d48040e",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/tracker-api.js",
+              "contentHash": "sha256:0d60b8cac03bd8385d3ec0828e7a5c8fdb85adc0c5045ea19e2e8954d3af037b",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/readiness.js",
+              "contentHash": "sha256:d009617804403038f716d812cd835c48e248fae32a6000b77ab4b0bb76ce5b69",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/ticket-intake.test.js test/intake.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Configured readiness is recorded as kind configured with actor and evidence on the link and source metadata; the rendered source says 'Ready for development (configured rule, not an approval)' and the test asserts 'Approved for development' never appears; describeReadiness never says Approved for configured.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intake/providers/ticket.js",
+              "contentHash": "sha256:5b65dd54cde6bf796fc843a96914078f71afbfee92dda55a0eec7fccd8f5cee3",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/intake.js",
+              "contentHash": "sha256:02b52f5ed5bacfb1ccee994d1e0ddd8b14e3ad7794971c5f2cb76a8292dd26f8",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-readiness.test.js",
+              "contentHash": "sha256:e86766722676a45774ba2c9ee9647856e69bc8d6c10be702324ae8d8489a258c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/ticket-intake.test.js test/intake.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "A marker set by the automation identity (whoami) or with no actor gives needs-human: the ticket-readiness gate is requested, routeWorkItem refuses in every mode and guide names the blocker, and routing works only after yallaflow approve --stage ticket-readiness; tested for both cases.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/readiness-gate.js",
+              "contentHash": "sha256:16aabbd3c306efd0c10cd360149acb4f819bab9add627597feda4868491bde17",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/behavior/routing.js",
+              "contentHash": "sha256:a91e8a191f496b3613048f584585b7d0cff76e98c6c55f51a274d48540e492dd",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/guide.js",
+              "contentHash": "sha256:def55262e5c028335a72dd672750f64304da0a2cd2e6934b8fc2962f9984054f",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-readiness.test.js",
+              "contentHash": "sha256:e86766722676a45774ba2c9ee9647856e69bc8d6c10be702324ae8d8489a258c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/ticket-intake.test.js test/intake.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "With readiness.approval human-in-yallaflow, decideReadiness returns needs-human even for a human actor; the policy test pulls such a ticket and routing is refused.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/readiness.js",
+              "contentHash": "sha256:d009617804403038f716d812cd835c48e248fae32a6000b77ab4b0bb76ce5b69",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-readiness.test.js",
+              "contentHash": "sha256:e86766722676a45774ba2c9ee9647856e69bc8d6c10be702324ae8d8489a258c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/ticket-intake.test.js test/intake.test.js (passed)",
+              "workId": "PF-0219",
+              "verificationRunId": "V-002"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-01T13:08:11.925Z"
+}

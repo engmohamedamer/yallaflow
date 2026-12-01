@@ -1,0 +1,45 @@
+{
+  "id": "PF-0221",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Engineering Tracker Protocol v1.1 proposal for TaskManagment (additive: a cursor on the ready list and a list of the token user's boards), saved under research/ticket-hub/ as a document for the owner; no change to YallaFlow or the Tasks Sys server",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:19:30.973Z",
+  "updatedAt": "2026-12-01T13:20:02.447Z",
+  "title": "Engineering Tracker Protocol v1.1 proposal for TaskManagment (additive: a cursor on the ready list and a list of the token user's boards), saved under research/ticket-hub/ as a document for the owner; no change to YallaFlow or the Tasks Sys server",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T13:19:31.217Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:20:02.447Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

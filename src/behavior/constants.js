@@ -7,7 +7,10 @@ export const WORK_TYPES = Object.freeze([
   'release',
   // v1.6.0 (Skill Registry v10): an approved data operation on a shared or production
   // environment (add, edit or delete records) with an always-human plan gate.
-  'operation'
+  'operation',
+  // v1.6.0 (PF-0231): a tracked knowledge review session — confirm, correct, dispute or retire
+  // project-memory facts. Read-only for code; created by `yallaflow knowledge session start`.
+  'knowledge-review'
 ]);
 
 export const SCOPES = Object.freeze(['spike', 'bounded', 'architectural']);

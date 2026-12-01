@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+ok 1 - AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+  ---
+  duration_ms: 527.912799
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+ok 2 - AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+  ---
+  duration_ms: 1054.929674
+  type: 'test'
+  ...
+# Subtest: AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+ok 3 - AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+  ---
+  duration_ms: 2120.183634
+  type: 'test'
+  ...
+# Subtest: AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+ok 4 - AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+  ---
+  duration_ms: 995.455618
+  type: 'test'
+  ...
+# Subtest: direct feature --scope bounded creates routed work with a pinned Behavior Contract
+ok 5 - direct feature --scope bounded creates routed work with a pinned Behavior Contract
+  ---
+  duration_ms: 409.201476
+  type: 'test'
+  ...
+# Subtest: direct investigate --scope bounded is read-only with a pinned read-only contract
+ok 6 - direct investigate --scope bounded is read-only with a pinned read-only contract
+  ---
+  duration_ms: 792.428521
+  type: 'test'
+  ...
+# Subtest: direct bug --scope spike gets the read-only investigation workflow contract
+ok 7 - direct bug --scope spike gets the read-only investigation workflow contract
+  ---
+  duration_ms: 414.837256
+  type: 'test'
+  ...
+# Subtest: every direct type/scope uses the canonical policy: governed fields equal start → route
+ok 8 - every direct type/scope uses the canonical policy: governed fields equal start → route
+  ---
+  duration_ms: 14043.770066
+  type: 'test'
+  ...
+# Subtest: guide works immediately on direct-created work
+ok 9 - guide works immediately on direct-created work
+  ---
+  duration_ms: 533.11745
+  type: 'test'
+  ...
+# Subtest: verification and knowledge gates are identical to routed work, and doctor is healthy after correct completion
+ok 10 - verification and knowledge gates are identical to routed work, and doctor is healthy after correct completion
+  ---
+  duration_ms: 4211.926981
+  type: 'test'
+  ...
+# Subtest: a direct command without --scope creates nothing and mutates zero workspace state
+ok 11 - a direct command without --scope creates nothing and mutates zero workspace state
+  ---
+  duration_ms: 1430.077317
+  type: 'test'
+  ...
+# Subtest: old contract-less legacy work remains readable
+ok 12 - old contract-less legacy work remains readable
+  ---
+  duration_ms: 1382.389291
+  type: 'test'
+  ...
+# Subtest: no v0.3.6 creation path can produce contract-less work
+ok 13 - no v0.3.6 creation path can produce contract-less work
+  ---
+  duration_ms: 2436.919285
+  type: 'test'
+  ...
+# Subtest: AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+ok 14 - AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+  ---
+  duration_ms: 1682.092541
+  type: 'test'
+  ...
+# Subtest: AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+ok 15 - AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+  ---
+  duration_ms: 3406.938297
+  type: 'test'
+  ...
+# Subtest: AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+ok 16 - AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+  ---
+  duration_ms: 2218.719793
+  type: 'test'
+  ...
+# Subtest: AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+ok 17 - AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+  ---
+  duration_ms: 2073.853763
+  type: 'test'
+  ...
+# Subtest: AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+ok 18 - AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+  ---
+  duration_ms: 1732.75893
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25883.415563

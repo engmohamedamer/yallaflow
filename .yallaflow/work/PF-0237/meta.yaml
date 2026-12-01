@@ -1,0 +1,54 @@
+{
+  "id": "PF-0237",
+  "type": "feature",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "Project Intelligence Core: structured module, business-flow and product knowledge (agent drafts, human approval, schema v3), agent-assisted review proposals bound to evidence revisions with individual and batch approval, review planning grouped by shared evidence, narrow symbol and range evidence fingerprints, and the Shared Project minimum-version guard for 1.6.0-only staged changes",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T18:12:10.856Z",
+  "updatedAt": "2026-12-01T19:59:04.530Z",
+  "title": "Project Intelligence Core: structured module, business-flow and product knowledge (agent drafts, human approval, schema v3), agent-assisted review proposals bound to evidence revisions with individual and batch approval, review planning grouped by shared evidence, narrow symbol and range evidence fingerprints, and the Shared Project minimum-version guard for 1.6.0-only staged changes",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope architectural`.",
+  "routedAt": "2026-12-01T18:12:10.960Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "brainstorm",
+    "specify",
+    "plan",
+    "implement",
+    "verify",
+    "converge",
+    "review"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "design-exploration",
+      "specification",
+      "implementation-planning",
+      "implementation",
+      "verification",
+      "delivery-convergence",
+      "code-review"
+    ]
+  },
+  "lastInvalidationAt": "2026-12-01T19:54:22.091Z",
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T19:59:04.530Z",
+      "verificationRunIds": [
+        "V-002"
+      ]
+    }
+  ]
+}

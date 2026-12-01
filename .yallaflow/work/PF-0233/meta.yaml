@@ -1,0 +1,45 @@
+{
+  "id": "PF-0233",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Project knowledge console actions: fact panel with evidence, View change and reveal, Still true (guarded), Correct, Dispute, Retire, history; review session tray; sessions discoverable from Project knowledge, the work index, the Agent Control Center and Pending actions, off the Workspace board",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T14:20:43.473Z",
+  "updatedAt": "2026-12-01T16:42:54.214Z",
+  "title": "Project knowledge console actions: fact panel with evidence, View change and reveal, Still true (guarded), Correct, Dispute, Retire, history; review session tray; sessions discoverable from Project knowledge, the work index, the Agent Control Center and Pending actions, off the Workspace board",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope bounded`.",
+  "routedAt": "2026-12-01T14:20:43.555Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T16:42:54.214Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

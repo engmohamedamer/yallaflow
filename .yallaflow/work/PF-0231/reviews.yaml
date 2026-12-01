@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "specification": {
+      "status": "approved",
+      "respondedAt": "2026-12-01T15:53:14.786Z",
+      "note": "Approved by the owner in the agent session on 2026-12-01, answering the specification review question for PF-0231 and PF-0232: 'Approve both, specs and plans'.",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-12-01T14:28:41.048Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-01T15:53:14.786Z",
+          "note": "Approved by the owner in the agent session on 2026-12-01, answering the specification review question for PF-0231 and PF-0232: 'Approve both, specs and plans'."
+        }
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "respondedAt": "2026-12-01T15:53:24.566Z",
+      "note": "Approved by the owner in the agent session on 2026-12-01, answering the review question for PF-0231 and PF-0232: 'Approve both, specs and plans' (the plans in each work.md Implementation Plan).",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-12-01T15:53:15.795Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-01T15:53:24.566Z",
+          "note": "Approved by the owner in the agent session on 2026-12-01, answering the review question for PF-0231 and PF-0232: 'Approve both, specs and plans' (the plans in each work.md Implementation Plan)."
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-12-01T15:53:24.566Z"
+}

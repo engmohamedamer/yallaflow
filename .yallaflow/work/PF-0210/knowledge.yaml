@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Tracker connection (1.6.0): besides a project's config.yaml requirements.providers[\"tracker-api\"] entry, each developer can save their own task-system link and token once (console Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). resolveTrackerSettings(entry, env) in src/tracker/config.js is the single resolution used by loadTrackerConfig and by the tracker-api intake adapter (fetch and attachment downloads): the project entry wins, otherwise the saved connection (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.",
+      "evidence": [
+        "src/tracker/config.js",
+        "src/intake/providers/tracker-api.js",
+        "src/tracker/connection.js",
+        "verification:V-005"
+      ],
+      "relation": {
+        "type": "supersedes",
+        "factId": "CTX-0203"
+      },
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:13:27.251Z",
+      "factId": "CTX-0210",
+      "promotedAt": "2026-12-01T12:13:34.326Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T12:13:34.326Z",
+  "reviewedAt": "2026-12-01T12:13:34.326Z"
+}

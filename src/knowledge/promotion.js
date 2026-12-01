@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { assertFeatureMinimumAccepted, ensureFeatureMinimum, needsFeatureMinimum } from '../shared/feature-minimum.js';
 import { writeRedactedText } from '../security/redact.js';
 import { exists, readText } from '../utils/fs.js';
 import { isSharedWorkspace, workspacePath } from '../core/workspace.js';
@@ -21,10 +22,12 @@ import {
   writeKnowledgeLedger
 } from './store.js';
 
-export async function promoteKnowledge(root, workId, candidateId, now = new Date().toISOString()) {
+export async function promoteKnowledge(root, workId, candidateId, now = new Date().toISOString(), { draftApproval = false } = {}) {
   const meta = await loadWorkMeta(root, workId);
   const loaded = await loadWorkKnowledge(root, meta);
   const candidate = requireCandidate(loaded.ledger, candidateId);
+  // PF-0237 review: an agent draft enters project memory only through the developer's approval.
+  if (candidate.body && !draftApproval && candidate.status === 'proposed') throw new Error(`${candidateId} is a structured draft; it is approved with yallaflow knowledge approve-draft ${workId} ${candidateId} (the developer's decision), not promoted directly.`);
   await assertKnowledgeReviewAllowed(root, meta, candidate);
   if (candidate.status === 'rejected') throw new Error(`Candidate ${candidateId} was rejected and cannot be promoted.`);
   if (candidate.status === 'promoted') throw new Error(`Candidate ${candidateId} is already promoted to ${candidate.target}.`);
@@ -73,12 +76,21 @@ async function stageKnowledge(root, meta, loaded, candidate, now) {
       const fact = findFact(ledger, relation.factId);
       if (!fact || factFingerprint(fact) !== relation.factFingerprint) {
         throw new Error(
-          `${relation.factId} changed after ${candidate.id} was proposed${fact?.state === 'superseded' ? ` (superseded by ${fact.supersededBy})` : ''}. ` +
+          `${relation.factId} changed after ${candidate.id} was proposed${fact?.state === 'superseded' ? ` (superseded by ${fact.supersededBy})` : fact?.state === 'retired' ? ' (retired)' : ''}. ` +
           `Revalidate against the current fact: reject ${candidate.id} (yallaflow knowledge reject ${workId} --candidate ${candidate.id} --reason "...") and propose again. Nothing was changed.`
         );
       }
+      // PF-0232 review: one work stages at most one change (supersede, dispute, retire) per fact,
+      // as promotion already allows only one on a single-checkout project.
+      const rival = relation.type !== 'reconfirms' && loaded.ledger.candidates.find((entry) => entry !== candidate && entry.status === 'staged' && entry.relation?.factId === relation.factId && entry.relation.type !== 'reconfirms');
+      if (rival) throw new Error(`${workId} already staged ${rival.id} (${rival.relation.type} ${relation.factId}). Reject one of them before changing ${relation.factId} again. Nothing was changed.`);
     }
+    // PF-0237: 1.6.0-only changes need the confirmed minimum-version raise: checked before any
+    // write, written once the delta is staged.
+    const raise = needsFeatureMinimum(candidate);
+    if (raise) await assertFeatureMinimumAccepted(root);
     await stageCandidateDelta(root, meta, candidate, now);
+    if (raise) await ensureFeatureMinimum(root);
     candidate.status = 'staged';
     candidate.stagedAt = now;
     updateReviewStatus(loaded.ledger, now);
@@ -129,12 +141,14 @@ async function promoteContext(root, workId, candidate, now) {
     confidence: candidate.confidence,
     provenance: candidate.provenance,
     evidence,
-    origin
+    origin,
+    ...(candidate.body ? { body: candidate.body } : {})
   };
   const { result: fact } = await mutateContextLedger(root, (ops) => {
     if (!relation) return ops.introduce(factInput);
     if (relation.type === 'supersedes') return ops.supersede(relation.factId, factInput).fact;
     if (relation.type === 'reconfirms') return ops.reconfirm(relation.factId, { evidence, confidence: candidate.confidence, origin }).fact;
+    if (relation.type === 'retires') return ops.retire(relation.factId, { reason: candidate.summary, origin }).fact;
     return ops.dispute(relation.factId, { summary: candidate.summary, evidence, origin }).fact;
   }, now);
   return { target: CONTEXT_TARGETS[fact.area], factId: fact.id };

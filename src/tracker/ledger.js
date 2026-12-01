@@ -33,13 +33,16 @@ export async function loadTrackerLink(root, workId) {
   return link;
 }
 
-export function newTrackerLink({ settings, ticket, claim, workId, at = new Date().toISOString() }) {
+// PF-0218: `source` (the project's source id and provider) and `ticket.externalId` are
+// optional additions; schemaVersion stays 1 so older YallaFlow versions keep reading links.
+export function newTrackerLink({ settings, ticket, claim, workId, source = null, at = new Date().toISOString() }) {
   return {
     schemaVersion: TRACKER_LINK_SCHEMA,
     workId,
     provider: settings.provider,
+    ...(source ? { source: { id: source.id, provider: source.provider } } : {}),
     tracker: { name: settings.name, origin: settings.origin },
-    ticket: { id: ticket.id, key: ticket.key ?? String(ticket.id), url: ticket.url ?? null, title: ticket.title },
+    ticket: { id: ticket.id, externalId: String(ticket.externalId ?? ticket.id), key: ticket.key ?? String(ticket.id), url: ticket.url ?? null, title: ticket.title },
     writeBack: settings.writeBack,
     claim: claim ?? null,
     linkedAt: at,
@@ -71,14 +74,23 @@ export function appendTrackerEvent(link, event, at = new Date().toISOString()) {
   return entry;
 }
 
-// Work items in this checkout that are linked to the same tracker ticket.
-export async function findLinkedWork(root, workItems, { origin, ticketId }) {
-  const linked = [];
+// Every tracker link in this checkout, read once (PF-0215): lookup(origin, ticketId) returns
+// the work items linked to that ticket. Use it when checking many tickets at once.
+export async function linkedWorkIndex(root, workItems) {
+  const byTicket = new Map();
   for (const work of workItems) {
     const link = await loadTrackerLink(root, work.id).catch(() => null);
-    if (link && link.tracker?.origin === origin && link.ticket?.id === ticketId) linked.push({ work, link });
+    if (!link?.tracker?.origin || link.ticket?.id === undefined) continue;
+    const key = `${link.tracker.origin}\0${link.ticket.id}`;
+    if (!byTicket.has(key)) byTicket.set(key, []);
+    byTicket.get(key).push({ work, link });
   }
-  return linked;
+  return { lookup: (origin, ticketId) => byTicket.get(`${origin}\0${ticketId}`) ?? [] };
+}
+
+// Work items in this checkout that are linked to the same tracker ticket.
+export async function findLinkedWork(root, workItems, { origin, ticketId }) {
+  return (await linkedWorkIndex(root, workItems)).lookup(origin, ticketId);
 }
 
 // Applies one command's tracker updates to the CURRENT tracker.json under the workspace lock:

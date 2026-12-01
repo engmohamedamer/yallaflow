@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The console Project knowledge page becomes the Project Intelligence Center described in the owner brief of 2026-12-01.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "Project knowledge shows six sections: Overview, Architecture, Business Flows, Modules, Technology Stack and Knowledge Management, with compact navigation and the readiness/agent panel reduced to a compact summary.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "Overview presents purpose, users, capabilities, applications, components, constraints, risks and open questions from approved knowledge (product fact, project facts) with knowledge health and links to the other sections; empty and partial states say what is missing and offer generation.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-001",
+      "statement": "Architecture shows an interactive diagram of modules, services and integrations with zoom, keyboard navigation, a node inspector (purpose, technology, files, relationships, facts, freshness) and Mermaid export; every relationship shows its basis (detected, verified, inferred, unresolved).",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-001",
+      "statement": "Business Flows lists approved flows and drafts; a flow shows an interactive step diagram with its structured explanation, per-step evidence and freshness; drafts are approved or rejected individually; flows export to Mermaid.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-001",
+      "statement": "Modules shows the detected technical modules and approved business modules separately, each with responsibility, flows, dependencies, files, APIs, entities, facts, work items and questions where known.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-001",
+      "statement": "Technology Stack lists each technology once with kind, versions, declared versus imported use and its evidence.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-001",
+      "statement": "Knowledge Management keeps search, filters, pages, review, confirm, correct, dispute, retire and history; technical diffs are collapsed by default; the fact, its meaning and why it needs attention come first.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-008",
+      "requirement": "REQ-001",
+      "statement": "The developer can select facts (single, selected, all needing review, by area, by module, by shared file) and request an agent review; the console shows the review plan (files read once, estimate), real progress from recorded proposals, partial results and errors, and lets the developer apply or decline proposals individually or in a batch.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-009",
+      "requirement": "REQ-001",
+      "statement": "Generate business flows, generate project intelligence (overview and modules) and update a selected flow or module create a tracked intelligence session and deliver the request to the project agent (or offer it to copy when no agent session can receive it); nothing runs when the page opens.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-010",
+      "requirement": "REQ-001",
+      "statement": "All write routes require the token, the console Origin and JSON, are refused by read-only consoles, and record console provenance; a Shared Project asks before raising the minimum version.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    },
+    {
+      "id": "AC-011",
+      "requirement": "REQ-001",
+      "statement": "Arabic RTL, English LTR, light, dark, desktop and phone layouts work, with empty, partial, stale, generating, failed and fully reviewed states.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T19:48:27.038Z",
+      "updatedAt": "2026-12-01T19:48:27.038Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-008",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-009",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-010",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-011",
+      "at": "2026-12-01T19:48:27.038Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T19:48:27.038Z"
+}

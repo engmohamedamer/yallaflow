@@ -33,6 +33,8 @@ const STAGE_STATION = Object.freeze({
   FINDINGS: 'decide',
   IMPLEMENTATION: 'change',
   EXECUTION: 'change',
+  // PF-0231: a knowledge review session reviews facts against evidence.
+  REVIEW: 'verify',
   VERIFICATION: 'verify',
   CONCLUSION: 'verify'
 });

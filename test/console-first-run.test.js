@@ -85,7 +85,7 @@ test('the draft panel: nothing without a draft, no decision when read-only, fold
   assert.doesNotMatch(approved, /<details[^>]* open>/, 'approved knowledge is folded');
   assert.doesNotMatch(approved, /data-chat-item|data-baseline-form/);
   // PF-0191 (stage 4): the bar leaves the now banner's own action out on the item page.
-  assert.match(app, /\$\{nowBanner\(it, d\)\}\$\{d \? requestCard\(it, d\) : ''\}\n      \$\{baselineDraft\(it, d\)\}/, 'rendered on the item page, under the next step and the request (PF-0203)');
+  assert.match(app, /\$\{itemHead\(it\)\}\$\{itemFlow\(it, d\)\}\$\{itemControl\(it, d\)\}\n      \$\{baselineDraft\(it, d\)\}/, 'rendered on the item page, under the controls (PF-0209)');
 });
 
 // ---- one open step at a time ----
@@ -362,7 +362,7 @@ test('on the Overview the brief cites project-memory facts and marks lines whose
   assert.doesNotMatch(html, /data-brief-wrong|inferred/);
   assert.equal(context.block({ users: [], capabilities: [] }), '', 'nothing to show: nothing rendered');
   assert.match(app, /const briefCard = ob \? `<section class="panel ovbrief" data-overview-brief>/);
-  assert.match(app, /\$\{notEstablished\}\$\{briefCard\}\$\{summary\}/, 'above the existing cards, on the existing page');
+  assert.match(app, /\$\{productHtml\}\$\{briefCard\}/, 'PF-0238: under the product description, on the Overview section');
 });
 
 // ---- PF-0153: suggested first tasks ----

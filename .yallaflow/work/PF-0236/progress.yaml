@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:07:56.450Z",
+      "completedAt": "2026-12-01T18:07:56.450Z",
+      "summary": "Read src/inventory (walk, detectStack), src/overview/collect.js (stackComponents, fixture skip), src/commands/overview.js and research/project-intelligence/report.md §5–6. Derived views need: a source walk that honours IGNORED_DIRECTORIES, skips symlinks and fixtures; module grouping by source root; import extraction for JS/TS, Python, PHP (composer PSR-4) and Go (go.mod); declared-vs-imported dependency use; datastore and integration nodes from compose images and known SDK packages; fact-to-module links by evidence path. Nothing stored; only source-extension files are read.",
+      "evidence": [
+        "src/inventory/stack.js",
+        "src/overview/collect.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:08:08.313Z",
+      "completedAt": "2026-12-01T18:08:08.313Z",
+      "summary": "Requirements recorded (REQ-001, AC-001..005) from the owner's brief §4, §6, §7, §10: code-derived, deterministic views, nothing stored."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:08:16.080Z",
+      "completedAt": "2026-12-01T18:10:33.277Z",
+      "summary": "Added src/intelligence/derive.js (bounded source walk, module grouping, JS/TS/Python/PHP/Go import extraction, declared-vs-imported dependencies, known-package externals, fact links), src/intelligence/collect.js, the read-only yallaflow intelligence [--json] command, docs/cli.md row, test/intelligence-derive.test.js.",
+      "evidence": [
+        "src/intelligence/derive.js",
+        "test/intelligence-derive.test.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:10:43.133Z",
+      "completedAt": "2026-12-01T18:10:43.133Z",
+      "summary": "V-001: derive tests (3) and overview tests pass.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:10:46.104Z",
+      "completedAt": "2026-12-01T18:10:46.104Z",
+      "summary": "All 5 criteria satisfied."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T18:10:46.104Z"
+}

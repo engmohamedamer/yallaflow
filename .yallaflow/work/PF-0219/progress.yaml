@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:59:48.334Z",
+      "completedAt": "2026-12-01T12:59:48.514Z",
+      "summary": "Approval today: Tasks Sys only, enforced by the tracker (sources/tracker-api readinessOf kind enforced; inbox pull refuses unapproved). Ticket metadata already carries approval {by, at} (intake/ticket.js). Human gates: GATE_NAMES (behavior/interaction.js), yallaflow approve/feedback (commands/review.js, reviews/store.js with decision provenance), reviewGateBlocker alwaysHuman (core/transitions.js) for gates required in every mode. Pulled tickets become pending intake work items, routed later with yallaflow route. No configured-readiness source exists yet; only a test source can exercise it.",
+      "evidence": [
+        "src/behavior/interaction.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:00:08.100Z",
+      "completedAt": "2026-12-01T13:00:13.565Z",
+      "summary": "Intent from the owner's approved decisions (2026-12-01, approval and readiness section) and the approved Phase 2 plan §5: REQ-001 enforced approval unchanged; REQ-002 configured readiness never shown as approval, actor and evidence recorded; REQ-003 no self-approval, human ticket-readiness decision when the marker was set by the automation identity or no trustworthy actor exists (actor-evidence default, human-in-yallaflow option). 4 acceptance criteria."
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:00:58.686Z",
+      "completedAt": "2026-12-01T13:00:58.859Z",
+      "summary": "Options weighed: (a) refuse the pull until approved in the tracker (no YallaFlow decision possible: rejected, the owner asked for a decision inside YallaFlow); (b) a pull-time flag the developer passes (an agent could pass it: rejected); (c) the existing human review-gate mechanism on the pulled item, enforced in every mode through alwaysHuman, approved only with yallaflow approve (chosen: reuses decision provenance and the agent rule that gates are human decisions). Design written in work.md Specification."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:00:59.079Z",
+      "completedAt": "2026-12-01T13:00:59.282Z",
+      "summary": "Nine steps written in work.md Implementation Plan (readiness.js engine, source seams, config validation, pull wiring and recording, ticket-readiness gate, route/guide blocker, rendering, contract line, tests)."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:06:12.040Z",
+      "completedAt": "2026-12-01T13:06:12.219Z",
+      "summary": "src/tracker/readiness.js (decideReadiness, describeReadiness, policies, gate name); src/tracker/readiness-gate.js (ticketReadinessBlocker); sources/index.js registerSource test seam + optional resolveSettings/whoami/hasCredential; connections.js generic resolution and readinessApproval; shared/config.js readiness.kind/approval validation; behavior/interaction.js gate 'ticket-readiness'; inbox pull decides readiness, records link.approval and ticket metadata kind, requests the gate for needs-human, reports pulled.readiness; routing.js refuses routing and guide names the blocker until a person approves; ticket.js keeps approval kind/evidence and renders configured readiness as 'not an approval'; contract v13 line; docs and CHANGELOG; test/tracker-readiness.test.js. Console approval of this gate is deferred to the Ticket Hub UI item (CLI approve works).",
+      "evidence": [
+        "src/tracker/readiness.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:06:12.889Z",
+      "completedAt": "2026-12-01T13:06:13.091Z",
+      "summary": "182/182 across readiness, inbox, connections, sources, autosync, ticket-intake, intake, reconciliation, console-actions, contract, ownership, help-safety and review-modes tests (V-001).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:06:29.420Z",
+      "completedAt": "2026-12-01T13:06:35.964Z",
+      "summary": "All four acceptance criteria satisfied with code and test evidence; two unrequested additions accepted with reasons."
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:08:05.743Z",
+      "completedAt": "2026-12-01T13:08:05.930Z",
+      "summary": "Self-review of the approval path: no bypass (pending intake cannot advance or activate without route; route refuses); the new gate is outside SKILL_TO_GATE so gated mode never adds it as a stage exit; gate request runs inside the intake lock without re-locking; a failed gate request fails the pull and releases the claim; automation identity compared case-insensitively; console cannot approve this gate yet (deferred to the Ticket Hub UI item, CLI works). Fixed: a configured marker without a time now says the pull time is shown (V-002).",
+      "evidence": [
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T13:08:05.930Z"
+}

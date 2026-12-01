@@ -1,0 +1,45 @@
+{
+  "id": "PF-0238",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Project Intelligence Center in the console: six sections (Overview, Architecture, Business Flows, Modules, Technology Stack, Knowledge Management), intelligence and plan routes, draft and proposal decisions, agent-assisted generation and review requests with progress",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T19:48:12.027Z",
+  "updatedAt": "2026-12-01T21:42:14.043Z",
+  "title": "Project Intelligence Center in the console: six sections (Overview, Architecture, Business Flows, Modules, Technology Stack, Knowledge Management), intelligence and plan routes, draft and proposal decisions, agent-assisted generation and review requests with progress",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope bounded`.",
+  "routedAt": "2026-12-01T19:48:12.110Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T21:42:14.043Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

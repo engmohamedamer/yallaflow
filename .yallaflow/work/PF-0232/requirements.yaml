@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "A dedicated retired fact state, entered only through a tracked retirement with reason, time and work item; only active facts can be retired and a retired fact cannot be changed further.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Retired facts are excluded from active knowledge and agent context everywhere and remain readable in history.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Older YallaFlow versions never silently misread a project with retired facts, and projects that never retire are not upgraded.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Data and Integrations"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Retirement works in Shared Projects through staging and integration with the existing conflict checks.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Data and Integrations"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "Retiring a current fact records state retired, retired {reason, at, workId, candidateId} and a retired history event; retiring a superseded or retired fact, or without a reason, is refused.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "After a retire the fact is absent from overview counts and areas, needs care, context status totals, brief, projections and handoff lines, and present in context list --all and context history with freshness historical.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "A v1 or v2 ledger keeps its schema version until a fact is retired; afterwards it is v3, and a reader supporting only v1/v2 refuses it with the newer-YallaFlow message.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Data and Integrations"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "Retiring does not change config.yaml (no minimum-version raise).",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Data and Integrations"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-004",
+      "statement": "On a Shared Project feature branch the retirement is staged, and shared integrate applies it as retired, or blocks it when the fact changed since the base.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Data and Integrations"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-002",
+      "statement": "Reconfirming, superseding or disputing a retired fact is refused.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T15:52:07.420Z",
+      "updatedAt": "2026-12-01T15:52:07.420Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-01T15:52:07.420Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T15:52:07.420Z"
+}

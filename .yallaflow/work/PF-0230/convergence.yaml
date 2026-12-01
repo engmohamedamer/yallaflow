@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T14:26:42.103Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "summary": "Every criterion is covered by the PF-0230 tests run as V-001.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "context show --json lists per-evidence status, base commit and +/- lines, history and lineage",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/context-evidence-view.test.js",
+              "contentHash": "sha256:8f1c8afc4ef781f4bd4e9ee38c1a515923759aa3d062c0ea2c5436241210a73a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/evidence-view.js",
+              "contentHash": "sha256:4c3b5dcead475ee762458978248f90202c131cc2b0755ae5a4c9c5b59329d0b8",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/context-evidence-view.test.js test/console-facts.test.js test/overview.test.js (passed)",
+              "workId": "PF-0230",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "API_KEY value masked by default, shown with --reveal, .yallaflow unchanged",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/context-evidence-view.test.js",
+              "contentHash": "sha256:8f1c8afc4ef781f4bd4e9ee38c1a515923759aa3d062c0ea2c5436241210a73a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/context-evidence-view.test.js test/console-facts.test.js test/overview.test.js (passed)",
+              "workId": "PF-0230",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "Refusals for non-evidence, ../, symlink out, .env, key file, binary; 400-line pages with truncated/remaining; missing revision and missing commit say so and show the current file",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/context-evidence-view.test.js",
+              "contentHash": "sha256:8f1c8afc4ef781f4bd4e9ee38c1a515923759aa3d062c0ea2c5436241210a73a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/context-evidence-view.test.js test/console-facts.test.js test/overview.test.js (passed)",
+              "workId": "PF-0230",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "revision carries base, currentHash and diffHash; currentHash changes after an edit",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/context-evidence-view.test.js",
+              "contentHash": "sha256:8f1c8afc4ef781f4bd4e9ee38c1a515923759aa3d062c0ea2c5436241210a73a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/context-evidence-view.test.js test/console-facts.test.js test/overview.test.js (passed)",
+              "workId": "PF-0230",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Routes need the token, return the documents with Cache-Control no-store, pass refusal codes, refuse POST",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/context-evidence-view.test.js",
+              "contentHash": "sha256:8f1c8afc4ef781f4bd4e9ee38c1a515923759aa3d062c0ea2c5436241210a73a",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/server.js",
+              "contentHash": "sha256:5d545fb89e00c82364ecc4a599e3c48989782f88571493303ded45a1e068a9b1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/context-evidence-view.test.js test/console-facts.test.js test/overview.test.js (passed)",
+              "workId": "PF-0230",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-01T14:26:42.103Z"
+}

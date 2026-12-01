@@ -1,0 +1,45 @@
+{
+  "id": "PF-0208",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Save the PF-0207 ticket integration investigation report under research/ticket-hub/ (research document only; no application code)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T10:40:07.723Z",
+  "updatedAt": "2026-12-01T10:43:35.776Z",
+  "title": "Save the PF-0207 ticket integration investigation report under research/ticket-hub/ (research document only; no application code)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T10:40:07.846Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T10:43:35.776Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

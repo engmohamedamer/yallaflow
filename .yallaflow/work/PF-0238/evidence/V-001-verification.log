@@ -1,0 +1,742 @@
+TAP version 13
+# Subtest: AC-101: setup creates the provider file, or appends the block leaving existing content byte-for-byte
+ok 1 - AC-101: setup creates the provider file, or appends the block leaving existing content byte-for-byte
+  ---
+  duration_ms: 560.939205
+  type: 'test'
+  ...
+# Subtest: AC-102/AC-104: setup is idempotent and --dry-run writes nothing
+ok 2 - AC-102/AC-104: setup is idempotent and --dry-run writes nothing
+  ---
+  duration_ms: 704.1881
+  type: 'test'
+  ...
+# Subtest: AC-103: a hand-edited block is refused without --preserve-existing, then kept verbatim with it
+ok 3 - AC-103: a hand-edited block is refused without --preserve-existing, then kept verbatim with it
+  ---
+  duration_ms: 1168.47
+  type: 'test'
+  ...
+# Subtest: AC-105/AC-106: status reads state from markers; refresh updates only unmodified outdated blocks and never downgrades
+ok 4 - AC-105/AC-106: status reads state from markers; refresh updates only unmodified outdated blocks and never downgrades
+  ---
+  duration_ms: 1997.720545
+  type: 'test'
+  ...
+# Subtest: AC-105: a broken block or another provider's block is reported, never rewritten
+ok 5 - AC-105: a broken block or another provider's block is reported, never rewritten
+  ---
+  duration_ms: 192.419554
+  type: 'test'
+  ...
+# Subtest: AC-107: provider blocks point to AGENT.md and never restate its rules
+ok 6 - AC-107: provider blocks point to AGENT.md and never restate its rules
+  ---
+  duration_ms: 1.278309
+  type: 'test'
+  ...
+# Subtest: AC-108: provider knowledge stays in src/agent and the agent command surface
+ok 7 - AC-108: provider knowledge stays in src/agent and the agent command surface
+  ---
+  duration_ms: 149.573696
+  type: 'test'
+  ...
+# Subtest: bootstrap files are classified as repository-root projections; help never writes
+ok 8 - bootstrap files are classified as repository-root projections; help never writes
+  ---
+  duration_ms: 747.949058
+  type: 'test'
+  ...
+# Subtest: the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+ok 9 - the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+  ---
+  duration_ms: 93.609279
+  type: 'test'
+  ...
+# Subtest: Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+ok 10 - Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+  ---
+  duration_ms: 21.158384
+  type: 'test'
+  ...
+# Subtest: read-only consoles and monitored projects see the decisions without any action
+ok 11 - read-only consoles and monitored projects see the decisions without any action
+  ---
+  duration_ms: 8.456216
+  type: 'test'
+  ...
+# Subtest: the agents timeline draws spans by status only, with a legend and a remembered toggle
+ok 12 - the agents timeline draws spans by status only, with a legend and a remembered toggle
+  ---
+  duration_ms: 42.220028
+  type: 'test'
+  ...
+# Subtest: Getting started lists the readiness steps and stays dismissed once dismissed
+ok 13 - Getting started lists the readiness steps and stays dismissed once dismissed
+  ---
+  duration_ms: 9.551465
+  type: 'test'
+  ...
+# Subtest: the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+ok 14 - the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+  ---
+  duration_ms: 16.234507
+  type: 'test'
+  ...
+# Subtest: the work list beside the item marks the open item, filters, and says each state in words
+ok 15 - the work list beside the item marks the open item, filters, and says each state in words
+  ---
+  duration_ms: 4.546997
+  type: 'test'
+  ...
+# Subtest: the now banner says whose turn it is and offers the existing action; read-only shows none
+ok 16 - the now banner says whose turn it is and offers the existing action; read-only shows none
+  ---
+  duration_ms: 5.548501
+  type: 'test'
+  ...
+# Subtest: work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+ok 17 - work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+  ---
+  duration_ms: 9.356957
+  type: 'test'
+  ...
+# Subtest: a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+ok 18 - a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+  ---
+  duration_ms: 7.877545
+  type: 'test'
+  ...
+# Subtest: the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+ok 19 - the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+  ---
+  duration_ms: 26.09181
+  type: 'test'
+  ...
+# Subtest: the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+ok 20 - the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+  ---
+  duration_ms: 25.139345
+  type: 'test'
+  ...
+# Subtest: Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+ok 21 - Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+  ---
+  duration_ms: 9.774846
+  type: 'test'
+  ...
+# Subtest: services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+ok 22 - services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+  ---
+  duration_ms: 7.96479
+  type: 'test'
+  ...
+# Subtest: Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+ok 23 - Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+  ---
+  duration_ms: 14.345547
+  type: 'test'
+  ...
+# Subtest: the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+ok 24 - the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+  ---
+  duration_ms: 14.919791
+  type: 'test'
+  ...
+# Subtest: Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+ok 25 - Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+  ---
+  duration_ms: 15.946589
+  type: 'test'
+  ...
+# Subtest: review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+ok 26 - review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+  ---
+  duration_ms: 4.323156
+  type: 'test'
+  ...
+# Subtest: Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+ok 27 - Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+  ---
+  duration_ms: 1.055312
+  type: 'test'
+  ...
+# Subtest: context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+ok 28 - context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+  ---
+  duration_ms: 927.148532
+  type: 'test'
+  ...
+# Subtest: fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+ok 29 - fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+  ---
+  duration_ms: 325.91994
+  type: 'test'
+  ...
+# Subtest: console GET /facts: token required, paged and filtered, read-only
+ok 30 - console GET /facts: token required, paged and filtered, read-only
+  ---
+  duration_ms: 619.696038
+  type: 'test'
+  ...
+# Subtest: console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+ok 31 - console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+  ---
+  duration_ms: 36.181679
+  type: 'test'
+  ...
+# Subtest: work detail carries the baseline draft once it is drafted, and only for a baseline
+ok 32 - work detail carries the baseline draft once it is drafted, and only for a baseline
+  ---
+  duration_ms: 714.009956
+  type: 'test'
+  ...
+# Subtest: Review the draft shows the facts by area, what is unresolved and what was not inspected
+ok 33 - Review the draft shows the facts by area, what is unresolved and what was not inspected
+  ---
+  duration_ms: 10.359428
+  type: 'test'
+  ...
+# Subtest: the draft panel: nothing without a draft, no decision when read-only, folded once approved
+ok 34 - the draft panel: nothing without a draft, no decision when read-only, folded once approved
+  ---
+  duration_ms: 11.41576
+  type: 'test'
+  ...
+# Subtest: while a required step is open, the optional run step is not offered beside it
+ok 35 - while a required step is open, the optional run step is not offered beside it
+  ---
+  duration_ms: 5.459982
+  type: 'test'
+  ...
+# Subtest: once nothing required is left, the Overview card offers running the app, marked optional once
+ok 36 - once nothing required is left, the Overview card offers running the app, marked optional once
+  ---
+  duration_ms: 2.819921
+  type: 'test'
+  ...
+# Subtest: readiness counts a stack running outside YallaFlow as running
+ok 37 - readiness counts a stack running outside YallaFlow as running
+  ---
+  duration_ms: 40.013915
+  type: 'test'
+  ...
+# Subtest: a trusted service already running outside YallaFlow reads as running, with Start off and why
+ok 38 - a trusted service already running outside YallaFlow reads as running, with Start off and why
+  ---
+  duration_ms: 12.594301
+  type: 'test'
+  ...
+# Subtest: a stopped trusted service keeps Start; a foreign port is still warned about
+ok 39 - a stopped trusted service keeps Start; a foreign port is still warned about
+  ---
+  duration_ms: 9.476005
+  type: 'test'
+  ...
+# Subtest: the project control follows the state: Start when stopped, Stop when running, both when partly up
+ok 40 - the project control follows the state: Start when stopped, Stop when running, both when partly up
+  ---
+  duration_ms: 17.283409
+  type: 'test'
+  ...
+# Subtest: a service row offers one Start or Stop that follows its state; Restart only while it runs
+ok 41 - a service row offers one Start or Stop that follows its state; Restart only while it runs
+  ---
+  duration_ms: 11.397209
+  type: 'test'
+  ...
+# Subtest: a service waiting in the approval card has no second Review and trust on its row
+ok 42 - a service waiting in the approval card has no second Review and trust on its row
+  ---
+  duration_ms: 10.284939
+  type: 'test'
+  ...
+# Subtest: approving a stack that already runs outside YallaFlow is one action that starts nothing
+ok 43 - approving a stack that already runs outside YallaFlow is one action that starts nothing
+  ---
+  duration_ms: 7.59083
+  type: 'test'
+  ...
+# Subtest: a stopped service keeps Approve and start, and starting reports through Start project
+ok 44 - a stopped service keeps Approve and start, and starting reports through Start project
+  ---
+  duration_ms: 3.018053
+  type: 'test'
+  ...
+# Subtest: the understanding ask carries the first request, and it is forgotten once understanding is under way
+ok 45 - the understanding ask carries the first request, and it is forgotten once understanding is under way
+  ---
+  duration_ms: 9.703159
+  type: 'test'
+  ...
+# Subtest: the understanding line shows its step, facts so far, last activity and whether an agent is working
+ok 46 - the understanding line shows its step, facts so far, last activity and whether an agent is working
+  ---
+  duration_ms: 12.722931
+  type: 'test'
+  ...
+# Subtest: the review shows the brief first, with citations, an inferred tag, honest coverage, and the fact list folded beneath
+ok 47 - the review shows the brief first, with citations, an inferred tag, honest coverage, and the fact list folded beneath
+  ---
+  duration_ms: 13.046895
+  type: 'test'
+  ...
+# Subtest: a draft without a brief looks exactly as before
+ok 48 - a draft without a brief looks exactly as before
+  ---
+  duration_ms: 2.291042
+  type: 'test'
+  ...
+# Subtest: the page opens a cited fact and starts a change request from a line
+ok 49 - the page opens a cited fact and starts a change request from a line
+  ---
+  duration_ms: 2.010708
+  type: 'test'
+  ...
+# Subtest: on the Overview the brief cites project-memory facts and marks lines whose facts need care
+ok 50 - on the Overview the brief cites project-memory facts and marks lines whose facts need care
+  ---
+  duration_ms: 4.04883
+  type: 'test'
+  ...
+# Subtest: Start here: the own request first, then suggestions with their reason and facts; a click only fills Create work
+ok 51 - Start here: the own request first, then suggestions with their reason and facts; a click only fills Create work
+  ---
+  duration_ms: 7.028689
+  type: 'test'
+  ...
+# Subtest: suggestions that match existing work are hidden; the Workspace panel steps aside once other work exists
+ok 52 - suggestions that match existing work are hidden; the Workspace panel steps aside once other work exists
+  ---
+  duration_ms: 6.291161
+  type: 'test'
+  ...
+# Subtest: nothing reliable to suggest: a plain empty state and the own-task action; hidden in read-only and before approval
+ok 53 - nothing reliable to suggest: a plain empty state and the own-task action; hidden in read-only and before approval
+  ---
+  duration_ms: 8.389051
+  type: 'test'
+  ...
+# Subtest: the draft review lists the proposed first tasks, read-only
+ok 54 - the draft review lists the proposed first tasks, read-only
+  ---
+  duration_ms: 6.29639
+  type: 'test'
+  ...
+# Subtest: an approval is seen without a reload: the cached overview is read again until understanding is established
+ok 55 - an approval is seen without a reload: the cached overview is read again until understanding is established
+  ---
+  duration_ms: 0.817871
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More entry; no Agents or Setup & run tab
+ok 56 - AC-002/AC-007 (PF-0191): the sidebar reaches every former tab and More entry; no Agents or Setup & run tab
+  ---
+  duration_ms: 9.013397
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-003: old routes and in-page anchors land on their new home
+ok 57 - AC-002/AC-003: old routes and in-page anchors land on their new home
+  ---
+  duration_ms: 29.308617
+  type: 'test'
+  ...
+# Subtest: AC-002: the bell still counts agent requests and leads to the Projects inbox
+ok 58 - AC-002: the bell still counts agent requests and leads to the Projects inbox
+  ---
+  duration_ms: 1.991999
+  type: 'test'
+  ...
+# Subtest: AC-001: Projects shows the Needs-you inbox above the cards and each card lists only its own lanes
+ok 59 - AC-001: Projects shows the Needs-you inbox above the cards and each card lists only its own lanes
+  ---
+  duration_ms: 11.065234
+  type: 'test'
+  ...
+# Subtest: AC-003 (PF-0198): a Project page has its head and body, and no tab bar that repeats the sidebar
+ok 60 - AC-003 (PF-0198): a Project page has its head and body, and no tab bar that repeats the sidebar
+  ---
+  duration_ms: 7.560375
+  type: 'test'
+  ...
+# Subtest: AC-004 (PF-0238): Project knowledge is six sections as tabs at full width; the fact browser is Knowledge management
+ok 61 - AC-004 (PF-0238): Project knowledge is six sections as tabs at full width; the fact browser is Knowledge management
+  ---
+  duration_ms: 2.960574
+  type: 'test'
+  ...
+# Subtest: AC-005: a failed service is one line with View log, Ask the agent to fix and Start again
+ok 62 - AC-005: a failed service is one line with View log, Ask the agent to fix and Start again
+  ---
+  duration_ms: 17.907798
+  type: 'test'
+  ...
+# Subtest: AC-006: the header shows Team or Solo with the branch, amber when Solo off the integration branch
+ok 63 - AC-006: the header shows Team or Solo with the branch, amber when Solo off the integration branch
+  ---
+  duration_ms: 22.841465
+  type: 'test'
+  ...
+# Subtest: AC-006: the New Project success step offers team mode as optional, with the confirmed flow
+ok 64 - AC-006: the New Project success step offers team mode as optional, with the confirmed flow
+  ---
+  duration_ms: 14.142413
+  type: 'test'
+  ...
+# Subtest: AC-007: every new label has Arabic and English; light and dark use the shared tokens
+ok 65 - AC-007: every new label has Arabic and English; light and dark use the shared tokens
+  ---
+  duration_ms: 9.482908
+  type: 'test'
+  ...
+# Subtest: AC-008/AC-009/AC-010: intelligence and plan reads; an agent request starts a tracked session and is honest about delivery; decisions record console provenance
+ok 66 - AC-008/AC-009/AC-010: intelligence and plan reads; an agent request starts a tracked session and is honest about delivery; decisions record console provenance
+  ---
+  duration_ms: 6303.043812
+  type: 'test'
+  ...
+# Subtest: AC-010: a read-only console refuses agent requests and decisions
+ok 67 - AC-010: a read-only console refuses agent requests and decisions
+  ---
+  duration_ms: 704.172022
+  type: 'test'
+  ...
+# Subtest: six sections are tabs with roles, deep links and one selected tab; the panel has the full width
+ok 68 - six sections are tabs with roles, deep links and one selected tab; the panel has the full width
+  ---
+  duration_ms: 75.25732
+  type: 'test'
+  ...
+# Subtest: Overview: purpose from project facts when no product is approved; long facts stay whole under View more; health and a generate action
+ok 69 - Overview: purpose from project facts when no product is approved; long facts stay whole under View more; health and a generate action
+  ---
+  duration_ms: 12.2476
+  type: 'test'
+  ...
+# Subtest: Overview: an approved product shows structured cards; a product draft waits for approval
+ok 70 - Overview: an approved product shows structured cards; a product draft waits for approval
+  ---
+  duration_ms: 17.477141
+  type: 'test'
+  ...
+# Subtest: Architecture: SVG nodes are buttons with names, edges carry their basis, a legend, zoom, Mermaid export and a phone list
+ok 71 - Architecture: SVG nodes are buttons with names, edges carry their basis, a legend, zoom, Mermaid export and a phone list
+  ---
+  duration_ms: 14.99805
+  type: 'test'
+  ...
+# Subtest: Business flows: a lane diagram with decisions and failures, step evidence status, Mermaid, and an update action
+ok 72 - Business flows: a lane diagram with decisions and failures, step evidence status, Mermaid, and an update action
+  ---
+  duration_ms: 6.719359
+  type: 'test'
+  ...
+# Subtest: Business flows: drafts from the intelligence session wait for approval, with reject and approve selected
+ok 73 - Business flows: drafts from the intelligence session wait for approval, with reject and approve selected
+  ---
+  duration_ms: 25.121652
+  type: 'test'
+  ...
+# Subtest: Modules: approved and detected groups are labelled; detected modules link facts, flows and the agent review
+ok 74 - Modules: approved and detected groups are labelled; detected modules link facts, flows and the agent review
+  ---
+  duration_ms: 5.809962
+  type: 'test'
+  ...
+# Subtest: Technology stack: one row per technology, dependencies with their use, externals with evidence, no undefined
+ok 75 - Technology stack: one row per technology, dependencies with their use, externals with evidence, no undefined
+  ---
+  duration_ms: 5.079757
+  type: 'test'
+  ...
+# Subtest: agent requests say honestly whether they were delivered; an undelivered one offers the request to copy
+ok 76 - agent requests say honestly whether they were delivered; an undelivered one offers the request to copy
+  ---
+  duration_ms: 13.44332
+  type: 'test'
+  ...
+# Subtest: agent proposals: progress, per-item decisions and batches; one session status everywhere
+ok 77 - agent proposals: progress, per-item decisions and batches; one session status everywhere
+  ---
+  duration_ms: 9.943588
+  type: 'test'
+  ...
+# Subtest: Shared Project: a 1.6.0 minimum-version refusal asks for an explicit tick, then resends with acceptMinimumVersion
+ok 78 - Shared Project: a 1.6.0 minimum-version refusal asks for an explicit tick, then resends with acceptMinimumVersion
+  ---
+  duration_ms: 8.153683
+  type: 'test'
+  ...
+# Subtest: the page wiring: lazy intelligence on open, never an agent request on open, Refresh recomputes, polling only after a delivered request
+ok 79 - the page wiring: lazy intelligence on open, never an agent request on open, Refresh recomputes, polling only after a delivered request
+  ---
+  duration_ms: 2.473584
+  type: 'test'
+  ...
+# Subtest: PF-0239: a knowledge session is labelled by its real status on its page, in Pending actions and in the tray
+ok 80 - PF-0239: a knowledge session is labelled by its real status on its page, in Pending actions and in the tray
+  ---
+  duration_ms: 1.891357
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-004: knowledge actions need the token, the Origin and JSON; they start one session, record console provenance and return Core refusals
+ok 81 - AC-002/AC-004: knowledge actions need the token, the Origin and JSON; they start one session, record console provenance and return Core refusals
+  ---
+  duration_ms: 4863.525481
+  type: 'test'
+  ...
+# Subtest: AC-002: a read-only console refuses knowledge actions
+ok 82 - AC-002: a read-only console refuses knowledge actions
+  ---
+  duration_ms: 753.559209
+  type: 'test'
+  ...
+# Subtest: agent text formats headings, lists, code, links, tables and Arabic without executable HTML
+ok 83 - agent text formats headings, lists, code, links, tables and Arabic without executable HTML
+  ---
+  duration_ms: 13.215226
+  type: 'test'
+  ...
+# Subtest: paste preserves ordinary text, queues real screenshot bytes, removes previews and releases URLs
+ok 84 - paste preserves ordinary text, queues real screenshot bytes, removes previews and releases URLs
+  ---
+  duration_ms: 7.611618
+  type: 'test'
+  ...
+# Subtest: file selection and paste combine; unsupported, empty and oversized files are explained
+ok 85 - file selection and paste combine; unsupported, empty and oversized files are explained
+  ---
+  duration_ms: 4.112714
+  type: 'test'
+  ...
+# Subtest: revision partial failure keeps pending files and retries without duplicating text or successful uploads
+ok 86 - revision partial failure keeps pending files and retries without duplicating text or successful uploads
+  ---
+  duration_ms: 6.784745
+  type: 'test'
+  ...
+# Subtest: create uploads pasted files through the existing bound request endpoint
+ok 87 - create uploads pasted files through the existing bound request endpoint
+  ---
+  duration_ms: 6.487745
+  type: 'test'
+  ...
+# Subtest: AC-001/AC-003: JS modules, detected edges with samples, declared vs imported packages, externals
+ok 88 - AC-001/AC-003: JS modules, detected edges with samples, declared vs imported packages, externals
+  ---
+  duration_ms: 156.070806
+  type: 'test'
+  ...
+# Subtest: AC-001/AC-002: Python relative and absolute imports, PHP PSR-4, and languages without import parsing
+ok 89 - AC-001/AC-002: Python relative and absolute imports, PHP PSR-4, and languages without import parsing
+  ---
+  duration_ms: 80.389447
+  type: 'test'
+  ...
+# Subtest: AC-004/AC-005: ignored directories, fixtures, symlinks and non-source files are never read; the walk reports truncation
+ok 90 - AC-004/AC-005: ignored directories, fixtures, symlinks and non-source files are never read; the walk reports truncation
+  ---
+  duration_ms: 44.230284
+  type: 'test'
+  ...
+# Subtest: overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+ok 91 - overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+  ---
+  duration_ms: 542.283146
+  type: 'test'
+  ...
+# Subtest: overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+ok 92 - overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+  ---
+  duration_ms: 1212.291561
+  type: 'test'
+  ...
+# Subtest: overview: memory facts come with confidence and mechanical freshness
+ok 93 - overview: memory facts come with confidence and mechanical freshness
+  ---
+  duration_ms: 264.818009
+  type: 'test'
+  ...
+# Subtest: composeImages: tags, digests, quotes and variables
+ok 94 - composeImages: tags, digests, quotes and variables
+  ---
+  duration_ms: 1.035315
+  type: 'test'
+  ...
+# Subtest: console: GET overview is token-protected, read-only and returns the contract
+ok 95 - console: GET overview is token-protected, read-only and returns the contract
+  ---
+  duration_ms: 465.807176
+  type: 'test'
+  ...
+# Subtest: overview: need care counts each fact once, all eight areas are present, and the totals add up
+ok 96 - overview: need care counts each fact once, all eight areas are present, and the totals add up
+  ---
+  duration_ms: 688.715162
+  type: 'test'
+  ...
+# Subtest: console: the need-care number comes from the Core, and every area has a label
+ok 97 - console: the need-care number comes from the Core, and every area has a label
+  ---
+  duration_ms: 20.424994
+  type: 'test'
+  ...
+# Subtest: overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+ok 98 - overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+  ---
+  duration_ms: 570.879333
+  type: 'test'
+  ...
+# Subtest: overview: a .ts file count and the typescript dependency become one TypeScript row
+ok 99 - overview: a .ts file count and the typescript dependency become one TypeScript row
+  ---
+  duration_ms: 285.70886
+  type: 'test'
+  ...
+# Subtest: console: the stack reads merged components, names services, and never prints a missing count
+ok 100 - console: the stack reads merged components, names services, and never prints a missing count
+  ---
+  duration_ms: 26.752956
+  type: 'test'
+  ...
+# Subtest: AC-001/AC-003/AC-010/AC-012: a business-flow draft is validated, stays pending until approved, then is v3 project knowledge
+ok 101 - AC-001/AC-003/AC-010/AC-012: a business-flow draft is validated, stays pending until approved, then is v3 project knowledge
+  ---
+  duration_ms: 3627.205182
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-003/AC-008: an approved flow is agent context and goes stale only when its cited symbols change; a superseding draft updates it
+ok 102 - AC-002/AC-003/AC-008: an approved flow is agent context and goes stale only when its cited symbols change; a superseding draft updates it
+  ---
+  duration_ms: 3717.678603
+  type: 'test'
+  ...
+# Subtest: AC-004/AC-005/AC-006/AC-007: review planning groups by shared files; proposals are bound to revisions and applied only by a person
+ok 103 - AC-004/AC-005/AC-006/AC-007: review planning groups by shared files; proposals are bound to revisions and applied only by a person
+  ---
+  duration_ms: 3637.668248
+  type: 'test'
+  ...
+# Subtest: AC-008/AC-009: symbol and range fingerprints — moved ranges are found by content, a missing symbol is stale, no silent upgrade
+ok 104 - AC-008/AC-009: symbol and range fingerprints — moved ranges are found by content, a missing symbol is stale, no silent upgrade
+  ---
+  duration_ms: 505.727061
+  type: 'test'
+  ...
+# Subtest: AC-011: on a Shared Project the first staged 1.6.0-only change needs --accept-minimum-version 1.6.0; then 1.5.5 refuses to change the project
+ok 105 - AC-011: on a Shared Project the first staged 1.6.0-only change needs --accept-minimum-version 1.6.0; then 1.5.5 refuses to change the project
+  ---
+  duration_ms: 1985.340017
+  type: 'test'
+  ...
+# Subtest: review: proposals bind their own evidence; failed applies leave no acknowledgement; folder evidence needs a person
+ok 106 - review: proposals bind their own evidence; failed applies leave no acknowledgement; folder evidence needs a person
+  ---
+  duration_ms: 2208.974808
+  type: 'test'
+  ...
+# Subtest: review: drafts cannot be promoted or rejected around the developer; markers, symlinks and verification references
+ok 107 - review: drafts cannot be promoted or rejected around the developer; markers, symlinks and verification references
+  ---
+  duration_ms: 1982.093441
+  type: 'test'
+  ...
+# Subtest: review: a symbol citation on an ordinary fact keeps an older ledger readable; a refused Shared retirement writes nothing
+ok 108 - review: a symbol citation on an ordinary fact keeps an older ledger readable; a refused Shared retirement writes nothing
+  ---
+  duration_ms: 2308.004703
+  type: 'test'
+  ...
+# Subtest: the command parser refuses anything that is not one plain command
+ok 109 - the command parser refuses anything that is not one plain command
+  ---
+  duration_ms: 5.911871
+  type: 'test'
+  ...
+# Subtest: AC-001: "this command for this session" allows the identical command again; a different one still asks
+ok 110 - AC-001: "this command for this session" allows the identical command again; a different one still asks
+  ---
+  duration_ms: 65.537954
+  type: 'test'
+  ...
+# Subtest: AC-002: YallaFlow commands are allowed, verify and piped commands ask; Run to finish adds argv-form verify only
+ok 111 - AC-002: YallaFlow commands are allowed, verify and piped commands ask; Run to finish adds argv-form verify only
+  ---
+  duration_ms: 32.231514
+  type: 'test'
+  ...
+# Subtest: AC-003: read-only commands inside the project are allowed; secrets, deletes and writes ask
+ok 112 - AC-003: read-only commands inside the project are allowed; secrets, deletes and writes ask
+  ---
+  duration_ms: 73.528839
+  type: 'test'
+  ...
+# Subtest: AC-004: Run to finish covers edits inside the project and temp folders, YallaFlow and read-only commands; anything else asks; it ends at DONE
+ok 113 - AC-004: Run to finish covers edits inside the project and temp folders, YallaFlow and read-only commands; anything else asks; it ends at DONE
+  ---
+  duration_ms: 248.839603
+  type: 'test'
+  ...
+# Subtest: AC-005: each rule-allowed request is said and recorded by its rule; Stop and a new session end rules
+ok 114 - AC-005: each rule-allowed request is said and recorded by its rule; Stop and a new session end rules
+  ---
+  duration_ms: 178.257374
+  type: 'test'
+  ...
+# Subtest: AC-006: no rule answers a request without a one-time allow, network or MCP requests, and nothing outlives the console
+ok 115 - AC-006: no rule answers a request without a one-time allow, network or MCP requests, and nothing outlives the console
+  ---
+  duration_ms: 24.405489
+  type: 'test'
+  ...
+# Subtest: AC-007: Claude Code requests match only on a complete JSON preview; its file tools follow the same folders
+ok 116 - AC-007: Claude Code requests match only on a complete JSON preview; its file tools follow the same folders
+  ---
+  duration_ms: 82.576998
+  type: 'test'
+  ...
+# Subtest: review: expansions, newlines, risky options, gate-deciding yallaflow commands and protected files never match
+ok 117 - review: expansions, newlines, risky options, gate-deciding yallaflow commands and protected files never match
+  ---
+  duration_ms: 58.765402
+  type: 'test'
+  ...
+# Subtest: review: rules never carry over to a resumed Codex session or another Claude Code stream, and on-hold work ends Run to finish
+ok 118 - review: rules never carry over to a resumed Codex session or another Claude Code stream, and on-hold work ends Run to finish
+  ---
+  duration_ms: 29.593956
+  type: 'test'
+  ...
+# Subtest: the page offers the card's rules, lists active rules with Stop, and confirms Run to finish with its exact scope
+ok 119 - the page offers the card's rules, lists active rules with Stop, and confirms Run to finish with its exact scope
+  ---
+  duration_ms: 8.735492
+  type: 'test'
+  ...
+# Subtest: PF-0202 AC-002/AC-003: help and read-only yallaflow commands are covered; decisions and writes still ask
+ok 120 - PF-0202 AC-002/AC-003: help and read-only yallaflow commands are covered; decisions and writes still ask
+  ---
+  duration_ms: 22.858244
+  type: 'test'
+  ...
+# Subtest: PF-0202 AC-001: each session starts with the yallaflow rule once; Stop is final for that session
+ok 121 - PF-0202 AC-001: each session starts with the yallaflow rule once; Stop is final for that session
+  ---
+  duration_ms: 0.940485
+  type: 'test'
+  ...
+# Subtest: PF-0238: agents record drafts and proposals without asking; decisions and --reveal always ask
+ok 122 - PF-0238: agents record drafts and proposals without asking; decisions and --reveal always ask
+  ---
+  duration_ms: 20.501854
+  type: 'test'
+  ...
+1..122
+# tests 122
+# suites 0
+# pass 122
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21464.355905

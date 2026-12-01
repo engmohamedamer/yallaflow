@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "yallaflow context show <CTX> --json returns the fact with per-evidence status (unchanged, changed, missing, unknown), the recorded revision and the change size since it, its lineage and its history.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "yallaflow context diff <CTX> <path> shows the change of one of that fact's repository evidence files since the fact's recorded commit, for the developer's own local viewing: secret values masked by default with an explicit reveal, never written to project state or logs.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "The diff refuses paths that are not the fact's repository evidence, files outside the project or reached through a symlink out of it, secret files under the existing rule (.env, keys, certificates), and binary files; it pages at 400 lines, says when a page is partial and how many lines remain, and says plainly when historical evidence is unavailable.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Each diff carries the evidence revision it shows (recorded commit, current file hash, total lines, pages) so a later review acknowledgement can be bound to it.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "The console reads these through GET /api/p/<pid>/facts/<CTX> and GET /api/p/<pid>/facts/<CTX>/diff (token-protected, read-only, no caching).",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "A fact with one changed and one unchanged file shows both statuses, the recorded commit and +/- line counts for the changed one; lineage and history are included.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "A diff of a file that gained a line API_KEY=... shows the value masked by default and in full with --reveal; nothing is written under .yallaflow.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "Refusals for a non-evidence path, ../ escape, a symlink pointing outside, .env and a key file, and a binary file; a 1000-line change pages as 400/400/200 with truncated flags; no recorded commit or a commit missing from Git gives an unavailable result with the current file offered instead.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-004",
+      "statement": "The diff JSON includes base commit, current sha256 and total lines, and the current hash changes when the file changes.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-005",
+      "statement": "The routes need the token, return the CLI documents, send Cache-Control: no-store, and refuse POST.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:24:01.261Z",
+      "updatedAt": "2026-12-01T14:24:01.261Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-01T14:24:01.261Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T14:24:01.261Z"
+}

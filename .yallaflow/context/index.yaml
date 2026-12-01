@@ -16722,7 +16722,7 @@
     {
       "id": "CTX-0201",
       "area": "architecture",
-      "state": "current",
+      "state": "superseded",
       "confidence": "confirmed",
       "summary": "Tracker Inbox (1.6.0): approved tickets come from any Engineering Tracker Protocol server via the tracker-api provider (config.yaml requirements.providers[\"tracker-api\"], token only from an env var, origin-pinned, no redirects). inbox pull claims first, then imports through intakeTicketCommand with a prefetched payload; tracker.json is written inside the intake's workspace lock (onCreated) and linked work is re-checked there (beforePersist). Tracker write commands run one per work item (.yallaflow/local/tracker-ops/<work-id> marker) and merge their events/claim/lastSync into the current tracker.json with mergeTrackerUpdate; network calls never run under the workspace lock. finish only reads tracker.json.",
       "provenance": "repository",
@@ -16762,17 +16762,24 @@
       "verifiedAt": "2026-11-30T22:07:01.967Z",
       "verifiedAtCommit": "5feed79b0884e0ef58ca272e170062708cc027dc",
       "supersedes": [],
-      "supersededBy": null,
+      "supersededBy": "CTX-0211",
       "history": [
         {
           "action": "introduced",
           "at": "2026-11-30T22:07:01.967Z",
           "workId": "PF-0199",
           "candidateId": "K-001"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-01T12:22:01.803Z",
+          "supersededBy": "CTX-0211",
+          "workId": "PF-0211",
+          "candidateId": "K-001"
         }
       ],
       "createdAt": "2026-11-30T22:07:01.967Z",
-      "updatedAt": "2026-11-30T22:07:01.967Z"
+      "updatedAt": "2026-12-01T12:22:01.803Z"
     },
     {
       "id": "CTX-0202",
@@ -16835,7 +16842,7 @@
     {
       "id": "CTX-0203",
       "area": "architecture",
-      "state": "current",
+      "state": "superseded",
       "confidence": "confirmed",
       "summary": "Tracker connection (1.6.0): besides a project's config.yaml requirements.providers[\"tracker-api\"] entry, each developer can save their own task-system link and token once (console Approved tickets → Tasks Sys → Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). loadTrackerConfig uses it when the project has no entry (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.",
       "provenance": "repository",
@@ -16875,17 +16882,24 @@
       "verifiedAt": "2026-11-30T23:04:54.693Z",
       "verifiedAtCommit": "047690f7f120a15b8fc6d7925ee131982b986351",
       "supersedes": [],
-      "supersededBy": null,
+      "supersededBy": "CTX-0210",
       "history": [
         {
           "action": "introduced",
           "at": "2026-11-30T23:04:54.693Z",
           "workId": "PF-0200",
           "candidateId": "K-001"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-01T12:13:34.326Z",
+          "supersededBy": "CTX-0210",
+          "workId": "PF-0210",
+          "candidateId": "K-001"
         }
       ],
       "createdAt": "2026-11-30T23:04:54.693Z",
-      "updatedAt": "2026-11-30T23:04:54.693Z"
+      "updatedAt": "2026-12-01T12:13:34.326Z"
     },
     {
       "id": "CTX-0204",
@@ -16985,7 +16999,1272 @@
       ],
       "createdAt": "2026-12-01T00:37:57.269Z",
       "updatedAt": "2026-12-01T00:37:57.269Z"
+    },
+    {
+      "id": "CTX-0206",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console ticket auto-sync (PF-0205, 1.6.0): a running, writable console runs 'yallaflow tracker sync <id>' itself (src/console/autosync.js, through the project's write queue) when a pulled work item is DONE (open) or closed and tracker.json's lastSync does not record that state, the item still holds the ticket, and write-back is on for the same origin. It checks at start, on project add and after every workspace change (managed projects only, never lanes or read-only consoles); each item+state is tried once per console run, a failure is broadcast as a 'tracker' event and not retried until the state changes or the developer presses Update the ticket now; intermediate stages are never posted. finish and the CLI stay unchanged.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0205",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/console/autosync.js",
+          "contentHash": "sha256:be69711399fb3b9610e9eb7094c5a6d945b8480dac8e408d8e8b638f6c311c22",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/server.js",
+          "contentHash": "sha256:5acd28a379284bfb91a3f98fa9001aebc02d53f7bab45494316a5fd20c1e07a1",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/console-tracker-autosync.test.js",
+          "contentHash": "sha256:00c4e8a08e8c2e6f7c63994c93440fe135fad7be352b1fb5ae7d2b66b91d2aef",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-12-01T09:35:14.912Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T09:35:14.912Z",
+          "workId": "PF-0205",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T09:35:14.912Z",
+      "updatedAt": "2026-12-01T09:35:14.912Z"
+    },
+    {
+      "id": "CTX-0207",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console agent status words (PF-0206): agentsStatus() in resources/console/app.js is the one source for the status bar and the Workspace summary: 'Agent Workspace off' only when agents are turned off in the console; 'Not connected' (chosen Claude Code not connected), 'Needs setup' (no ready agent), 'Working', 'Waiting for your approval/reply', 'Paused · usage limit', 'Agent error', 'Checking…' before the agent state loads, and 'Ready · idle' for a ready agent with nothing to do — an idle agent is never called off or offline. The chat dock keeps its own per-item agentState(it).",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0206",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:3bbb6b50c95eec01856097fa32abbd2e0384bd6c5cc40d5fcadfaa6da01db27b",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/console-command-center.test.js",
+          "contentHash": "sha256:06c69a387955db04b5aa5a9e8ec91b958c9a3a4319e0677b55ae3cee1e217446",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-01T10:31:03.702Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T10:31:03.702Z",
+          "workId": "PF-0206",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T10:31:03.702Z",
+      "updatedAt": "2026-12-01T10:31:03.702Z"
+    },
+    {
+      "id": "CTX-0208",
+      "area": "architecture",
+      "state": "superseded",
+      "confidence": "confirmed",
+      "summary": "Ticket provider coupling: the intake layer is provider-neutral (src/intake/providers/index.js registry with github, jira, azure-devops, tracker-api adapters and one normalized ticket shape), but the Tracker Inbox layer (src/tracker/*, commands/inbox.js, commands/tracker.js, console/inbox.js, console/autosync.js) supports only tracker-api: one tracker per project, one saved user connection per OS user (no connection id), numeric ticket ids, and links keyed by tracker origin plus ticket id. With only the user connection, boardId is null, so every project lists approved tickets from all boards the token's user belongs to. Adding an inbox provider requires generalizing this layer.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0207",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/intake/providers/index.js",
+          "contentHash": "sha256:43289984ecfb7cbdce093afd1a07d0cf87abb3c907c07f464f3c287b9f02f622",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/config.js",
+          "contentHash": "sha256:14c0c51c3b10ee801ca399fb7e8ca68e773812ffcdd4e93690225675a71df4e5",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/connection.js",
+          "contentHash": "sha256:57529a17c1693d812e47399cc09aeb1022624e9b71a020e1ad82086a1ec922f1",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "src/commands/inbox.js",
+          "contentHash": "sha256:3276d3a0f71fcc4444449ce999b25c60cb989556491df50cc7fe74cde224dc61",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        }
+      ],
+      "verifiedAt": "2026-12-01T10:43:20.404Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": "CTX-0212",
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T10:43:20.404Z",
+          "workId": "PF-0207",
+          "candidateId": "K-001"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-01T12:22:02.353Z",
+          "supersededBy": "CTX-0212",
+          "workId": "PF-0211",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-12-01T10:43:20.404Z",
+      "updatedAt": "2026-12-01T12:22:02.353Z"
+    },
+    {
+      "id": "CTX-0209",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console work item page (PF-0209, 1.6.0): one main column (viewItem: itemHead with a one-line title and Full title, itemFlow = horizontal station stepper whose steps open the station hand-off via data-art plus the checkpoint trace folded in <details data-sx=itrace>, itemControl = nowBanner + Agent & execution + actionBar), then detailsSection with the Request tab first (requestPanel: richText-formatted request, ticketBlock, attachments strip, requirements, decisions), Requirements & criteria grouped by requirement, Decisions & questions cards, Verification, Attachments gallery, Memory, History (+QC, Ticket). The Open work list (itemListPane) is a collapsible side panel remembered in store 'itemNav'. Attachment thumbnails load only for png/jpeg/gif/webp up to 8 MB through the existing /api/p/<pid>/sources/<id>/original endpoint as blob URLs; images open a lightbox (role=dialog, arrows follow the text direction, focus kept inside, Esc returns focus), other files open the existing file drawer. richText escapes everything first and only adds <p>, lists, <code> and ID tags.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0209",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:413f0165031457052366af1992ed649da41e4fe3e2e61a5591819531effc3963",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/console-item-page.test.js",
+          "contentHash": "sha256:bc86d269a34d6840cddbfa1b8e24e8d484d95c9e1bc0dbe0d09a71aea44cb827",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:06:48.723Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:06:48.723Z",
+          "workId": "PF-0209",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T12:06:48.723Z",
+      "updatedAt": "2026-12-01T12:06:48.723Z"
+    },
+    {
+      "id": "CTX-0210",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Tracker connection (1.6.0): besides a project's config.yaml requirements.providers[\"tracker-api\"] entry, each developer can save their own task-system link and token once (console Configure, or yallaflow tracker connect) in the user-level file $XDG_CONFIG_HOME/yallaflow/tracker.json (0600; YALLAFLOW_TRACKER_CONNECTION overrides the path). resolveTrackerSettings(entry, env) in src/tracker/config.js is the single resolution used by loadTrackerConfig and by the tracker-api intake adapter (fetch and attachment downloads): the project entry wins, otherwise the saved connection (write-back on); trackerToken prefers the env var, then the saved token for the same origin, held in a WeakMap so it never serializes with settings. The console's tracker/connect route is the one place the console calls the tracker directly, so the token never goes through a command line.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0210",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/tracker/config.js",
+          "contentHash": "sha256:b9bfa55bac57a1d177cb9a3a232ac2b41d376ba76df5150ec22cb65389b131d1",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/intake/providers/tracker-api.js",
+          "contentHash": "sha256:c971a071e2957dd246142c2ec301184bfb0b7a3e6f44117443813cd8118dbe6b",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/connection.js",
+          "contentHash": "sha256:57529a17c1693d812e47399cc09aeb1022624e9b71a020e1ad82086a1ec922f1",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-inbox.test.js test/ticket-intake.test.js test/console-tracker-autosync.test.js test/intake.test.js (passed)",
+          "workId": "PF-0210",
+          "verificationRunId": "V-005"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:13:34.326Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [
+        "CTX-0203"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:13:34.326Z",
+          "workId": "PF-0210",
+          "candidateId": "K-001",
+          "supersedes": "CTX-0203"
+        }
+      ],
+      "createdAt": "2026-12-01T12:13:34.326Z",
+      "updatedAt": "2026-12-01T12:13:34.326Z"
+    },
+    {
+      "id": "CTX-0211",
+      "area": "architecture",
+      "state": "superseded",
+      "confidence": "confirmed",
+      "summary": "Tracker Inbox (1.6.0): approved tickets come from any Engineering Tracker Protocol server via the tracker-api provider, scoped to one board per project: inbox list and inbox pull require requirements.providers[\"tracker-api\"].boardId in the shared config.yaml and refuse with TRACKER_BOARD_REQUIRED before any network call (never every board the token can see); pull refuses a ticket from another board (TRACKER_BOARD_MISMATCH) before claiming. yallaflow tracker map <board link|id> (console: Choose this project's board) checks the board with the developer's token and writes only that entry (baseUrl, boardId, writeBack), never a token. inbox pull claims first, then imports through intakeTicketCommand with a prefetched payload; tracker.json is written inside the intake's workspace lock (onCreated) and linked work is re-checked there (beforePersist). Tracker write commands run one per work item (.yallaflow/local/tracker-ops/<work-id>) and merge into the current tracker.json with mergeTrackerUpdate; network calls never run under the workspace lock. finish only reads tracker.json. Duplicate protection is local (open linked work in this checkout) plus the tracker's atomic claim only when writeBack is on.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0211",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/commands/inbox.js",
+          "contentHash": "sha256:2558897bc9d48e144056008b287710560c888a5bac6846dbacd4a76b06bee1e4",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/commands/tracker.js",
+          "contentHash": "sha256:2df125a4da6d159466c3304638a261ae99c86304d0ff1c60361c6fc9334a7fe1",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/ledger.js",
+          "contentHash": "sha256:83b8c0ef6c2f8a1c7f3abd524670b71acd2181f9d9777ea31c2f44f3378634c8",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/ticket-intake.test.js test/agent-contract.test.js test/operation-work.test.js test/state-ownership.test.js test/recursive-help-safety.test.js (passed)",
+          "workId": "PF-0211",
+          "verificationRunId": "V-005"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:22:01.803Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [
+        "CTX-0201"
+      ],
+      "supersededBy": "CTX-0215",
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:22:01.803Z",
+          "workId": "PF-0211",
+          "candidateId": "K-001",
+          "supersedes": "CTX-0201"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-01T12:59:14.156Z",
+          "supersededBy": "CTX-0215",
+          "workId": "PF-0218",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T12:22:01.803Z",
+      "updatedAt": "2026-12-01T12:59:14.156Z"
+    },
+    {
+      "id": "CTX-0212",
+      "area": "architecture",
+      "state": "superseded",
+      "confidence": "confirmed",
+      "summary": "Ticket provider coupling: the intake layer is provider-neutral (src/intake/providers/index.js registry with github, jira, azure-devops, tracker-api adapters and one normalized ticket shape), but the Tracker Inbox layer (src/tracker/*, commands/inbox.js, commands/tracker.js, console/inbox.js, console/autosync.js) supports only tracker-api: one tracker and one board per project (config.yaml), one saved user connection per OS user (no connection id), numeric ticket ids, and links keyed by tracker origin plus ticket id. Adding an inbox provider requires generalizing this layer.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0211",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/intake/providers/index.js",
+          "contentHash": "sha256:1bd8d3c3298bc51b898a4d72ed2431ee504d22318be14999883575dc55e7a18a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/config.js",
+          "contentHash": "sha256:b9bfa55bac57a1d177cb9a3a232ac2b41d376ba76df5150ec22cb65389b131d1",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/connection.js",
+          "contentHash": "sha256:57529a17c1693d812e47399cc09aeb1022624e9b71a020e1ad82086a1ec922f1",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "src/commands/inbox.js",
+          "contentHash": "sha256:2558897bc9d48e144056008b287710560c888a5bac6846dbacd4a76b06bee1e4",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:22:02.353Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [
+        "CTX-0208"
+      ],
+      "supersededBy": "CTX-0216",
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:22:02.353Z",
+          "workId": "PF-0211",
+          "candidateId": "K-002",
+          "supersedes": "CTX-0208"
+        },
+        {
+          "action": "superseded",
+          "at": "2026-12-01T12:59:14.841Z",
+          "supersededBy": "CTX-0216",
+          "workId": "PF-0218",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-12-01T12:22:02.353Z",
+      "updatedAt": "2026-12-01T12:59:14.841Z"
+    },
+    {
+      "id": "CTX-0213",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Ticket sources (PF-0216): the Tracker Inbox reaches a tracker only through a source module registered in src/tracker/sources/index.js (SOURCES, sourceById, requireCapability). A source declares id, label, capabilities {list, claim atomic|best-effort|false, comment, transition states, release, attachments, readiness enforced|configured, actor, cursor} and readyCap, and implements listReady, getTicket, readinessOf, externalId, scopeOf/inScope and the writes it supports; a missing capability is refused (TRACKER_NOT_SUPPORTED), never emulated. Normalization stays in the intake adapter of the same id. The only source is tracker-api (Tasks Sys: enforced approval, atomic claim, 50-ticket ready cap).",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0216",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/tracker/sources/index.js",
+          "contentHash": "sha256:538a1edbbb74ac8505c9588b017ad1ff16671bb9da903804e4ba5884bf94926f",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/sources/tracker-api.js",
+          "contentHash": "sha256:0d60b8cac03bd8385d3ec0828e7a5c8fdb85adc0c5045ea19e2e8954d3af037b",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-sources.test.js test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/console-control-room.test.js (passed)",
+          "workId": "PF-0216",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:47:18.498Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:47:18.498Z",
+          "workId": "PF-0216",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T12:47:18.498Z",
+      "updatedAt": "2026-12-01T12:47:18.498Z"
+    },
+    {
+      "id": "CTX-0214",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Ticket source connections (PF-0217): shared source entries live in .yallaflow/config.yaml requirements.sources[] ({id portable ^[a-z][a-z0-9-]{0,39}$, provider, baseUrl, name, scope {boardId}, readiness {kind}, writeBack, doneState, tokenVariable}; no credential fields; validated in src/shared/config.js) and the legacy requirements.providers[\"tracker-api\"] entry, read as source id 'tracker-api'. Personal tokens stay in the user credential file (src/tracker/connection.js loadCredentials): schema 1 = one tracker-api credential, schema 2 = credentials[] keyed by provider+origin, written only when a second origin is saved. src/tracker/connections.js resolveConnections(root, env) merges them into connections with state ready | needs-token | needs-scope | invalid (implicit tracker-api connection from a saved credential when the project names none); publicConnection never carries settings or tokens. CLI: yallaflow tracker sources [--json]; tracker map --source <id>.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0217",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/tracker/connections.js",
+          "contentHash": "sha256:e2aa45d2077393fd3c093ff56753d2336b5f18f5c44fbcec565d8862f2bda5e5",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/connection.js",
+          "contentHash": "sha256:4534c11211ec2e8ebe58c6273450edee31d2f89d67c26681918cd33723a1b53a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/shared/config.js",
+          "contentHash": "sha256:448aa3e213d9527818a9b349bfdfdd23aba048417c5977e14f419efb512fa16e",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-connections.test.js test/tracker-sources.test.js test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/v110-compatibility.test.js (passed)",
+          "workId": "PF-0217",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:55:03.374Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:55:03.374Z",
+          "workId": "PF-0217",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T12:55:03.374Z",
+      "updatedAt": "2026-12-01T12:55:03.374Z"
+    },
+    {
+      "id": "CTX-0215",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Tracker Inbox (1.6.0): approved tickets come from the project's ticket sources (src/tracker/connections.js resolveConnections: requirements.sources[] and the legacy providers[\"tracker-api\"] entry), each scoped to one board: a source without a board refuses with TRACKER_BOARD_REQUIRED before any network call, and pull refuses a ticket from another board (TRACKER_BOARD_MISMATCH) before claiming. inbox list lists every source (rows carry source; a failing source is reported in sources[] and never hides the others); inbox pull needs --source when there are several. Links in work/<id>/tracker.json (schemaVersion 1) record source {id, provider} and ticket.externalId; tracker writes, finish's follow-up and console auto-sync resolve a link's connection with connectionForLink (source id, else provider+origin for older links). Pull claims first, imports through intakeTicketCommand with a prefetched payload, writes tracker.json inside the intake lock (onCreated) after re-checking linked work (beforePersist). Duplicate protection: local open-linked-work check, plus the tracker's atomic claim only when writeBack is on.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0218",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/commands/inbox.js",
+          "contentHash": "sha256:38b27f27379e8491171f23c6ea708c799f0e859cd2cd38686313f94f8ffb2303",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/connections.js",
+          "contentHash": "sha256:a62e17c604aad79b2c9aa6526f12d1b63c90b80085fab3374ce23a10ce83eb36",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/ledger.js",
+          "contentHash": "sha256:6abf94efc90620ae8bf278a8adea3709cc5ce20fbdaa959b05829fba45a65af4",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-inbox.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/console-control-room.test.js test/state-ownership.test.js test/recursive-help-safety.test.js (passed)",
+          "workId": "PF-0218",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:59:14.156Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [
+        "CTX-0211"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:59:14.156Z",
+          "workId": "PF-0218",
+          "candidateId": "K-001",
+          "supersedes": "CTX-0211"
+        }
+      ],
+      "createdAt": "2026-12-01T12:59:14.156Z",
+      "updatedAt": "2026-12-01T12:59:14.156Z"
+    },
+    {
+      "id": "CTX-0216",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Ticket provider coupling: the intake layer is provider-neutral (src/intake/providers/index.js registry with github, jira, azure-devops, tracker-api adapters and one normalized ticket shape). The Tracker Inbox reaches trackers only through ticket source modules (src/tracker/sources/) and resolved connections (src/tracker/connections.js), so a project can have several sources with portable ids; but the only source module is tracker-api (Tasks Sys), ticket ids it handles are numeric, and duplicate checks key on tracker origin plus ticket id. Adding another provider means a new source module (and its readiness policy), not changes to the Inbox commands.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0218",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/tracker/sources/index.js",
+          "contentHash": "sha256:538a1edbbb74ac8505c9588b017ad1ff16671bb9da903804e4ba5884bf94926f",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/connections.js",
+          "contentHash": "sha256:a62e17c604aad79b2c9aa6526f12d1b63c90b80085fab3374ce23a10ce83eb36",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/intake/providers/index.js",
+          "contentHash": "sha256:1bd8d3c3298bc51b898a4d72ed2431ee504d22318be14999883575dc55e7a18a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-01T12:59:14.841Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [
+        "CTX-0212"
+      ],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T12:59:14.841Z",
+          "workId": "PF-0218",
+          "candidateId": "K-002",
+          "supersedes": "CTX-0212"
+        }
+      ],
+      "createdAt": "2026-12-01T12:59:14.841Z",
+      "updatedAt": "2026-12-01T12:59:14.841Z"
+    },
+    {
+      "id": "CTX-0217",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Ticket readiness (PF-0219): a ticket source's readiness is either enforced (the tracker decides who may approve and YallaFlow's token cannot; Tasks Sys) or configured (a status, label or field the project chose; recorded with actor and evidence and never called approved). src/tracker/readiness.js decideReadiness returns enforced | accepted | needs-human | not-ready; configured readiness needs a person's 'ticket-readiness' gate decision (yallaflow approve <id> --stage ticket-readiness) when the source's readiness.approval is human-in-yallaflow, when the marker was set by the automation identity (source whoami), or when no actor is known. inbox pull records link.approval {kind, status, by, at, evidence, reason}, requests the gate, and routeWorkItem refuses (guide names it) until approved, in every interaction mode. Agents never approve this gate themselves.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0219",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/tracker/readiness.js",
+          "contentHash": "sha256:d009617804403038f716d812cd835c48e248fae32a6000b77ab4b0bb76ce5b69",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/readiness-gate.js",
+          "contentHash": "sha256:16aabbd3c306efd0c10cd360149acb4f819bab9add627597feda4868491bde17",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/behavior/routing.js",
+          "contentHash": "sha256:a91e8a191f496b3613048f584585b7d0cff76e98c6c55f51a274d48540e492dd",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-readiness.test.js test/tracker-inbox.test.js test/ticket-intake.test.js test/intake.test.js (passed)",
+          "workId": "PF-0219",
+          "verificationRunId": "V-002"
+        }
+      ],
+      "verifiedAt": "2026-12-01T13:08:19.564Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T13:08:19.564Z",
+          "workId": "PF-0219",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T13:08:19.564Z",
+      "updatedAt": "2026-12-01T13:08:19.564Z"
+    },
+    {
+      "id": "CTX-0218",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console Ticket Hub (PF-0220): the former Approved tickets page is the Ticket Hub (مركز التذاكر) at #/tickets (Tickets tab) and #/tickets/sources (Sources tab: setup apart from ticket work). It reads /api/p/:id/inbox, /tracker/connection (sources with state) and /tracker/linked (src/console/inbox.js readLinked: pulled tickets from local tracker.json, meta and reviews, never the network). A ticket-readiness decision from the console is POST /work/:id/tracker/readiness, running yallaflow approve|feedback --stage ticket-readiness with console decision provenance, only with a note and confirmed: true. Provider marks are inlined in app.js on a --logo-plate token; future providers (GitHub Issues, Jira, Azure DevOps Boards, GitLab Issues) are aria-disabled cards without controls.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0220",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:9fd2e922d17d153e3462a37d906a10c26ce203f97457800246ec1b47d70de24b",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/inbox.js",
+          "contentHash": "sha256:83e091ec6878d209c7a181208213af44eb383bc773d79b6963c579ba3c67bfb3",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/server.js",
+          "contentHash": "sha256:4a9b8ec6feb592398ef1d60a67bb0e0e5e4229f9acc564beab8fca0f9a50e1f3",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/console-ticket-hub.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/console-tracker-autosync.test.js test/console-control-room.test.js test/console-command-center.test.js test/console-ia.test.js test/console-item-page.test.js test/console-actions.test.js test/console-first-run.test.js (passed)",
+          "workId": "PF-0220",
+          "verificationRunId": "V-002"
+        }
+      ],
+      "verifiedAt": "2026-12-01T13:19:07.814Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T13:19:07.814Z",
+          "workId": "PF-0220",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T13:19:07.814Z",
+      "updatedAt": "2026-12-01T13:19:07.814Z"
+    },
+    {
+      "id": "CTX-0219",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Work item isolation (PF-0226, 2026-12-01): YallaFlow has no session-to-work-item binding. CLI commands act on any explicit work id (advanceActiveWork src/core/transitions.js:29, checkpoint, verify, rulings, knowledge) and, without an id, on state.activeWork, which is one value per checkout shared by every session in it. Work ids are sequential per checkout (nextWorkId src/core/workspace.js:147). Protection is limited to lifecycle guards, stage gates, DONE refusing advance and append-only ledgers; the console agent bridge binds a session to a work item (src/agents/bridge.js:707) but does not pass that binding to the CLI. Agents must use the id a command printed, never a guessed next id.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0226",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/core/transitions.js",
+          "contentHash": "sha256:571ca24c652f34fad740d2efef37e429ca010d00e96f6ae649046b9226079cd5",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "repository",
+          "path": "src/core/workspace.js",
+          "contentHash": "sha256:67d32b73dfd49d043a1ba68ee54920691e9ed845a229a8ca6003b8db5f65a7a8",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "head"
+        },
+        {
+          "type": "runtime",
+          "description": "grep -n 'requestedWorkId ?? state.activeWork' src/core/transitions.js src/commands/checkpoint.js src/commands/verify.js && grep -n 'const workId = requestedWorkId ?? state.activeWork' src/core/transitions.js; ! grep -rnE 'createdBySession|sessionOwner|claimedBySession' src/core src/commands (passed)",
+          "workId": "PF-0226",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T13:34:04.241Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T13:34:04.241Z",
+          "workId": "PF-0226",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T13:34:04.241Z",
+      "updatedAt": "2026-12-01T13:34:04.241Z"
+    },
+    {
+      "id": "CTX-0220",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Project knowledge counts (PF-0222, 1.6.0): overview --json memory keeps current = every active fact (schema 1) and adds facts, needsCare (each fact once: unresolved, disputed, may be stale or stale evidence, the brief NEEDS CARE rule), toRevalidate (context status revalidate rule) and superseded; areas cover all eight CONTEXT_AREAS with a per-area needsCare. The console's need-care badge and the CLI overview line use needsCare; flags are never added together because unresolved/disputed overlap freshness.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0222",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/overview/collect.js",
+          "contentHash": "sha256:285bb11c79f4279d13293a054dbf6da90a67f9e32b082d390f22076adf9a8d4a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/overview.test.js",
+          "contentHash": "sha256:34a7f84592370d2151f9879ddf1ada2702ed8c64cfe63d3c70d047156df67ce8",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0222",
+          "verificationRunId": "V-002"
+        }
+      ],
+      "verifiedAt": "2026-12-01T13:49:20.366Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T13:49:20.366Z",
+          "workId": "PF-0222",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T13:49:20.366Z",
+      "updatedAt": "2026-12-01T13:49:20.366Z"
+    },
+    {
+      "id": "CTX-0221",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Fact browser (PF-0223, 1.6.0): yallaflow context list --json [--all] prints yallaflow.context-list/1 (each fact with freshness, changed/missing evidence paths, needs-care flags, evidence text, origins, supersession). The console route GET /api/p/<pid>/facts (src/console/facts.js) reads it through the runner and searches (text, evidence, origin work item), filters (status care|stale|unresolved|disputed|fresh|unknown|active|superseded|all, area) and pages (10/25/50/100) server-side; the Project knowledge page lists every fact through it instead of 12 per area.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0223",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/console/facts.js",
+          "contentHash": "sha256:88b6fff73776184b56b5ca1cb997f7c0a620927286550df7efc665915daca818",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/commands/context.js",
+          "contentHash": "sha256:60d5c72ad55dfce720e82f1cfb0459142e3d65eef19cf742505c385446ec6fbd",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/console-facts.test.js",
+          "contentHash": "sha256:95d3e8bcc66e418aef71fdeb4cd650758cd088f2046a7ec3817d4787b79fb037",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0223",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T13:49:25.051Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T13:49:25.051Z",
+          "workId": "PF-0223",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T13:49:25.051Z",
+      "updatedAt": "2026-12-01T13:49:25.051Z"
+    },
+    {
+      "id": "CTX-0222",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Stack view (PF-0224, 1.6.0): detectStack keeps one raw entry per source (Setup diffs scans by kind+component+path); overview --json adds stack.components, one row per component and kind with every source, declared versions and a file count that is null when only a dependency names a language, excluding test-fixture paths, and marks fixture manifests as modules[].fixture. Console and CLI read components, so no technology repeats and no count prints as undefined.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0224",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/overview/collect.js",
+          "contentHash": "sha256:285bb11c79f4279d13293a054dbf6da90a67f9e32b082d390f22076adf9a8d4a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/overview.test.js",
+          "contentHash": "sha256:34a7f84592370d2151f9879ddf1ada2702ed8c64cfe63d3c70d047156df67ce8",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "npm test (passed)",
+          "workId": "PF-0224",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T13:49:29.558Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T13:49:29.558Z",
+          "workId": "PF-0224",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T13:49:29.558Z",
+      "updatedAt": "2026-12-01T13:49:29.558Z"
+    },
+    {
+      "id": "CTX-0223",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Agent contract v13 'Work item identity' (PF-0228): agents capture the work item ID printed by the creating command (start, direct commands, intake, intake ticket, inbox pull) and pass it explicitly to every later command; they never guess or derive an ID, and while other sessions may be working in the same checkout they name the item instead of relying on the shared active work item. A mistaken write to another item is reported to the developer and explained by a ruling on that item, never hidden.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0228",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/agent/contract.js",
+          "contentHash": "sha256:7fda34f4dfcf0b41b6e1fda776f740f0bd8356532dab0110caa876f83e310220",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": ".yallaflow/AGENT.md",
+          "contentHash": "sha256:a71dff1857894c14d609cdef4a61ff41a9613debf85986736f4923fce7d9909d",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/agent-contract.test.js test/agent-bootstrap.test.js test/snapshot-contract.test.js test/pilot-feedback.test.js (passed)",
+          "workId": "PF-0228",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T14:18:34.568Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T14:18:34.568Z",
+          "workId": "PF-0228",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T14:18:34.568Z",
+      "updatedAt": "2026-12-01T14:18:34.568Z"
+    },
+    {
+      "id": "CTX-0224",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Evidence review reads (PF-0230, 1.6.0): yallaflow context show <CTX> --json (yallaflow.fact-detail/1: per-evidence status, base commit, recorded hash, +/- lines, lineage, history) and yallaflow context diff <CTX> <path> [--offset] [--reveal] --json (yallaflow.evidence-diff/1) in src/context/evidence-view.js. Local-first: real content for the developer, secret-looking values masked by default and shown with an explicit reveal, never persisted or logged; still refused: paths that are not the fact's repository evidence, '..' and symlinks resolving outside the project, secret files (SECRET_FILE, the Review & Merge rule: .env*, .pem/.key/.p12/.pfx, SSH keys) and binary content; 400-line pages with truncated/remaining; missing revision or a commit absent from Git is reported and the current file shown instead. Each result carries revision {base, recordedHash, currentHash, diffHash} for binding a review. Console: GET /api/p/<pid>/facts/<CTX> and /facts/<CTX>/diff (Cache-Control no-store).",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0230",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/context/evidence-view.js",
+          "contentHash": "sha256:4c3b5dcead475ee762458978248f90202c131cc2b0755ae5a4c9c5b59329d0b8",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "test/context-evidence-view.test.js",
+          "contentHash": "sha256:8f1c8afc4ef781f4bd4e9ee38c1a515923759aa3d062c0ea2c5436241210a73a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/context-evidence-view.test.js test/console-facts.test.js test/overview.test.js (passed)",
+          "workId": "PF-0230",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T14:26:42.866Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T14:26:42.866Z",
+          "workId": "PF-0230",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T14:26:42.866Z",
+      "updatedAt": "2026-12-01T14:26:42.866Z"
+    },
+    {
+      "id": "CTX-0225",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Stale facts are reconfirmed in a knowledge-review session (a bounded, read-only work type that never takes the active work item). knowledge confirm is refused until every changed repository evidence file has a full or attested review bound to its current sha256; a file that changes again needs a new review, and missing evidence must be corrected or retired. Sessions keep hashes and paths in work/<id>/review.yaml, never file content.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0231",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/knowledge/session.js",
+          "contentHash": "sha256:30f10a9858a607aa6266fd9198b348f480fc94fdd33932a868d42be262531b4e",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "test/knowledge-review-session.test.js",
+          "contentHash": "sha256:44f81a991b7297f721708daae77e183b391495c22fbf743afb1134cfe6d4df07",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/knowledge-review-session.test.js test/direct-commands.test.js test/context-evidence-view.test.js (passed)",
+          "workId": "PF-0231",
+          "verificationRunId": "V-002"
+        }
+      ],
+      "verifiedAt": "2026-12-01T16:07:45.815Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T16:07:45.815Z",
+          "workId": "PF-0231",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T16:07:45.815Z",
+      "updatedAt": "2026-12-01T16:07:45.815Z"
+    },
+    {
+      "id": "CTX-0226",
+      "area": "business-rule",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "A fact that is no longer true and has no replacement is retired (state retired, retired {reason, at, workId, candidateId}, a retired history event). Retired facts are history only: isActiveFact excludes them from every count, projection and agent context. The context ledger moves to schema v3 only when a fact is retired, so older YallaFlow versions refuse it instead of misreading it; the project minimum version is not raised.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0232",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/context/constants.js",
+          "contentHash": "sha256:a224e0073c8373caea9dce2a5eb13d5d2fc73db098b01eff39fe01a73b5a1cb6",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/context/ledger.js",
+          "contentHash": "sha256:7130db56d3bc7ed6a5f8030300f3503c170500e1257c868dc97f61bf9f08132d",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/knowledge-retire.test.js",
+          "contentHash": "sha256:b079549e70c1b76339794fa823004a48f30b535e8c30545efe008c3fac8261bb",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed)",
+          "workId": "PF-0232",
+          "verificationRunId": "V-004"
+        }
+      ],
+      "verifiedAt": "2026-12-01T16:29:20.662Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T16:29:20.662Z",
+          "workId": "PF-0232",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T16:29:20.662Z",
+      "updatedAt": "2026-12-01T16:29:20.662Z"
+    },
+    {
+      "id": "CTX-0227",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Console knowledge actions go through src/console/knowledge.js: POST /api/p/<pid>/knowledge/<review|confirm|correct|dispute|retire|finish> runs the Core knowledge-review commands with console provenance, starting or reusing the one open review session by the ID the Core prints. knowledge-review work items stay off the Workspace board and its counts (boardItems in resources/console/app.js) and appear in the work index and Pending actions.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0233",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/console/knowledge.js",
+          "contentHash": "sha256:3fca3cbbe5eb3489b581102228e194dc1e6f7510c18025592a58be87eb63adc5",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:53c102a645bc64f512092757016f4b48afbf9af0ec2c981530fb072ed28b077e",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "test/console-knowledge.test.js",
+          "contentHash": "sha256:913e16479a7d6a6c5c8dd7e78ed83106ae976cacbf6e0dd73be42bd2df17a4f8",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/console-knowledge.test.js test/console-facts.test.js test/context-evidence-view.test.js test/knowledge-review-session.test.js test/knowledge-retire.test.js test/console-command-center.test.js test/console-control-room.test.js test/console-ia.test.js test/console-presentation.test.js test/console-first-run.test.js test/shared-project.test.js (passed)",
+          "workId": "PF-0233",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-01T16:42:53.661Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T16:42:53.661Z",
+          "workId": "PF-0233",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T16:42:53.661Z",
+      "updatedAt": "2026-12-01T16:42:53.661Z"
+    },
+    {
+      "id": "CTX-0228",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Project Intelligence (1.6.0): business flows, modules and the product overview are ordinary project facts (areas business-flow and module; product on project) with a validated structured body (src/knowledge/structured.js). Agents only draft them in a knowledge session with purpose intelligence (knowledge draft); a person approves (approve-draft) or rejects (reject-draft); promote/reject refuse drafts. Agent review proposals (knowledge propose-review) are bound to the SHA-256 of every evidence file the agent read and to the fact fingerprint; apply-proposal refuses one whose fact or evidence changed, and an applied valid proposal counts as the review of the changed files. review-plan groups facts by shared changed evidence so each file is read once.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0238",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/knowledge/structured.js",
+          "symbol": "validateBody",
+          "contentHash": "sha256:d943f1ac9902398ec81555fd4c733f9f079811e6bee78003f1c8b919acfa790a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/knowledge/session.js",
+          "symbol": "applyProposals",
+          "contentHash": "sha256:8b0c0f83953f282766f45273cd6ff2bc4af2c7453a6f7a1ad22f1039e41aaf7d",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/knowledge/review-plan.js",
+          "symbol": "reviewPlan",
+          "contentHash": "sha256:8f2c507ab8a072760ed34239bba67b2c8c2a61b309606d4191153f8559603db7",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-12-01T21:42:12.911Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T21:42:12.911Z",
+          "workId": "PF-0238",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-01T21:42:12.911Z",
+      "updatedAt": "2026-12-01T21:42:12.911Z"
+    },
+    {
+      "id": "CTX-0229",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Derived project intelligence is computed on read and never stored: yallaflow intelligence --json walks source files (bounded, ignoring vendor/build/fixtures/symlinks, never .env), groups modules by source root, derives module dependencies from imports (JS/TS, Python, PHP PSR-4, Go), declared versus imported dependencies and known datastores/integrations, and joins them with project memory (health, structured facts with per-step freshness, an architecture graph whose relationships carry a basis: detected, verified, inferred, unresolved). The console reads it through GET /api/p/<pid>/intelligence and sends agent requests only through an explicit POST knowledge/ask.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0238",
+        "candidateId": "K-002"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/intelligence/derive.js",
+          "symbol": "deriveIntelligence",
+          "contentHash": "sha256:bfee1a7f91f9589de6b81b1a038a42ab350a79bbb13cdcfec5d22d6908a9223a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/intelligence/collect.js",
+          "symbol": "collectIntelligence",
+          "contentHash": "sha256:ce183cfd46fb1eb2fcda8909ebe26b7a24e14fd2bbdaaeac66b8bfd05b9fb279",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/intelligence.js",
+          "symbol": "prepareAgentRequest",
+          "contentHash": "sha256:6bd82828d824b30d10ad427887a04a363bc94bffdf646e6a48c9c8fe64bf8a4a",
+          "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+          "workingTree": "untracked"
+        }
+      ],
+      "verifiedAt": "2026-12-01T21:42:13.446Z",
+      "verifiedAtCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-01T21:42:13.446Z",
+          "workId": "PF-0238",
+          "candidateId": "K-002"
+        }
+      ],
+      "createdAt": "2026-12-01T21:42:13.446Z",
+      "updatedAt": "2026-12-01T21:42:13.446Z"
     }
   ],
-  "updatedAt": "2026-12-01T00:37:57.269Z"
+  "updatedAt": "2026-12-01T21:42:13.446Z"
 }

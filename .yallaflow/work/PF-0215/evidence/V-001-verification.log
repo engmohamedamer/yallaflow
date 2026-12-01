@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: a DONE or closed item is due once; other stages, released tickets and write-back off are not
+ok 1 - a DONE or closed item is due once; other stages, released tickets and write-back off are not
+  ---
+  duration_ms: 3.35977
+  type: 'test'
+  ...
+# Subtest: the console runs tracker sync once for a DONE item and does not retry a failure by itself
+ok 2 - the console runs tracker sync once for a DONE item and does not retry a failure by itself
+  ---
+  duration_ms: 323.583681
+  type: 'test'
+  ...
+# Subtest: a work item that is not DONE is left alone
+ok 3 - a work item that is not DONE is left alone
+  ---
+  duration_ms: 153.331695
+  type: 'test'
+  ...
+# Subtest: the server wires it for managed projects only, and the page shows the outcome
+ok 4 - the server wires it for managed projects only, and the page shows the outcome
+  ---
+  duration_ms: 18.787575
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 5 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 341.325036
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 6 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 1.712446
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 7 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 6.730246
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 8 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 4.212161
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 9 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 5768.839384
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 10 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 919.793299
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 11 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 688.790028
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 12 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 1089.99716
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 13 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 959.251376
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 14 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2201.885434
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 15 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 834.145738
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 16 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 618.773695
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 17 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 898.763265
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 18 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 556.710918
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 19 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 186.052151
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 20 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 1580.335366
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 21 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 985.115452
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 22 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1278.1946
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 23 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 2061.418652
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 24 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 3476.673757
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 25 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1536.686442
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26233.393474

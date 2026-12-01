@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Agent contract v13 'Work item identity' (PF-0228): agents capture the work item ID printed by the creating command (start, direct commands, intake, intake ticket, inbox pull) and pass it explicitly to every later command; they never guess or derive an ID, and while other sessions may be working in the same checkout they name the item instead of relying on the shared active work item. A mistaken write to another item is reported to the developer and explained by a ruling on that item, never hidden.",
+      "evidence": [
+        "src/agent/contract.js",
+        ".yallaflow/AGENT.md",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T14:18:34.366Z",
+      "factId": "CTX-0223",
+      "promotedAt": "2026-12-01T14:18:34.568Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T14:18:34.568Z",
+  "reviewedAt": "2026-12-01T14:18:34.568Z"
+}

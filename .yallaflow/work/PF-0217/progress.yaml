@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:47:58.877Z",
+      "completedAt": "2026-12-01T12:47:59.095Z",
+      "summary": "Today: loadTrackerConfig/resolveTrackerSettings return one settings from config.yaml requirements.providers[tracker-api] or the single user connection (connection.js schema 1). validateRequirementsConfig allows only 'providers'. describeConnection feeds the console. tracker map writes the legacy entry."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:47:59.310Z",
+      "completedAt": "2026-12-01T12:47:59.536Z",
+      "summary": "Shared: requirements.sources[] entries {id (portable, ^[a-z][a-z0-9-]{0,39}$, unique), provider (registered source), baseUrl, name?, scope {boardId}, readiness {kind}, writeBack?, doneState?, tokenVariable?}; no credential fields. Legacy providers[tracker-api] is read as source id 'tracker-api'; a duplicate id is invalid. Personal: credential file v1 read as one tracker-api credential; v2 {schemaVersion 2, credentials[{provider, origin, name, token, savedAt}]}; v1 written while one origin, v2 when a second origin is saved. resolveConnections(root, env) -> [{id, provider, name, origin, baseUrl, boardId, writeBack, doneState, readiness, state, reason, settings}] with states ready|needs-token|needs-scope|invalid; none configured + a saved credential -> one implicit tracker-api connection (needs-scope). loadTrackerConfig keeps returning the first tracker-api connection's settings. New 'tracker sources [--json]'; describeConnection adds sources; 'tracker map --source ID' updates that sources[] entry. Tokens never in output."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:47:59.747Z",
+      "completedAt": "2026-12-01T12:48:00.006Z",
+      "summary": "New src/tracker/connections.js; connection.js gains loadCredentials and v2-aware save; config.js credential lookup by provider+origin; shared/config.js validates sources[]; commands/tracker.js tracker sources + map --source; cli.js registration; tests in a new test/tracker-connections.test.js; docs/tracker-inbox.md section on sources[]."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:55:02.008Z",
+      "completedAt": "2026-12-01T12:55:02.231Z",
+      "summary": "connection.js: loadCredentials (schema 1 or 2, keyed by provider+origin), saveConnection writes schema 1 for one tracker-api origin and schema 2 for more; config.js resolves the saved token by provider+origin and loadTrackerConfig reads requirements.sources[] when there is no legacy entry; shared/config.js validates requirements.sources[] (id, provider, scope, enforced readiness for tracker-api, no credentials, no duplicate ids); new src/tracker/connections.js (resolveConnections with ready/needs-token/needs-scope/invalid, publicConnection, pickConnection); tracker sources [--json]; tracker map --source; describeConnection.sources; docs, CLI reference, CHANGELOG; test/tracker-connections.test.js.",
+      "evidence": [
+        "src/tracker/connections.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:55:02.436Z",
+      "completedAt": "2026-12-01T12:55:02.642Z",
+      "summary": "140/140 across connections, sources, tracker-inbox, autosync, ticket-intake, intake, ownership, help-safety and v1.1.0 compatibility tests (V-001).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Phase 2 plan items 3 (connection resolution, credential v2 reader) and 6 (requirements.sources[] config) are delivered as one work item; the migration prompt of item 6 is deferred until a second provider exists",
+      "reason": "Both define how shared entries and personal credentials resolve into connections; with only Tasks Sys there is nothing to migrate, and the legacy entry stays readable and untouched",
+      "costIfWrong": "A later provider must add the prompt; no data is rewritten now, so nothing needs undoing",
+      "createdAt": "2026-12-01T12:47:58.667Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T12:55:02.642Z"
+}

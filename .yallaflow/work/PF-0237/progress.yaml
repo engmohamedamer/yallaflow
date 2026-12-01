@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:13:04.845Z",
+      "completedAt": "2026-12-01T18:13:04.845Z",
+      "summary": "Discovery recorded in work.md (ledger, evidence, sessions, 1.5.5 silent skip of unreadable staged knowledge, console agent paths).",
+      "evidence": [
+        "src/knowledge/session.js",
+        "src/context/evidence.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:13:05.389Z",
+      "completedAt": "2026-12-01T18:13:05.389Z",
+      "summary": "Intent from the owner's brief of 2026-12-01; REQ-001..006, AC-001..012."
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:13:05.723Z",
+      "completedAt": "2026-12-01T18:13:05.723Z",
+      "summary": "Options in research/project-intelligence/report.md §5 (A+B chosen by the owner: derived views plus structured facts, no separate store). Decisions in work.md."
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T18:13:06.050Z",
+      "completedAt": "2026-12-01T18:13:06.050Z",
+      "summary": "Specification in work.md."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:14:15.310Z",
+      "completedAt": "2026-12-01T19:14:15.310Z",
+      "summary": "Implementation plan in work.md (7 steps)."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:14:16.289Z",
+      "completedAt": "2026-12-01T19:57:34.476Z",
+      "summary": "Review fixes: no null revisions and agent-proposal acks only persisted with a successful confirm (session.js); proposals bind their own evidence; draft evidence resolves verification runs; promote/reject refuse drafts outside approve-draft/reject-draft; Shared guard checks before writing and raises after staging, acceptance passed explicitly (feature-minimum.js); comment masking, member-only method pattern, ambiguity refusal and bounded moved-range search (fingerprint.js), 2 MB cap at check time; fingerprints dropped below schema v3 (ledger.js); symlink escapes refused (evidence.js); body text redacted before length checks and HTML comment markers refused (structured.js). Regression tests added.",
+      "evidence": [
+        "src/knowledge/structured.js",
+        "src/knowledge/session.js",
+        "src/context/fingerprint.js",
+        "test/project-intelligence-core.test.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:59:02.857Z",
+      "completedAt": "2026-12-01T19:59:02.857Z",
+      "summary": "V-002 after the review fixes: PF-0237 suite (8 tests incl. review regressions), retire, contract, ownership, shared-project no-network scan, cli, schema, ledger and console route tests pass.",
+      "evidence": [
+        "verification:V-002"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:59:03.856Z",
+      "completedAt": "2026-12-01T19:59:03.856Z",
+      "summary": "12/12 satisfied against V-002."
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:59:04.046Z",
+      "completedAt": "2026-12-01T19:59:04.046Z",
+      "summary": "Independent review on an isolated copy found 12 confirmed defects (null revisions on folder evidence; acks persisted before a failed apply; symbol fingerprint false matches in comments, calls and same-named members; quadratic and low-entropy moved-range search; promote/reject bypassing draft decisions; Shared guard writing on refusal; proposal evidence unbound; projection marker injection; fingerprints forcing schema v3; symlinked draft evidence; verification refs in drafts; redaction length). All fixed with regression tests (V-002). Plausible items: the env-var acceptance was replaced by an explicit flag; the console passes acceptMinimumVersion for retire and approvals; Windows-style module paths and char-vs-byte caps left as documented limitations.",
+      "evidence": [
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "src/intelligence/derive.js (PF-0236, DONE) was edited under PF-0237: the OpenAI and Anthropic SDK rows were removed from the known-package table because the existing no-network source scan (test 51) forbids provider names outside the provider layer",
+      "reason": "Keeps the no-network guarantee test unchanged; those SDKs simply are not labelled as integrations in derived views",
+      "costIfWrong": "A project using those SDKs shows them as plain dependencies rather than integration nodes",
+      "createdAt": "2026-12-01T19:45:50.800Z"
+    }
+  ],
+  "history": [
+    {
+      "skill": "implementation",
+      "from": "completed",
+      "to": "in_progress",
+      "reason": "Independent code review found 12 confirmed defects (directory-evidence null revisions, acks persisted before a failed apply, symbol fingerprint false matches, quadratic moved-range search, promote/reject bypassing draft decisions, Shared guard writing on refusal, unbound proposal evidence, projection marker injection, fingerprints forcing schema v3, symlinked draft evidence, verification refs in drafts, redaction length). Fixing them.",
+      "changedAt": "2026-12-01T19:54:22.077Z"
+    },
+    {
+      "skill": "verification",
+      "from": "completed",
+      "to": "pending",
+      "reason": "Downstream of implementation revision: Independent code review found 12 confirmed defects (directory-evidence null revisions, acks persisted before a failed apply, symbol fingerprint false matches, quadratic moved-range search, promote/reject bypassing draft decisions, Shared guard writing on refusal, unbound proposal evidence, projection marker injection, fingerprints forcing schema v3, symlinked draft evidence, verification refs in drafts, redaction length). Fixing them.",
+      "changedAt": "2026-12-01T19:54:22.077Z"
+    },
+    {
+      "skill": "delivery-convergence",
+      "from": "completed",
+      "to": "pending",
+      "reason": "Downstream of implementation revision: Independent code review found 12 confirmed defects (directory-evidence null revisions, acks persisted before a failed apply, symbol fingerprint false matches, quadratic moved-range search, promote/reject bypassing draft decisions, Shared guard writing on refusal, unbound proposal evidence, projection marker injection, fingerprints forcing schema v3, symlinked draft evidence, verification refs in drafts, redaction length). Fixing them.",
+      "changedAt": "2026-12-01T19:54:22.077Z"
+    }
+  ],
+  "updatedAt": "2026-12-01T19:59:04.046Z"
+}

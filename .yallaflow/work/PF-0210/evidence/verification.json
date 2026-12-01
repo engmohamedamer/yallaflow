@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow user",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs",
+        "/home/engamer/Amasi/YallaFlow",
+        "user"
+      ],
+      "displayCommand": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow user",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-01T12:11:35.164Z",
+      "finishedAt": "2026-12-01T12:11:36.134Z",
+      "verifiedAt": "2026-12-01T12:11:36.134Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow project",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs",
+        "/home/engamer/Amasi/YallaFlow",
+        "project"
+      ],
+      "displayCommand": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow project",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-01T12:11:36.357Z",
+      "finishedAt": "2026-12-01T12:11:37.257Z",
+      "verifiedAt": "2026-12-01T12:11:37.257Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow user",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs",
+        "/home/engamer/Amasi/YallaFlow",
+        "user"
+      ],
+      "displayCommand": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow user",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T12:12:28.760Z",
+      "finishedAt": "2026-12-01T12:12:29.697Z",
+      "verifiedAt": "2026-12-01T12:12:29.697Z",
+      "log": "V-003-verification.log"
+    },
+    {
+      "id": "V-004",
+      "command": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow project",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "/tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs",
+        "/home/engamer/Amasi/YallaFlow",
+        "project"
+      ],
+      "displayCommand": "node /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/b5d2ac88-1320-4b15-8dda-ee84b3a5363e/scratchpad/repro/attach.mjs /home/engamer/Amasi/YallaFlow project",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T12:12:29.889Z",
+      "finishedAt": "2026-12-01T12:12:30.847Z",
+      "verifiedAt": "2026-12-01T12:12:30.847Z",
+      "log": "V-004-verification.log"
+    },
+    {
+      "id": "V-005",
+      "command": "node --test test/tracker-inbox.test.js test/ticket-intake.test.js test/console-tracker-autosync.test.js test/intake.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/tracker-inbox.test.js",
+        "test/ticket-intake.test.js",
+        "test/console-tracker-autosync.test.js",
+        "test/intake.test.js"
+      ],
+      "displayCommand": "node --test test/tracker-inbox.test.js test/ticket-intake.test.js test/console-tracker-autosync.test.js test/intake.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T12:12:31.031Z",
+      "finishedAt": "2026-12-01T12:12:59.994Z",
+      "verifiedAt": "2026-12-01T12:12:59.994Z",
+      "log": "V-005-verification.log"
+    }
+  ]
+}

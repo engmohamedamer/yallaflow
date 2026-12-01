@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "convention",
+      "source": "implementation-runtime",
+      "summary": "Console knowledge actions go through src/console/knowledge.js: POST /api/p/<pid>/knowledge/<review|confirm|correct|dispute|retire|finish> runs the Core knowledge-review commands with console provenance, starting or reusing the one open review session by the ID the Core prints. knowledge-review work items stay off the Workspace board and its counts (boardItems in resources/console/app.js) and appear in the work index and Pending actions.",
+      "evidence": [
+        "src/console/knowledge.js",
+        "resources/console/app.js",
+        "test/console-knowledge.test.js",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T16:42:50.589Z",
+      "factId": "CTX-0227",
+      "promotedAt": "2026-12-01T16:42:53.661Z",
+      "target": "context/conventions.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T16:42:53.661Z",
+  "reviewedAt": "2026-12-01T16:42:53.661Z"
+}

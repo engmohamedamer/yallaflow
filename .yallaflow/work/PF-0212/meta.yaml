@@ -1,0 +1,45 @@
+{
+  "id": "PF-0212",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Phase 2 technical plan for the lightweight ticket provider foundation (TicketSource contract, registry, hybrid connection model, capabilities, readiness policies, migration, pagination, duplicate prevention), saved under research/ticket-hub/ (plan document only; no application code)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T12:22:48.990Z",
+  "updatedAt": "2026-12-01T12:24:02.224Z",
+  "title": "Phase 2 technical plan for the lightweight ticket provider foundation (TicketSource contract, registry, hybrid connection model, capabilities, readiness policies, migration, pagination, duplicate prevention), saved under research/ticket-hub/ (plan document only; no application code)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T12:22:49.081Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T12:24:02.224Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

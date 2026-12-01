@@ -52,11 +52,11 @@ export async function upgradeStatusCommand() {
 
 function describeSchema(schema) {
   if (!schema.exists) return 'context schema: none yet (a new ledger starts at v1)';
-  if (schema.newer) return `context schema: v${schema.version} — NEWER than this CLI supports (v1–v2); upgrade YallaFlow`;
+  if (schema.newer) return `context schema: v${schema.version} — NEWER than this CLI supports (v1–v3); upgrade YallaFlow`;
   if (!schema.supported) return 'context schema: unreadable or unknown — run `yallaflow doctor`';
-  return schema.version === 1
-    ? 'context schema: v1 (also readable by YallaFlow 0.3.6)'
-    : 'context schema: v2 (multi-origin / reconciled knowledge; requires YallaFlow ≥ 0.3.7)';
+  if (schema.version === 1) return 'context schema: v1 (also readable by YallaFlow 0.3.6)';
+  if (schema.version === 2) return 'context schema: v2 (multi-origin / reconciled knowledge; requires YallaFlow ≥ 0.3.7)';
+  return 'context schema: v3 (holds retired facts; requires YallaFlow ≥ 1.6.0)';
 }
 
 export async function upgradePlanCommand() {

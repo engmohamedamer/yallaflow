@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:55:35.459Z",
+      "completedAt": "2026-12-01T12:55:35.692Z",
+      "summary": "Single-source assumptions: inbox.js projectContext (loadTrackerConfig), list/pull; tracker.js writeContext (loadTrackerConfig + origin check); finish.js trackerFollowUp; console/autosync.js dueForSync/syncState; console/inbox.js pullTicket (no source); ledger.newTrackerLink (no source id)."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:55:35.914Z",
+      "completedAt": "2026-12-01T12:55:36.168Z",
+      "summary": "inbox list [--source ID]: one source behaves exactly as today (errors, exit codes); several sources list each, rows carry 'source', JSON adds sources[] {id, name, origin, boardId, state, more, error, count}; exit 1 only when every source failed. inbox pull <ticket> [--source ID]: several sources need --source (TRACKER_SOURCE_REQUIRED). Links add source {id, provider} and ticket.externalId. Tracker writes, finish follow-up and auto-sync find the link's connection by source id, else by provider+origin; a mismatch keeps TRACKER_CONFIG_CHANGED. Console pull passes the row's source."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:55:36.452Z",
+      "completedAt": "2026-12-01T12:55:36.689Z",
+      "summary": "connections.js connectionForLink; inbox.js list per connection (helper listOne) and pull via pickConnection; ledger.newTrackerLink(source); tracker.js writeContext via resolveConnections+connectionForLink; finish.js and autosync.js same; console/inbox.js pullTicket --source; CLI --source options. Tests: a two-source project (two boards) in tracker-inbox.test.js and a legacy link without source id."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:59:12.628Z",
+      "completedAt": "2026-12-01T12:59:12.827Z",
+      "summary": "inbox.js resolves the project's connections (resolveConnections, pickConnection, useConnection): one source behaves as before; several are listed with per-source results (sources[] with state, count, more, error; rows carry source; exit 1 only when all fail); pull --source required when several. Links add source {id, provider} and ticket.externalId (schemaVersion stays 1). tracker writes, finish follow-up and console auto-sync use connectionForLink (source id, else provider+origin). CLI --source on inbox list/pull; console pull passes a validated source id. Docs, CHANGELOG, multi-source regression test.",
+      "evidence": [
+        "src/commands/inbox.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:59:13.028Z",
+      "completedAt": "2026-12-01T12:59:13.259Z",
+      "summary": "111/111 across tracker-inbox, connections, sources, autosync, ticket-intake, control-room, ownership and help-safety tests (V-001).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "tracker.json keeps schemaVersion 1; source {id, provider} and ticket.externalId are added as optional fields instead of a schema-2 file as the Phase 2 plan said",
+      "reason": "loadTrackerLink in released and earlier 1.6.0 builds refuses any schemaVersion other than 1, so a bumped schema would break finish, sync and auto-sync for teammates on older versions; optional fields are ignored by them",
+      "costIfWrong": "If a future change needs incompatible link fields it must bump the schema then; nothing is lost now",
+      "createdAt": "2026-12-01T12:55:35.234Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T12:59:13.259Z"
+}

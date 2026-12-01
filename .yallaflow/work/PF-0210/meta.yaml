@@ -1,0 +1,47 @@
+{
+  "id": "PF-0210",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Tracker attachments are not downloaded when the token comes from the console-saved connection (tracker-api attachmentRequest reads only config.baseUrl and env); also intake ticket tracker:N --fetch ignores the saved connection",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T12:10:57.331Z",
+  "updatedAt": "2026-12-01T12:13:34.900Z",
+  "title": "Tracker attachments are not downloaded when the token comes from the console-saved connection (tracker-api attachmentRequest reads only config.baseUrl and env); also intake ticket tracker:N --fetch ignores the saved connection",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-01T12:10:57.413Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T12:13:34.900Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004",
+        "V-005"
+      ]
+    }
+  ]
+}

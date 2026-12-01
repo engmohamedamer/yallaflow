@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:09:22.091Z",
+      "completedAt": "2026-12-01T13:09:22.285Z",
+      "summary": "Page: resources/console/app.js viewTickets/trackerPanel/trackerButton/loadTickets, nav label at the sidebar and mobile sheet, route() gives #/tickets/<id>. Data: /api/p/:id/inbox (now with sources[] and rows with source), /api/p/:id/tracker/connection (sources with state). No local linked-work endpoint yet. Gate decisions in console go through actions.js CONSOLE_GATES, which cannot see gates on unrouted intake items. Approved design: research/ticket-hub/previews (PF-0213)."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:09:22.462Z",
+      "completedAt": "2026-12-01T13:09:22.834Z",
+      "summary": "Intent from the owner's UI direction (2026-12-01) and the approved previews: 4 requirements, 4 acceptance criteria."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:18:57.764Z",
+      "completedAt": "2026-12-01T13:18:57.954Z",
+      "summary": "app.js: Ticket Hub block (Tickets/Sources tabs, source strip and states, filters, provenance chips, linked list with Retry and readiness decision, two-step Tasks Sys setup, future providers not available, inline provider marks), handlers and nav labels; app.css: th-* styles and logo-plate tokens; console/inbox.js: readLinked (local records), readiness decision with note/confirmation and console provenance, map --source; server.js: GET tracker/linked, POST work/:id/tracker/readiness; CLI messages point to Ticket Hub → Sources; docs/console.md, docs/tracker-inbox.md, CHANGELOG; test/console-ticket-hub.test.js.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:18:58.516Z",
+      "completedAt": "2026-12-01T13:18:58.735Z",
+      "summary": "125/125 across Ticket Hub, tracker and console tests (V-002); real console checked in a browser (two sources, pull from the second source, linked list, Sources tab, first-run connect and board mapping).",
+      "evidence": [
+        "verification:V-002"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:18:59.222Z",
+      "completedAt": "2026-12-01T13:19:00.089Z",
+      "summary": "All four criteria satisfied with code, test and runtime evidence; one unrequested token pair accepted."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T13:19:00.089Z"
+}

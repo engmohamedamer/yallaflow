@@ -173,3 +173,93 @@ test('console: GET overview is token-protected, read-only and returns the contra
     await server.close();
   }
 });
+
+// PF-0222: one fact is counted once; every area is present; the CLI line and context status agree.
+test('overview: need care counts each fact once, all eight areas are present, and the totals add up', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'yf-overview-care-'));
+  await initWorkspace(root, 'Care', 'greenfield', 'adaptive');
+  await writeFile(path.join(root, 'README.md'), 'Billing service.\n');
+  const ok = `sha256:${createHash('sha256').update('Billing service.\n').digest('hex')}`;
+  const fact = (id, area, extra = {}, hash = ok) => ({ id, area, state: 'current', confidence: 'confirmed', summary: `${id} summary.`, provenance: 'repository', evidence: [{ type: 'repository', path: 'README.md', contentHash: hash }], history: [], ...extra });
+  const ledger = { schemaVersion: 2, facts: [
+    fact('CTX-0001', 'architecture', { confidence: 'unresolved' }, 'sha256:0000'), // unresolved AND may be stale: one fact
+    fact('CTX-0002', 'project', { state: 'disputed', dispute: { reason: 'x' } }), // disputed, fresh
+    fact('CTX-0003', 'convention'), // fresh, in an area the page did not show before
+    fact('CTX-0004', 'business-rule', {}, 'sha256:0000'), // may be stale
+    fact('CTX-0005', 'architecture', { state: 'superseded', supersededBy: 'CTX-0001' })
+  ] };
+  await writeFile(path.join(root, '.yallaflow', 'context', 'index.yaml'), JSON.stringify(ledger));
+  const { doc } = overview(root);
+  const m = doc.memory;
+  assert.equal(m.current, 4, 'schema 1: current is every active fact');
+  assert.equal(m.facts, 4);
+  assert.equal(m.superseded, 1);
+  assert.equal(m.fresh + m.mayBeStale + m.staleEvidence + m.unknown, m.facts, 'freshness buckets sum to the active facts');
+  assert.equal(m.needsCare, 3, 'CTX-0001 (unresolved and stale) is counted once; CTX-0002 disputed; CTX-0004 stale');
+  assert.equal(m.toRevalidate, 3, 'disputed + may be stale, as context status');
+  assert.ok(m.mayBeStale + m.staleEvidence + m.disputed + m.unresolved > m.needsCare, 'adding the flags would count CTX-0001 twice');
+  for (const area of ['project', 'architecture', 'tech-stack', 'database', 'integration', 'environment', 'convention', 'business-rule']) assert.ok(doc.areas[area], area);
+  assert.deepEqual([doc.areas.convention.total, doc.areas['business-rule'].total, doc.areas['business-rule'].needsCare, doc.areas.architecture.needsCare], [1, 1, 1, 1]);
+  const human = run(root, ['overview']);
+  assert.match(human.stdout, /Project memory: 4 active \(3 current · 1 disputed\) · 2 fresh · 3 to revalidate · 1 unresolved · 3 need care/);
+  const status = run(root, ['context', 'status']);
+  assert.equal(status.status, 0, status.stderr);
+});
+
+test('console: the need-care number comes from the Core, and every area has a label', async () => {
+  const app = await readFile(new URL('../resources/console/app.js', import.meta.url), 'utf8');
+  assert.match(app, /const careCount = \(m\) => \(m\?\.available \? \(m\.needsCare \?\? \(m\.mayBeStale \?\? 0\) \+ \(m\.staleEvidence \?\? 0\)\) : 0\);/);
+  assert.doesNotMatch(app, /\(m\.disputed \?\? 0\) \+ \(m\.unresolved \?\? 0\)/, 'flags are never added together again');
+  for (const area of ["convention: { ar: 'الأعراف'", "'business-rule': { ar: 'قواعد العمل'"]) assert.ok(app.includes(area), area);
+  assert.match(app, /const AREA_ORDER = \['project', 'architecture', 'business-rule', 'tech-stack', 'database', 'integration', 'environment', 'convention'\];/);
+});
+
+// PF-0224: one row per technology, never "(undefined)", fixtures are not modules, services kept.
+test('overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'yf-overview-stack-'));
+  await initWorkspace(root, 'Stack', 'greenfield', 'adaptive');
+  await writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'app', engines: { node: '>=20' }, devDependencies: { typescript: '^5.4.0' } }));
+  await mkdir(path.join(root, 'web'), { recursive: true });
+  await writeFile(path.join(root, 'web', 'package.json'), JSON.stringify({ name: 'web', engines: { node: '>=20' } }));
+  await mkdir(path.join(root, 'test', 'fixtures', 'old'), { recursive: true });
+  await writeFile(path.join(root, 'test', 'fixtures', 'old', 'package.json'), JSON.stringify({ name: 'old', engines: { node: '>=14' } }));
+  await writeFile(path.join(root, 'compose.yaml'), 'services:\n  cache:\n    image: redis:7\n');
+  await writeFile(path.join(root, 'index.js'), 'export {};\n');
+  const { doc } = overview(root);
+  const rows = doc.stack.components;
+  const node = rows.filter((row) => row.component === 'Node.js' && row.kind === 'runtime');
+  assert.equal(node.length, 1, 'Node.js runtime once, not once per manifest');
+  assert.deepEqual(node[0].sources.map((src) => src.path).sort(), ['package.json', 'web/package.json'], 'every source kept; the fixture left out');
+  const ts = rows.find((row) => row.component === 'TypeScript');
+  assert.equal(ts.kind, 'language');
+  assert.equal(ts.count, null, 'named by a dependency only: null, never undefined');
+  assert.deepEqual(ts.declared, ['^5.4.0']);
+  assert.ok(rows.some((row) => row.component === 'Redis' && row.kind === 'cache'), 'cache services are kept');
+  assert.equal(doc.modules.find((module) => module.path === 'test/fixtures/old').fixture, true);
+  assert.equal(doc.modules.find((module) => module.path === '.').fixture, undefined);
+  assert.ok(doc.stack.entries.filter((entry) => entry.component === 'Node.js').length >= 3, 'raw entries are unchanged (Setup compares scans by them)');
+  const human = run(root, ['overview']);
+  assert.doesNotMatch(human.stdout, /undefined/);
+  assert.match(human.stdout, /TypeScript \(declared, no source files counted\)/);
+  assert.match(human.stdout, /Test fixtures \(not modules\): test\/fixtures\/old/);
+});
+
+test('overview: a .ts file count and the typescript dependency become one TypeScript row', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'yf-overview-ts-'));
+  await initWorkspace(root, 'Ts', 'greenfield', 'adaptive');
+  await writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'app', devDependencies: { typescript: '5.4.0' } }));
+  await writeFile(path.join(root, 'a.ts'), 'export const a = 1;\n');
+  await writeFile(path.join(root, 'b.ts'), 'export const b = 2;\n');
+  const ts = overview(root).doc.stack.components.filter((row) => row.component === 'TypeScript');
+  assert.equal(ts.length, 1);
+  assert.equal(ts[0].count, 2);
+  assert.deepEqual(ts[0].declared, ['5.4.0']);
+});
+
+test('console: the stack reads merged components, names services, and never prints a missing count', async () => {
+  const app = await readFile(new URL('../resources/console/app.js', import.meta.url), 'utf8');
+  assert.match(app, /stackRows\(projectOverview\.data\)\.filter\(\(e\) => \['framework', 'runtime', 'database', 'cache', 'queue', 'search'\]\.includes\(e\.kind\)\)/);
+  assert.doesNotMatch(app, /\(\$\{l\.count\}\)/, 'no raw l.count interpolation');
+  // PF-0238: the Technology stack section prints a count only when one was counted, else a dash.
+  assert.match(app, /Number\.isInteger\(c\.count\) \? c\.count : '—'/);
+});

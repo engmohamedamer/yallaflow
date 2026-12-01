@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test --test-name-pattern=51/no-network test/shared-project.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "--test-name-pattern=51/no-network",
+        "test/shared-project.test.js"
+      ],
+      "displayCommand": "node --test --test-name-pattern=51/no-network test/shared-project.test.js",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-01T13:27:19.567Z",
+      "finishedAt": "2026-12-01T13:27:20.165Z",
+      "verifiedAt": "2026-12-01T13:27:20.165Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "node --test test/shared-project.test.js test/tracker-inbox.test.js test/tracker-connections.test.js test/console-ticket-hub.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/shared-project.test.js",
+        "test/tracker-inbox.test.js",
+        "test/tracker-connections.test.js",
+        "test/console-ticket-hub.test.js"
+      ],
+      "displayCommand": "node --test test/shared-project.test.js test/tracker-inbox.test.js test/tracker-connections.test.js test/console-ticket-hub.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T13:27:28.468Z",
+      "finishedAt": "2026-12-01T13:28:42.381Z",
+      "verifiedAt": "2026-12-01T13:28:42.381Z",
+      "log": "V-002-verification.log"
+    }
+  ]
+}

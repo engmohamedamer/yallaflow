@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:49:37.275Z",
+      "completedAt": "2026-12-01T16:49:37.275Z",
+      "summary": "Root cause: PF-0231 added the knowledge-review workflow (REVIEW stage) and the CLI-owned review.yaml without mapping REVIEW in src/flow/stations.js or naming review.yaml in the agent contract's state ownership list. Fix: map REVIEW to the verify station (the snapshot already places the session there) and add work/<id>/review.yaml to the contract's CLI-owned list."
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:49:42.206Z",
+      "completedAt": "2026-12-01T16:49:42.206Z",
+      "summary": "Root cause confirmed: STAGE_STATION in src/flow/stations.js has no REVIEW entry, and the CLI-owned list in src/agent/contract.js lacks work/<id>/review.yaml (registered in src/core/ownership.js). Both added by PF-0231.",
+      "evidence": [
+        "src/flow/stations.js",
+        "src/agent/contract.js",
+        "test/flow-stations.test.js",
+        "test/state-ownership.test.js"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:50:02.247Z",
+      "completedAt": "2026-12-01T16:50:02.247Z",
+      "summary": "Mapped REVIEW to the verify station in src/flow/stations.js; named work/<id>/review.yaml in the agent contract's CLI-owned state list and refreshed .yallaflow/AGENT.md (managed block only)."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:50:19.981Z",
+      "completedAt": "2026-12-01T16:50:19.981Z",
+      "summary": "V-001 passed: flow-stations, state-ownership, agent-contract, knowledge-review-session and console-knowledge suites."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T16:50:19.981Z"
+}

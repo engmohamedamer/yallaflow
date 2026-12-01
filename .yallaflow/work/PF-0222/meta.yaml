@@ -1,0 +1,44 @@
+{
+  "id": "PF-0222",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Project knowledge counts disagree: the console adds overlapping flags (a fact both unresolved and stale is counted twice), overview 'current' includes disputed facts while context status does not, and the convention and business-rule areas are counted but never shown. Count each fact once with the Core needs-care rule, align current/disputed/to-revalidate with context status, and include all eight areas",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:21:37.248Z",
+  "updatedAt": "2026-12-01T13:49:20.937Z",
+  "title": "Project knowledge counts disagree: the console adds overlapping flags (a fact both unresolved and stale is counted twice), overview 'current' includes disputed facts while context status does not, and the convention and business-rule areas are counted but never shown. Count each fact once with the Core needs-care rule, align current/disputed/to-revalidate with context status, and include all eight areas",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-01T13:21:37.766Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:49:20.937Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    }
+  ]
+}

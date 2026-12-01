@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:24:36.216Z",
+      "completedAt": "2026-12-01T13:24:36.216Z",
+      "summary": "Reproduced: this repo's overview lists Node.js 3 times (ecosystem per manifest + engines.node) and test/fixtures/v0.3.6-workspace as a module; stack.js:127 adds a TypeScript language entry without count (console app.js and CLI overview.js:33 print l.count -> undefined); app.js builtWith filters kind 'service', which stack.js never emits (cache/queue/search dropped)",
+      "evidence": [
+        "src/inventory/stack.js:127"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:24:36.540Z",
+      "completedAt": "2026-12-01T13:24:36.540Z",
+      "summary": "Root cause: detectStack appends one entry per manifest/source by design (setup.js diffs raw entries by kind+component+path), and nothing downstream merges them or knows fixture manifests. Fix without changing raw entries: overview adds stack.components (one per component+kind, all sources, declared versions, file count; fixtures excluded) and modules[].fixture; console and CLI read components; language without a file count shows as declared",
+      "evidence": [
+        "src/console/setup.js:53"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:32:21.721Z",
+      "completedAt": "2026-12-01T13:32:21.721Z",
+      "summary": "see work item; Core + console + tests",
+      "evidence": [
+        "src/overview/collect.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:49:29.179Z",
+      "completedAt": "2026-12-01T13:49:29.179Z",
+      "summary": "Full suite passed (V-001: 1617 pass, 0 fail) plus targeted tests and browser checks on this repository (AR/EN, desktop and phone)",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "The implementation checkpoint carries a placeholder summary ('see work item; Core + console + tests') from a batch command; the detailed summary sent afterwards was not recorded. Actual implementation: stackComponents in src/overview/collect.js (one row per component and kind with every source, declared versions, count null when only a dependency names a language, fixtures left out) and modules[].fixture, documented in resources/schemas/overview-1.schema.json; the CLI overview and the console stack table, languages, Built with (cache, queue, search) and module counts read them; tests in test/overview.test.js",
+      "reason": "Keep the record accurate without reverting the stage",
+      "costIfWrong": "A reader relying only on the checkpoint summary would not know what changed",
+      "createdAt": "2026-12-01T13:33:12.350Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T13:49:29.179Z"
+}

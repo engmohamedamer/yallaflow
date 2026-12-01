@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T16:19:56.827Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "summary": "Each criterion is covered by test/knowledge-retire.test.js (V-002) and the related suites (V-001).",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "retire records state retired, retired {reason, at, workId, candidateId} and a retired history event; retiring a retired or superseded fact or without a reason is refused; a disputed fact retires and its dispute is settled",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:1836b2a7dcaf7fc2dd1b87a4f8832efaec9501f3e3d96a82831f4c5bed56e8d1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/ledger.js",
+              "contentHash": "sha256:2663aad05fed24ee84e9f1de4e0915c55b40ca30655819ff59bfac79446563ab",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/context-schema.test.js test/context-ledger.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "after retiring, the fact is absent from context status, overview counts and needs care, brief, handoff, context list and the projection; context list --all shows it as retired/historical; history and show print the reason",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:1836b2a7dcaf7fc2dd1b87a4f8832efaec9501f3e3d96a82831f4c5bed56e8d1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/constants.js",
+              "contentHash": "sha256:a224e0073c8373caea9dce2a5eb13d5d2fc73db098b01eff39fe01a73b5a1cb6",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/context-schema.test.js test/context-ledger.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "a v1 ledger stays v1 after a confirmation and becomes v3 after a retirement; the frozen v1.5.5 CLI reads it before and refuses it after with the newer-YallaFlow message",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:1836b2a7dcaf7fc2dd1b87a4f8832efaec9501f3e3d96a82831f4c5bed56e8d1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/context-schema.test.js",
+              "contentHash": "sha256:d1061702aa18853efc4dd1cd7837a36505688f9860a021279ca4e6f2ddc28829",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/context-schema.test.js test/context-ledger.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "config.yaml is byte-identical before and after a retirement",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:1836b2a7dcaf7fc2dd1b87a4f8832efaec9501f3e3d96a82831f4c5bed56e8d1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/context-schema.test.js test/context-ledger.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "on a feature branch the retirement is staged; shared integrate on main applies it as retired and blocks a retirement whose fact was disputed meanwhile (changed-since-base)",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:1836b2a7dcaf7fc2dd1b87a4f8832efaec9501f3e3d96a82831f4c5bed56e8d1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/shared/memory.js",
+              "contentHash": "sha256:29175f97539f05f47f94c37e3d852c1ed78768da1e3f892d5be17caca62a3d1d",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/context-schema.test.js test/context-ledger.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "propose --reconfirms, --supersedes and --disputes against a retired fact, and session confirm, are refused",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:1836b2a7dcaf7fc2dd1b87a4f8832efaec9501f3e3d96a82831f4c5bed56e8d1",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/context-schema.test.js test/context-ledger.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-002"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "The agent contract's project memory sequence now names retired facts, --retires and knowledge review sessions",
+          "reason": "Agents need to know the new relation and the session path; contract v13 is unreleased so there is no version bump",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/agent/contract.js",
+              "contentHash": "sha256:5b7bf630d6c063fe742549fcab346cea27a4ba6873d12a805f13e82cf5398a3b",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CV-002",
+      "recordedAt": "2026-12-01T16:29:11.085Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-004"
+        ]
+      },
+      "summary": "Each criterion is covered by test/knowledge-retire.test.js and the related suites (V-004), after the review fixes.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "retire records state retired, retired {reason, at, workId, candidateId} and a retired history event; retiring a retired or superseded fact or without a reason is refused; a disputed fact retires and its dispute is settled",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:b079549e70c1b76339794fa823004a48f30b535e8c30545efe008c3fac8261bb",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/ledger.js",
+              "contentHash": "sha256:7130db56d3bc7ed6a5f8030300f3503c170500e1257c868dc97f61bf9f08132d",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "after retiring, the fact is absent from context status, overview counts and needs care, brief, handoff, context list and the projection; context list --all shows it as retired/historical; history and show print the reason",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:b079549e70c1b76339794fa823004a48f30b535e8c30545efe008c3fac8261bb",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/context/constants.js",
+              "contentHash": "sha256:a224e0073c8373caea9dce2a5eb13d5d2fc73db098b01eff39fe01a73b5a1cb6",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "a v1 ledger stays v1 after a confirmation and becomes v3 after a retirement; the frozen v1.5.5 CLI reads it before and refuses it after with the newer-YallaFlow message",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:b079549e70c1b76339794fa823004a48f30b535e8c30545efe008c3fac8261bb",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/context-schema.test.js",
+              "contentHash": "sha256:d1061702aa18853efc4dd1cd7837a36505688f9860a021279ca4e6f2ddc28829",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "config.yaml is byte-identical before and after a retirement",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:b079549e70c1b76339794fa823004a48f30b535e8c30545efe008c3fac8261bb",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "on a feature branch the retirement is staged; shared integrate on main applies it as retired and blocks a retirement whose fact was disputed meanwhile (changed-since-base)",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:b079549e70c1b76339794fa823004a48f30b535e8c30545efe008c3fac8261bb",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/shared/memory.js",
+              "contentHash": "sha256:a4774dc371eb8d149a511d1ebbcd67b2c88656bb13dfd19135c8c253dcf0e9ce",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "propose --reconfirms, --supersedes and --disputes against a retired fact, and session confirm, are refused",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/knowledge-retire.test.js",
+              "contentHash": "sha256:b079549e70c1b76339794fa823004a48f30b535e8c30545efe008c3fac8261bb",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/knowledge-retire.test.js test/knowledge-review-session.test.js test/context-schema.test.js test/context-ledger.test.js test/context-doctor.test.js test/knowledge.test.js test/shared-project.test.js test/shared-pilot.test.js test/overview.test.js test/console-knowledge.test.js test/reconciliation.test.js test/baseline-brief.test.js (passed)",
+              "workId": "PF-0232",
+              "verificationRunId": "V-004"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-01T16:29:11.085Z"
+}

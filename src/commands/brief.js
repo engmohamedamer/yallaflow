@@ -122,6 +122,14 @@ function projectBlock(memory) {
     const facts = current(area);
     if (facts.length) lines.push(`${label} (${facts.length}): ${entry(facts[0])}${facts.length > 1 ? ` (+${facts.length - 1} more)` : ''}`);
   }
+  // PF-0237: approved business flows and modules by name; `context related <path>` finds the ones
+  // a change touches, and `context show <CTX-id>` prints one in full.
+  for (const area of ['business-flow', 'module']) {
+    const facts = current(area);
+    if (!facts.length) continue;
+    const names = facts.map((fact) => `${fact.id}${flagged.has(fact.id) ? '*' : ''} ${fact.body?.name ?? oneLine(fact.summary)}`);
+    lines.push(`${AREA_LABELS[area]} (${facts.length}): ${oneLine(names.slice(0, 6).join('; '))}${facts.length > 6 ? ` (+${facts.length - 6} more)` : ''} — before changing them: yallaflow context related <path>`);
+  }
   if (!care.length) {
     lines.push('NEEDS CARE: none — no fact is unresolved, disputed, MAY_BE_STALE, or STALE_EVIDENCE.');
   } else {

@@ -29,7 +29,7 @@ import { recordIntegration } from './integration.js';
 export const STEPS = Object.freeze(['revalidate', 'lane-commit', 'merge-commit', 'lane-ff', 'checks', 'integration-preview', 'target-ff', 'post-merge', 'knowledge', 'record', 'knowledge-commit']);
 const AFTER_TARGET = new Set(['post-merge', 'knowledge', 'record', 'knowledge-commit']);
 const CHECK_TIMEOUT_MS = 30 * 60_000;
-const PAST = { introduce: 'introduced', supersede: 'superseded', reconfirm: 'reconfirmed', dispute: 'disputed', 'merge-duplicate': 'merged-duplicate' };
+const PAST = { introduce: 'introduced', supersede: 'superseded', reconfirm: 'reconfirmed', dispute: 'disputed', retire: 'retired', 'merge-duplicate': 'merged-duplicate' };
 const key = (items) => items.map((item) => `${item.workId} ${item.candidateId}`).sort();
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 // Review L13/L15: only these journal states let a lane be approved again.

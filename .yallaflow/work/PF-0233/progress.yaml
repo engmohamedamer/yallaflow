@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:21:43.801Z",
+      "completedAt": "2026-12-01T16:21:43.801Z",
+      "summary": "Console facts browser (resources/console/app.js factsBrowser, PF-0223) is read-only; reads come from src/console/facts.js via the runner; writes pass one WRITE_ROUTE regex in src/console/server.js and per-route handlers that use runner.write with DECISION_PROVENANCE_ENV for decisions (src/console/actions.js decideGate pattern); monitor projects and --read-only refuse POST generically. The Workspace board and list read every snapshot item (items()); the work index (#/lines) and the Agent Control Center (accItemsOf) are item-generic; Pending actions (decisions()) lists items waiting on a person. Snapshot items carry type, stage and state. Core commands from PF-0230..0232 provide everything: context show/diff --json, knowledge session start|status|finish --json, review-evidence, confirm, correct, dispute, retire."
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:22:07.458Z",
+      "completedAt": "2026-12-01T16:22:07.458Z",
+      "summary": "Scope from the owner's Phase 2 decisions (2026-12-01): fact panel with evidence, View change and Reveal, guarded Still true, Correct, Dispute, Retire, history; session tray; discoverability off the Workspace board. No material business question open. Recorded REQ-001..004, AC-001..006."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:41:04.454Z",
+      "completedAt": "2026-12-01T16:41:04.454Z",
+      "summary": "Added src/console/knowledge.js (GET knowledge/session; POST knowledge/<review|confirm|correct|dispute|retire|finish> validated, starting or reusing the session with the Core-printed ID, YALLAFLOW_DECISION_PROVENANCE for the child only, Core refusals as 409), a separate KNOWLEDGE_WRITE_ROUTE line in server.js, the fact review panel and session tray in app.js (diff pages with unseen-line count, masked by default with Reveal/Hide, full review only after every page or an explicit attestation, Still true disabled until reviewed, Correct/Dispute/Retire forms with drafts kept across re-renders, history), retired chip and History filter label, knowledge-review items off the Workspace board, list, badge and type filter, a type label in the work index, entries in Pending actions (bell and decisions), CSS appended after the fxbar block (tokens only), docs/console.md and CHANGELOG, and test/console-knowledge.test.js."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:42:40.021Z",
+      "completedAt": "2026-12-01T16:42:40.021Z",
+      "summary": "V-001: 121 tests across 11 console and knowledge suites passed. The page was exercised in a writable console on a disposable demo project (temporary HOME): review, confirm, retire, finish, Pending actions, board and index, in AR/EN, light/dark, desktop/phone."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-01T16:42:40.698Z",
+      "completedAt": "2026-12-01T16:42:40.698Z",
+      "summary": "AC-001..AC-006 satisfied; one unrequested change accepted (Workspace counts match the board)."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T16:42:40.698Z"
+}

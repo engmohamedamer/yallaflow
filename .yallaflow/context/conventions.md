@@ -467,4 +467,49 @@
   - test/console-baseline-decision.test.js (repository @ 5b9190c)
   - cd /tmp/claude-1000/-home-engamer-Amasi-YallaFlow/583b50f0-51fb-4c17-9bca-abda3a71ef5e/scratchpad/repro && playwright-cli -s=repro --raw run-code --filename=check.js (passed) (runtime, PF-0193 V-001)
 
+<!-- yallaflow-fact:CTX-0207 -->
+### CTX-0207 — Console agent status words (PF-0206): agentsStatus() in resources/console/app.js is the one source for the status bar and the Workspace summary: 'Agent Workspace off' only when agents are turned off in the console; 'Not connected' (chosen Claude Code not connected), 'Needs setup' (no ready agent), 'Working', 'Waiting for your approval/reply', 'Paused · usage limit', 'Agent error', 'Checking…' before the agent state loads, and 'Ready · idle' for a ready agent with nothing to do — an idle agent is never called off or offline. The chat dock keeps its own per-item agentState(it).
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0206
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T10:31:03.702Z
+- **Verified:** 2026-12-01T10:31:03.702Z (commit bbecef1)
+- **Evidence:**
+  - resources/console/app.js (repository @ bbecef1)
+  - test/console-command-center.test.js (repository @ bbecef1)
+
+<!-- yallaflow-fact:CTX-0223 -->
+### CTX-0223 — Agent contract v13 'Work item identity' (PF-0228): agents capture the work item ID printed by the creating command (start, direct commands, intake, intake ticket, inbox pull) and pass it explicitly to every later command; they never guess or derive an ID, and while other sessions may be working in the same checkout they name the item instead of relying on the shared active work item. A mistaken write to another item is reported to the developer and explained by a ruling on that item, never hidden.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0228
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T14:18:34.568Z
+- **Verified:** 2026-12-01T14:18:34.568Z (commit bbecef1)
+- **Evidence:**
+  - src/agent/contract.js (repository @ bbecef1)
+  - .yallaflow/AGENT.md (repository @ bbecef1)
+  - node --test test/agent-contract.test.js test/agent-bootstrap.test.js test/snapshot-contract.test.js test/pilot-feedback.test.js (passed) (runtime, PF-0228 V-001)
+
+<!-- yallaflow-fact:CTX-0227 -->
+### CTX-0227 — Console knowledge actions go through src/console/knowledge.js: POST /api/p/<pid>/knowledge/<review|confirm|correct|dispute|retire|finish> runs the Core knowledge-review commands with console provenance, starting or reusing the one open review session by the ID the Core prints. knowledge-review work items stay off the Workspace board and its counts (boardItems in resources/console/app.js) and appear in the work index and Pending actions.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0233
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-01T16:42:53.661Z
+- **Verified:** 2026-12-01T16:42:53.661Z (commit bbecef1)
+- **Evidence:**
+  - src/console/knowledge.js (repository @ bbecef1)
+  - resources/console/app.js (repository @ bbecef1)
+  - test/console-knowledge.test.js (repository @ bbecef1)
+  - node --test test/console-knowledge.test.js test/console-facts.test.js test/context-evidence-view.test.js test/knowledge-review-session.test.js test/knowledge-retire.test.js test/console-command-center.test.js test/console-control-room.test.js test/console-ia.test.js test/console-presentation.test.js test/console-first-run.test.js test/shared-project.test.js (passed) (runtime, PF-0233 V-001)
+
 <!-- yallaflow-context:end -->

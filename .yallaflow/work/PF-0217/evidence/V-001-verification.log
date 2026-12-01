@@ -1,0 +1,850 @@
+TAP version 13
+# Subtest: a DONE or closed item is due once; other stages, released tickets and write-back off are not
+ok 1 - a DONE or closed item is due once; other stages, released tickets and write-back off are not
+  ---
+  duration_ms: 6.432806
+  type: 'test'
+  ...
+# Subtest: the console runs tracker sync once for a DONE item and does not retry a failure by itself
+ok 2 - the console runs tracker sync once for a DONE item and does not retry a failure by itself
+  ---
+  duration_ms: 336.446309
+  type: 'test'
+  ...
+# Subtest: a work item that is not DONE is left alone
+ok 3 - a work item that is not DONE is left alone
+  ---
+  duration_ms: 158.530312
+  type: 'test'
+  ...
+# Subtest: the server wires it for managed projects only, and the page shows the outcome
+ok 4 - the server wires it for managed projects only, and the page shows the outcome
+  ---
+  duration_ms: 40.569057
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.txt
+ok 5 - native text intake: sample.txt
+  ---
+  duration_ms: 652.08792
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.md
+ok 6 - native text intake: sample.md
+  ---
+  duration_ms: 768.222635
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.json
+ok 7 - native text intake: sample.json
+  ---
+  duration_ms: 840.766018
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.jsonl
+ok 8 - native text intake: sample.jsonl
+  ---
+  duration_ms: 636.504017
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.yaml
+ok 9 - native text intake: sample.yaml
+  ---
+  duration_ms: 753.994221
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.xml
+ok 10 - native text intake: sample.xml
+  ---
+  duration_ms: 576.64999
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.html
+ok 11 - native text intake: sample.html
+  ---
+  duration_ms: 562.898407
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.csv
+ok 12 - native text intake: sample.csv
+  ---
+  duration_ms: 508.38082
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.tsv
+ok 13 - native text intake: sample.tsv
+  ---
+  duration_ms: 493.104053
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.toml
+ok 14 - native text intake: sample.toml
+  ---
+  duration_ms: 468.883123
+  type: 'test'
+  ...
+# Subtest: office intake: docx
+ok 15 - office intake: docx
+  ---
+  duration_ms: 563.533498
+  type: 'test'
+  ...
+# Subtest: office intake: pptx produces per-slide sections
+ok 16 - office intake: pptx produces per-slide sections
+  ---
+  duration_ms: 535.571135
+  type: 'test'
+  ...
+# Subtest: office intake: xlsx produces a sheet table with the real sheet name
+ok 17 - office intake: xlsx produces a sheet table with the real sheet name
+  ---
+  duration_ms: 550.88303
+  type: 'test'
+  ...
+# Subtest: office intake: rtf
+ok 18 - office intake: rtf
+  ---
+  duration_ms: 471.469024
+  type: 'test'
+  ...
+# Subtest: office intake: odt
+ok 19 - office intake: odt
+  ---
+  duration_ms: 506.683624
+  type: 'test'
+  ...
+# Subtest: office intake: ods
+ok 20 - office intake: ods
+  ---
+  duration_ms: 533.725526
+  type: 'test'
+  ...
+# Subtest: office intake: odp
+ok 21 - office intake: odp
+  ---
+  duration_ms: 531.344627
+  type: 'test'
+  ...
+# Subtest: PDF intake produces per-page sections
+ok 22 - PDF intake produces per-page sections
+  ---
+  duration_ms: 1697.338993
+  type: 'test'
+  ...
+# Subtest: image intake preserves original without claiming extraction: sample.png
+ok 23 - image intake preserves original without claiming extraction: sample.png
+  ---
+  duration_ms: 520.9904
+  type: 'test'
+  ...
+# Subtest: image intake preserves original without claiming extraction: sample.jpg
+ok 24 - image intake preserves original without claiming extraction: sample.jpg
+  ---
+  duration_ms: 530.252526
+  type: 'test'
+  ...
+# Subtest: image intake preserves original without claiming extraction: sample.svg
+ok 25 - image intake preserves original without claiming extraction: sample.svg
+  ---
+  duration_ms: 487.990602
+  type: 'test'
+  ...
+# Subtest: PNG dimensions are read from the header
+ok 26 - PNG dimensions are read from the header
+  ---
+  duration_ms: 459.574823
+  type: 'test'
+  ...
+# Subtest: unsupported binary is accepted as original-only, not rejected
+ok 27 - unsupported binary is accepted as original-only, not rejected
+  ---
+  duration_ms: 517.034117
+  type: 'test'
+  ...
+# Subtest: a dangerous archive extension is preserved, never auto-unpacked
+ok 28 - a dangerous archive extension is preserved, never auto-unpacked
+  ---
+  duration_ms: 547.73785
+  type: 'test'
+  ...
+# Subtest: corrupt DOCX degrades to original-only instead of failing intake
+ok 29 - corrupt DOCX degrades to original-only instead of failing intake
+  ---
+  duration_ms: 480.643931
+  type: 'test'
+  ...
+# Subtest: corrupt PDF degrades to original-only instead of failing intake
+ok 30 - corrupt PDF degrades to original-only instead of failing intake
+  ---
+  duration_ms: 1308.998108
+  type: 'test'
+  ...
+# Subtest: fake extension (non-zip content named .docx) is detected and preserved as binary
+ok 31 - fake extension (non-zip content named .docx) is detected and preserved as binary
+  ---
+  duration_ms: 473.395757
+  type: 'test'
+  ...
+# Subtest: path traversal attempts are rejected at the validation boundary
+ok 32 - path traversal attempts are rejected at the validation boundary
+  ---
+  duration_ms: 28.360578
+  type: 'test'
+  ...
+# Subtest: malicious filename with embedded traversal sequences is sanitized to its basename
+ok 33 - malicious filename with embedded traversal sequences is sanitized to its basename
+  ---
+  duration_ms: 423.521371
+  type: 'test'
+  ...
+# Subtest: zero-byte file is rejected
+ok 34 - zero-byte file is rejected
+  ---
+  duration_ms: 335.866168
+  type: 'test'
+  ...
+# Subtest: oversize source file is rejected with a clear error, never silently truncated
+ok 35 - oversize source file is rejected with a clear error, never silently truncated
+  ---
+  duration_ms: 346.528878
+  type: 'test'
+  ...
+# Subtest: a file exceeding the extraction limit is preserved as original-only rather than parsed
+ok 36 - a file exceeding the extraction limit is preserved as original-only rather than parsed
+  ---
+  duration_ms: 635.17962
+  type: 'test'
+  ...
+# Subtest: rollback: a persisted source can be removed if the owning work item fails to be created
+ok 37 - rollback: a persisted source can be removed if the owning work item fails to be created
+  ---
+  duration_ms: 31.380342
+  type: 'test'
+  ...
+# Subtest: duplicate intake does not overwrite; checksum match is reported
+ok 38 - duplicate intake does not overwrite; checksum match is reported
+  ---
+  duration_ms: 749.128097
+  type: 'test'
+  ...
+# Subtest: restart preserves source relationship and checksum
+ok 39 - restart preserves source relationship and checksum
+  ---
+  duration_ms: 425.808963
+  type: 'test'
+  ...
+# Subtest: intake accepts multiple files at once, creating one work item with several sources
+ok 40 - intake accepts multiple files at once, creating one work item with several sources
+  ---
+  duration_ms: 430.356158
+  type: 'test'
+  ...
+# Subtest: intake add attaches an additional source to an existing work item
+ok 41 - intake add attaches an additional source to an existing work item
+  ---
+  duration_ms: 761.467735
+  type: 'test'
+  ...
+# Subtest: intake add works after the work item has been routed
+ok 42 - intake add works after the work item has been routed
+  ---
+  duration_ms: 1313.968638
+  type: 'test'
+  ...
+# Subtest: source list shows format and content availability
+ok 43 - source list shows format and content availability
+  ---
+  duration_ms: 526.594182
+  type: 'test'
+  ...
+# Subtest: source show --content explains when no text representation exists
+ok 44 - source show --content explains when no text representation exists
+  ---
+  duration_ms: 525.613446
+  type: 'test'
+  ...
+# Subtest: source show --content prints extracted text for office documents
+ok 45 - source show --content prints extracted text for office documents
+  ---
+  duration_ms: 646.221339
+  type: 'test'
+  ...
+# Subtest: guide and resume expose format and content availability
+ok 46 - guide and resume expose format and content availability
+  ---
+  duration_ms: 761.763464
+  type: 'test'
+  ...
+# Subtest: legacy (schemaVersion 1) sources remain readable without migration
+ok 47 - legacy (schemaVersion 1) sources remain readable without migration
+  ---
+  duration_ms: 297.918066
+  type: 'test'
+  ...
+# Subtest: new sources are always written as the current schema version
+ok 48 - new sources are always written as the current schema version
+  ---
+  duration_ms: 357.928607
+  type: 'test'
+  ...
+# Subtest: existing text start still works, unaffected by universal file intake
+ok 49 - existing text start still works, unaffected by universal file intake
+  ---
+  duration_ms: 246.703823
+  type: 'test'
+  ...
+# Subtest: old workspace without sources/ loads, and read-only commands never create it
+ok 50 - old workspace without sources/ loads, and read-only commands never create it
+  ---
+  duration_ms: 714.612216
+  type: 'test'
+  ...
+# Subtest: optional title and no routing inference
+ok 51 - optional title and no routing inference
+  ---
+  duration_ms: 384.224724
+  type: 'test'
+  ...
+# Subtest: `yallaflow start --help` exits successfully, shows usage, and mutates nothing
+ok 52 - `yallaflow start --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 654.784456
+  type: 'test'
+  ...
+# Subtest: `yallaflow start -h` exits successfully, shows usage, and mutates nothing
+ok 53 - `yallaflow start -h` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 672.247721
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline --help` exits successfully, shows usage, and mutates nothing
+ok 54 - `yallaflow baseline --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 432.198452
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline start --help` exits successfully, shows usage, and mutates nothing
+ok 55 - `yallaflow baseline start --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 614.370666
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline draft --help` exits successfully, shows usage, and mutates nothing
+ok 56 - `yallaflow baseline draft --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 574.579742
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline approve --help` exits successfully, shows usage, and mutates nothing
+ok 57 - `yallaflow baseline approve --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 657.324696
+  type: 'test'
+  ...
+# Subtest: `yallaflow request --help` exits successfully, shows usage, and mutates nothing
+ok 58 - `yallaflow request --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 615.720549
+  type: 'test'
+  ...
+# Subtest: `yallaflow request revise --help` exits successfully, shows usage, and mutates nothing
+ok 59 - `yallaflow request revise --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 557.368711
+  type: 'test'
+  ...
+# Subtest: `yallaflow verify --help` exits successfully, shows usage, and mutates nothing
+ok 60 - `yallaflow verify --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 566.287762
+  type: 'test'
+  ...
+# Subtest: `yallaflow verify list --help` exits successfully, shows usage, and mutates nothing
+ok 61 - `yallaflow verify list --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 374.142176
+  type: 'test'
+  ...
+# Subtest: `yallaflow decompose --help` exits successfully, shows usage, and mutates nothing
+ok 62 - `yallaflow decompose --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 404.126671
+  type: 'test'
+  ...
+# Subtest: `yallaflow decompose propose --help` exits successfully, shows usage, and mutates nothing
+ok 63 - `yallaflow decompose propose --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 389.157407
+  type: 'test'
+  ...
+# Subtest: `yallaflow checkpoint --help` exits successfully, shows usage, and mutates nothing
+ok 64 - `yallaflow checkpoint --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 391.035455
+  type: 'test'
+  ...
+# Subtest: `yallaflow knowledge --help` exits successfully, shows usage, and mutates nothing
+ok 65 - `yallaflow knowledge --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 315.72952
+  type: 'test'
+  ...
+# Subtest: `yallaflow question --help` exits successfully, shows usage, and mutates nothing
+ok 66 - `yallaflow question --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 426.829088
+  type: 'test'
+  ...
+# Subtest: `yallaflow requirement --help` exits successfully, shows usage, and mutates nothing
+ok 67 - `yallaflow requirement --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 358.569259
+  type: 'test'
+  ...
+# Subtest: `yallaflow requirement record PF-0001 --file requirements.json --help` exits successfully, shows usage, and mutates nothing
+ok 68 - `yallaflow requirement record PF-0001 --file requirements.json --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 367.321651
+  type: 'test'
+  ...
+# Subtest: `yallaflow convergence record PF-0001 --file convergence.json -h` exits successfully, shows usage, and mutates nothing
+ok 69 - `yallaflow convergence record PF-0001 --file convergence.json -h` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 442.649376
+  type: 'test'
+  ...
+# Subtest: `yallaflow impact assess PF-0001 --file impact.json --help` exits successfully, shows usage, and mutates nothing
+ok 70 - `yallaflow impact assess PF-0001 --file impact.json --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 335.397252
+  type: 'test'
+  ...
+# Subtest: `yallaflow agent setup claude --help` exits successfully, shows usage, and mutates nothing
+ok 71 - `yallaflow agent setup claude --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 355.236657
+  type: 'test'
+  ...
+# Subtest: `yallaflow intake ticket --help` exits successfully, shows usage, and mutates nothing
+ok 72 - `yallaflow intake ticket --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 331.469328
+  type: 'test'
+  ...
+# Subtest: `yallaflow intake ticket github:acme/shop\#7 --fetch --attachments --help` exits successfully, shows usage, and mutates nothing
+ok 73 - `yallaflow intake ticket github:acme/shop\#7 --fetch --attachments --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 345.100191
+  type: 'test'
+  ...
+# Subtest: `yallaflow qc --help` exits successfully, shows usage, and mutates nothing
+ok 74 - `yallaflow qc --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 394.88308
+  type: 'test'
+  ...
+# Subtest: `yallaflow qc record PF-0001 --file result.json --help` exits successfully, shows usage, and mutates nothing
+ok 75 - `yallaflow qc record PF-0001 --file result.json --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 310.457967
+  type: 'test'
+  ...
+# Subtest: `yallaflow demo --help` exits successfully, shows usage, and mutates nothing
+ok 76 - `yallaflow demo --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 426.913094
+  type: 'test'
+  ...
+# Subtest: `yallaflow demo approve PF-0001 --note Approved --help` exits successfully, shows usage, and mutates nothing
+ok 77 - `yallaflow demo approve PF-0001 --note Approved --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 517.497267
+  type: 'test'
+  ...
+# Subtest: a work-id positioned before --help is also non-mutating (not just rest[0])
+ok 78 - a work-id positioned before --help is also non-mutating (not just rest[0])
+  ---
+  duration_ms: 357.737217
+  type: 'test'
+  ...
+# Subtest: request revise --help with a work-id argument still mutates nothing
+ok 79 - request revise --help with a work-id argument still mutates nothing
+  ---
+  duration_ms: 360.123447
+  type: 'test'
+  ...
+# Subtest: a bare `verify --help` (before any -- separator) shows help and creates no evidence
+ok 80 - a bare `verify --help` (before any -- separator) shows help and creates no evidence
+  ---
+  duration_ms: 418.751489
+  type: 'test'
+  ...
+# Subtest: `--help` after the -- separator is payload for the verified command, not a YallaFlow help request
+ok 81 - `--help` after the -- separator is payload for the verified command, not a YallaFlow help request
+  ---
+  duration_ms: 490.694158
+  type: 'test'
+  ...
+# Subtest: an unrelated flag value that happens to contain "--help" text is not itself a false trigger for a real run
+ok 82 - an unrelated flag value that happens to contain "--help" text is not itself a false trigger for a real run
+  ---
+  duration_ms: 576.634816
+  type: 'test'
+  ...
+# Subtest: 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+ok 83 - 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+  ---
+  duration_ms: 5498.528959
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+ok 84 - 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+  ---
+  duration_ms: 1319.868693
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing structured state is detected deterministically
+ok 85 - 55. hand-editing structured state is detected deterministically
+  ---
+  duration_ms: 4456.435054
+  type: 'test'
+  ...
+# Subtest: 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+ok 86 - 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+  ---
+  duration_ms: 4755.235509
+  type: 'test'
+  ...
+# Subtest: github adapter normalizes gh CLI JSON: criteria from the heading, bot comments flagged, uploaded files as attachments
+ok 87 - github adapter normalizes gh CLI JSON: criteria from the heading, bot comments flagged, uploaded files as attachments
+  ---
+  duration_ms: 64.318395
+  type: 'test'
+  ...
+# Subtest: github adapter normalizes the REST issue + comments wrapper
+ok 88 - github adapter normalizes the REST issue + comments wrapper
+  ---
+  duration_ms: 9.02982
+  type: 'test'
+  ...
+# Subtest: jira adapter reads ADF, finds the custom Acceptance Criteria field by name, and flags app comments
+ok 89 - jira adapter reads ADF, finds the custom Acceptance Criteria field by name, and flags app comments
+  ---
+  duration_ms: 7.14018
+  type: 'test'
+  ...
+# Subtest: azure devops adapter converts rich text, reads the acceptance-criteria field, and keeps only attached files
+ok 90 - azure devops adapter converts rich text, reads the acceptance-criteria field, and keeps only attached files
+  ---
+  duration_ms: 8.912319
+  type: 'test'
+  ...
+# Subtest: references resolve to exactly one provider; unrelated input does not
+ok 91 - references resolve to exactly one provider; unrelated input does not
+  ---
+  duration_ms: 4.418458
+  type: 'test'
+  ...
+# Subtest: markup helpers are mechanical: headings, lists, entities, scripts dropped
+ok 92 - markup helpers are mechanical: headings, lists, entities, scripts dropped
+  ---
+  duration_ms: 1.220934
+  type: 'test'
+  ...
+# Subtest: acceptance criteria are found in the formats real trackers use (found in live acceptance)
+ok 93 - acceptance criteria are found in the formats real trackers use (found in live acceptance)
+  ---
+  duration_ms: 2.409011
+  type: 'test'
+  ...
+# Subtest: a credentialed request never follows a redirect to another origin
+ok 94 - a credentialed request never follows a redirect to another origin
+  ---
+  duration_ms: 7.136455
+  type: 'test'
+  ...
+# Subtest: intake ticket imports an agent-supplied payload offline into a pending intake with a preserved original
+ok 95 - intake ticket imports an agent-supplied payload offline into a pending intake with a preserved original
+  ---
+  duration_ms: 2067.336155
+  type: 'test'
+  ...
+# Subtest: a normalized ticket needs no --provider; a raw payload without one is refused without writing
+ok 96 - a normalized ticket needs no --provider; a raw payload without one is refused without writing
+  ---
+  duration_ms: 2238.673308
+  type: 'test'
+  ...
+# Subtest: a ticket reference without --fetch stays offline and explains both paths
+ok 97 - a ticket reference without --fetch stays offline and explains both paths
+  ---
+  duration_ms: 960.969255
+  type: 'test'
+  ...
+# Subtest: re-importing a ticket creates a new source that names the previous one; the earlier source never changes
+ok 98 - re-importing a ticket creates a new source that names the previous one; the earlier source never changes
+  ---
+  duration_ms: 1218.144146
+  type: 'test'
+  ...
+# Subtest: --work attaches like intake add: impact after intent is fixed, and DONE work needs --reason
+ok 99 - --work attaches like intake add: impact after intent is fixed, and DONE work needs --reason
+  ---
+  duration_ms: 9194.762343
+  type: 'test'
+  ...
+# Subtest: --attachment preserves agent-saved attachment files as their own linked sources
+ok 100 - --attachment preserves agent-saved attachment files as their own linked sources
+  ---
+  duration_ms: 819.651842
+  type: 'test'
+  ...
+# Subtest: the Brownfield understanding gate refuses a new ticket intake before any write
+ok 101 - the Brownfield understanding gate refuses a new ticket intake before any write
+  ---
+  duration_ms: 698.350105
+  type: 'test'
+  ...
+# Subtest: --fetch (GitHub) issues only GET requests with the env token, which never reaches state or output
+ok 102 - --fetch (GitHub) issues only GET requests with the env token, which never reaches state or output
+  ---
+  duration_ms: 1054.581283
+  type: 'test'
+  ...
+# Subtest: --fetch --attachments (Jira) downloads attachments from the same site as their own sources
+ok 103 - --fetch --attachments (Jira) downloads attachments from the same site as their own sources
+  ---
+  duration_ms: 674.519415
+  type: 'test'
+  ...
+# Subtest: --fetch without credentials names the variable and writes nothing
+ok 104 - --fetch without credentials names the variable and writes nothing
+  ---
+  duration_ms: 537.651881
+  type: 'test'
+  ...
+# Subtest: --fetch (Azure DevOps) reads the work item and its comments with the PAT
+ok 105 - --fetch (Azure DevOps) reads the work item and its comments with the PAT
+  ---
+  duration_ms: 652.951209
+  type: 'test'
+  ...
+# Subtest: credentials only go to the hosted tracker or an explicitly configured host — never to a host named by a ticket URL
+ok 106 - credentials only go to the hosted tracker or an explicitly configured host — never to a host named by a ticket URL
+  ---
+  duration_ms: 2161.641294
+  type: 'test'
+  ...
+# Subtest: GitHub attachments download only from GitHub attachment hosts, never from look-alikes
+ok 107 - GitHub attachments download only from GitHub attachment hosts, never from look-alikes
+  ---
+  duration_ms: 2.438672
+  type: 'test'
+  ...
+# Subtest: no other command touches the network: init, start, route, intake, ticket import, verify, brief, status, doctor, finish
+ok 108 - no other command touches the network: init, start, route, intake, ticket import, verify, brief, status, doctor, finish
+  ---
+  duration_ms: 7258.431848
+  type: 'test'
+  ...
+# Subtest: config: requirements.providers is validated, and credentials are refused in config
+ok 109 - config: requirements.providers is validated, and credentials are refused in config
+  ---
+  duration_ms: 704.934505
+  type: 'test'
+  ...
+# Subtest: --fetch does not hold the workspace lock during the network request (v1.2.0)
+ok 110 - --fetch does not hold the workspace lock during the network request (v1.2.0)
+  ---
+  duration_ms: 1165.755746
+  type: 'test'
+  ...
+# Subtest: the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+ok 111 - the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+  ---
+  duration_ms: 41.791897
+  type: 'test'
+  ...
+# Subtest: config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+ok 112 - config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+  ---
+  duration_ms: 9.924319
+  type: 'test'
+  ...
+# Subtest: resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+ok 113 - resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+  ---
+  duration_ms: 382.929569
+  type: 'test'
+  ...
+# Subtest: tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+ok 114 - tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+  ---
+  duration_ms: 3408.047306
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 115 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 632.67109
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 116 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 3.666712
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 117 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 10.233
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 118 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 5.783289
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 119 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 10858.0874
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 120 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 1529.414873
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 121 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 1167.158057
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 122 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 1725.173846
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 123 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 1587.273252
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 124 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2751.824716
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 125 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 1058.381613
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 126 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 829.76911
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 127 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 1146.169369
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 128 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 733.468412
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 129 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 258.213164
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 130 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 2050.270323
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 131 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 1156.015329
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 132 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1414.003149
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 133 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 2298.236596
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 134 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 3895.643274
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 135 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1659.400048
+  type: 'test'
+  ...
+# Subtest: the registry names Tasks Sys with enforced approval and an atomic claim
+ok 136 - the registry names Tasks Sys with enforced approval and an atomic claim
+  ---
+  duration_ms: 5.949174
+  type: 'test'
+  ...
+# Subtest: readiness, identity and scope come from the tracker payload
+ok 137 - readiness, identity and scope come from the tracker payload
+  ---
+  duration_ms: 1.817786
+  type: 'test'
+  ...
+# Subtest: a missing capability is refused with a plain reason
+ok 138 - a missing capability is refused with a plain reason
+  ---
+  duration_ms: 5.925573
+  type: 'test'
+  ...
+# Subtest: the frozen v1.0.1 CLI still reads a workspace that used tickets, QC, demos and qc: citations
+ok 139 - the frozen v1.0.1 CLI still reads a workspace that used tickets, QC, demos and qc: citations
+  ---
+  duration_ms: 15525.857757
+  type: 'test'
+  ...
+# Subtest: a workspace that never used the optional capabilities keeps the 1.0.x shape
+ok 140 - a workspace that never used the optional capabilities keeps the 1.0.x shape
+  ---
+  duration_ms: 1079.038242
+  type: 'test'
+  ...
+1..140
+# tests 140
+# suites 0
+# pass 140
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37240.862578

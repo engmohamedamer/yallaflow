@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/tracker-inbox.test.js test/console-tracker-autosync.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/tracker-inbox.test.js",
+        "test/console-tracker-autosync.test.js"
+      ],
+      "displayCommand": "node --test test/tracker-inbox.test.js test/console-tracker-autosync.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T12:43:34.485Z",
+      "finishedAt": "2026-12-01T12:44:00.811Z",
+      "verifiedAt": "2026-12-01T12:44:00.811Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

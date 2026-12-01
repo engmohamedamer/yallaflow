@@ -1,0 +1,33 @@
+{
+  "id": "PF-0226",
+  "type": "investigation",
+  "scope": "spike",
+  "routingStatus": "routed",
+  "rawRequest": "Work item isolation between agent sessions: can a session accidentally act on another session's work item (two incidents on 2026-12-01: PF-0210 advanced by the wrong session; V-001 recorded on PF-0222 by the wrong session)?",
+  "status": "DONE",
+  "readOnly": true,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:33:20.300Z",
+  "updatedAt": "2026-12-01T13:34:05.188Z",
+  "title": "Work item isolation between agent sessions: can a session accidentally act on another session's work item (two incidents on 2026-12-01: PF-0210 advanced by the wrong session; V-001 recorded on PF-0222 by the wrong session)?",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow investigate --scope spike`.",
+  "routedAt": "2026-12-01T13:33:20.631Z",
+  "workflow": "investigation",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "verification"
+    ]
+  }
+}

@@ -162,8 +162,8 @@ async function trackerFollowUp(root, meta, developer, detail) {
   const link = await loadTrackerLink(root, meta.id);
   if (!link) return [];
   detail.push(`tracker: ticket #${link.ticket.id} at ${link.tracker.origin}${link.claim ? ` (picked up as ${link.claim.ref})` : ' (not held)'}, last sync ${link.lastSync?.at ?? 'never'}`);
-  const { loadTrackerConfig } = await import('../tracker/config.js');
-  const settings = await loadTrackerConfig(root).catch(() => null);
+  const { connectionForLink, resolveConnections } = await import('../tracker/connections.js');
+  const settings = connectionForLink(await resolveConnections(root).catch(() => []), link)?.settings ?? null;
   if (!settings?.writeBack || !link.claim || settings.origin !== link.tracker.origin) return [];
   if (link.lastSync?.stage === 'DONE' && link.lastSync?.lifecycle === 'open') return [];
   developer.push(`The tracker ticket #${link.ticket.id} has not been updated with this result yet.`);

@@ -1,8 +1,9 @@
 import path from 'node:path';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
+import { fingerprintStatus } from './fingerprint.js';
 import { gitPathChangedSince } from '../core/git.js';
 import { hashFile } from './evidence.js';
-import { FRESHNESS } from './constants.js';
+import { FRESHNESS, isActiveFact } from './constants.js';
 
 // Mechanical, evidence-aware freshness. It answers only "has the repository evidence
 // behind this fact changed since the fact was verified?" — never "is the fact still
@@ -25,7 +26,10 @@ export async function evidenceStatus(root, entry) {
   }
   if (entry.contentHash) {
     if (!info || !info.isFile()) return 'missing';
-    return (await hashFile(absolute)) === entry.contentHash ? 'unchanged' : 'changed';
+    if ((await hashFile(absolute)) === entry.contentHash) return 'unchanged';
+    // PF-0237: a narrow fingerprint decides when the file changed elsewhere.
+    if (entry.fingerprint) return info.size > 2 * 1024 * 1024 ? 'changed' : fingerprintStatus(await readFile(absolute, 'utf8'), entry);
+    return 'changed';
   }
   if (entry.gitCommit) {
     if (!info) return 'missing';
@@ -35,7 +39,7 @@ export async function evidenceStatus(root, entry) {
 }
 
 export async function factFreshness(root, fact) {
-  if (fact.state === 'superseded') return { status: FRESHNESS.HISTORICAL, changed: [], missing: [] };
+  if (!isActiveFact(fact)) return { status: FRESHNESS.HISTORICAL, changed: [], missing: [] };
   const changed = [];
   const missing = [];
   let checked = 0;
@@ -62,7 +66,7 @@ export async function ledgerFreshness(root, ledger) {
 }
 
 export function needsRevalidation(fact, freshness) {
-  if (fact.state === 'superseded') return false;
+  if (!isActiveFact(fact)) return false;
   return fact.state === 'disputed' || [FRESHNESS.MAY_BE_STALE, FRESHNESS.STALE_EVIDENCE].includes(freshness?.status);
 }
 
@@ -73,7 +77,7 @@ export function factsAffectedByPaths(ledger, changedPaths) {
   const normalized = changedPaths.map(normalizePath).filter(Boolean);
   const affected = [];
   for (const fact of ledger.facts) {
-    if (fact.state === 'superseded') continue;
+    if (!isActiveFact(fact)) continue;
     const matched = new Set();
     for (const entry of fact.evidence ?? []) {
       if (entry.type !== 'repository') continue;

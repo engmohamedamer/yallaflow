@@ -10,6 +10,11 @@ import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 
 export const CONNECTION_SCHEMA = 1;
+// PF-0217: several saved credentials (one per provider and tracker origin). Written only
+// when a second origin is saved, so a single connection keeps the schema-1 file older
+// YallaFlow versions read.
+export const CREDENTIALS_SCHEMA = 2;
+const DEFAULT_PROVIDER = 'tracker-api';
 
 export function connectionPath(env = process.env) {
   if (env.YALLAFLOW_TRACKER_CONNECTION) return env.YALLAFLOW_TRACKER_CONNECTION;
@@ -19,27 +24,54 @@ export function connectionPath(env = process.env) {
   return path.join(base, 'yallaflow', 'tracker.json');
 }
 
-// {baseUrl, name, token, savedAt} or null. A damaged file reads as "not connected".
-export async function loadConnection(env = process.env) {
+function originOf(value) {
+  try { return new URL(String(value)).origin; } catch { return null; }
+}
+
+function credential(entry, provider = DEFAULT_PROVIDER) {
+  if (!entry || typeof entry.baseUrl !== 'string' || typeof entry.token !== 'string' || !entry.token) return null;
+  const origin = originOf(entry.baseUrl);
+  if (!origin) return null;
+  return { provider: typeof entry.provider === 'string' ? entry.provider : provider, baseUrl: entry.baseUrl, origin, name: typeof entry.name === 'string' ? entry.name : null, token: entry.token, savedAt: entry.savedAt ?? null };
+}
+
+// Every saved credential: [{provider, baseUrl, origin, name, token, savedAt}]. Schema 1 is
+// one tracker-api credential. A damaged file reads as "nothing saved".
+export async function loadCredentials(env = process.env) {
   let data;
   try {
     data = JSON.parse(await readFile(connectionPath(env), 'utf8'));
   } catch {
-    return null;
+    return [];
   }
-  if (data?.schemaVersion !== CONNECTION_SCHEMA || typeof data.baseUrl !== 'string' || typeof data.token !== 'string' || !data.token) return null;
-  return { baseUrl: data.baseUrl, name: typeof data.name === 'string' ? data.name : null, token: data.token, savedAt: data.savedAt ?? null };
+  if (data?.schemaVersion === CONNECTION_SCHEMA) return [credential(data)].filter(Boolean);
+  if (data?.schemaVersion === CREDENTIALS_SCHEMA && Array.isArray(data.credentials)) return data.credentials.map((entry) => credential(entry)).filter(Boolean);
+  return [];
 }
 
-export async function saveConnection({ baseUrl, name = null, token }, env = process.env) {
+// {baseUrl, name, token, savedAt} of the first Tasks Sys credential, or null.
+export async function loadConnection(env = process.env) {
+  const found = (await loadCredentials(env)).find((entry) => entry.provider === DEFAULT_PROVIDER);
+  return found ? { baseUrl: found.baseUrl, name: found.name, token: found.token, savedAt: found.savedAt } : null;
+}
+
+// Saves (or replaces) the credential for this provider and origin. One credential is
+// written as schema 1; more than one as schema 2.
+export async function saveConnection({ baseUrl, name = null, token, provider = DEFAULT_PROVIDER }, env = process.env) {
   const file = connectionPath(env);
   await mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
+  const savedAt = new Date().toISOString();
+  const origin = originOf(baseUrl);
+  const others = (await loadCredentials(env)).filter((entry) => !(entry.provider === provider && entry.origin === origin));
+  const all = [...others, { provider, baseUrl, origin, name, token, savedAt }];
+  const body = all.length === 1 && provider === DEFAULT_PROVIDER
+    ? { schemaVersion: CONNECTION_SCHEMA, baseUrl, name, token, savedAt }
+    : { schemaVersion: CREDENTIALS_SCHEMA, credentials: all.map(({ origin: _origin, ...entry }) => entry) };
   const temp = `${file}.${randomBytes(6).toString('hex')}.tmp`;
-  const body = { schemaVersion: CONNECTION_SCHEMA, baseUrl, name, token, savedAt: new Date().toISOString() };
   await writeFile(temp, `${JSON.stringify(body, null, 2)}\n`, { mode: 0o600 });
   await chmod(temp, 0o600).catch(() => {});
   await rename(temp, file);
-  return { baseUrl, name, savedAt: body.savedAt };
+  return { baseUrl, name, savedAt };
 }
 
 export async function removeConnection(env = process.env) {

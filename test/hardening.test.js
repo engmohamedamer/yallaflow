@@ -213,7 +213,8 @@ test('knowledge schema: v1 stays v1 and readable by v0.3.9; Shared Project shape
   const v2only = { version: 1, reviewStatus: 'reviewed', reviewedAt: 'x', updatedAt: 'x', candidates: [{ id: 'K-001', kind: 'architecture', summary: 's', evidence: ['a'], status: 'staged', stagedAt: 'x', createdAt: 'x' }] };
   assert.throws(() => validateKnowledgeLedger(v2only, 'PF-0001'), /require knowledge schema v2, but declares v1/);
   assert.equal(validateKnowledgeLedger({ ...v2only, version: 2 }, 'PF-0001'), true);
-  assert.throws(() => validateKnowledgeLedger({ ...v2only, version: 3 }, 'PF-0001'), /schema v3, written by a newer YallaFlow/);
+  // PF-0237: knowledge schema v3 (structured drafts, retirements) is current; v4 is newer.
+  assert.throws(() => validateKnowledgeLedger({ ...v2only, version: 4 }, 'PF-0001'), /schema v4, written by a newer YallaFlow/);
 
   // Single-user promotion (with a relation) remains v1.
   const solo = await mkdtemp(path.join(os.tmpdir(), 'yallaflow-k1-'));

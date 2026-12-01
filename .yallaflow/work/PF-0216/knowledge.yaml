@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket sources (PF-0216): the Tracker Inbox reaches a tracker only through a source module registered in src/tracker/sources/index.js (SOURCES, sourceById, requireCapability). A source declares id, label, capabilities {list, claim atomic|best-effort|false, comment, transition states, release, attachments, readiness enforced|configured, actor, cursor} and readyCap, and implements listReady, getTicket, readinessOf, externalId, scopeOf/inScope and the writes it supports; a missing capability is refused (TRACKER_NOT_SUPPORTED), never emulated. Normalization stays in the intake adapter of the same id. The only source is tracker-api (Tasks Sys: enforced approval, atomic claim, 50-ticket ready cap).",
+      "evidence": [
+        "src/tracker/sources/index.js",
+        "src/tracker/sources/tracker-api.js",
+        "verification:V-001"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T12:47:18.010Z",
+      "factId": "CTX-0213",
+      "promotedAt": "2026-12-01T12:47:18.498Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T12:47:18.498Z",
+  "reviewedAt": "2026-12-01T12:47:18.498Z"
+}

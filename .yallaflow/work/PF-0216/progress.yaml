@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:45:04.959Z",
+      "completedAt": "2026-12-01T12:45:05.145Z",
+      "summary": "Direct Tasks Sys protocol use: commands/inbox.js (client.ready/task/claim/comment/release, approval/archive/claim checks), commands/tracker.js (client.comment/transition/release in writeContext), connectTracker (ready probe), mapTrackerBoard (ready probe). Behaviour baseline: tracker-inbox (25), autosync, ticket-intake tests."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:45:05.330Z",
+      "completedAt": "2026-12-01T12:45:05.518Z",
+      "summary": "Add src/tracker/sources/index.js (registry, sourceById) and sources/tracker-api.js (id, label, capabilities, readyCap, listReady, getTicket, readinessOf, externalId, scopeOf, claim, comment, transition, release, client). Route inbox list/pull and tracker write commands through the source; capability check refuses a missing write with a plain reason. Acceptance: all existing tracker tests pass unchanged; add a registry/capability unit test."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:47:17.241Z",
+      "completedAt": "2026-12-01T12:47:17.448Z",
+      "summary": "Added src/tracker/sources/index.js (SOURCES registry, sourceById, requireCapability, connectionFor) and sources/tracker-api.js (Tasks Sys: capabilities enforced/atomic, readyCap 50, listReady, getTicket, readinessOf, externalId, scopeOf, inScope, claim, comment, transition, release over client.js). inbox list/pull, tracker write commands, connect and map probes now call the source; createTrackerClient is used only inside the source. New test/tracker-sources.test.js; all existing tracker tests unchanged and passing.",
+      "evidence": [
+        "src/tracker/sources/index.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:47:17.635Z",
+      "completedAt": "2026-12-01T12:47:17.825Z",
+      "summary": "71/71 across sources, tracker-inbox, autosync, ticket-intake and control-room tests (V-001); existing tests untouched.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T12:47:17.825Z"
+}

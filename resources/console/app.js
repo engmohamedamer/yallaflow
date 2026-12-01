@@ -161,7 +161,7 @@
     todo: { ar: 'لم يبدأ', en: 'not yet' }, na: { ar: 'غير مطلوبة هنا', en: 'not needed here' },
     held: { ar: 'متوقفة مؤقتًا', en: 'on hold' }, closed: { ar: 'مغلقة دون تسليم', en: 'closed, not delivered' }
   };
-  const TYPE = { feature: { ar: 'ميزة', en: 'feature' }, bug: { ar: 'مشكلة', en: 'bug' }, investigation: { ar: 'بحث', en: 'investigation' }, change: { ar: 'تعديل', en: 'change' }, refactor: { ar: 'إعادة هيكلة', en: 'refactor' }, release: { ar: 'إصدار', en: 'release' } };
+  const TYPE = { feature: { ar: 'ميزة', en: 'feature' }, bug: { ar: 'مشكلة', en: 'bug' }, investigation: { ar: 'بحث', en: 'investigation' }, change: { ar: 'تعديل', en: 'change' }, refactor: { ar: 'إعادة هيكلة', en: 'refactor' }, release: { ar: 'إصدار', en: 'release' }, 'knowledge-review': { ar: 'مراجعة معرفة', en: 'knowledge review' } };
   const chip = (s) => `<span class="chip ${s === 'na' ? 'todo' : s === 'paused' ? 'idle' : s}">${s === 'na' ? '' : '<i></i>'}${L(STATE[s] ?? { ar: esc(s), en: esc(s) })}</span>`;
   const fwd = () => (lang === 'ar' ? '←' : '→');
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
@@ -281,6 +281,9 @@
     if (el) el.scrollIntoView({ block: 'start', behavior: 'auto' });
   }
   const items = () => (snap?.items ?? []);
+  // PF-0233: knowledge review sessions are tracked work, but not board work: they stay off the
+  // Workspace board and list, and appear in the work index, Project knowledge and Pending actions.
+  const boardItems = () => items().filter((it) => it.type !== 'knowledge-review');
   const byId = (id) => items().find((it) => it.id === id);
   // The floating agent chat follows the page (PF-0067): a work item page is that item's chat;
   // the other project pages share one project chat, which is not tied to a work item.
@@ -352,7 +355,7 @@
     const count = snap ? needs().length : 0;
     const running = runningLanes();
     const check = snap ? lastCheck() : null;
-    const open = snap ? openCount() : 0;
+    const open = snap ? boardItems().filter((it) => it.state !== 'done').length : 0; // PF-0233: the Workspace badge counts board work only
     const failing = snap?.counts?.fail ?? 0;
     const has = projects.length > 0;
     // PF-0196: the sidebar, by how often it is used — the project card (switch project, add or start
@@ -377,7 +380,7 @@
         ${navLink('#/team', 'agents', teamLabel(), r.v === 'team', running ? ['work', '●', running, A(`${running} يعملون`, `${running} running`)] : null)}
         ${navLink('#/run', 'run', A('التشغيل والخدمات', 'Runtime & services'), ['run', 'setup'].includes(r.v), runBadge)}</ul></div>
       <div class="nv-g"><div class="nv-h"><span class="nv-l">${A('صفحات مساندة', 'Supporting')}</span></div><ul>${needsBtn}
-        ${navLink('#/tickets', 'tickets', A('التذاكر المعتمدة', 'Approved tickets'), r.v === 'tickets', ticketsBadge())}
+        ${navLink('#/tickets', 'tickets', A('مركز التذاكر', 'Ticket Hub'), r.v === 'tickets', ticketsBadge())}
         ${navLink('#/verify', 'verify', A('التحقق', 'Verification'), r.v === 'verify', check && !check.v.success ? ['fail', '✕', 1, A('آخر تحقق فشل', 'the latest check failed')] : null)}
         ${navLink('#/overview', 'overview', A('معرفة المشروع', 'Project knowledge'), r.v === 'overview', care ? ['you', '◆', care, A(`${care} تحتاج مراجعة`, `${care} need care`)] : null)}
         ${navLink('#/insights', 'insights', A('التحليلات', 'Analytics'), r.v === 'insights')}
@@ -394,7 +397,7 @@
     const inst = (cls, attrs, label, value, short, tip) => `<${attrs.startsWith('href') ? 'a' : 'button type="button"'} class="inst ${cls}" ${attrs} title="${esc(tip)}"><span class="i-l">${label}</span><span class="iv">${value}</span><span class="iv-m" aria-hidden="true">${short}</span></${attrs.startsWith('href') ? 'a' : 'button'}>`;
     const instruments = !has ? '' : `<div class="instruments" role="group" aria-label="${A('الحالة المباشرة', 'Live status')}">
       ${inst(count ? 't-you' : '', `data-bell aria-haspopup="dialog" aria-expanded="${bellOpen}"`, A('بانتظارك', 'Needs you'), count ? `<span class="g" aria-hidden="true">◆</span><span data-needs-count>${count}</span> ${A('قرارات', count === 1 ? 'decision' : 'decisions')}` : `<span class="g" aria-hidden="true">✓</span>${A('لا شيء', 'Nothing')}`, count ? `◆ ${count} ${A('قرارات', count === 1 ? 'decision' : 'decisions')}` : `✓ ${A('لا شيء', 'Nothing')}`, A('قرارات لا يتخذها غيرك: مراجعات وأسئلة وأذونات. يفتح القائمة.', 'Decisions only you can make: reviews, questions, permissions. Opens the list.'))}
-      ${agentsOn ? inst(running ? 't-work' : '', 'href="#/team"', A('وكلاء يعملون', 'Agents running'), running ? `<span class="g" aria-hidden="true">●</span>${A(`${running} الآن`, `${running} now`)}` : A('لا أحد', 'None'), running ? `● ${A(`${running} يعملون`, `${running} running`)}` : A('لا وكلاء يعملون', 'No agents running'), A('جلسات الوكلاء التي تعمل الآن في هذا المشروع. يفتح الوكلاء ونسخ العمل.', 'Agent sessions working now in this project. Opens Agents & worktrees.')) : inst('', 'href="#/settings/agents"', A('وكلاء يعملون', 'Agents running'), A('الوكلاء متوقفون', 'Agents off'), A('الوكلاء متوقفون', 'Agents off'), A('مساحة الوكيل متوقفة. يفتح إعدادات الوكلاء.', 'The Agent Workspace is off. Opens the agent settings.'))}
+      ${(() => { const st = agentsStatus(); return inst(st.tone, `href="${st.href}"`, A('الوكلاء', 'Agents'), `${st.glyph ? `<span class="g" aria-hidden="true">${st.glyph}</span>` : ''}${st.label}`, `${st.glyph ? `${st.glyph} ` : ''}${st.label}`, st.tip); })()}
       ${check ? inst(check.v.success ? 't-ok' : 't-fail', 'href="#/verify"', A('آخر تحقق', 'Last check'), `<span class="g" aria-hidden="true">${check.v.success ? '✓' : '✕'}</span><bdi class="ltr">${esc(check.v.id)}</bdi> ${check.v.success ? A('نجح', 'passed') : A('فشل', 'failed')}`, `${check.v.success ? '✓' : '✕'} <bdi class="ltr">${esc(check.v.id)}</bdi> ${check.v.success ? A('نجح', 'passed') : A('فشل', 'failed')}`, `${check.it.id} · ${ago(check.v.at)}`) : ''}</div>`;
     const userMenu = `<details class="usermenu" data-popmenu><summary aria-haspopup="menu" aria-label="${A('اللغة والمظهر', 'Language and appearance')}" title="${A('اللغة والمظهر', 'Language and appearance')}">${ic('menu')}</summary>
       <div class="usermenu-panel" role="menu">
@@ -413,7 +416,7 @@
     const tabs = `<nav class="btabs" aria-label="${A('التنقل', 'Navigation')}">${has ? tab(['#/map', 'workspace', A('مساحة العمل', 'Workspace'), ['lines', 'item', 'map'].includes(r.v)]) + tab(['#/team', 'agents', A('الوكلاء', 'Agents'), r.v === 'team']) + tab(['#/run', 'run', A('التشغيل', 'Runtime'), ['run', 'setup'].includes(r.v)]) : tab(['#/projects', 'home', A('الرئيسية', 'Home'), r.v === 'projects'])}<button type="button" class="mtab ${count ? 'has-you' : ''}" data-bell aria-haspopup="dialog" aria-expanded="${bellOpen}">${ic('bell')}<span>${A('بانتظارك', 'Pending')}${count ? ` <b>${count}</b>` : ''}</span></button><button type="button" class="mtab" data-sheet-toggle aria-haspopup="dialog" aria-expanded="${sheetOpen}">${ic('menu')}<span>${A('المزيد', 'More')}</span></button></nav>`;
     const sheetLink = (href, icon, label) => `<a class="sheet-btn" href="${href}">${ic(icon)}<span>${label}</span></a>`;
     const sheet = !sheetOpen ? '' : `<div class="sheet" role="dialog" aria-modal="false" aria-label="${A('كل الوجهات', 'All destinations')}"><div class="sheet-h"><b>${A('انتقل إلى', 'Go to')}</b><button type="button" class="ibtn" data-sheet-toggle aria-label="${A('إغلاق', 'Close')}">${ic('x')}</button></div>
-      <div class="sheet-grid">${sheetLink('#/projects', 'home', A('كل المشاريع', 'All projects'))}${has ? sheetLink('#/verify', 'verify', A('التحقق', 'Verification')) + sheetLink('#/tickets', 'tickets', A('التذاكر المعتمدة', 'Approved tickets')) + sheetLink('#/overview', 'overview', A('معرفة المشروع', 'Project knowledge')) + sheetLink('#/insights', 'insights', A('التحليلات', 'Analytics')) + sheetLink('#/settings', 'settings', A('الإعدادات', 'Settings')) + sheetLink('#/lines', 'menu', A('كل المهام', 'All work')) : ''}${consoleReadOnly ? '' : sheetLink('#/new', 'plus', A('مشروع جديد', 'New project'))}</div>
+      <div class="sheet-grid">${sheetLink('#/projects', 'home', A('كل المشاريع', 'All projects'))}${has ? sheetLink('#/verify', 'verify', A('التحقق', 'Verification')) + sheetLink('#/tickets', 'tickets', A('مركز التذاكر', 'Ticket Hub')) + sheetLink('#/overview', 'overview', A('معرفة المشروع', 'Project knowledge')) + sheetLink('#/insights', 'insights', A('التحليلات', 'Analytics')) + sheetLink('#/settings', 'settings', A('الإعدادات', 'Settings')) + sheetLink('#/lines', 'menu', A('كل المهام', 'All work')) : ''}${consoleReadOnly ? '' : sheetLink('#/new', 'plus', A('مشروع جديد', 'New project'))}</div>
       <div class="sheet-row"><button type="button" class="btn sm" data-lang>${lang === 'ar' ? 'English' : 'العربية'}</button><button type="button" class="btn sm" data-theme-toggle>${themeNow() === 'dark' ? A('المظهر الفاتح', 'Light theme') : A('المظهر الداكن', 'Dark theme')}</button>${consoleReadOnly ? '' : `<button type="button" class="btn sm" data-folder-open="existing">${A('أضف مشروعًا موجودًا', 'Add an existing project')}</button>`}</div></div>`;
     return side + bar + tabs + sheet;
   }
@@ -423,11 +426,11 @@
   let shellCounts = null;
   function announceCounts() {
     const n = snap ? needs().length : 0, run = runningLanes();
-    const next = `${n}/${run}`;
+    const next = `${n}/${run}/${agentsStatus().k}`; // PF-0206: an agent state change redraws too
     if (shellCounts !== null && next !== shellCounts && snap) {
       const live = liveRegion();
       live.textContent = '';
-      setTimeout(() => { live.textContent = `${A('بانتظارك', 'Needs you')}: ${n}. ${agentsOn ? `${A('وكلاء يعملون', 'Agents running')}: ${run}.` : ''}`; }, 30);
+      setTimeout(() => { live.textContent = `${A('بانتظارك', 'Needs you')}: ${n}. ${A('الوكلاء', 'Agents')}: ${agentsStatus().label}.`; }, 30);
     }
     shellCounts = next;
   }
@@ -460,7 +463,7 @@
       screen('settings', A('إعدادات الوكلاء', 'Agent settings'), '#/settings/agents', 'agents settings codex claude');
     }
     if (!consoleReadOnly) screen('plus', A('مشروع جديد', 'New project'), '#/new', 'new project');
-    for (const it of items()) list.push({ g: wk, icon: 'item', id: it.id, label: it.title, hint: L(STATE[it.state] ?? { ar: it.state, en: it.state }), k: it.id, run: () => { location.hash = `#/item/${encodeURIComponent(it.id)}`; } });
+    for (const it of items()) list.push({ g: wk, icon: 'item', id: it.id, label: it.title, hint: kItemState(it)?.label ?? L(STATE[it.state] ?? { ar: it.state, en: it.state }), k: it.id, run: () => { location.hash = `#/item/${encodeURIComponent(it.id)}`; } });
     for (const p of projects) list.push({ g: pr, icon: 'workspace', label: p.name, hint: p.id === pid ? A('المفتوح الآن', 'open now') : '', k: `${p.name} ${p.root ?? ''}`, run: () => (p.id === pid ? (location.hash = '#/map') : switchProject(p.id, 'map')) });
     if (has && !readOnly && !createBlockedReason()) list.push({ g: ac, icon: 'plus', label: A('مهمة جديدة', 'Create work'), k: 'create new work', run: () => openCreate() });
     if (!consoleReadOnly) list.push({ g: ac, icon: 'add', label: A('أضف مشروعًا موجودًا', 'Add an existing project'), k: 'add existing folder project', run: () => openFolder('existing') });
@@ -787,7 +790,7 @@
     const shown = items().filter(vis).length;
     return `<section class="fbar" aria-label="${A('فلترة', 'Filter')}">${switcher ? viewSwitch() : ''}<input type="search" data-q value="${esc(flt.q)}" placeholder="${A('ابحث بالاسم أو الرقم…', 'Search by title or ID…')}" aria-label="${A('بحث', 'Search')}">
       ${c('all', A('الكل', 'All'))}${c('you', '◆ ' + L(STATE.you))}${c('fail', '✕ ' + L(STATE.fail))}${c('active', '● ' + L(STATE.active))}${c('paused', L(STATE.paused))}
-      <select data-ftype aria-label="${A('النوع', 'Type')}"><option value="all">${A('كل الأنواع', 'All types')}</option>${Object.keys(TYPE).map((k) => `<option value="${k}" ${flt.type === k ? 'selected' : ''}>${L(TYPE[k])}</option>`).join('')}</select>
+      <select data-ftype aria-label="${A('النوع', 'Type')}"><option value="all">${A('كل الأنواع', 'All types')}</option>${Object.keys(TYPE).filter((k) => k !== 'knowledge-review').map((k) => `<option value="${k}" ${flt.type === k ? 'selected' : ''}>${L(TYPE[k])}</option>`).join('')}</select>
       <span class="grow"></span>${agentsOn && !readOnly && route().v === 'lines' ? `<button class="fchip ${selecting ? 'on' : ''}" data-select-toggle>${A('اختر لطابور', 'Select for a queue')}</button>` : ''}<span class="tiny muted">${A(`${shown} من ${items().length}`, `${shown} of ${items().length}`)}</span></section>`;
   }
 
@@ -809,7 +812,7 @@
   const wsStrips = () => agentStrip() + queueStrip() + limitNotices() + branchBanner() + (readiness?.pid === pid ? readinessCard() : understandingStrip()) + firstTasksPanel();
   // The station board: every item at its station (drag and drop, the New gate, the bottleneck).
   function stationBoard() {
-    const live = items().filter(vis);
+    const live = boardItems().filter(vis);
     const recent = (x, y) => String(y.lastActivityAt ?? y.updatedAt ?? '').localeCompare(String(x.lastActivityAt ?? x.updatedAt ?? '')) || y.id.localeCompare(x.id);
     const at = (i) => live.filter((it) => curIndex(it) === i).sort(recent);
     // Bottleneck: the station where the most work waits on a person.
@@ -844,36 +847,80 @@
     const x = `<button type="button" class="ws-x" data-ws-close="next" data-ws-key="${esc(key)}" aria-label="${A('إخفاء الخطوة التالية', 'Hide the next step')}" title="${A('إخفاء حتى تتغير الخطوة التالية', 'Hide until the next step changes')}">×</button>`;
     return html.replace(/<section class="nba ([^"]*)"([^>]*)>/, `<section class="nba ws-top $1"$2>${x}`);
   }
+  // PF-0206: what the project's agents are doing, in one honest word. "Off" only when the Agent
+  // Workspace is turned off; an agent that is ready with nothing to do is "Ready · idle".
+  function agentsStatus() {
+    const team = A('يفتح مركز الوكلاء.', 'Opens the Agent Control Center.');
+    if (!agentsOn) return { k: 'off', tone: '', glyph: '○', href: '#/settings/agents', label: A('مساحة الوكلاء موقوفة', 'Agent Workspace off'), tip: A('مساحة الوكلاء غير مفعّلة في هذه اللوحة. يفتح إعدادات الوكلاء.', 'The Agent Workspace is turned off in this console. Opens the agent settings.') };
+    const att = agentAttention();
+    if (att?.stop?.reason === 'error') return { k: 'error', tone: 't-fail', glyph: '✕', href: '#/team', label: A('خطأ في الوكيل', 'Agent error'), tip: `${att.label}. ${team}` };
+    if (att?.stop) return { k: 'waiting', tone: 't-you', glyph: '⏸', href: '#/team', label: A('متوقف مؤقتًا · حد الاستخدام', 'Paused · usage limit'), tip: `${att.label}. ${team}` };
+    if (att?.kind === 'approval') return { k: 'waiting', tone: 't-you', glyph: '◆', href: '#/team', label: A('بانتظار إذنك', 'Waiting for your approval'), tip: `${att.label}. ${team}` };
+    if (att?.kind === 'reply') return { k: 'waiting', tone: 't-you', glyph: '◆', href: '#/team', label: A('بانتظار ردّك', 'Waiting for your reply'), tip: `${att.label}. ${team}` };
+    const s = agent?.pid === pid ? agent.session : null;
+    const n = runningLanes() || (s?.status === 'working' ? 1 : 0);
+    if (n) return { k: 'working', tone: 't-work', glyph: '●', href: '#/team', label: n > 1 ? A(`${n} يعملون`, `${n} working`) : A('يعمل الآن', 'Working'), tip: A(`جلسات تعمل الآن في هذا المشروع: ${n}. `, `Sessions working now in this project: ${n}. `) + team };
+    if (agent?.pid !== pid) return { k: 'checking', tone: '', glyph: '', href: '#/team', label: A('يتحقق…', 'Checking…'), tip: team };
+    const provs = agent.providers ?? [];
+    const chosen = agentStep()?.provider ?? null;
+    if (chosen === 'claude' && !s?.connected) return { k: 'notconnected', tone: '', glyph: '○', href: '#/team', label: A('غير متصل', 'Not connected'), tip: A('Claude Code غير متصل بهذا المشروع الآن. ', 'Claude Code is not connected to this project right now. ') + team };
+    if (!provs.some((p) => p.ready)) return { k: 'setup', tone: 't-you', glyph: '○', href: '#/settings/agents', label: A('يحتاج إعدادًا', 'Needs setup'), tip: A('لا يوجد وكيل جاهز على هذا الجهاز. يفتح إعدادات الوكلاء.', 'No agent is ready on this machine. Opens the agent settings.') };
+    return { k: 'ready', tone: 't-ok', glyph: '✓', href: '#/team', label: A('جاهز · لا يعمل الآن', 'Ready · idle'), tip: A('الوكيل جاهز ولا يعمل على شيء الآن. ', 'The agent is ready and not working on anything right now. ') + team };
+  }
+  // PF-0206: the Workspace header — the project, its branch, open and done counts in one line.
+  function wsHead() {
+    const g = projectGit();
+    const done = boardItems().filter((it) => it.state === 'done').length;
+    const kind = snap.project.kind === 'brownfield' ? A('مشروع قائم', 'Existing codebase') : snap.project.kind === 'greenfield' ? A('مشروع جديد', 'New project') : '';
+    const pill = (cls, body, tip = '') => `<span class="wsh-pill ${cls}"${tip ? ` title="${esc(tip)}"` : ''}>${body}</span>`;
+    return `<header class="wsh"><nav class="crumb wsh-crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><span>${A('مساحة العمل', 'Workspace')}</span></nav>
+      <div class="wsh-row"><h1 id="page-h" dir="auto" title="${esc(snap.project.name)}">${esc(snap.project.name)}</h1><div class="wsh-meta">${g?.branch ? pill('br', `<span aria-hidden="true">⑂</span> <bdi class="ltr">${esc(g.branch)}</bdi>`, A(`الفرع: ${g.branch}`, `Branch: ${g.branch}`)) : ''}${pill('', `<span class="d work" aria-hidden="true"></span><b>${openCount()}</b> ${A('مفتوحة', 'open')}`)}${pill('', `<span class="d ok" aria-hidden="true"></span><b>${done}</b> ${A('منتهية', 'done')}`)}${kind ? pill('kind', kind) : ''}</div></div></header>`;
+  }
+  // PF-0206: the Workspace toolbar. Same controls and data attributes as the filter bar, so every
+  // filter keeps its behaviour; the count shows only when something is filtered out.
+  function wsToolbar(seg) {
+    const c = (v, label) => `<button type="button" class="wst-f" data-f="${v}" aria-pressed="${flt.st === v}">${label}</button>`;
+    const shown = boardItems().filter(vis).length;
+    const total = boardItems().length;
+    const sumOn = store.get('wsSumHidden', false) !== true;
+    return `<div class="wst" role="toolbar" aria-label="${A('أدوات مساحة العمل', 'Workspace tools')}">
+      <div class="seg wst-view" role="group" aria-label="${A('طريقة العرض', 'View')}">${seg('board', A('لوحة', 'Board'), 'board')}${seg('list', A('قائمة', 'List'), 'menu')}</div>
+      <label class="wst-search">${ic('search')}<input type="search" data-q value="${esc(flt.q)}" placeholder="${A('ابحث بالاسم أو الرقم…', 'Search by title or ID…')}" aria-label="${A('بحث', 'Search')}"></label>
+      <div class="wst-st" role="group" aria-label="${A('الحالة', 'Status')}">${c('all', `${A('الكل', 'All')} <span class="n">${total}</span>`)}${c('you', `<span class="y" aria-hidden="true">◆</span> ${L(STATE.you)}`)}${c('fail', `<span class="f" aria-hidden="true">✕</span> ${L(STATE.fail)}`)}${c('active', `<span class="w" aria-hidden="true">●</span> ${L(STATE.active)}`)}${c('paused', L(STATE.paused))}</div>
+      <select class="wst-type" data-ftype aria-label="${A('النوع', 'Type')}"><option value="all">${A('كل الأنواع', 'All types')}</option>${Object.keys(TYPE).filter((k) => k !== 'knowledge-review').map((k) => `<option value="${k}" ${flt.type === k ? 'selected' : ''}>${L(TYPE[k])}</option>`).join('')}</select>
+      ${shown !== total ? `<span class="wst-cnt" role="status">${A(`${shown} من ${total}`, `${shown} of ${total}`)}</span>` : ''}
+      <span class="wst-end"><button type="button" class="wst-tg" role="switch" aria-checked="${sumOn}" data-ws-sum aria-label="${A('الملخص', 'Summary')}" title="${A('أظهر أو أخفِ صف الملخص', 'Show or hide the summary row')}"><span class="wst-sw" aria-hidden="true"></span><span class="wst-lbl">${A('الملخص', 'Summary')}</span></button>
+      <a class="wst-btn" href="#/lines" aria-label="${A('فهرس المهام', 'Work index')}" title="${A('كل المهام في قائمة واحدة، ومنها المنتهية والمغلقة، مع اختيار مهام لطابور', 'Every work item in one list, including finished and closed ones, with selection for a queue')}">${ic('menu')}<span class="wst-lbl">${A('فهرس المهام', 'Work index')}</span></a></span></div>`;
+  }
   function wsSummary() {
     const cells = [];
-    if (agentsOn) { const n = runningLanes(); cells.push(['#/team', A('الوكلاء', 'Agents'), n ? `<span class="t-work">● ${A(`${n} يعمل`, `${n} working`)}</span>` : A('لا أحد يعمل', 'None working')]); }
+    { const st = agentsStatus(); cells.push([st.href, A('الوكلاء', 'Agents'), `<span class="${st.tone}" title="${esc(st.tip)}">${st.glyph ? `${st.glyph} ` : ''}${st.label}</span>`]); }
     const rt = runtime?.pid === pid ? runtime.data?.services ?? null : null;
     if (rt) { const up = rt.filter((sv) => sv.state === 'running').length; const bad = rt.filter((sv) => sv.state === 'failed').length; cells.push(['#/run', A('التشغيل', 'Runtime'), rt.length ? `<span class="${bad ? 't-fail' : up ? 't-ok' : ''}">${bad ? '✕' : up ? '●' : '○'} ${A(`${up} من ${rt.length} تعمل`, `${up} of ${rt.length} up`)}</span>` : A('لا خدمات بعد', 'No services yet')]); }
     const c = lastCheck();
     cells.push(['#/verify', A('آخر تحقق', 'Last check'), c ? `<span class="${c.v.success ? 't-ok' : 't-fail'}">${c.v.success ? '✓' : '✕'} <bdi class="ltr">${esc(c.v.id)}</bdi> ${c.v.success ? A('نجح', 'passed') : A('فشل', 'failed')}</span> <span class="muted">${esc(ago(c.v.at))}</span>` : A('لا تحقق بعد', 'None yet')]);
     const o = projectOverview?.pid === pid ? projectOverview.data : null;
-    if (o?.memory?.available) { const care = careCount(o.memory); cells.push(['#/overview', A('معرفة المشروع', 'Project knowledge'), `${A(`${o.memory.current ?? 0} حقيقة`, `${o.memory.current ?? 0} facts`)}${care ? ` · <span class="t-you">◆ ${A(`${care} تحتاج مراجعة`, `${care} need care`)}</span>` : ''}`]); }
-    return `<nav class="wssum" aria-label="${A('ملخص المشروع', 'Project summary')}">${cells.map(([href, label, value]) => `<a class="wssum-c" href="${href}"><span class="wssum-l">${label}</span><span class="wssum-v">${value}</span></a>`).join('')}<button type="button" class="ws-x" data-ws-close="summary" aria-label="${A('إخفاء الملخص', 'Hide the summary')}" title="${A('إخفاء الملخص', 'Hide the summary')}">×</button></nav>`;
+    if (o?.memory?.available) { const care = careCount(o.memory); cells.push(['#/overview', A('معرفة المشروع', 'Project knowledge'), `${A(`${factTotal(o.memory)} حقيقة`, `${factTotal(o.memory)} facts`)}${care ? ` · <span class="t-you">◆ ${A(`${care} تحتاج مراجعة`, `${care} need care`)}</span>` : ''}`]); }
+    return `<nav class="wssum" aria-label="${A('ملخص المشروع', 'Project summary')}">${cells.map(([href, label, value]) => `<a class="wssum-c" href="${href}"><span class="wssum-l">${label}</span><span class="wssum-v">${value}</span></a>`).join('')}</nav>`;
   }
   function viewMap() {
-    const g = projectGit();
-    const sub = [snap.project.kind === 'brownfield' ? A('مشروع قائم', 'Existing codebase') : snap.project.kind === 'greenfield' ? A('مشروع جديد', 'New project') : '', g?.branch ? `<bdi class="ltr">${esc(g.branch)}</bdi>` : '', A(`${openCount()} مفتوحة`, `${openCount()} open`)].filter(Boolean).join(' · ');
-    const head = `<div class="phead"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><span>${A('مساحة العمل', 'Workspace')}</span></nav><h1 id="page-h" dir="auto">${esc(snap.project.name)}</h1><p class="sub">${sub}</p></div>
-      <div class="ph-act"><a class="btn" href="#/lines">${ic('menu')}${A('كل المهام', 'All work')}</a>${readOnly || createBlockedReason() ? '' : `<button type="button" class="btn go" data-create>${ic('plus')}${A('مهمة جديدة', 'Create work')}</button>`}</div></div>`;
+    const head = wsHead();
     const ny = decisions('ws').length ? needsSection('ws') : '';
-    if (!items().length) { const next = nextStep('ws'); return head + (next.includes('data-next="none"') ? '' : next) + wsStrips() + onboarding() + integrityPanel() + ny + agentsSec('ws'); }
-    const firstRun = items().every((it) => it.state === 'new') ? `<section class="panel firstrun" style="margin-bottom:14px"><b>${A('مهمتك ما زالت عند البوابة', 'Your work is at the gate')}</b><p class="small">${A('تنتظر كل مهمة جديدة قبل المحطات. عندما يصنّفها وكيلك (نوعها وحجمها) تدخل «افهم» وتمر على «قرّر» و«نفّذ» و«تحقّق» و«تذكّر» حسب ما تحتاجه. المحطات الفارغة ليست مشكلة.', 'Each new work item waits before the stations. Once your agent classifies it (type and size), it enters Understand and passes Decide, Change, Verify and Remember as needed. Empty stations are not a problem.')}</p>${items().slice(0, 3).map((it) => `<a class="btn sm" href="#/item/${encodeURIComponent(it.id)}">${esc(it.title)} ${fwd()}</a>`).join(' ')}</section>` : '';
+    if (!boardItems().length) { const next = nextStep('ws'); return head + (next.includes('data-next="none"') ? '' : next) + wsStrips() + onboarding() + integrityPanel() + ny + agentsSec('ws'); }
+    const firstRun = boardItems().every((it) => it.state === 'new') ? `<section class="panel firstrun" style="margin-bottom:14px"><b>${A('مهمتك ما زالت عند البوابة', 'Your work is at the gate')}</b><p class="small">${A('تنتظر كل مهمة جديدة قبل المحطات. عندما يصنّفها وكيلك (نوعها وحجمها) تدخل «افهم» وتمر على «قرّر» و«نفّذ» و«تحقّق» و«تذكّر» حسب ما تحتاجه. المحطات الفارغة ليست مشكلة.', 'Each new work item waits before the stations. Once your agent classifies it (type and size), it enters Understand and passes Decide, Change, Verify and Remember as needed. Empty stations are not a problem.')}</p>${boardItems().slice(0, 3).map((it) => `<a class="btn sm" href="#/item/${encodeURIComponent(it.id)}">${esc(it.title)} ${fwd()}</a>`).join(' ')}</section>` : '';
     const order = { you: 0, fail: 1, active: 2, paused: 3, held: 4, new: 5, done: 6, closed: 7 };
-    const list = items().filter(vis).filter((it) => flt.st === 'done' || !['done', 'closed'].includes(it.state)).sort((a, b) => order[a.state] - order[b.state] || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')));
+    const list = boardItems().filter(vis).filter((it) => flt.st === 'done' || !['done', 'closed'].includes(it.state)).sort((a, b) => order[a.state] - order[b.state] || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')));
     const seg = (mode, label, glyph) => `<button type="button" class="segb" data-ws-mode="${mode}" aria-pressed="${wsMode === mode}">${ic(glyph)}${label}</button>`;
-    const open = `<section class="sec ws-open" aria-labelledby="h-ow"><div class="sec-h"><h2 id="h-ow">${A('العمل المفتوح', 'Open work')}</h2><span class="cnt">${openCount()}</span><div class="sec-act">${store.get('wsSumHidden', false) === true ? `<button type="button" class="btn sm ghost ws-restore" data-ws-restore>${A('أظهر الملخص', 'Show summary')}</button>` : ''}<div class="seg" role="group" aria-label="${A('طريقة العرض', 'View')}">${seg('list', A('قائمة', 'List'), 'menu')}${seg('board', A('لوحة المحطات', 'Board'), 'board')}</div></div></div>
-      ${firstRun}${filterBar({ switcher: false })}${wsMode === 'board' ? stationBoard() : list.length ? workRows(list) : `<p class="card empty-s small muted">${A('لا يوجد عمل مطابق.', 'No matching work.')}</p>`}</section>`;
+    // PF-0206: one toolbar (view, search, status, type, Summary switch, Work index); the summary row
+    // sits under it; the board follows.
+    const open = `<section class="sec ws-open" aria-labelledby="h-ow"><h2 id="h-ow" class="sr-only" tabindex="-1">${A('العمل المفتوح', 'Open work')}</h2>${wsToolbar(seg)}${store.get('wsSumHidden', false) === true ? '' : wsSummary()}
+      ${firstRun}${wsMode === 'board' ? stationBoard() : list.length ? workRows(list) : `<p class="card empty-s small muted">${A('لا يوجد عمل مطابق.', 'No matching work.')}</p>`}</section>`;
     // PF-0192: the Workspace opens on the board (the owner's focus); the station strip only helps the
     // list view, since the board columns carry the counts. Next step, Needs you, agents and the side
     // cards follow below the board.
     const strip = wsMode === 'board' ? '' : stationStrip('wide');
     // PF-0198 (REQ-002): the next action and one compact summary row lead; the board follows.
-    return head + wsNext() + (store.get('wsSumHidden', false) === true ? '' : wsSummary()) + strip + open + `<div class="g-main ws-below"><div class="gcol">${wsStrips()}${ny}${agentsSec('ws')}</div>${wsSide()}</div>` + integrityPanel();
+    return head + wsNext() + strip + open + `<div class="g-main ws-below"><div class="gcol">${wsStrips()}${ny}${agentsSec('ws')}</div>${wsSide()}</div>` + integrityPanel();
   }
 
   function relay(it) {
@@ -886,18 +933,12 @@
     // PF-0191 (stage 4): a page head like the other screens, then the strips, the summary row with
     // its filters, and the list (or the board through the view switch); selection is unchanged.
     const sub = [`<bdi>${esc(snap.project.name)}</bdi>`, A(`${openCount()} مفتوحة`, `${openCount()} open`), A(`${items().length} إجمالًا`, `${items().length} in all`)].join(' · ');
-    const head = `<div class="phead"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><a href="#/map">${A('مساحة العمل', 'Workspace')}</a><span aria-hidden="true">/</span><span>${A('كل المهام', 'All work')}</span></nav><h1 id="page-h">${A('كل المهام', 'All work')}</h1><p class="sub">${sub}</p></div>
+    const head = `<div class="phead"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><a href="#/map">${A('مساحة العمل', 'Workspace')}</a><span aria-hidden="true">/</span><span>${A('فهرس المهام', 'Work index')}</span></nav><h1 id="page-h">${A('فهرس المهام', 'Work index')}</h1><p class="sub">${sub}</p></div>
       <div class="ph-act">${readOnly || createBlockedReason() ? '' : `<button type="button" class="btn go" data-create>${ic('plus')}${A('مهمة جديدة', 'Create work')}</button>`}</div></div>`;
     if (!items().length) return head + wsStrips() + onboarding() + integrityPanel();
     return head + wsStrips() + hero() + integrityPanel() + filterBar() + `<section class="lines ${selecting ? 'selecting' : ''}">${list.map((it) => `<a class="line ${selecting && selected.includes(it.id) ? 'sel' : ''} ${selecting && !selectable(it) ? 'nosel' : ''}" href="#/item/${encodeURIComponent(it.id)}" data-w="${esc(it.id)}" ${selecting && selectable(it) ? `data-sel="${esc(it.id)}" aria-pressed="${selected.includes(it.id)}"` : ''}>${selecting && selectable(it) ? `<span class="selbox" aria-hidden="true">${selected.includes(it.id) ? '☑' : '☐'}</span>` : ''}<div><div class="row tiny muted">${wid(it.id)}${attentionBadge(it)}<span>· ${L(TYPE[it.type] ?? { ar: '—', en: '—' })}</span>${it.stage ? `<span class="ltr">· ${esc(it.stage)}</span>` : ''}</div><div class="tt">${esc(it.title)}</div><div class="nx">${iso(nowText(it))}</div></div>${relay(it)}<div class="row">${chip(it.state)}${ring(it.completion, 62, 7)}</div></a>`).join('') || `<p class="muted">${A('لا يوجد عمل.', 'No work.')}</p>`}</section>` + selectionBar();
   }
 
-  // PF-0112: where this item stands in a queue, if it is in one.
-  function queueLine(it) {
-    const q = it ? queueOf(it.id) : null;
-    if (!q) return '';
-    return `<p class="qline small">${A(`في طابور · ${q.position} من ${q.total}`, `In a queue · ${q.position} of ${q.total}`)} · <a href="#/team">${A('اعرض الطابور', 'See the queue')}</a></p>`;
-  }
   function nowText(it) {
     if (it.state === 'done') return A('تمت وتم التحقق منها.', 'Done and verified.');
     if (it.routing === 'pending') return A('سيصنّف الوكيل هذا الطلب (النوع والحجم) ويتابع.', 'Your agent classifies this request (type and size) and takes it from there.');
@@ -987,7 +1028,10 @@
       ${built.length ? `<p class="small briefbuilt"><span class="muted">${A('مبني بـ', 'Built with')}:</span> <span class="ltr">${built.map(esc).join(' · ')}</span> <span class="tiny muted">${A('(من ملفات المشروع)', '(from the project files)')}</span></p>` : ''}${cover}</div>`;
   }
   // The main stack names, from repository evidence (never written in the brief).
-  const builtWith = () => (projectOverview?.pid === pid ? (projectOverview.data?.stack?.entries ?? []).filter((e) => ['framework', 'runtime', 'database', 'service'].includes(e.kind)).map((e) => `${e.component}${e.declared ? ` ${String(e.declared).replace(/^[\^~>=<\s]+/, '').split('.')[0]}` : ''}`).filter((v, i, all) => all.indexOf(v) === i).slice(0, 6) : []);
+  // PF-0224: one name per technology (stack.components), including cache, queue and search services.
+  const builtWith = () => (projectOverview?.pid === pid ? stackRows(projectOverview.data).filter((e) => ['framework', 'runtime', 'database', 'cache', 'queue', 'search'].includes(e.kind)).map((e) => `${e.component}${e.declared[0] ? ` ${String(e.declared[0]).replace(/^[\^~>=<\s]+/, '').split('.')[0]}` : ''}`).filter((v, i, all) => all.indexOf(v) === i).slice(0, 6) : []);
+  // The technology rows: the Core's merged components, or (older Core) one row per raw entry.
+  const stackRows = (o) => o?.stack?.components ?? (o?.stack?.entries ?? []).map((e) => ({ ...e, declared: e.declared ? [e.declared] : [], count: Number.isInteger(e.count) ? e.count : null, sources: [{ path: e.path ?? null, locator: e.locator ?? null }] }));
 
   // PF-0153: what to start with once the understanding is approved — the developer's own first
   // request, then up to three suggestions the agent recorded with the understanding, each with
@@ -1092,17 +1136,38 @@
     // PF-0203: the side list is the open work (and the item on screen), most urgent first.
     const all = items().filter((it) => it.id === cur || !(['done', 'closed'].includes(it.state) || it.lifecycle?.state === 'closed')).slice().sort((a, b) => (ITEM_ORDER[a.state] ?? 9) - (ITEM_ORDER[b.state] ?? 9) || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')) || String(b.id).localeCompare(String(a.id)));
     const shown = all.filter((it) => !q || `${it.id} ${it.title}`.toLowerCase().includes(q));
-    const row = (it) => `<li><a class="wrow ${it.id === cur ? 'on' : ''}" href="#/item/${encodeURIComponent(it.id)}" data-ilist-item="${esc(it.id)}" ${it.id === cur ? 'aria-current="page"' : ''}><span class="w-g s-${esc(it.state)}" aria-hidden="true">${ROW_GLYPH[it.state] ?? '·'}</span><span class="w-main"><span class="w-t" dir="auto">${esc(it.title)}</span><span class="w-s">${wcode(it.id)} · ${L(TYPE[it.type] ?? { ar: '—', en: '—' })} · ${esc(stName(curIndex(it)))}</span><span class="w-l s-${esc(it.state)}">${L(STATE[it.state] ?? { ar: esc(it.state), en: esc(it.state) })}</span></span></a></li>`;
+    const row = (it) => `<li><a class="wrow ${it.id === cur ? 'on' : ''}" href="#/item/${encodeURIComponent(it.id)}" data-ilist-item="${esc(it.id)}" ${it.id === cur ? 'aria-current="page"' : ''}><span class="w-g s-${esc(it.state)}" aria-hidden="true">${ROW_GLYPH[it.state] ?? '·'}</span><span class="w-main"><span class="w-t" dir="auto">${esc(it.title)}</span><span class="w-s">${wcode(it.id)} · ${L(TYPE[it.type] ?? { ar: '—', en: '—' })} · ${esc(stName(curIndex(it)))}</span><span class="w-l s-${esc(kItemState(it) ? (kItemState(it).tone === 'active' ? 'active' : 'you') : it.state)}">${kItemState(it) ? esc(kItemState(it).label) : L(STATE[it.state] ?? { ar: esc(it.state), en: esc(it.state) })}</span></span></a></li>`;
     return `<nav class="ilist card" aria-label="${A('المهام', 'Work items')}" data-ilist><div class="il-h"><div class="il-t"><span>${A('العمل المفتوح', 'Open work')} · <bdi>${esc(snap?.project?.name ?? '')}</bdi></span><span class="cnt">${shown.length === all.length ? all.length : `${shown.length}/${all.length}`}</span></div><input type="search" data-ilq value="${esc(ilq)}" placeholder="${A('ابحث بالعنوان أو الرقم…', 'Filter by title or ID…')}" aria-label="${A('ابحث في المهام', 'Filter work items')}"></div>
       ${shown.length ? `<ul class="wlist">${shown.map(row).join('')}</ul>` : `<p class="small muted il-empty">${A('لا توجد مهمة مطابقة.', 'No matching work item.')}</p>`}<a class="il-all tiny" href="#/lines">${A('كل المهام، ومنها المنتهية', 'All work, including finished')} ${fwd()}</a></nav>`;
   }
-  // The title, the type, scope and state, and the way back to the list.
+  // PF-0209: the header — the way back, the ID, a one-line title (Full title opens it), the type,
+  // scope and state, and the switch for the Open work navigator.
+  let titleFull = null; // the item whose full title is open
+  let itemNav = null; // the Open work navigator (remembered; read on first use)
   function itemHead(it) {
-    return `<header class="ihd"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/lines" class="ih-back">${lang === 'ar' ? '→' : '←'} ${A('العمل', 'Work')}</a><span aria-hidden="true">/</span>${wcode(it.id)}<button type="button" class="ibtn sm" data-copy="${esc(it.id)}" data-copy-what="id" title="${A('انسخ رقم المهمة', 'Copy the work item ID')}" aria-label="${A('انسخ رقم المهمة', 'Copy the work item ID')}">⧉</button>${it.stage ? `<span aria-hidden="true">·</span><code class="ltr ih-stage">${esc(it.stage)}</code>` : ''}</nav>
-      <div class="ih-row"><h1 id="page-h" dir="auto">${esc(it.title)}</h1><div class="ih-tags"><span class="tag">${L(TYPE[it.type] ?? { ar: 'لم تُصنَّف بعد', en: 'unclassified' })}</span>${it.scope ? `<span class="tag ltr">${esc(it.scope)}</span>` : ''}${chip(it.state)}</div></div></header>`;
+    if (itemNav === null) itemNav = store.get('itemNav', false) === true;
+    const full = titleFull === it.id;
+    const meta = [it.createdAt ? `${A('أُنشئت', 'Created')} ${ago(it.createdAt)}` : '', it.lastActivityAt ? `${A('آخر نشاط', 'Last activity')} ${ago(it.lastActivityAt)}` : ''].filter(Boolean).join(' · ');
+    return `<header class="ihd"><div class="ih-top"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/map" class="ih-back">${lang === 'ar' ? '→' : '←'} ${A('مساحة العمل', 'Workspace')}</a><span aria-hidden="true">/</span>${wcode(it.id)}<button type="button" class="ibtn sm" data-copy="${esc(it.id)}" data-copy-what="id" title="${A('انسخ رقم المهمة', 'Copy the work item ID')}" aria-label="${A('انسخ رقم المهمة', 'Copy the work item ID')}">⧉</button>${it.stage ? `<span aria-hidden="true">·</span><code class="ltr ih-stage">${esc(it.stage)}</code>` : ''}</nav>
+      <button type="button" class="ih-navtg" data-inav aria-expanded="${itemNav}" aria-controls="ilist-pane">${ic('menu')}${A('العمل المفتوح', 'Open work')}</button></div>
+      <div class="ih-row"><h1 id="page-h" class="ih-title ${full ? 'full' : ''}" dir="auto" title="${esc(it.title)}">${esc(it.title)}</h1>${String(it.title ?? '').length > 60 ? `<button type="button" class="linkbtn ih-more" data-title-full="${esc(it.id)}" aria-expanded="${full}">${full ? A('أخفِ', 'Less') : A('العنوان كاملًا', 'Full title')}</button>` : ''}</div>
+      <div class="ih-tags">${itemChip(it)}<span class="tag">${L(TYPE[it.type] ?? { ar: 'لم تُصنَّف بعد', en: 'unclassified' })}</span>${it.scope ? `<span class="tag">${esc(L(SCOPE_NAME[it.scope] ?? { ar: it.scope, en: it.scope }))}</span>` : ''}${meta ? `<span class="ih-meta">${meta}</span>` : ''}</div></header>`;
   }
+  const SCOPE_NAME = { bounded: { ar: 'محدود', en: 'Bounded' }, architectural: { ar: 'معماري', en: 'Architectural' }, spike: { ar: 'استكشاف', en: 'Spike' } };
   // One line: whose turn it is and what is happening (the recorded next step), with the main action.
   function nowBanner(it, d) {
+    const ks = kItemState(it); // PF-0239: a knowledge session waits for the developer unless its agent is still answering
+    if (ks) {
+      const kt = ks.tone === 'active' ? 'work' : 'you';
+      const s = sessFor(it.id);
+      const where = s?.purpose === 'intelligence' ? (ks.key === 'drafts' ? '#/overview/flows' : '#/overview/overview') : '#/overview/knowledge';
+      const text = ks.key === 'agent' ? A('أُرسل طلب إلى وكيلك وما زال يسجّل نتائجه. لا يُطبّق شيء منها قبل قرارك.', 'A request was sent to your agent and it is still recording results. Nothing is applied before you decide.')
+        : ks.key === 'proposals' ? A('اقتراحات الوكيل جاهزة: طبّقها أو ارفضها في معرفة المشروع.', 'The agent proposals are ready: apply or decline them in Project knowledge.')
+        : ks.key === 'drafts' ? A('مسودات الوكيل جاهزة: وافق عليها أو ارفضها في معرفة المشروع.', 'The agent drafts are ready: approve or reject them in Project knowledge.')
+        : s?.purpose === 'intelligence' ? A('جلسة وصف المشروع مفتوحة. اطلب من وكيلك من معرفة المشروع، أو أنهِها هناك.', 'The project intelligence session is open. Ask your agent from Project knowledge, or finish it there.')
+        : A('جلسة المراجعة مفتوحة: أكّد المعلومات أو صحّحها أو أخرجها، ثم أنهِ المراجعة.', 'The review session is open: confirm, correct or retire its facts, then finish the review.');
+      return `<section class="nowbar t-${kt}" aria-label="${A('الآن', 'Now')}" data-now="${kt}"><span class="nb-who">${ks.key === 'agent' ? '●' : '◆'} ${esc(ks.label)}</span><p class="nb-t" dir="auto">${text}</p><div class="nb-a"><a class="btn ${kt === 'you' ? 'you' : ''}" href="${where}">${A('افتح معرفة المشروع', 'Open Project knowledge')}</a>${ks.key === 'agent' ? `<button type="button" class="btn ghost" data-chat-toggle aria-controls="chatwin">${ic('chat')}${A('محادثة الوكيل', 'Agent conversation')}</button>` : ''}<button type="button" class="btn ghost sm" data-dev>${A('الأمر', 'Command')}</button></div></section>`;
+    }
     const ag = agentOnItem(it);
     const prov = agentsOn && agent?.pid === pid ? agent.session?.provider : null;
     const done = it.state === 'done';
@@ -1119,7 +1184,9 @@
     else if (it.waitingFor?.kind === 'question' && itemActions(it).includes('answer')) primary = `<button type="button" class="btn you" data-act="answer" data-act-item="${esc(it.id)}">${A('أجب…', 'Answer…')}</button>`;
     else if (it.waitingFor?.kind === 'baseline' && d?.baseline?.facts?.length) primary = `<button type="button" class="btn you" data-scroll-to="baseline-draft">${A('راجع المسودة', 'Review the draft')}</button>`;
     else if (it.state === 'fail' && d?.verification?.length) primary = `<button type="button" class="btn" data-dtab="ver" data-jump>${A('اعرض الفحص الفاشل', 'See the failed check')}</button>`;
-    const chat = chatOk ? `<button type="button" class="btn ${primary ? 'ghost' : 'go'}" data-chat-item="${esc(it.id)}">${ic('chat')}${chatLabel}</button>` : '';
+    // PF-0209: the agent action lives here for every state; a finished or held item (or agents off)
+    // still opens the conversation window, as the old cue under the banner did.
+    const chat = chatOk ? `<button type="button" class="btn ${primary ? 'ghost' : 'go'}" data-chat-item="${esc(it.id)}">${ic('chat')}${chatLabel}</button>` : `<button type="button" class="btn ghost" data-chat-toggle aria-controls="chatwin">${ic('chat')}${A('اعمل عليها مع الوكيل', 'Work on it with the agent')}</button>`;
     const hint = done ? '' : chatOk ? `${A('أو من نافذة الأوامر:', 'or in a terminal:')} <b dir="ltr">continue ${esc(it.id)}</b>` : `${A('تابع من Claude Code أو Codex: قل للوكيل', 'Continue in Claude Code or Codex: ask your agent to')} <b dir="ltr">continue ${esc(it.id)}</b>`;
     const blocker = it.blocker && !it.waitingFor && !done && nowText(it) !== blockerText(it.blocker) ? `<p class="tiny muted nb-x">${A('العائق حسب YallaFlow:', 'Blocker per YallaFlow:')} ${iso(it.blocker)}</p>` : '';
     return `<section class="nowbar t-${tone}" aria-label="${A('الآن', 'Now')}" data-now="${tone}"><span class="nb-who">${who}</span><p class="nb-t" dir="auto">${text}</p><div class="nb-a">${primary}${chat}<button type="button" class="btn ghost sm" data-dev>${A('الأمر', 'Command')}</button></div>${hint ? `<p class="tiny muted nb-x">${hint}</p>` : ''}${blocker}</section>`;
@@ -1133,6 +1200,25 @@
       const k = s === 'done' ? 'done' : i === cur ? 'cur' : s === 'na' && it.type ? 'na' : 'todo';
       return `<li class="${k}" ${k === 'cur' ? 'aria-current="step"' : ''}><span class="ch-g" aria-hidden="true">${{ done: '✓', cur: '●', na: '–', todo: '○' }[k]}</span>${L(st.name)}<span class="sr-only"> · ${{ done: A('تمت', 'done'), cur: A('الحالية', 'current'), na: A('غير مطلوبة', 'not needed'), todo: it.type ? A('لم تبدأ', 'not started') : A('لم تُحدَّد بعد', 'not decided yet') }[k]}</span></li>`;
     }).join('')}</ol>`;
+  }
+  // PF-0209: the lifecycle as a horizontal stepper; each step still opens what its station handed off.
+  function itemSteps(it) {
+    const cur = it.state === 'done' ? 5 : curIndex(it);
+    const steps = ST.map((st, i) => {
+      const s = it.stations?.[i]?.status;
+      const k = s === 'done' ? 'done' : i === cur ? (it.state === 'you' ? 'you' : it.state === 'fail' ? 'fail' : 'cur') : s === 'na' && it.type ? 'na' : 'todo';
+      const g = { done: '✓', cur: '●', you: '◆', fail: '✕', na: '–', todo: String(i + 1) }[k];
+      const word = { done: A('تمت', 'done'), cur: A('الحالية', 'current'), you: A('بانتظارك', 'waiting for you'), fail: A('بها مشكلة', 'has a problem'), na: A('غير مطلوبة', 'not needed'), todo: it.type ? A('لم تبدأ', 'not started') : A('لم تُحدَّد بعد', 'not decided yet') }[k];
+      return `<li class="is-${k}" ${['cur', 'you', 'fail'].includes(k) ? 'aria-current="step"' : ''}><button type="button" class="is-b" data-art="${i}" title="${A('افتح ما سُلِّم في هذه المحطة', 'Open what this station handed off')}"><span class="is-g" aria-hidden="true">${g}</span><span class="is-l">${L(st.name)}</span><span class="sr-only"> · ${word}</span></button></li>`;
+    }).join('');
+    return `<ol class="isteps" aria-label="${A('المحطات', 'Stations')}">${steps}</ol>`;
+  }
+  function itemFlow(it, d) {
+    const n = (d?.checkpoints?.length ?? 0), v = (d?.verification?.length ?? 0);
+    return `<section class="iflow" aria-label="${A('دورة حياة المهمة', 'Lifecycle')}" data-trace>${itemSteps(it)}<span class="if-pct" title="${esc(formula())}"><b>${it.completion}%</b><span class="sr-only"> · ${formula()}</span></span>
+      <details class="if-tl" data-sx="itrace" ${sxOpen('itrace', false)}><summary>${A('الخط الزمني ونقاط التحقق', 'Timeline & checkpoints')} <span class="muted">· ${A(`${n} نقاط تحقق · ${v} تحقق`, `${n} checkpoints · ${v} checks`)}</span></summary>
+        ${d ? traceView(it, d) : `<p class="tr-empty small muted">${A('جارٍ تحميل التفاصيل…', 'Loading details…')}</p>`}
+        <p class="tr-note tiny muted">${A('من نقاط التحقق والبوابات وعمليات التحقق المسجّلة فقط. السجلات لا تحفظ من نفّذ كل خطوة.', 'Only recorded checkpoints, gates and verification runs. The records do not say who did each step.')}</p></details></section>`;
   }
   const GATE_STATION = { discovery: 'understand', clarification: 'understand', design: 'decide', specification: 'decide', plan: 'decide', decomposition: 'decide', implementation: 'change', verification: 'verify' };
   // The trace's rows, grouped by station (0–4; -1 for lifecycle events), each from one record.
@@ -1205,13 +1291,6 @@
     }).join('');
     return `<div class="trace" role="group" aria-label="${A('أثر نقاط التحقق', 'Checkpoint trace')}"><div class="tr-axis" aria-hidden="true"><div></div><div class="tr-ticks">${ticks}</div></div>${body}</div>`;
   }
-  function tracePanel(it, d) {
-    const i0 = curIndex(it);
-    const headline = it.state === 'new' ? A('الطلب يدخل التدفق الآن', 'The request is entering the flow') : it.state === 'done' ? A('اكتملت كل المحطات وحُفظت المعرفة', 'Every station finished and knowledge saved') : `${stName(i0)} · ${L(STATE[it.state])}`;
-    return `<section class="card trace-p" aria-labelledby="h-trace" data-trace><header class="tr-h"><h2 id="h-trace">${A('التقدم · أثر نقاط التحقق', 'Progress · checkpoint trace')}</h2>${stationChips(it)}<span class="tr-pct" title="${esc(formula())}"><b>${it.completion}%</b><span class="tr-meter" aria-hidden="true"><i style="inline-size:${it.completion}%"></i></span><span class="tr-hl">${headline}</span><span class="sr-only"> · ${formula()}</span></span></header>
-      ${d ? traceView(it, d) : `<p class="tr-empty small muted">${A('جارٍ تحميل التفاصيل…', 'Loading details…')}</p>`}
-      <p class="tr-note tiny muted">${A('من نقاط التحقق والبوابات وعمليات التحقق المسجّلة فقط. السجلات لا تحفظ من نفّذ كل خطوة.', 'Only recorded checkpoints, gates and verification runs. The records do not say who did each step.')}</p></section>`;
-  }
 
   // ---------- item ----------
   let dtab = null; // null: Request for unclassified work, Delivery otherwise
@@ -1222,17 +1301,15 @@
     if (!it) return `<p class="muted" style="margin-top:30px">${A('هذه المهمة غير موجودة.', 'This work item does not exist.')} <a href="#/lines">${A('كل العمل', 'All work')}</a></p>`;
     const d = detail && detail.item.id === id ? detail : null;
     const actionCmd = it.waitingFor?.action ?? it.nextAction;
-    // PF-0191 (stage 4): the list of work beside the detail (hidden below 1100 px), a header with
-    // the type, scope and state, the "now" banner with the one main action, the checkpoint trace,
-    // then the detail tabs. Every existing hook (gate dialog, answer, actions, sources) is kept.
-    const chatcue = agentsOn && !readOnly && it.state !== 'done' && !it.lifecycle ? '' : `<div class="row chatcue"><button class="btn sm" data-chat-toggle aria-controls="chatwin">${ic('chat')}${A('اعمل على هذه المهمة مع الوكيل', 'Work on this item with the agent')}</button></div>`;
-    // PF-0198 (REQ-005, direction B): a lifecycle rail (stations, then the other work), the content
-    // in the centre, and a control column with the agent, execution, place and the item's actions.
-    return `<div class="isplit ib"><div class="irail"><section class="irail-life" aria-labelledby="h-life"><h2 id="h-life" class="tiny muted">${A('دورة حياة المهمة', 'Lifecycle')}</h2>${stationChips(it)}</section>${itemListPane(it.id)}</div>${itemControl(it)}<div class="idetail">${itemHead(it)}${nowBanner(it, d)}${d ? requestCard(it, d) : ''}
-      ${baselineDraft(it, d)}${d?.baseline?.status === 'approved' ? firstTasksPanel({ always: true }) : ''}${chatcue}
-      ${tracePanel(it, d)}
+    // PF-0209 (owner-approved preview): one main column — the header, the lifecycle stepper with the
+    // timeline folded under it, one control area (state, the main action, agent & execution, the
+    // item's actions), then the tabs. The Open work navigator folds away. Every existing hook (gate
+    // dialog, answer, actions, sources, station hand-offs) is kept.
+    return `<div class="iv ${itemNav ? 'with-nav' : ''}"><div class="iv-main">${itemHead(it)}${itemFlow(it, d)}${itemControl(it, d)}
+      ${baselineDraft(it, d)}${d?.baseline?.status === 'approved' ? firstTasksPanel({ always: true }) : ''}
       ${d ? detailsSection(it, d) : `<p class="muted" style="margin-top:20px">${A('جارٍ تحميل التفاصيل…', 'Loading details…')}</p>`}
-      ${devPanel(A('أوامر هذه المهمة', 'Commands for this item'), [...(actionCmd ? [actionCmd] : []), `yallaflow guide ${it.id}`, `yallaflow work show ${it.id} --json`])}</div></div>`;
+      ${devPanel(A('أوامر هذه المهمة', 'Commands for this item'), [...(actionCmd ? [actionCmd] : []), `yallaflow guide ${it.id}`, `yallaflow work show ${it.id} --json`])}</div>
+      <div class="iv-nav" id="ilist-pane" ${itemNav ? '' : 'hidden'}>${itemListPane(it.id)}</div></div>`;
   }
   // PF-0203: what was asked, in full view under the next step — the developer's words and, for a
   // ticket pulled from a tracker, the ticket itself (read once from its preserved source).
@@ -1249,42 +1326,51 @@
     }
     return got;
   }
-  function requestCard(it, d) {
-    const { mine, notes } = splitSetupNotes(d.request?.raw ?? '');
-    const text = (mine || (notes ? '' : d.request?.raw) || '').trim();
+  // PF-0209: a ticket pulled from a tracker, inside the Request tab (read once from its preserved source).
+  function ticketBlock(d) {
     const tr = d.tracker && !d.tracker.error ? d.tracker : null;
-    const tk = tr ? ticketOf(d) : null;
+    if (!tr) return '';
+    const tk = ticketOf(d);
     const t = tk?.data;
-    const long = (str) => (str.length > 480 ? `<details class="rq-long"><summary><p class="rq-text" dir="auto">${esc(str.slice(0, 480))}…</p><span class="linkbtn tiny">${A('اعرض النص كاملًا', 'Show the full text')}</span></summary><p class="rq-text" dir="auto">${esc(str)}</p></details>` : `<p class="rq-text" dir="auto">${esc(str)}</p>`);
     const facts = t ? [t.priority ? [A('الأولوية', 'Priority'), esc(t.priority)] : null, t.request_type ? [A('النوع', 'Type'), `<span class="ltr">${esc(t.request_type)}</span>`] : null, t.column?.name ? [A('العمود', 'Column'), esc(t.column.name)] : null, t.assignee ? [A('المسؤول', 'Assignee'), esc(t.assignee)] : null, t.labels?.length ? [A('الوسوم', 'Labels'), t.labels.map((l) => `<span class="tag">${esc(typeof l === 'string' ? l : l?.name ?? '')}</span>`).join(' ')] : null].filter(Boolean) : [];
-    const comments = (t?.comments ?? []).slice(-3).reverse().map((c) => `<li><span class="tiny muted">${esc(c.by ?? '')}${c.at ? ` · ${esc(ago(c.at))}` : ''}</span><p class="small" dir="auto">${esc(c.body ?? '')}</p></li>`).join('');
-    const ticket = !tr ? '' : `<div class="rq-ticket"><div class="rq-th"><span class="tag ltr">#${esc(String(tr.ticket.id))}</span><b dir="auto">${esc(t?.title ?? tr.ticket.title ?? '')}</b>${httpLink(tr.ticket.url) ? `<a class="tiny" href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في أداة التتبع ↗', 'Open in the tracker ↗')}</a>` : ''}</div>
+    const comments = (t?.comments ?? []).slice(-3).reverse().map((c) => `<li><span class="tiny muted">${esc(c.by ?? '')}${c.at ? ` · ${esc(ago(c.at))}` : ''}</span><div class="small">${richText(c.body ?? '')}</div></li>`).join('');
+    return `<section class="rq-ticket" aria-label="${A('التذكرة', 'Ticket')}"><div class="rq-th"><span class="tag ltr">#${esc(String(tr.ticket.id))}</span><b dir="auto">${esc(t?.title ?? tr.ticket.title ?? '')}</b>${httpLink(tr.ticket.url) ? `<a class="tiny" href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في أداة التتبع ↗', 'Open in the tracker ↗')}</a>` : ''}</div>
       ${tk?.loading ? `<p class="tiny muted">${A('يقرأ التذكرة…', 'Reading the ticket…')}</p>` : tk?.error ? `<p class="tiny muted">${A('تعذّرت قراءة نص التذكرة المحفوظ.', 'The saved ticket text could not be read.')}</p>` : ''}
       ${facts.length ? `<dl class="gkv rq-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
-      ${t?.description ? long(String(t.description)) : t ? `<p class="small muted">${A('لا وصف في التذكرة.', 'The ticket has no description.')}</p>` : ''}
-      ${comments ? `<details class="rq-comments"><summary class="tiny">${A(`آخر التعليقات (${Math.min(3, t.comments.length)})`, `Latest comments (${Math.min(3, t.comments.length)})`)}</summary><ul>${comments}</ul></details>` : ''}</div>`;
-    // A request that only repeats the item's title adds nothing above it.
-    const own = text && text !== (t?.title ?? '') && text !== String(it.title ?? '').trim() ? text : '';
-    if (!own && !ticket) return '';
-    return `<section class="panel rq" aria-labelledby="h-rq"><h2 id="h-rq" class="rq-h">${tr ? A('الطلب والتذكرة', 'Request & ticket') : A('الطلب', 'Request')}</h2>${own ? long(own) : ''}${ticket}</section>`;
+      ${t?.description ? `<div class="rq-prose">${richText(String(t.description))}</div>` : t ? `<p class="small muted">${A('لا وصف في التذكرة.', 'The ticket has no description.')}</p>` : ''}
+      ${comments ? `<details class="rq-comments"><summary class="tiny">${A(`آخر التعليقات (${Math.min(3, t.comments.length)})`, `Latest comments (${Math.min(3, t.comments.length)})`)}</summary><ul>${comments}</ul></details>` : ''}</section>`;
   }
-  // PF-0198 (REQ-005/006): the control column — who works on the item and how, where (branch and
-  // worktree, only when known), its queue position, then the item's existing actions.
-  function itemControl(it) {
+  // PF-0209: plain text shown as a document — paragraphs, simple lists, `code`, and work, source,
+  // requirement and check IDs as small tags. Each block takes its own direction (mixed Arabic and
+  // English). Everything is escaped first; nothing in the text becomes markup.
+  function richText(text) {
+    const inline = (t) => esc(t).replace(/`([^`\n]+)`/g, '<code class="ltr">$1</code>').replace(/\b((?:PF|SRC|REQ|AC|Q|V|CTX|K)-[A-Za-z0-9]*\d[A-Za-z0-9-]*)\b/g, '<bdi class="ltr idref">$1</bdi>');
+    return String(text ?? '').replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/).map((block) => {
+      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return '';
+      const item = /^([-*•]|\d+[.)])\s+/;
+      if (lines.every((l) => item.test(l))) { const tag = /^\d/.test(lines[0]) ? 'ol' : 'ul'; return `<${tag} dir="auto">${lines.map((l) => `<li>${inline(l.replace(item, ''))}</li>`).join('')}</${tag}>`; }
+      return `<p dir="auto">${lines.map(inline).join('<br>')}</p>`;
+    }).join('');
+  }
+  // PF-0209: one control area under the stepper — the state and the main action (nowBanner), then
+  // who works on the item and how (agent, mode, branch & worktree, queue), then the item's actions.
+  function itemControl(it, d) {
     const prov = itemProvider(it.id);
     const st = agentsOn ? agentState(it) : null;
     const s = agentsOn && agent?.pid === pid && agent.session?.workId === it.id ? agent.session : null;
     const pl = workPlace(it.id);
+    const q = queueOf(it.id);
     const rows = [
-      prov ? [A('الوكيل', 'Agent'), `${provChip(prov)}${st ? ` <span class="chip ${chatTone(st.tone)}"><i></i>${esc(st.label)}</span>` : ''}`] : agentsOn ? [A('الوكيل', 'Agent'), `<span class="muted">${A('لا جلسة على هذه المهمة', 'No session on this item')}</span>`] : null,
+      [A('الوكيل', 'Agent'), prov ? `${provChip(prov)}${st ? ` <span class="chip ${chatTone(st.tone)}"><i></i>${esc(st.label)}</span>` : ''}` : `<span class="muted">${agentsOn ? A('لا يعمل عليها وكيل الآن', 'No agent on it now') : A('مساحة الوكلاء موقوفة', 'Agent Workspace off')}</span>`],
       s?.mode && MODE_LABEL[s.mode] ? [A('الوضع', 'Mode'), esc(L(MODE_LABEL[s.mode]))] : null,
       pl ? [A('الفرع ونسخة العمل', 'Branch & worktree'), placeTag(pl)] : null,
-      it.type ? [A('النوع والحجم', 'Type & size'), `${esc(L(TYPE[it.type] ?? { ar: it.type, en: it.type }))}${it.scope ? ` · ${esc(it.scope)}` : ''}`] : null
+      q ? [A('الطابور', 'Queue'), `${A(`${q.position} من ${q.total}`, `${q.position} of ${q.total}`)} · <a href="#/team">${A('اعرض الطابور', 'See the queue')}</a>`] : null
     ].filter(Boolean);
-    return `<aside class="ictl" aria-label="${A('التحكم في المهمة', 'Item controls')}"><section class="panel ictl-sec"><h2 class="tiny muted">${A('الوكيل والتنفيذ', 'Agent & execution')}</h2>
-      ${rows.length ? `<dl class="gkv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}${queueLine(it)}
-      ${agentsOn && canAct(pid) && !readOnly && it.state !== 'done' ? `<button type="button" class="btn sm" data-chat-item="${esc(it.id)}">${ic('chat')}${A('المحادثة', 'Conversation')}</button>` : ''}</section>
-      ${actionBar(it, { banner: true })}</aside>`;
+    const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
+    return `<section class="ictl" aria-label="${A('التحكم في المهمة', 'Item controls')}">${nowBanner(it, d)}
+      <details class="ictl-x" data-sx="ictl-x" ${sxOpen('ictl-x', !narrow)}><summary>${A('الوكيل والتنفيذ', 'Agent & execution')}</summary><dl class="ictl-kv">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
+      ${actionBar(it, { banner: true })}</section>`;
   }
 
   // ---------- Agent Workspace (v1.3.0, opt-in): one panel for every provider ----------
@@ -1595,7 +1681,7 @@
   }
   // PF-0191: the shell's live counts (Needs you, Agents running) redraw only when they change.
   function renderBellCount() {
-    if (`${snap ? needs().length : 0}/${runningLanes()}` !== shellCounts) render();
+    if (`${snap ? needs().length : 0}/${runningLanes()}/${agentsStatus().k}` !== shellCounts) render();
   }
   // PF-0165: the chat keeps what it already shows. A reload of the agent state brings the
   // server's newest events; older ones the page already loaded stay, and events that arrived
@@ -1881,6 +1967,16 @@
     return null;
   }
   // PF-0108: the agent's relation to one item: working on it, or waiting for the developer.
+  // PF-0239: a knowledge session in REVIEW is not "the agent's turn": it waits for the developer's
+  // review, unless an agent request delivered from this page is still being answered.
+  function kItemState(it) {
+    if (it?.type !== 'knowledge-review' || it.lifecycle || ['done', 'closed', 'held'].includes(it.state) || it.stage !== 'REVIEW') return null;
+    const s = sessFor(it.id);
+    if (s) return kSessState(s);
+    if (agentOnItem(it) === 'working') return { key: 'agent', tone: 'active', label: A('الوكيل يعمل عليها', 'Agent working') };
+    return { key: 'open', tone: 'you', label: A('بانتظار مراجعتك', 'Waiting for your review') };
+  }
+  const itemChip = (it) => { const k = kItemState(it); return k ? `<span class="chip ${k.tone}"><i></i>${esc(k.label)}</span>` : chip(it.state); };
   function agentOnItem(it) {
     const a = agentAttention();
     if (a && a.workId === it.id) return a.kind;
@@ -2632,7 +2728,10 @@
     // questions, memory (the knowledge review) and history; QC when the item has runs.
     const kn = d.knowledge?.candidates ?? [];
     const hist = historyItems(d);
-    const tabs = [['delivery', `${A('المعايير', 'Criteria')} <b>${satisfied}/${d.criteria.length}</b>`], ['req', A('الطلب', 'Request')], ['ver', `${A('التحقق', 'Verification')} <b>${d.verification.length}</b>`], ['files', `${A('المرفقات', 'Attachments')} <b>${d.sources.length}</b>`], ['q', `${A('الأسئلة والقرارات', 'Questions & decisions')} <b>${d.questions.length}</b>`], ['mem', `${A('الذاكرة', 'Memory')} <b>${kn.length}</b>`], ['hist', `${A('السجل', 'History')} <b>${hist.length}</b>`]];
+    // PF-0209: the request first (it opens by default), then requirements with their criteria, the
+    // decisions, verification, attachments, memory and history; QC and the ticket when present.
+    const decided = d.gates.filter((g) => g.status && g.status !== 'not_required');
+    const tabs = [['req', A('الطلب', 'Request')], ['delivery', `${A('المتطلبات والمعايير', 'Requirements & criteria')} <b>${satisfied}/${d.criteria.length}</b>`], ['q', `${A('القرارات والأسئلة', 'Decisions & questions')} <b>${decided.length + d.questions.length}</b>`], ['ver', `${A('التحقق', 'Verification')} <b>${d.verification.length}</b>`], ['files', `${A('المرفقات', 'Attachments')} <b>${d.sources.length}</b>`], ['mem', `${A('الذاكرة', 'Memory')} <b>${kn.length}</b>`], ['hist', `${A('السجل', 'History')} <b>${hist.length}</b>`]];
     // PF-0143 (G5): optional AI QC runs, with the local report, on the item page.
     if (d.quality) tabs.push(['qc', `${A('فحص الجودة', 'QC')} <b>${d.quality.qc.runs.length}</b>`]);
     // 1.6.0 (PF-0199): the tracker ticket this item was pulled from.
@@ -2656,29 +2755,164 @@
       return `<div class="kv"><span>${A('التذكرة', 'Ticket')}</span><b><span class="ltr">#${esc(String(tr.ticket.id))}</span> <span dir="auto">${esc(tr.ticket.title ?? '')}</span></b><span>${A('أداة التتبع', 'Tracker')}</span><b class="ltr">${esc(tr.tracker?.name ?? '')} · ${esc(tr.tracker?.origin ?? '')}</b><span>${A('مأخوذة', 'Picked up')}</span><b>${tr.claim ? A('نعم', 'yes') : A('لا', 'no')}</b><span>${A('آخر تحديث للتذكرة', 'Ticket last updated')}</span><b>${tr.lastSync ? ago(tr.lastSync.at) : A('لم يحدث', 'never')}</b></div>
         ${httpLink(tr.ticket.url) ? `<p class="small"><a href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح التذكرة في أداة التتبع ↗', 'Open the ticket in the tracker ↗')}</a></p>` : ''}
         ${!tr.writeBack ? `<p class="tiny muted">${A('الكتابة إلى أداة التتبع متوقفة لهذا المشروع.', 'Writing to the tracker is off for this project.')}</p>` : ''}
-        ${can ? `<div class="row" style="margin-top:10px;gap:8px"><button type="button" class="btn sm go" data-tracker-sync="${esc(it.id)}">${A('حدّث التذكرة الآن', 'Update the ticket now')}</button><button type="button" class="btn sm ghost" data-tracker-release="${esc(it.id)}">${A('أعد التذكرة إلى «جاهز»', 'Release the ticket to Ready')}</button></div><p class="tiny muted">${A('التحديث يضيف تعليقًا بالنتيجة، وينقل التذكرة عند اكتمال المهمة. كل محاولة تُسجَّل.', 'Updating adds a comment with the outcome and moves the ticket when the work is done. Every attempt is recorded.')}</p>` : ''}
+        ${can ? `<div class="row" style="margin-top:10px;gap:8px"><button type="button" class="btn sm go" data-tracker-sync="${esc(it.id)}">${A('حدّث التذكرة الآن', 'Update the ticket now')}</button><button type="button" class="btn sm ghost" data-tracker-release="${esc(it.id)}">${A('أعد التذكرة إلى «جاهز»', 'Release the ticket to Ready')}</button></div><p class="tiny muted">${A('عند اكتمال المهمة أو إغلاقها تحدّث لوحة التحكم التذكرة بنفسها مرة واحدة: تعليق بالنتيجة، ثم نقل التذكرة. استخدم الزر لتحديثها الآن أو لإعادة المحاولة بعد خطأ. كل محاولة تُسجَّل.', 'When the work is done or closed, the console updates the ticket by itself once: a comment with the outcome, then the move. Use the button to update it now or to try again after an error. Every attempt is recorded.')}</p>` : ''}
         <h3 class="dp-h" style="margin-top:12px">${A('تحديثات التذكرة', 'Ticket updates')}</h3>${events ? `<ul class="aclist">${events}</ul>` : `<p class="muted small">${A('لا توجد تحديثات بعد.', 'No updates yet.')}</p>`}`;
     };
     const panel = {
       tracker: trackerPanel(),
       qc: qcPanel(),
-      delivery: `${d.criteria.length ? `<ul class="aclist">${d.criteria.map((c) => `<li><span class="ltr tag">${esc(c.id)}</span><span class="grow">${esc(c.statement)} <span class="tiny muted">· <span class="ltr">${esc(c.requirement)}</span></span></span>${evidence(c)}${c.stale ? `<span class="chip paused">${A('يحتاج إعادة تقييم', 'stale')}</span>` : ''}<span class="chip ${(conv[c.convergence] ?? conv['not-assessed'])[0]}"><i></i>${(conv[c.convergence] ?? conv['not-assessed'])[1]}</span></li>`).join('')}</ul>` : `<p class="muted">${A('لا توجد معايير قبول بعد.', 'No acceptance criteria yet.')}</p>`}`,
+      delivery: criteriaPanel(it, d, conv, evidence),
       ver: `<h3 class="dp-h">${A('تشغيلات التحقق', 'Verification runs')}</h3>${d.verification.length ? `<ul class="aclist" style="margin-top:8px">${d.verification.slice(-8).reverse().map((v) => `<li><span class="ltr tag">${esc(v.id)}</span><span class="grow ltr small">${esc(v.command ?? '')}</span><span class="tiny muted">${ago(v.at)}</span><span class="chip ${v.success ? 'done' : 'fail'}"><i></i>${v.success ? A('نجح', 'passed') : A('فشل', 'failed')}</span></li>`).join('')}</ul>` : `<p class="muted small" data-verify-empty>${verifyEmptyText(it)}</p>`}`,
-      req: `${(() => { const { mine, notes } = splitSetupNotes(d.request.raw); const text = mine || (notes ? it.title : d.request.raw ?? it.title); return `${text.length > 600 ? `<div class="brief clamp"><p dir="auto">${esc(text)}</p></div><button class="btn ghost sm" data-more>${A('اقرأ الطلب كله ↓', 'Read the whole request ↓')}</button>` : `<div class="brief"><p dir="auto">${esc(text)}</p></div>`}${notes ? `<details class="small setupnotes" data-setup-notes><summary>${A('ملاحظات الإعداد للوكيل', 'Setup notes for the agent')}</summary><p class="tiny muted">${A('يضيفها معالج المشروع الجديد ليعرف الوكيل ما اخترته. ليست جزءًا من طلبك.', 'Added by the New Project wizard so the agent knows what you chose. Not part of your request.')}</p><pre class="ltr" dir="ltr">${esc(notes)}</pre></details>` : ''}`; })()}
-        ${d.requirements.length ? `<h3 style="font-size:16px;margin-top:14px">${A('المتطلبات', 'Requirements')}</h3><ul class="aclist" style="margin-top:8px">${d.requirements.map((r) => `<li><span class="ltr tag">${esc(r.id)}</span><span class="grow">${esc(r.statement)}</span></li>`).join('')}</ul>` : ''}
-        <div class="kv"><span>${A('النوع', 'Type')}</span><b>${L(TYPE[it.type] ?? { ar: '—', en: '—' })}</b><span>${A('الحجم', 'Scope')}</span><b class="ltr">${esc(it.scope ?? '—')}</b><span>${A('أُنشئت', 'Created')}</span><b>${ago(it.createdAt)}</b></div>`,
-      files: d.sources.length ? `<div class="files">${d.sources.map((s) => `<button class="fcard" data-file="${esc(s.id)}"><span class="fic">${fileIcon(s)}</span><span class="grow"><b class="ltr fname">${esc(s.name)}</b><span class="tiny muted"><span class="ltr">${size(s.sizeBytes)}</span> · <span class="ltr">${esc(s.id)}</span>${s.capturedAt ? ` · ${ago(s.capturedAt)}` : ''}</span>${availChip(s.contentAvailability, s.availabilityNote)}${s.availabilityNote && s.contentAvailability === 'original-only' ? `<span class="tiny muted">${esc(s.availabilityNote)}</span>` : ''}</span><span class="tiny open">${A('افتح ↗', 'Open ↗')}</span></button>`).join('')}</div><p class="tiny muted" style="margin-top:10px">${A('الأصل محفوظ في المشروع ولا يُعدَّل.', 'Originals are preserved and never edited.')}</p>` : `<p class="muted">${A('لا توجد مرفقات.', 'No attachments.')}</p>`,
+      req: requestPanel(it, d),
+      files: filesPanel(d),
       mem: `<p class="small muted">${d.knowledge?.reviewStatus === 'reviewed' ? A('مراجعة المعرفة لهذه المهمة تمت.', 'The knowledge review for this item is done.') : A('مراجعة المعرفة لهذه المهمة لم تتم بعد.', 'The knowledge review for this item is not done yet.')}</p>${kn.length ? `<ul class="aclist" style="margin-top:8px">${kn.map((c) => `<li><span class="ltr tag">${esc(c.id)}</span><span class="grow" dir="auto">${esc(c.summary ?? '')}${c.promotedAs ? ` <span class="tiny muted">→ ${wcode(c.promotedAs)}</span>` : ''}</span><span class="chip ${KN_STATUS[c.status]?.[0] ?? 'todo'}"><i></i>${KN_STATUS[c.status] ? L(KN_STATUS[c.status][1]) : esc(c.status)}</span></li>`).join('')}</ul>` : `<p class="muted small">${A('لم تُقترح معرفة من هذه المهمة.', 'No knowledge was proposed from this item.')}</p>`}`,
       hist: `<ul class="tl">${hist.join('') || `<li><span class="d"></span>${A('لا توجد تسليمات بعد.', 'No handoffs yet.')}</li>`}</ul>`,
-      q: d.questions.length ? `<ul class="qlist">${d.questions.map((q) => `<li><div class="row"><span class="ltr tag">${esc(q.id)}</span><b class="grow">${esc(q.question)}</b>${q.answer ? `<span class="chip done"><i></i>${A('أُجيب', 'answered')}</span>` : `<span class="chip you"><i></i>${L(STATE.you)}</span>`}</div>${q.answer ? `<p class="small" style="margin-top:4px">↳ ${esc(q.answer)}</p>` : ''}</li>`).join('')}</ul>` : `<p class="muted">${A('لا توجد أسئلة.', 'No questions.')}</p>`
+      q: decisionsPanel(it, d)
     };
     // 1.4.0 (PF-0057): unclassified work opens on its request, with the Request tab first.
     const unrouted = it.routing === 'pending';
-    const tab = dtab ?? (unrouted ? 'req' : 'delivery');
-    const ordered = unrouted ? [...tabs.filter(([k]) => k === 'req'), ...tabs.filter(([k]) => k !== 'req')] : tabs;
-    const shownTab = panel[tab] !== undefined ? tab : 'delivery';
+    const tab = dtab ?? 'req';
+    const ordered = tabs;
+    const shownTab = panel[tab] !== undefined ? tab : 'req';
     return `<section class="panel details" id="details"><div class="dtabs" role="tablist" aria-label="${A('أقسام المهمة', 'Item sections')}">${ordered.map(([k, l]) => `<button type="button" role="tab" id="dt-${k}" aria-selected="${shownTab === k}" aria-controls="dpanel" tabindex="${shownTab === k ? 0 : -1}" data-dtab="${k}">${l}</button>`).join('')}</div><div class="dpanel" id="dpanel" role="tabpanel" aria-labelledby="dt-${shownTab}">${panel[shownTab]}${unrouted && shownTab === 'delivery' && !d.criteria.length ? `<p class="small muted">${A('لا توجد معايير قبول بعد: تُسجَّل عندما يصنّف وكيلك المهمة ويتفق معك على المطلوب.', 'No acceptance criteria yet: they are recorded once your agent classifies this work and agrees the scope with you.')}</p>` : ''}</div></section>`;
   }
+
+  // ---------- PF-0209: the item's tabs — the request as a document, criteria by requirement,
+  // decision and question cards, and an attachment gallery with a lightbox ----------
+  let reqFull = null; // the item whose long request is open
+  let critOnlyOpen = false; // Requirements & criteria: only what is not satisfied yet
+  let filesView = store.get('filesView', 'grid') === 'list' ? 'list' : 'grid';
+  const isImage = (s) => /^image\/(png|jpe?g|gif|webp)$/.test(s.contentType ?? '') && s.available !== false;
+  const THUMB_MAX = 8e6; // larger images show an icon; Open still shows the original
+  const thumbUrl = {}; // `${pid}:${source id}` -> blob URL (this page only)
+  function thumb(s, cls = '') {
+    if (!isImage(s) || (s.sizeBytes ?? 0) > THUMB_MAX) return `<span class="fth doc ${cls}" aria-hidden="true">${fileIcon(s)}</span>`;
+    const url = thumbUrl[`${pid}:${s.id}`];
+    return `<span class="fth ${cls}"><img alt="" ${url ? `src="${url}"` : `data-thumb="${esc(s.id)}"`} decoding="async"></span>`;
+  }
+  // After a redraw: load the thumbnails not loaded yet, from the existing original-file endpoint.
+  function fillThumbs() {
+    for (const img of document.querySelectorAll('img[data-thumb]')) {
+      const id = img.dataset.thumb;
+      img.removeAttribute('data-thumb');
+      const key = `${pid}:${id}`;
+      if (thumbUrl[key]) { img.src = thumbUrl[key]; continue; }
+      api(`/api/p/${pid}/sources/${encodeURIComponent(id)}/original`, 'blob').then((b) => {
+        if (!b.type.startsWith('image/')) return;
+        thumbUrl[key] = URL.createObjectURL(b);
+        if (img.isConnected) img.src = thumbUrl[key];
+      }).catch(() => { img.closest('.fth')?.classList.add('doc'); });
+    }
+  }
+  function requestPanel(it, d) {
+    const { mine, notes } = splitSetupNotes(d.request?.raw ?? '');
+    const text = (mine || (notes ? it.title : d.request?.raw ?? it.title) || '').trim();
+    const files = d.sources.filter((s) => !/^tracker-api-.+\.json$/.test(s.name ?? ''));
+    const long = text.length > 900 && reqFull !== it.id;
+    const approved = d.gates.filter((g) => g.status === 'approved' || g.status === 'changes_requested');
+    const answered = d.questions.filter((q) => q.answer);
+    const open = d.questions.filter((q) => !q.answer);
+    const meta = [it.createdAt ? ago(it.createdAt) : '', files.length ? A(`${files.length} مرفقات`, `${files.length} attachments`) : ''].filter(Boolean).join(' · ');
+    return `<article class="rqdoc"><header class="rq-hd"><h3>${A('ما طُلب', 'What was asked')}</h3>${meta ? `<span class="tiny muted">${meta}</span>` : ''}</header>
+      <div class="rq-prose ${long ? 'clamp' : ''}">${richText(text)}</div>${text.length > 900 ? `<button type="button" class="linkbtn small" data-req-full="${esc(it.id)}" aria-expanded="${!long}">${long ? A('اعرض الطلب كاملًا', 'Show the full request') : A('اطوِ الطلب', 'Fold the request')}</button>` : ''}
+      ${notes ? `<details class="small setupnotes" data-setup-notes><summary>${A('ملاحظات الإعداد للوكيل', 'Setup notes for the agent')}</summary><p class="tiny muted">${A('يضيفها معالج المشروع الجديد ليعرف الوكيل ما اخترته. ليست جزءًا من طلبك.', 'Added by the New Project wizard so the agent knows what you chose. Not part of your request.')}</p><pre class="ltr" dir="ltr">${esc(notes)}</pre></details>` : ''}
+      ${ticketBlock(d)}
+      ${files.length ? `<h3 class="rq-sh">${A('المرفقات مع الطلب', 'Attached to the request')}</h3><div class="fstrip">${files.slice(0, 5).map((s) => `<button type="button" class="fmini" ${isImage(s) ? `data-lb="${esc(s.id)}"` : `data-file="${esc(s.id)}"`} title="${esc(s.name)}">${thumb(s)}<span class="fname ltr">${esc(s.name)}</span></button>`).join('')}${files.length > 5 ? `<button type="button" class="fmore" data-dtab="files">+${files.length - 5}<span>${A('كل المرفقات', 'All attachments')}</span></button>` : ''}</div>` : ''}
+      ${d.requirements.length ? `<h3 class="rq-sh">${A('كيف فُهم الطلب', 'How it was understood')} <span class="tiny muted">· ${A(`${d.requirements.length} متطلبات`, `${d.requirements.length} requirements`)}</span></h3><ol class="rq-reqs">${d.requirements.slice(0, 4).map((r) => `<li><bdi class="ltr idref">${esc(r.id)}</bdi><span dir="auto">${esc(r.statement.length > 200 ? `${r.statement.slice(0, 200)}…` : r.statement)}</span></li>`).join('')}</ol>${d.requirements.length > 4 ? `<button type="button" class="linkbtn small" data-dtab="delivery">${A(`كل المتطلبات (${d.requirements.length}) ومعاييرها`, `All ${d.requirements.length} requirements and their criteria`)} ${fwd()}</button>` : ''}` : ''}
+      ${approved.length || d.questions.length ? `<h3 class="rq-sh">${A('القرارات', 'Decisions')}</h3><ul class="rq-dec">${approved.map((g) => `<li><span class="chip ${g.status === 'approved' ? 'done' : 'paused'}"><i></i>${g.status === 'approved' ? A('اعتُمدت', 'approved') : A('طُلبت تعديلات', 'changes requested')}</span><b>${gateLabel(g.gate)}</b>${g.respondedAt ? `<span class="tiny muted">${ago(g.respondedAt)}</span>` : ''}</li>`).join('')}${answered.length ? `<li><span class="chip done"><i></i>${answered.length}</span><b>${A('أسئلة أُجيب عنها', 'questions answered')}</b></li>` : ''}${open.length ? `<li><span class="chip you"><i></i>${open.length}</span><b>${A('أسئلة مفتوحة', 'open questions')}</b></li>` : ''}<li><button type="button" class="linkbtn small" data-dtab="q">${A('اعرض القرارات والأسئلة', 'See decisions & questions')} ${fwd()}</button></li></ul>` : ''}</article>`;
+  }
+  function criteriaPanel(it, d, conv, evidence) {
+    if (!d.criteria.length) return `<p class="muted">${A('لا توجد معايير قبول بعد.', 'No acceptance criteria yet.')}</p>${d.requirements.length ? `<ol class="rq-reqs" style="margin-top:10px">${d.requirements.map((r) => `<li><bdi class="ltr idref">${esc(r.id)}</bdi><span dir="auto">${esc(r.statement)}</span></li>`).join('')}</ol>` : ''}`;
+    const ok = (c) => c.convergence === 'satisfied' && !c.stale;
+    const done = d.criteria.filter(ok).length;
+    const groups = d.requirements.map((r) => ({ r, cs: d.criteria.filter((c) => c.requirement === r.id) }));
+    const loose = d.criteria.filter((c) => !d.requirements.some((r) => r.id === c.requirement));
+    if (loose.length) groups.push({ r: null, cs: loose });
+    const row = (c) => `<li><bdi class="ltr idref">${esc(c.id)}</bdi><span class="grow" dir="auto">${esc(c.statement)}${evidence(c) ? ` <span class="cr-ev">${evidence(c)}</span>` : ''}</span>${c.stale ? `<span class="chip paused">${A('يحتاج إعادة تقييم', 'stale')}</span>` : ''}<span class="chip ${(conv[c.convergence] ?? conv['not-assessed'])[0]}"><i></i>${(conv[c.convergence] ?? conv['not-assessed'])[1]}</span></li>`;
+    const shown = groups.map((g) => ({ ...g, cs: critOnlyOpen ? g.cs.filter((c) => !ok(c)) : g.cs })).filter((g) => g.cs.length || (!critOnlyOpen && g.r));
+    return `<div class="crbar"><span class="crmeter" aria-hidden="true"><i style="inline-size:${(done / d.criteria.length) * 100}%"></i></span><b>${done}/${d.criteria.length}</b><span class="small muted">${A('معيار متحقق', 'criteria satisfied')}</span><span class="grow"></span><div class="seg" role="group" aria-label="${A('اعرض', 'Show')}"><button type="button" class="segb" data-crit-only="0" aria-pressed="${!critOnlyOpen}">${A('الكل', 'All')}</button><button type="button" class="segb" data-crit-only="1" aria-pressed="${critOnlyOpen}">${A('غير المتحقق', 'Not satisfied')}</button></div></div>
+      ${shown.length ? `<div class="crgroups">${shown.map(({ r, cs }) => `<details class="crg" data-sx="cr:${esc(it.id)}:${esc(r?.id ?? 'other')}" ${sxOpen(`cr:${it.id}:${r?.id ?? 'other'}`, shown.length <= 4 || cs.some((c) => !ok(c)))}><summary>${r ? `<bdi class="ltr idref">${esc(r.id)}</bdi><span class="crg-t" dir="auto">${esc(r.statement)}</span>` : `<span class="crg-t">${A('معايير بلا متطلب مسجّل', 'Criteria without a recorded requirement')}</span>`}<span class="crg-n">${cs.filter(ok).length}/${cs.length}</span></summary>${cs.length ? `<ul>${cs.map(row).join('')}</ul>` : ''}</details>`).join('')}</div>` : `<p class="small muted">${A('كل المعايير متحققة.', 'Every criterion is satisfied.')}</p>`}
+      ${it.routing === 'pending' ? `<p class="small muted">${A('لا توجد معايير قبول بعد: تُسجَّل عندما يصنّف وكيلك المهمة ويتفق معك على المطلوب.', 'No acceptance criteria yet: they are recorded once your agent classifies this work and agrees the scope with you.')}</p>` : ''}`;
+  }
+  function decisionsPanel(it, d) {
+    const gates = d.gates.filter((g) => g.status && g.status !== 'not_required');
+    const gTone = { approved: ['done', A('اعتُمدت', 'approved')], changes_requested: ['paused', A('طُلبت تعديلات', 'changes requested')], awaiting_review: ['you', A('بانتظار قرارك', 'waiting for your decision')] };
+    const gateCard = (g) => { const t = gTone[g.status] ?? ['todo', esc(g.status)]; return `<li class="dcard"><div class="dc-h"><span class="chip ${t[0]}"><i></i>${t[1]}</span><b>${gateLabel(g.gate)}</b><span class="tiny muted">${ago(g.respondedAt ?? g.requestedAt)}${g.provenance?.via === 'console' ? ` · ${A('من الكونسول، الهوية غير متحقق منها', 'from the console, identity not verified')}` : ''}</span>${g.status === 'awaiting_review' && !readOnly ? `<span class="grow"></span><button type="button" class="btn sm you" data-gate="${esc(g.gate)}" data-gate-item="${esc(it.id)}">${A('راجع وقرّر…', 'Review and decide…')}</button>` : ''}</div>${g.note ? `<div class="dc-note">${richText(g.note)}</div>` : ''}</li>`; };
+    const canAnswer = itemActions(it).includes('answer');
+    const qCard = (q) => `<li class="dcard"><div class="dc-h"><bdi class="ltr idref">${esc(q.id)}</bdi>${q.category ? `<span class="tag">${esc(q.category)}</span>` : ''}${q.material ? `<span class="tag strong">${A('جوهري', 'material')}</span>` : ''}<span class="grow"></span><span class="chip ${q.answer ? 'done' : 'you'}"><i></i>${q.answer ? A('أُجيب', 'answered') : L(STATE.you)}</span></div><div class="dc-q">${richText(q.question)}</div>${q.answer ? `<div class="dc-a"><span class="dc-al">${A('الإجابة', 'Answer')}</span>${richText(q.answer)}</div>` : canAnswer ? `<button type="button" class="btn sm you" data-act="answer" data-act-item="${esc(it.id)}">${A('أجب…', 'Answer…')}</button>` : ''}</li>`;
+    if (!gates.length && !d.questions.length) return `<p class="muted">${A('لا توجد قرارات ولا أسئلة بعد.', 'No decisions or questions yet.')}</p>`;
+    return `${gates.length ? `<h3 class="rq-sh first">${A('بوابات المراجعة', 'Review gates')}</h3><ul class="dlist">${gates.map(gateCard).join('')}</ul>` : ''}${d.questions.length ? `<h3 class="rq-sh">${A('الأسئلة', 'Questions')} <span class="tiny muted">· ${d.questions.length}</span></h3><ul class="dlist">${d.questions.map(qCard).join('')}</ul>` : ''}`;
+  }
+  function filesPanel(d) {
+    if (!d.sources.length) return `<p class="muted">${A('لا توجد مرفقات.', 'No attachments.')}</p>`;
+    const imgs = d.sources.filter(isImage).length;
+    const textless = d.sources.filter((s) => isImage(s) && s.contentAvailability === 'original-only');
+    const grid = filesView === 'grid';
+    const card = (s) => `<li><button type="button" class="fcard2" ${isImage(s) ? `data-lb="${esc(s.id)}"` : `data-file="${esc(s.id)}"`} aria-label="${esc(A(`افتح ${s.name}`, `Open ${s.name}`))}">${thumb(s)}<span class="fc-b"><b class="fname ltr" title="${esc(s.name)}">${esc(s.name)}</b><span class="tiny muted"><bdi class="ltr">${esc(s.id)}</bdi> · <bdi class="ltr">${size(s.sizeBytes)}</bdi>${s.capturedAt && !grid ? ` · ${ago(s.capturedAt)}` : ''}</span>${s.contentAvailability === 'original-only' && isImage(s) ? '' : availChip(s.contentAvailability, s.availabilityNote)}</span>${grid ? '' : `<span class="tiny open">${A('افتح ↗', 'Open ↗')}</span>`}</button></li>`;
+    return `<div class="fbar2"><div class="seg" role="group" aria-label="${A('طريقة العرض', 'View')}"><button type="button" class="segb" data-files-view="grid" aria-pressed="${grid}">${A('شبكة', 'Grid')}</button><button type="button" class="segb" data-files-view="list" aria-pressed="${!grid}">${A('قائمة', 'List')}</button></div><span class="small muted">${A(`${d.sources.length} ملفات · ${imgs} صور`, `${d.sources.length} files · ${imgs} images`)}</span><span class="grow"></span>${textless.length ? `<span class="tiny muted" title="${esc(textless[0].availabilityNote ?? '')}">ⓘ ${A('الصور محفوظة كما هي؛ لا يقرأ YallaFlow نصًا منها.', 'Images are kept as-is; YallaFlow reads no text from them.')}</span>` : ''}</div>
+      <ul class="${grid ? 'fgrid' : 'flist2'}">${d.sources.map(card).join('')}</ul><p class="tiny muted" style="margin-top:10px">${A('الأصل محفوظ في المشروع ولا يُعدَّل.', 'Originals are preserved and never edited.')}</p>`;
+  }
+  // The lightbox: one image at a time with previous/next (buttons, arrow keys) and the thumbnails;
+  // Details opens the existing file drawer. Esc or Close returns focus to the opener.
+  let lbOpener = null;
+  function openLightbox(id, opener) {
+    const imgs = (detail?.sources ?? []).filter(isImage);
+    const at = imgs.findIndex((s) => s.id === id);
+    if (at < 0) return openFile(id);
+    lbOpener = opener ?? lbOpener ?? document.activeElement;
+    document.querySelector('.lbox')?.remove();
+    const s = imgs[at];
+    const url = thumbUrl[`${pid}:${s.id}`];
+    const box = document.createElement('div');
+    box.className = 'lbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', s.name);
+    box.innerHTML = `<div class="lb-bar"><b class="ltr lb-n">${esc(s.name)}</b><span class="lb-m"><bdi class="ltr">${esc(s.id)}</bdi> · <bdi class="ltr">${size(s.sizeBytes)}</bdi> · <bdi class="ltr">${esc(s.contentType ?? '')}</bdi></span><span class="lb-m"><bdi class="ltr">${at + 1} / ${imgs.length}</bdi></span><span class="grow"></span><button type="button" class="lb-btn" data-lb-file="${esc(s.id)}">${A('التفاصيل', 'Details')}</button><button type="button" class="lb-btn" data-lb-close>✕ ${A('إغلاق', 'Close')}</button></div>
+      <div class="lb-stage"><button type="button" class="lb-arr" data-lb-go="-1" aria-label="${A('السابقة', 'Previous')}" ${at ? '' : 'disabled'}>${lang === 'ar' ? '→' : '←'}</button><img class="lb-img" alt="${esc(s.name)}" ${url ? `src="${url}"` : `data-thumb-wait="${esc(s.id)}"`}><button type="button" class="lb-arr" data-lb-go="1" aria-label="${A('التالية', 'Next')}" ${at < imgs.length - 1 ? '' : 'disabled'}>${lang === 'ar' ? '←' : '→'}</button></div>
+      <div class="lb-strip">${imgs.map((x, i) => `<button type="button" class="lb-t ${i === at ? 'on' : ''}" data-lb-to="${esc(x.id)}" aria-label="${esc(x.name)}" ${i === at ? 'aria-current="true"' : ''}>${thumb(x)}</button>`).join('')}</div>`;
+    box.dataset.lb = s.id;
+    document.body.appendChild(box);
+    fillThumbs();
+    if (!url) api(`/api/p/${pid}/sources/${encodeURIComponent(s.id)}/original`, 'blob').then((b) => { thumbUrl[`${pid}:${s.id}`] ??= URL.createObjectURL(b); const img = box.querySelector('.lb-img'); if (img) img.src = thumbUrl[`${pid}:${s.id}`]; }).catch(() => {});
+    box.querySelector('[data-lb-close]').focus();
+  }
+  function closeLightbox() {
+    const had = document.querySelector('.lbox');
+    had?.remove();
+    if (had && lbOpener?.isConnected) lbOpener.focus();
+    lbOpener = null;
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest?.('[data-lb],[data-lb-go],[data-lb-to],[data-lb-close],[data-lb-file],[data-files-view],[data-crit-only],[data-req-full],[data-title-full],[data-inav]');
+    if (!t) return;
+    if (t.hasAttribute('data-lb')) { openLightbox(t.dataset.lb, t); return; }
+    if (t.hasAttribute('data-lb-close')) { closeLightbox(); return; }
+    if (t.hasAttribute('data-lb-file')) { const id = t.dataset.lbFile; closeLightbox(); openFile(id); return; }
+    if (t.hasAttribute('data-lb-to')) { openLightbox(t.dataset.lbTo); return; }
+    if (t.hasAttribute('data-lb-go')) { const imgs = (detail?.sources ?? []).filter(isImage); const at = imgs.findIndex((x) => x.id === t.closest('.lbox')?.dataset.lb); const next = imgs[at + Number(t.dataset.lbGo)]; if (next) { openLightbox(next.id); document.querySelector(`.lbox [data-lb-go="${t.dataset.lbGo}"]:not([disabled])`)?.focus(); } return; }
+    if (t.hasAttribute('data-files-view')) { filesView = t.dataset.filesView === 'list' ? 'list' : 'grid'; store.set('filesView', filesView); render(); document.querySelector(`[data-files-view="${filesView}"]`)?.focus(); return; }
+    if (t.hasAttribute('data-crit-only')) { critOnlyOpen = t.dataset.critOnly === '1'; render(); document.querySelector(`[data-crit-only="${t.dataset.critOnly}"]`)?.focus(); return; }
+    if (t.hasAttribute('data-req-full')) { reqFull = reqFull === t.dataset.reqFull ? null : t.dataset.reqFull; render(); document.querySelector('[data-req-full]')?.focus(); return; }
+    if (t.hasAttribute('data-title-full')) { titleFull = titleFull === t.dataset.titleFull ? null : t.dataset.titleFull; render(); document.querySelector('[data-title-full]')?.focus(); return; }
+    if (t.hasAttribute('data-inav')) { itemNav = !itemNav; store.set('itemNav', itemNav); render(); document.querySelector('[data-inav]')?.focus(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    const box = document.querySelector('.lbox');
+    if (!box) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const back = (e.key === 'ArrowLeft') !== (document.documentElement.dir === 'rtl');
+      box.querySelector(`[data-lb-go="${back ? -1 : 1}"]:not([disabled])`)?.click();
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Tab') { // keep focus inside the lightbox
+      const f = [...box.querySelectorAll('button:not([disabled])')];
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
 
   // ---------- drawer: attachment previews and handoffs ----------
   let blobUrl = null;
@@ -2798,7 +3032,7 @@
       : it.waitingFor?.kind === 'review'
         ? A(`بانتظار مراجعتك (${it.waitingFor.gate})`, `waiting for your review (${it.waitingFor.gate})`)
         : A(`بانتظار إجابتك على ${(it.waitingFor?.questions ?? []).join('، ')}`, `waiting for your answer to ${(it.waitingFor?.questions ?? []).join(', ')}`)
-  })), ...runtimeWaiting().map((sv) => ({ it: { id: sv.id, title: sv.name }, runtimeCmd: true, reason: A('أمر الخدمة ينتظر موافقتك', 'its command waits for your approval') }))]; // PF-0191: runtime commands awaiting approval (open project)
+  })), ...runtimeWaiting().map((sv) => ({ it: { id: sv.id, title: sv.name }, runtimeCmd: true, reason: A('أمر الخدمة ينتظر موافقتك', 'its command waits for your approval') })), ...items().filter((it) => it.type === 'knowledge-review' && it.stage === 'REVIEW' && !['done', 'closed', 'held'].includes(it.state) && kItemState(it)?.key !== 'agent').map((it) => { const ks = kItemState(it); return { it, reason: ks && ks.key !== 'open' ? ks.label : A('مراجعة معرفة المشروع مفتوحة بانتظارك', 'a project knowledge review waits for you') }; })]; // PF-0191: runtime commands awaiting approval (open project)
   let bellOpen = false;
   let browserAlerts = store.get('alerts', false);
   function notesPanel() {
@@ -2863,6 +3097,218 @@
     const forPid = pid;
     try { projectOverview = { pid: forPid, data: await api(`/api/p/${forPid}/overview`) }; } catch (e) { projectOverview = { pid: forPid, error: e.message }; }
   }
+  // PF-0223: the fact browser — every project-memory fact, searched, filtered and paged by the
+  // server (GET /api/p/<pid>/facts). Read-only. The query is per project, for this page visit.
+  let factsView = { pid: null, query: { q: '', area: 'all', status: 'care', path: '', page: 1, size: 25 }, data: null, error: null, loading: false, seq: 0 };
+  async function loadFacts() {
+    const forPid = pid;
+    if (factsView.pid !== forPid) factsView = { pid: forPid, query: { q: '', area: 'all', status: 'care', path: '', page: 1, size: 25 }, data: null, error: null, loading: false, seq: 0 };
+    const seq = ++factsView.seq;
+    factsView.loading = true;
+    const params = new URLSearchParams(Object.entries(factsView.query).filter(([k, v]) => k !== 'path' || v).map(([k, v]) => [k, String(v)]));
+    try {
+      const data = await api(`/api/p/${forPid}/facts?${params}`);
+      if (factsView.pid === forPid && factsView.seq === seq) Object.assign(factsView, { data, error: data.error?.message ?? null, loading: false });
+    } catch (e) {
+      if (factsView.pid === forPid && factsView.seq === seq) Object.assign(factsView, { error: e.message, loading: false });
+    }
+  }
+  let factsTimer = null;
+  function setFactsQuery(patch, { debounce = false } = {}) {
+    Object.assign(factsView.query, patch);
+    clearTimeout(factsTimer);
+    const go = () => loadFacts().then(() => { if (route().v === 'overview') render(); });
+    if (debounce) factsTimer = setTimeout(go, 250); else go();
+  }
+  const FACT_STATUS_TEXT = { care: { ar: 'تحتاج مراجعة', en: 'Need care' }, stale: { ar: 'تغيّر دليلها', en: 'Evidence changed' }, unresolved: { ar: 'غير محسومة', en: 'Unresolved' }, disputed: { ar: 'عليها خلاف', en: 'Disputed' }, fresh: { ar: 'حديثة', en: 'Fresh' }, unknown: { ar: 'بلا نقطة تحقق', en: 'No check point' }, active: { ar: 'كل المعلومات الحالية', en: 'All current facts' }, superseded: { ar: 'التاريخ (مستبدلة أو لم تعد صحيحة)', en: 'History (superseded or retired)' }, all: { ar: 'الكل، مع التاريخ', en: 'Everything, with history' } };
+  function factsBrowser() {
+    const f = factsView.pid === pid ? factsView : null;
+    const d = f?.data;
+    const qy = f?.query ?? { q: '', area: 'all', status: 'care', path: '', page: 1, size: 25 };
+    const flagChip = (x) => (x.state === 'retired' ? `<span class="chip todo">${A('لم تعد صحيحة', 'retired')}</span>` : x.state === 'superseded' ? `<span class="chip todo">${A('في التاريخ', 'history')}</span>` : x.state === 'disputed' ? `<span class="chip fail"><i></i>${A('عليه خلاف', 'disputed')}</span>` : `<span class="chip ${x.freshness === 'fresh' ? 'done' : x.freshness === 'unknown' ? 'todo' : 'wait'}"><i></i>${L(FRESH_TEXT[x.freshness] ?? FRESH_TEXT.unknown)}</span>`) + (x.confidence === 'unresolved' && !['superseded', 'retired'].includes(x.state) ? ` <span class="chip you">${A('غير محسوم', 'unresolved')}</span>` : '');
+    const act = canAct(pid) && !readOnly;
+    // PF-0238: the statement first, then what it is about and its status, then WHY it needs
+    // attention, then the actions. The evidence and history stay one click away.
+    const whyOf = (x) => {
+      if (['superseded', 'retired'].includes(x.state)) return '';
+      const changed = x.changed ?? [], missing = x.missing ?? [];
+      const out = [];
+      if (changed.length) out.push(A(`تغيّر ${changed.length === 1 ? 'ملف دليلها' : `${changed.length} من ملفات دليلها`} منذ آخر تحقق: `, `${changed.length === 1 ? 'Its evidence file' : `${changed.length} of its evidence files`} changed since it was last verified: `) + changed.slice(0, 3).map((p) => `<span class="ltr">${esc(p)}</span>`).join(A('، ', ', ')) + (changed.length > 3 ? '…' : ''));
+      if (missing.length) out.push(A('دليل مفقود: ', 'Evidence is missing: ') + missing.slice(0, 3).map((p) => `<span class="ltr">${esc(p)}</span>`).join(A('، ', ', ')));
+      if (x.state === 'disputed') out.push(A('عليها خلاف: دليل يتعارض معها ولم يُحسم.', 'It is disputed: evidence conflicts with it and was not settled.'));
+      if (x.confidence === 'unresolved') out.push(A('غير محسومة: سُجّلت دون أن تُحسم.', 'Unresolved: it was recorded without being settled.'));
+      return out.length ? `<p class="fx-why tiny"><b>${A('لماذا تحتاج انتباهك', 'Why it needs attention')}:</b> ${out.join(' · ')}</p>` : '';
+    };
+    const row = (x) => {
+      const summary = String(x.summary ?? '');
+      const text = `<div class="richtext small fx-stmt">${richText(summary)}</div>`;
+      const body = summary.length > 260 ? disclosure(`${pid}:fx:${x.id}`, `<span class="fact-preview" dir="auto">${esc(summary.replace(/\s+/g, ' ').slice(0, 220))}…</span>`, text, 'fact-detail') : text;
+      const changed = new Set(x.changed ?? []), missing = new Set(x.missing ?? []);
+      const ev = (x.evidence ?? []).map((e) => `<li class="tiny"><span class="ltr">${esc(e.text)}</span>${e.path && changed.has(e.path) ? ` <span class="chip wait">${A('تغيّر منذ التحقق', 'changed since verified')}</span>` : e.path && missing.has(e.path) ? ` <span class="chip fail">${A('مفقود', 'missing')}</span>` : ''}</li>`).join('');
+      const origin = (x.origins ?? []).map((o) => o.workId).filter(Boolean);
+      const isOpen = kx.pid === pid && kx.open === x.id;
+      const active = ['current', 'disputed'].includes(x.state);
+      const care = active && (changed.size || missing.size || x.state === 'disputed' || x.confidence === 'unresolved');
+      const pick = act && active ? `<input type="checkbox" class="fx-pick" data-kx-pick="${esc(x.id)}" ${kxPicked.has(x.id) ? 'checked' : ''} aria-label="${esc(A(`اختر ${x.id} لمراجعة الوكيل`, `Select ${x.id} for an agent review`))}">` : '';
+      return `<li class="fxrow ${isOpen ? 'kx-on' : ''}"><div class="fx-top">${pick}<div class="fx-body">${body}
+        <div class="fx-h"><span class="ltr tag">${esc(x.id)}</span><span class="tiny muted">${L(AREA_TEXT[x.area] ?? { ar: x.area, en: x.area })} · ${esc(x.confidence ?? '')}</span>${flagChip(x)}</div>${whyOf(x)}
+        <div class="fx-acts"><button type="button" class="btn sm ${isOpen ? 'on' : care ? 'you' : 'ghost'}" data-kx-open="${esc(x.id)}" aria-expanded="${isOpen}">${active ? (care ? A('راجعها بنفسك', 'Review it yourself') : A('راجع', 'Review')) : A('التفاصيل', 'Details')}</button>${act && care ? `<button type="button" class="btn sm ghost" data-pi-review-fact="${esc(x.id)}">${A('اطلب مراجعتها من الوكيل', 'Ask the agent to review it')}</button>` : ''}</div></div></div>${isOpen ? kxPanel(x) : ''}
+        <details class="fx-ev"><summary class="tiny">${A(`الأدلة (${(x.evidence ?? []).length})`, `Evidence (${(x.evidence ?? []).length})`)}${changed.size ? ` · ${A(`${changed.size} تغيّرت`, `${changed.size} changed`)}` : ''}${origin.length ? ` · ${A('من', 'from')} <span class="ltr">${esc(origin.join(', '))}</span>` : ''}</summary><ul>${ev || `<li class="tiny muted">${A('لا أدلة مسجّلة.', 'No evidence recorded.')}</li>`}</ul>${x.verifiedAt ? `<p class="tiny muted">${A('آخر تحقق', 'Last verified')} <span class="ltr">${esc(String(x.verifiedAt).slice(0, 10))}</span>${x.verifiedAtCommit ? ` · <span class="ltr">${esc(String(x.verifiedAtCommit).slice(0, 7))}</span>` : ''}</p>` : ''}${x.supersededBy ? `<p class="tiny">${A('استُبدلت بـ', 'Superseded by')} <span class="ltr">${esc(x.supersededBy)}</span></p>` : ''}${x.supersedes?.length ? `<p class="tiny">${A('تحل محل', 'Supersedes')} <span class="ltr">${esc(x.supersedes.join(', '))}</span></p>` : ''}</details></li>`;
+    };
+    const counts = d?.counts ?? {};
+    const statusOpt = (k) => `<option value="${k}" ${qy.status === k ? 'selected' : ''}>${L(FACT_STATUS_TEXT[k])}${counts[k] !== undefined ? ` (${counts[k]})` : ''}</option>`;
+    const areas = d?.areas?.length ? d.areas : Object.keys(AREA_TEXT);
+    const areaOpt = (k) => `<option value="${k}" ${qy.area === k ? 'selected' : ''}>${L(AREA_TEXT[k] ?? { ar: k, en: k })}${d?.areaCounts?.[k] !== undefined ? ` (${d.areaCounts[k]})` : ''}</option>`;
+    // PF-0238: a module or folder filter (facts whose evidence lies under the path).
+    const intelData = piI();
+    const folders = [...new Set([...(intelData?.structured?.modules ?? []).flatMap((m) => m.body.paths ?? []), ...(intelData?.derived?.modules ?? []).filter((m) => m.kind === 'code' && m.path !== '.').map((m) => m.path), ...(qy.path ? [qy.path] : [])])].sort();
+    const pathSel = folders.length ? `<select data-fx-path aria-label="${A('الوحدة أو المجلد', 'Module or folder')}"><option value="">${A('كل المجلدات', 'All folders')}</option>${folders.map((p) => `<option value="${esc(p)}" ${qy.path === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>` : '';
+    const from = d && d.total ? (d.query.page - 1) * d.query.size + 1 : 0;
+    const to = d ? Math.min(d.total, d.query.page * d.query.size) : 0;
+    const pager = d && d.pages > 1 ? `<nav class="fx-pager" aria-label="${A('الصفحات', 'Pages')}"><button type="button" class="btn sm" data-fx-page="${d.query.page - 1}" ${d.query.page <= 1 ? 'disabled' : ''}>${A('السابق', 'Previous')}</button><span class="small">${A(`صفحة ${d.query.page} من ${d.pages}`, `Page ${d.query.page} of ${d.pages}`)}</span><button type="button" class="btn sm" data-fx-page="${d.query.page + 1}" ${d.query.page >= d.pages ? 'disabled' : ''}>${A('التالي', 'Next')}</button></nav>` : '';
+    const list = !f || (!d && !f.error) ? `<p class="small muted">${A('جارٍ قراءة المعلومات…', 'Reading the facts…')}</p>`
+      : f.error && !d?.facts?.length ? `<p class="small" style="color:var(--clay)">${esc(f.error)}</p>`
+      : d.facts.length ? `<ul class="fxlist">${d.facts.map(row).join('')}</ul>` : `<p class="small muted panel">${qy.q ? A('لا معلومة تطابق البحث.', 'No fact matches the search.') : qy.status === 'care' ? A('لا شيء يحتاج مراجعة.', 'Nothing needs care.') : A('لا معلومات هنا.', 'No facts here.')}</p>`;
+    return `<section class="ovsec" id="ov-care" aria-labelledby="h-fx"><div class="ovsec-h"><h2 id="h-fx">${A('معلومات المشروع', 'Project facts')}</h2><p class="tiny muted">${A('كل معلومة في ذاكرة المشروع، مع أدلتها وحداثتها. «تحتاج مراجعة» تحسب كل معلومة مرة واحدة.', 'Every fact in project memory, with its evidence and freshness. "Need care" counts each fact once.')}</p></div>
+      <div class="fxbar" role="search"><input type="search" data-fx-q value="${esc(qy.q)}" placeholder="${A('ابحث في المعلومات والأدلة والمهام…', 'Search facts, evidence and work items…')}" aria-label="${A('ابحث في المعلومات', 'Search facts')}"><select data-fx-status aria-label="${A('الحالة', 'Status')}">${Object.keys(FACT_STATUS_TEXT).map(statusOpt).join('')}</select><select data-fx-area aria-label="${A('المنطقة', 'Area')}"><option value="all" ${qy.area === 'all' ? 'selected' : ''}>${A('كل المناطق', 'All areas')}</option>${areas.map(areaOpt).join('')}</select>${pathSel}<span class="tiny muted" role="status">${d ? A(`${from}–${to} من ${d.total}`, `${from}–${to} of ${d.total}`) : ''}${f?.loading ? ` · ${A('يحدّث…', 'updating…')}` : ''}</span></div>
+      ${list}${pager}</section>`;
+  }
+  // PF-0233: review a fact from Project knowledge. The Core decides every rule (the confirmation
+  // guard, legal transitions, Shared staging); this panel shows the evidence and the change, and
+  // sends the developer's decision. Every write goes to one review session (a knowledge-review
+  // work item), with console provenance. Diff text stays on this screen: it is never stored.
+  let kx = { pid: null, open: null, detail: null, detailError: null, diffs: {}, attest: {}, form: null, draft: {}, busy: false, session: null, sessionError: null };
+  const kxReset = () => { kx = { pid, open: null, detail: null, detailError: null, diffs: {}, attest: {}, form: null, draft: {}, busy: false, session: kx.pid === pid ? kx.session : null, sessionError: null }; };
+  async function loadKSession() {
+    const forPid = pid;
+    try { const d = await api(`/api/p/${forPid}/knowledge/session`); if (pid === forPid) { if (kx.pid !== forPid) kxReset(); kx.session = d.session ?? null; kx.sessionError = d.error?.message ?? null; } } catch (e) { if (pid === forPid) kx.sessionError = e.message; }
+  }
+  async function loadKDetail(id) {
+    const forPid = pid;
+    try {
+      const d = await api(`/api/p/${forPid}/facts/${encodeURIComponent(id)}`);
+      if (pid === forPid && kx.open === id) { kx.detail = d.error ? null : d; kx.detailError = d.error?.message ?? null; }
+    } catch (e) { if (pid === forPid && kx.open === id) kx.detailError = e.message; }
+  }
+  // One page (400 lines) of the change; pages are appended until the whole change was shown.
+  async function loadKDiff(id, file, { more = false, reveal = null } = {}) {
+    const cur = kx.diffs[file];
+    const showReveal = reveal ?? cur?.revealed ?? false;
+    const restart = !more || !cur || reveal !== null;
+    const offset = restart ? 0 : cur.lines.length;
+    const entry = restart ? { lines: [], revealed: showReveal, loading: true } : Object.assign(cur, { loading: true });
+    kx.diffs[file] = entry;
+    render();
+    try {
+      const d = await api(`/api/p/${pid}/facts/${encodeURIComponent(id)}/diff?${new URLSearchParams({ path: file, offset: String(offset), ...(showReveal ? { reveal: '1' } : {}) })}`);
+      if (d.error) { Object.assign(entry, { loading: false, error: d.error }); return render(); }
+      // The file changed while it was being read: start again from the first page.
+      if (entry.revision && entry.revision !== d.revision?.currentHash) { kx.diffs[file] = { lines: [], revealed: showReveal, loading: false, changedWhileReading: true }; return render(); }
+      Object.assign(entry, { loading: false, error: null, kind: d.kind, note: d.note, total: d.totalLines ?? d.lines.length, remaining: d.remaining ?? 0, masked: (entry.masked ?? 0) + (d.masked ?? 0), revealed: d.revealed === true, revision: d.revision?.currentHash ?? null, base: d.revision?.base ?? null, lines: [...entry.lines, ...d.lines] });
+    } catch (e) { Object.assign(entry, { loading: false, error: { message: e.message } }); }
+    render();
+  }
+  // A counting review of this file at this revision, from the open session (the Core's record).
+  const kxReviewed = (id, file, revision) => (kx.session?.acknowledgements ?? []).find((a) => a.factId === id && a.path === file && a.method !== 'partial' && (!revision || a.revision === revision));
+  async function kxSend(action, body, done) {
+    if (kx.busy) return;
+    kx.busy = true; render();
+    try {
+      const r = await post(`/api/p/${pid}/knowledge/${action}`, JSON.stringify({ ...(kx.session?.id ? { session: kx.session.id } : {}), ...body }), { 'Content-Type': 'application/json' });
+      kx.busy = false;
+      if (r?.started) toast(A(`بدأت جلسة مراجعة <bdi class="ltr">${esc(r.session)}</bdi>`, `Review session <bdi class="ltr">${esc(r.session)}</bdi> started`));
+      await loadKSession();
+      done?.(r);
+      if (kx.open) await loadKDetail(kx.open);
+      await loadFacts();
+      if (action !== 'review') loadProjectOverview().then(render);
+    } catch (e) {
+      kx.busy = false;
+      // PF-0238: a Shared Project may first need everyone to accept YallaFlow 1.6.0.
+      if (e.code === 'CONFIRM_MINIMUM_VERSION' && !body.acceptMinimumVersion) piUi.min = { message: e.message, ack: false, resend: () => kxSend(action, { ...body, acceptMinimumVersion: true }, done) };
+      else toast(`<span style="color:var(--clay)">${esc(why(e))}</span>`);
+    }
+    if (action !== 'review') loadIntel().then(render);
+    render();
+  }
+  const KX_EV_STATUS = { changed: { ar: 'تغيّر', en: 'changed', c: 'wait' }, unchanged: { ar: 'لم يتغيّر', en: 'unchanged', c: 'done' }, missing: { ar: 'مفقود', en: 'missing', c: 'fail' }, unknown: { ar: 'غير معروف', en: 'unknown', c: 'todo' }, unchecked: { ar: 'لا يُفحص', en: 'not a file', c: 'todo' } };
+  const KX_HISTORY = { introduced: { ar: 'أُضيفت', en: 'introduced' }, adopted: { ar: 'اعتُمدت', en: 'adopted' }, reconfirmed: { ar: 'أُكّدت من جديد', en: 'reconfirmed' }, superseded: { ar: 'استُبدلت', en: 'superseded' }, disputed: { ar: 'عليها خلاف', en: 'disputed' }, 'dispute-resolved': { ar: 'حُسم الخلاف', en: 'dispute settled' }, merged: { ar: 'دُمجت', en: 'merged' }, retired: { ar: 'لم تعد صحيحة', en: 'retired' } };
+  function kxDiff(id, e) {
+    const d = kx.diffs[e.path];
+    if (!d) return '';
+    if (d.changedWhileReading) return `<p class="tiny" style="color:var(--clay)">${A('تغيّر الملف أثناء القراءة. افتح التغيير من جديد.', 'The file changed while you were reading it. Open the change again.')}</p>`;
+    if (d.error) return `<p class="tiny" style="color:var(--clay)">${esc(d.error.code === 'EVIDENCE_SECRET_FILE' ? A('ملف أسرار: لا يعرضه YallaFlow هنا.', 'A secret file: YallaFlow does not show it here.') : d.error.message)}</p>`;
+    if (d.loading && !d.lines.length) return `<p class="tiny muted">${A('جارٍ قراءة التغيير…', 'Reading the change…')}</p>`;
+    if (d.kind === 'binary') return `<p class="tiny muted">${A('ملف ثنائي: لا يُعرض كنص.', 'A binary file: not shown as text.')}</p>`;
+    if (d.kind === 'missing') return `<p class="tiny muted">${A('الملف لم يعد موجودًا.', 'The file no longer exists.')}</p>`;
+    if (d.kind === 'directory') return `<p class="tiny muted">${A('مجلد: لا يوجد فرق نصي.', 'A folder: there is no text change.')}</p>`;
+    const cls = (line) => (line.startsWith('+++') || line.startsWith('---') ? 'h' : line.startsWith('+') ? 'a' : line.startsWith('-') ? 'r' : line.startsWith('@@') ? 'h' : '');
+    const all = !d.remaining;
+    const seen = d.lines.length;
+    const head = `<div class="kx-dh tiny"><span>${A(`السطور 1–${seen} من ${d.total}`, `Lines 1–${seen} of ${d.total}`)}</span>${all ? `<span class="t-ok">${A('عُرض التغيير كله', 'The whole change is shown')}</span>` : `<span class="t-you">${A(`${d.remaining} سطر لم تُعرض بعد`, `${d.remaining} lines not shown yet`)}</span>`}${d.masked && !d.revealed ? `<span>${A(`${d.masked} قيمة سرية مخفية`, `${d.masked} secret values masked`)} <button type="button" class="linkish" data-kx-reveal="${esc(e.path)}">${A('اعرضها', 'Reveal')}</button></span>` : d.revealed ? `<span class="t-you">${A('القيم السرية ظاهرة على هذه الشاشة فقط', 'Secret values shown on this screen only')} <button type="button" class="linkish" data-kx-hide="${esc(e.path)}">${A('أخفها', 'Hide')}</button></span>` : ''}</div>`;
+    const body = d.lines.length ? `<pre class="kx-diff" dir="ltr" tabindex="0" aria-label="${esc(A(`التغيير في ${e.path}`, `Change in ${e.path}`))}">${d.lines.map((line) => `<span class="${cls(line)}">${esc(line) || ' '}</span>`).join('')}</pre>` : `<p class="tiny muted">${A('لا يوجد تغيير.', 'No change.')}</p>`;
+    const more = all ? '' : `<button type="button" class="btn sm" data-kx-more="${esc(e.path)}" ${d.loading ? 'disabled' : ''}>${A(`اعرض ${Math.min(400, d.remaining)} سطرًا أخرى`, `Show the next ${Math.min(400, d.remaining)} lines`)}</button>`;
+    return `${d.note ? `<p class="tiny muted">${esc(d.note)}</p>` : ''}${head}${body}${more}`;
+  }
+  function kxEvidence(x, e, act) {
+    const st = e.type === 'repository' ? (KX_EV_STATUS[e.status] ?? KX_EV_STATUS.unknown) : KX_EV_STATUS.unchecked;
+    const size = e.lines && !e.lines.binary ? ` <span class="tiny muted ltr">+${e.lines.added} −${e.lines.removed}</span>` : '';
+    const d = kx.diffs[e.path];
+    const done = e.status === 'changed' ? kxReviewed(x.id, e.path, d?.revision) : null;
+    let review = '';
+    if (e.type === 'repository' && e.status === 'changed') {
+      if (e.secretFile) review = `<p class="tiny muted">${A('ملف أسرار (مثل .env): لا يعرضه YallaFlow في الكونسول. راجعه وأكّده من الطرفية، أو صحّح المعلومة.', 'A secret file (such as .env): YallaFlow does not show it in the console. Review and confirm it from the terminal, or correct the fact.')}</p>`;
+      else if (done) review = `<p class="tiny t-ok">✓ ${done.method === 'attested' ? A('راجعته (بإقرارك)', 'Reviewed (by your attestation)') : A('راجعته كاملًا', 'Reviewed in full')}</p>`;
+      else if (!d) review = act ? `<button type="button" class="btn sm" data-kx-diff="${esc(e.path)}" aria-expanded="false">${A('اعرض التغيير التقني', 'Show the technical change')}</button>` : '';
+      else if (d.revision && !d.loading && !d.error && act) {
+        const all = !d.remaining;
+        review = all
+          ? `<button type="button" class="btn sm you" data-kx-ack="${esc(e.path)}" data-kx-method="full" ${kx.busy ? 'disabled' : ''}>${A('راجعت التغيير كله', 'I reviewed the whole change')}</button>`
+          : `<label class="kx-attest tiny"><input type="checkbox" data-kx-attest="${esc(e.path)}" ${kx.attest[e.path] ? 'checked' : ''}> ${A(`رأيت ${d.lines.length} من ${d.total} سطر. راجعت الباقي بطريقة أخرى.`, `You have seen ${d.lines.length} of ${d.total} lines. I reviewed the rest another way.`)}</label><button type="button" class="btn sm" data-kx-ack="${esc(e.path)}" data-kx-method="attest" ${kx.attest[e.path] && !kx.busy ? '' : 'disabled'}>${A('سجّل المراجعة', 'Record the review')}</button>`;
+      }
+    } else if (e.status === 'missing' && act) review = `<p class="tiny muted">${A('الملف لم يعد موجودًا: صحّح المعلومة أو أعلن أنها لم تعد صحيحة.', 'The file is gone: correct the fact or retire it.')}</p>`;
+    // PF-0238: the technical Git change stays folded until asked for; the review buttons stay outside it.
+    const techKey = `${pid}:kxd:${x.id}:${e.path}`;
+    const tech = d ? `<details class="disclosure kx-tech" data-overview="${esc(techKey)}" ${overviewExpanded.has(techKey) ? 'open' : ''}><summary class="tiny">${A('التغيير التقني', 'The technical change')}<span class="more-label">${A('اعرضه', 'Show')}</span><span class="less-label">${A('أخفه', 'Hide')}</span></summary>${kxDiff(x.id, e)}</details>` : '';
+    const shared = act && e.type === 'repository' && ['changed', 'missing'].includes(e.status) && canAct(pid) && !readOnly ? `<button type="button" class="linkish tiny" data-pi-review-file="${esc(e.path)}">${A('اطلب من الوكيل مراجعة كل المعلومات التي تستشهد بهذا الملف', 'Ask the agent to review every fact citing this file')}</button>` : '';
+    return `<li class="kx-ev"><div class="kx-evh"><span class="ltr small">${esc(e.path ?? e.text ?? '')}</span><span class="chip ${st.c}">${L(st)}</span>${size}</div>${tech}${review || shared ? `<div class="kx-row">${review}${shared}</div>` : ''}</li>`;
+  }
+  function kxPanel(x) {
+    const det = kx.detail?.fact?.id === x.id ? kx.detail : null;
+    if (!det) return `<div class="kx-panel"><p class="tiny ${kx.detailError ? '' : 'muted'}" ${kx.detailError ? 'style="color:var(--clay)"' : ''}>${esc(kx.detailError ?? '') || A('جارٍ القراءة…', 'Reading…')}</p></div>`;
+    const act = canAct(pid);
+    const active = ['current', 'disputed'].includes(det.fact.state);
+    const ev = det.evidence ?? [];
+    const changed = ev.filter((e) => e.type === 'repository' && e.status === 'changed');
+    const missing = ev.filter((e) => e.type === 'repository' && e.status === 'missing');
+    const open = changed.filter((e) => !kxReviewed(x.id, e.path, kx.diffs[e.path]?.revision));
+    const blocker = det.fact.state === 'disputed' ? A('المعلومة عليها خلاف: صحّحها أو أعلن أنها لم تعد صحيحة.', 'This fact is disputed: correct it or retire it.')
+      : missing.length ? A('دليل مفقود: لا يمكن تأكيدها.', 'Evidence is missing: it cannot be confirmed.')
+      : open.length ? A(`راجع التغيير في ${open.length} ملف أولًا.`, `Review the change in ${open.length} file(s) first.`) : '';
+    const f = kx.form;
+    const area = (name, label, value = '') => `<label class="fld">${label}<textarea name="${name}" rows="2" maxlength="1000" dir="auto">${esc(kx.draft[name] ?? value)}</textarea></label>`;
+    const evDefault = (changed.length ? changed : ev.filter((e) => e.type === 'repository')).map((e) => e.path).join(', ');
+    const form = !act || !active || !f ? '' : `<form class="kx-form" data-kx-form="${f}">${f === 'confirm' ? area('note', A('ملاحظة (اختيارية)', 'Note (optional)'))
+      : f === 'correct' ? area('summary', A('ما الصحيح الآن؟', 'What is true now?'), det.fact.summary) + `<label class="fld">${A('الأدلة (مسارات مفصولة بفواصل)', 'Evidence (paths, comma separated)')}<input name="evidence" class="ltr" value="${esc(kx.draft.evidence ?? evDefault)}"></label>`
+      : f === 'dispute' ? area('reason', A('ما الذي يتعارض؟', 'What conflicts?')) + `<label class="fld">${A('الدليل المتعارض', 'Conflicting evidence')}<input name="evidence" class="ltr" value="${esc(kx.draft.evidence ?? evDefault)}"></label>`
+      : area('reason', A('لماذا لم تعد صحيحة؟', 'Why is it no longer true?')) + `<p class="tiny muted">${A('تبقى في التاريخ وتخرج من المعرفة الحالية. لا شيء يحل محلها.', 'It stays in history and leaves current knowledge. Nothing replaces it.')}</p>`}
+      <div class="kx-row"><button type="submit" class="btn sm ${f === 'retire' ? 'danger' : 'you'}" ${kx.busy ? 'disabled' : ''}>${{ confirm: A('أكّد أنها ما زالت صحيحة', 'Confirm it is still true'), correct: A('سجّل التصحيح', 'Record the correction'), dispute: A('سجّل الخلاف', 'Record the dispute'), retire: A('أعلن أنها لم تعد صحيحة', 'Retire the fact') }[f]}</button><button type="button" class="btn sm ghost" data-kx-cancel>${A('إلغاء', 'Cancel')}</button></div></form>`;
+    const btn = (k, label, disabled = false, title = '') => `<button type="button" class="btn sm ${f === k ? 'on' : ''}" data-kx-act="${k}" ${disabled ? 'disabled' : ''} ${title ? `title="${esc(title)}"` : ''} aria-expanded="${f === k}">${label}</button>`;
+    const actions = act && active ? `<h3 class="tiny">${A('قرارك', 'Your decision')}</h3><div class="kx-row">${btn('confirm', A('ما زالت صحيحة — أكّدها', 'Still true — confirm it'), Boolean(blocker), blocker)}${btn('correct', A('صحّح الصياغة', 'Correct the statement'))}${det.fact.state === 'current' ? btn('dispute', A('سجّل خلافًا', 'Mark as disputed')) : ''}${btn('retire', A('لم تعد صحيحة — أخرجها', 'No longer true — retire it'))}</div>${blocker ? `<p class="tiny muted">${blocker}</p>` : ''}` : !act ? `<p class="tiny muted">${A('هذا الكونسول للعرض فقط هنا.', 'This console is view-only here.')}</p>` : '';
+    const retired = det.fact.retired ? `<p class="tiny">${A('لم تعد صحيحة', 'Retired')}: ${esc(det.fact.retired.reason)} <span class="muted ltr">(${esc(det.fact.retired.workId ?? '')} · ${esc(String(det.fact.retired.at ?? '').slice(0, 10))})</span></p>` : '';
+    const hist = (det.history ?? []).slice().reverse().map((h) => `<li class="tiny"><span class="ltr muted">${esc(String(h.at ?? '').slice(0, 16).replace('T', ' '))}</span> ${L(KX_HISTORY[h.action] ?? { ar: h.action, en: h.action })}${h.workId ? ` · <a class="ltr" href="#/item/${encodeURIComponent(h.workId)}">${esc(h.workId)}</a>` : ''}${h.reason || h.summary ? ` — <span dir="auto">${esc(h.reason ?? h.summary)}</span>` : ''}${h.previousEvidence ? ` <span class="muted">${A(`(${h.previousEvidence} دليل سابق محفوظ)`, `(${h.previousEvidence} earlier evidence kept)`)}</span>` : ''}</li>`).join('');
+    return `<div class="kx-panel" role="region" aria-label="${esc(A(`مراجعة ${x.id}`, `Review ${x.id}`))}">${retired}<h3 class="tiny">${A('الأدلة', 'Evidence')}</h3><ul class="kx-evl">${ev.map((e) => kxEvidence(x, e, act && active)).join('') || `<li class="tiny muted">${A('لا أدلة.', 'No evidence.')}</li>`}</ul>${actions}${form}<details class="kx-hist"><summary class="tiny">${A(`التاريخ (${(det.history ?? []).length})`, `History (${(det.history ?? []).length})`)}</summary><ul>${hist}</ul></details></div>`;
+  }
+  function kxTray() {
+    const s = kx.pid === pid ? kx.session : null;
+    if (!s) return '';
+    const n = (s.actions ?? []).length;
+    const act = canAct(pid);
+    const st = kSessState(s); // PF-0239: the same status as Pending actions and the session's page
+    const pending = s.progress?.pending ?? 0;
+    const finishWhy = pending ? A('قرّر في اقتراحات الوكيل أولًا', 'Decide on the agent proposals first') : n ? A('يسجّل فحص الذاكرة ويغلق الجلسة', 'Records a memory check and completes the session') : A('لا يوجد تغيير مسجّل بعد', 'No change recorded yet');
+    return `<div class="kx-tray" role="status"><span class="kx-dot ${st.key === 'agent' ? 'busy' : ''}" aria-hidden="true"></span><div class="grow"><b>${A('جلسة مراجعة مفتوحة', 'Review session open')}</b> <a class="ltr" href="#/item/${encodeURIComponent(s.id)}">${esc(s.id)}</a> <span class="chip ${st.tone}"><i></i>${esc(st.label)}</span><div class="tiny muted">${A(`${(s.facts ?? []).length} معلومة · ${n} تغيير مسجّل`, `${(s.facts ?? []).length} facts · ${n} changes recorded`)}${(s.proposals ?? []).length ? A(` · ${s.proposals.length} اقتراح من الوكيل`, ` · ${s.proposals.length} agent proposals`) : ''}</div></div>${act ? `<button type="button" class="btn sm you" data-kx-finish ${n && !pending && !kx.busy ? '' : 'disabled'} title="${esc(finishWhy)}">${A('أنهِ المراجعة', 'Finish review')}</button>` : ''}</div>`;
+  }
   const UNDERSTANDING_TEXT = {
     PROJECT_UNDERSTANDING_REQUIRED: { tone: 'wait', title: { ar: 'فهم المشروع مطلوب', en: 'Project understanding needed' }, body: { ar: 'هذا مشروع قائم. قبل أي عمل هندسي، يكتشف الوكيل المشروع بأدلة، ثم تراجع أنت المسودة وتوافق عليها.', en: 'This is an existing project. Before engineering work, your agent discovers it with evidence, then you review and approve the draft.' } },
     PROJECT_UNDERSTANDING_IN_PROGRESS: { tone: 'active', title: { ar: 'اكتشاف المشروع جارٍ', en: 'Project discovery in progress' }, body: { ar: 'الوكيل يجمع فهم المشروع وأدلته. ستحتاج المسودة إلى مراجعتك قبل الموافقة عليها.', en: 'Your agent is collecting project understanding and evidence. The draft will need your review before it is approved.' } },
@@ -2880,6 +3326,8 @@
   };
   const FRESH_TEXT = { fresh: { ar: 'حديث', en: 'fresh' }, 'may-be-stale': { ar: 'قد يكون قديمًا', en: 'may be stale' }, 'stale-evidence': { ar: 'دليله مفقود', en: 'evidence missing' }, unknown: { ar: 'غير معروف', en: 'unknown' }, historical: { ar: 'تاريخي', en: 'historical' } };
   const BASIS_TEXT = { declared: { ar: 'مُعلن في ملف', en: 'declared in a file' }, detected: { ar: 'موجود كملف', en: 'detected (file present)' }, inferred: { ar: 'مستنتج من العدد', en: 'inferred from counts' } };
+  // PF-0224: technology kinds in words (the Core's kind stays the value).
+  const KIND_TEXT = { framework: { ar: 'إطار عمل', en: 'framework' }, runtime: { ar: 'بيئة تشغيل', en: 'runtime' }, database: { ar: 'قاعدة بيانات', en: 'database' }, cache: { ar: 'تخزين مؤقت', en: 'cache' }, queue: { ar: 'طابور رسائل', en: 'queue' }, search: { ar: 'بحث', en: 'search' }, container: { ar: 'حاويات', en: 'container' }, 'container image': { ar: 'صورة حاوية', en: 'container image' }, 'package manager': { ar: 'مدير الحزم', en: 'package manager' }, ci: { ar: 'تكامل مستمر', en: 'CI' }, ecosystem: { ar: 'منظومة', en: 'ecosystem' }, lockfile: { ar: 'ملف قفل', en: 'lockfile' }, language: { ar: 'لغة', en: 'language' } };
   function understandingCard(u, compact = false) {
     const t = UNDERSTANDING_TEXT[u.state] ?? UNDERSTANDING_TEXT.PROJECT_UNDERSTANDING_UNAVAILABLE;
     const baseline = u.baselineId && byId(u.baselineId);
@@ -2920,81 +3368,849 @@
     if (!g || g.sharedMode || g.lane || !g.branch || !g.integrationBranch || g.branch === g.integrationBranch) return '';
     return `<div class="awarn" role="note"><p class="small">${A(`أنت على <span class="ltr">${esc(g.branch)}</span> وليس على فرع الدمج <span class="ltr">${esc(g.integrationBranch)}</span>. دون Shared Project Mode، المهمة التي تُنشأ هنا قد تأخذ نفس رقم مهمة زميلك على فرع آخر.`, `You are on <span class="ltr">${esc(g.branch)}</span>, not the integration branch <span class="ltr">${esc(g.integrationBranch)}</span>. Without Shared Project Mode, work created here can get the same ID as a teammate's on another branch.`)}</p>${g.canEnableShared && !readOnly ? `<button type="button" class="btn sm ghost" data-shared-open>${A('فعّل Shared Project Mode…', 'Turn on Shared Project Mode…')}</button>` : `<p class="tiny">${A('فعّله بـ', 'Turn it on with')} <code class="ltr">yallaflow shared enable</code></p>`}</div>`;
   }
+  // ---------- PF-0238: the Project Intelligence Center — six sections of Project knowledge ----------
+  // Overview, Architecture, Business flows, Modules, Technology stack and Knowledge management, as
+  // tabs (#/overview/<section>). Everything shown is read from the Core: the intelligence document
+  // (GET /intelligence — computed from code and project memory, no agent), the fact browser, and
+  // the open knowledge sessions. An agent is asked only when the developer presses a button, and
+  // nothing the agent records enters project memory before the developer approves it here.
+  const PI_TABS = ['overview', 'architecture', 'flows', 'modules', 'stack', 'knowledge'];
+  const PI_TAB_TEXT = { overview: { ar: 'نظرة عامة', en: 'Overview' }, architecture: { ar: 'المعمارية', en: 'Architecture' }, flows: { ar: 'مسارات العمل', en: 'Business flows' }, modules: { ar: 'الوحدات', en: 'Modules' }, stack: { ar: 'التقنيات', en: 'Technology stack' }, knowledge: { ar: 'إدارة المعرفة', en: 'Knowledge management' } };
+  const piTab = () => { const id = route().id; return PI_TABS.includes(id) ? id : 'overview'; };
+  let intel = { pid: null, data: null, error: null, loading: false, seq: 0 };
+  async function loadIntel({ fresh = false } = {}) {
+    const forPid = pid;
+    if (intel.pid !== forPid) intel = { pid: forPid, data: null, error: null, loading: false, seq: 0 };
+    const seq = ++intel.seq;
+    intel.loading = true;
+    try {
+      const data = await api(`/api/p/${forPid}/intelligence${fresh ? '?refresh=1' : ''}`);
+      if (intel.pid === forPid && intel.seq === seq) Object.assign(intel, { data, error: null, loading: false });
+    } catch (e) {
+      if (intel.pid === forPid && intel.seq === seq) Object.assign(intel, { error: e.message, loading: false });
+    }
+  }
+  // The open intelligence session (agent drafts of the product, modules and business flows).
+  let isess = { pid: null, session: null, error: null };
+  async function loadISession() {
+    const forPid = pid;
+    try { const d = await api(`/api/p/${forPid}/knowledge/session?purpose=intelligence`); if (pid === forPid) isess = { pid: forPid, session: d.session ?? null, error: d.error?.message ?? null }; } catch (e) { if (pid === forPid) isess = { pid: forPid, session: isess.pid === forPid ? isess.session : null, error: e.message }; }
+  }
+  const piI = () => (intel.pid === pid ? intel.data : null);
+  const piSess = () => (isess.pid === pid ? isess.session : null);
+  const piRSess = () => (kx.pid === pid ? kx.session : null);
+  // What this console sent to an agent, by session (memory of this page only; never stored).
+  const askLog = {};
+  let piAsk = { pid: null, form: null, busy: false, result: null, error: null, plan: null };
+  let piBusy = false;
+  let piFocus = null;
+  const piUi = { arch: { zoom: null, sel: null, minWeight: null, basis: 'all' }, flow: { sel: null, step: null }, mod: { sel: null, tests: false }, stack: { dev: 'all', used: 'all' }, prop: { decline: null, outcome: {} }, draft: { reject: null, outcome: {} }, min: null };
+  const kxPicked = new Set(); // facts selected for an agent review
+  const propPicked = new Set(); // agent proposals selected for a batch decision
+  const draftPicked = new Set(); // agent drafts selected for a batch approval
+  function piResetFor() {
+    if (piAsk.pid === pid) return;
+    piAsk = { pid, form: null, busy: false, result: null, error: null, plan: null };
+    Object.assign(piUi, { arch: { zoom: null, sel: null, minWeight: null, basis: 'all' }, flow: { sel: null, step: null }, mod: { sel: null, tests: false }, prop: { decline: null, outcome: {} }, draft: { reject: null, outcome: {} }, min: null });
+    kxPicked.clear(); propPicked.clear(); draftPicked.clear();
+  }
+  const piBasisText = { detected: { ar: 'مكتشف من الكود', en: 'detected from code' }, verified: { ar: 'معلومة مؤكدة', en: 'verified fact' }, inferred: { ar: 'استنتاج معتمد', en: 'approved inference' }, unresolved: { ar: 'غير محسوم', en: 'unresolved' } };
+  const piBasisTip = { detected: { ar: 'استخرجه YallaFlow آليًا من الكود (أوامر import وملفات التعريف).', en: 'Extracted automatically from the code (import statements and manifests).' }, verified: { ar: 'من معلومة معتمدة ومؤكدة وأدلتها لم تتغيّر.', en: 'From an approved, confirmed fact whose evidence has not changed.' }, inferred: { ar: 'من معلومة معتمدة سُجّلت كاستنتاج.', en: 'From an approved fact recorded as an inference.' }, unresolved: { ar: 'من معلومة غير محسومة أو عليها خلاف أو تغيّر دليلها.', en: 'From a fact that is unresolved, disputed or whose evidence changed.' } };
+  const piRel = (b) => `<span class="pi-rel r-${esc(b)}" title="${esc(L(piBasisTip[b] ?? piBasisTip.detected))}">${L(piBasisText[b] ?? { ar: esc(b), en: esc(b) })}</span>`;
+  const piLegend = () => `<div class="pi-legend" role="note"><span class="tiny muted">${A('أساس العلاقة:', 'Relationship basis:')}</span>${['detected', 'verified', 'inferred', 'unresolved'].map((b) => `<span class="pi-lg"><svg width="28" height="8" aria-hidden="true" focusable="false"><line class="pe e-${b}" x1="1" y1="4" x2="27" y2="4"/></svg>${piRel(b)}</span>`).join('')}</div>`;
+  const STEP_BASIS_TEXT = { code: { ar: 'من الكود', en: 'code' }, documented: { ar: 'موثّق', en: 'documented' }, inferred: { ar: 'استنتاج', en: 'inferred' }, question: { ar: 'سؤال مفتوح', en: 'open question' } };
+  const STEP_EV_TEXT = { unchanged: { ar: 'الدليل لم يتغيّر', en: 'evidence unchanged', c: 'done' }, changed: { ar: 'تغيّر الدليل', en: 'evidence changed', c: 'wait' }, missing: { ar: 'الدليل مفقود', en: 'evidence missing', c: 'fail' }, unchecked: { ar: 'لا يُفحص آليًا', en: 'not checked', c: 'todo' }, none: { ar: 'بلا دليل', en: 'no evidence', c: 'todo' } };
+  const stepBasis = (b) => `<span class="pi-sb sb-${esc(b ?? 'code')}">${L(STEP_BASIS_TEXT[b ?? 'code'] ?? { ar: esc(b), en: esc(b) })}</span>`;
+  const freshChip = (x) => (!x ? '' : x.state === 'disputed' ? `<span class="chip fail"><i></i>${A('عليها خلاف', 'disputed')}</span>` : `<span class="chip ${x.freshness === 'fresh' ? 'done' : x.freshness === 'unknown' ? 'todo' : 'wait'}"><i></i>${L(FRESH_TEXT[x.freshness] ?? FRESH_TEXT.unknown)}</span>`) + (x?.confidence === 'unresolved' ? ` <span class="chip you">${A('غير محسومة', 'unresolved')}</span>` : '');
+  const factRef = (id) => `<button type="button" class="linkish ltr pi-fref" data-pi-fact="${esc(id)}" title="${esc(A('افتحها في إدارة المعرفة', 'Open it in Knowledge management'))}">${esc(id)}</button>`;
+  const refPath = (ref) => String(ref ?? '').replace(/[#:].*$/, '');
+  const evRef = (ref, status) => `<span class="pi-ev ltr" title="${esc(ref)}">${esc(ref)}${status && STEP_EV_TEXT[status] && status !== 'unchanged' ? ` <span class="chip ${STEP_EV_TEXT[status].c} tiny">${L(STEP_EV_TEXT[status])}</span>` : ''}</span>`;
+  const piList = (list, fn = (x) => `<span dir="auto">${esc(x)}</span>`) => (list?.length ? `<ul class="pi-ul">${list.map((x) => `<li>${fn(x)}</li>`).join('')}</ul>` : '');
+  const piMermaidId = (s, i) => `n${i}_${String(s).replace(/[^A-Za-z0-9]/g, '').slice(0, 24)}`;
+  const mmText = (s) => String(s ?? '').replace(/["\n\r]/g, ' ').replace(/[<>]/g, '').slice(0, 90);
+  const canDecide = () => canAct(pid) && !readOnly;
+  // SVG text has no dir=auto: each label gets the direction of its own script.
+  const tdir = (t) => (/[\u0590-\u08FF]/.test(String(t)) ? 'rtl' : 'ltr');
+  const viewOnlyNote = () => `<p class="tiny muted pi-ro">${ic('lock')} ${A('هذا الكونسول للعرض فقط لهذا المشروع: القرارات وطلبات الوكيل غير متاحة هنا.', 'This console is view-only for this project: decisions and agent requests are not available here.')}</p>`;
+
+  // ----- sessions: one status, used by the tray, Pending actions and the item page (PF-0239) -----
+  const sessFor = (id) => [piRSess(), piSess()].find((s) => s && s.id === id) ?? null;
+  function sessAgentBusy(s) {
+    if (!s) return false;
+    const a = askLog[s.id];
+    const live = agentsOn && agent?.pid === pid ? agent.session : null;
+    if (live && live.workId === s.id && (live.status === 'working' || (live.provider === 'claude' && live.connected && live.status !== 'idle'))) return true;
+    if (!a?.delivered || Date.now() - a.at > 20 * 60000) return false;
+    if (live && live.status === 'working') return true;
+    return s.purpose === 'intelligence' ? !(s.drafts ?? []).length : (s.progress?.proposed ?? 0) < (s.progress?.facts ?? 0);
+  }
+  function kSessState(s) {
+    if (!s) return null;
+    const p = s.progress ?? {};
+    if (s.stage === 'DONE') return { key: 'finished', tone: 'done', label: A('اكتملت', 'Finished') };
+    if (p.pending) return { key: 'proposals', tone: 'you', n: p.pending, label: A(`${p.pending} اقتراح من الوكيل بانتظار قرارك`, `${p.pending} agent proposal${p.pending === 1 ? '' : 's'} await${p.pending === 1 ? 's' : ''} your decision`) };
+    if (p.draftsPending) return { key: 'drafts', tone: 'you', n: p.draftsPending, label: A(`${p.draftsPending} مسودة بانتظار موافقتك`, `${p.draftsPending} draft${p.draftsPending === 1 ? '' : 's'} await${p.draftsPending === 1 ? 's' : ''} approval`) };
+    if (sessAgentBusy(s)) return { key: 'agent', tone: 'active', label: s.purpose === 'intelligence' ? A('الوكيل يكتب المسودات', 'Agent drafting') : A('الوكيل يراجع', 'Agent reviewing') };
+    if (s.purpose === 'intelligence') return { key: 'open', tone: 'you', label: (s.drafts ?? []).length ? A('بانتظار إنهائك للجلسة', 'Waiting for you to finish it') : A('مفتوحة، بلا مسودات بعد', 'Open, no drafts yet') };
+    return { key: 'open', tone: 'you', label: A('بانتظار مراجعتك', 'Waiting for your review') };
+  }
+
+  // ----- actions -----
+  async function kPost(action, body) {
+    return post(`/api/p/${pid}/knowledge/${action}`, JSON.stringify(body), { 'Content-Type': 'application/json' });
+  }
+  const minNeeded = (r) => r?.code === 'CONFIRM_MINIMUM_VERSION' ? ((r.result?.results ?? []).find((x) => /--accept-minimum-version/.test(x.error ?? ''))?.error ?? '') : null;
+  async function piReloadKnowledge() {
+    await Promise.all([loadKSession(), loadISession()]);
+    await Promise.all([loadIntel(), loadFacts()]);
+  }
+  // One decision on agent drafts or proposals. A Shared Project may first need the developer to
+  // accept that everyone needs YallaFlow 1.6.0: the request is then shown again with that tick.
+  async function kDecide(action, body, done) {
+    if (piBusy) return;
+    piBusy = true; render();
+    try {
+      const r = await kPost(action, body);
+      const min = minNeeded(r);
+      if (min !== null && !body.acceptMinimumVersion) piUi.min = { message: min, ack: false, resend: () => kDecide(action, { ...body, acceptMinimumVersion: true }, done) };
+      done?.(r);
+    } catch (e) {
+      if (e.code === 'CONFIRM_MINIMUM_VERSION' && !body.acceptMinimumVersion) piUi.min = { message: e.message, ack: false, resend: () => kDecide(action, { ...body, acceptMinimumVersion: true }, done) };
+      else toast(`<span style="color:var(--clay)">${esc(why(e))}</span>`);
+    }
+    piBusy = false;
+    await piReloadKnowledge();
+    render();
+  }
+  function piMinBox() {
+    const m = piUi.min;
+    if (!m) return '';
+    return `<section class="pi-min" role="alertdialog" aria-labelledby="pi-min-h"><h3 id="pi-min-h" class="small">${A('هذا القرار يرفع الإصدار المطلوب لهذا المشروع', 'This decision raises the version this project requires')}</h3>
+      <p class="tiny" dir="auto">${esc(m.message || A('هذا مشروع مشترك: بعد هذا القرار يحتاج كل من يعمل عليه إلى YallaFlow 1.6.0 أو أحدث.', 'This is a Shared Project: after this decision everyone who works on it needs YallaFlow 1.6.0 or later.'))}</p>
+      <label class="kx-attest small"><input type="checkbox" data-pi-min-ack ${m.ack ? 'checked' : ''}> ${A('اشترط YallaFlow 1.6.0 لكل من يعمل على هذا المشروع', 'Require YallaFlow 1.6.0 for everyone on this project')}</label>
+      <div class="kx-row"><button type="button" class="btn sm you" data-pi-min-send ${m.ack && !piBusy ? '' : 'disabled'}>${A('أرسل القرار مرة أخرى', 'Send the decision again')}</button><button type="button" class="btn sm ghost" data-pi-min-cancel>${A('إلغاء', 'Cancel')}</button></div></section>`;
+  }
+  // An explicit request for agent help. Never sent on page open.
+  async function askAgent(body) {
+    piResetFor();
+    if (piAsk.busy) return;
+    piAsk.busy = true; piAsk.error = null; render();
+    try {
+      const r = await kPost('ask', body);
+      piAsk.result = { ...r, at: Date.now(), task: body.task, target: body.target ?? null };
+      askLog[r.session] = { task: body.task, delivered: Boolean(r.delivery?.delivered), provider: r.delivery?.provider ?? null, at: Date.now() };
+      piAsk.form = null; piAsk.plan = null;
+      if (body.task === 'review') kxPicked.clear();
+      toast(r.delivery?.delivered ? A(`أُرسل الطلب إلى ${esc(PROVIDER[r.delivery.provider] ?? 'الوكيل')}.`, `The request was sent to ${esc(PROVIDER[r.delivery.provider] ?? 'your agent')}.`) : A('لم يُرسل الطلب لأي وكيل: انسخه وأعطه لوكيلك.', 'The request was not sent to an agent: copy it and give it to your agent.'));
+    } catch (e) {
+      piAsk.error = e.code === 'NOTHING_TO_REVIEW' ? A('لا شيء في هذا الاختيار يحتاج مراجعة: أدلة هذه المعلومات لم تتغيّر ولا خلاف عليها.', 'Nothing in this selection needs a review: the evidence of these facts did not change and none is disputed.') : why(e);
+    }
+    piAsk.busy = false;
+    await Promise.all([loadKSession(), loadISession()]);
+    syncPiPoll();
+    render();
+  }
+  async function loadReviewPlan(scope) {
+    const forPid = pid;
+    piAsk.form = null;
+    piAsk.plan = { scope, data: null, error: null, loading: true, start: false };
+    render();
+    const p = new URLSearchParams();
+    for (const id of scope.facts ?? []) p.append('fact', id);
+    if (scope.stale || !(scope.facts ?? []).length) p.set('stale', '1');
+    if (scope.area) p.set('area', scope.area);
+    if (scope.path) p.set('path', scope.path);
+    if (scope.evidencePath) p.set('evidencePath', scope.evidencePath);
+    try {
+      const data = await api(`/api/p/${forPid}/knowledge/plan?${p}`);
+      if (pid === forPid && piAsk.plan?.scope === scope) Object.assign(piAsk.plan, { data, loading: false });
+    } catch (e) {
+      if (pid === forPid && piAsk.plan?.scope === scope) Object.assign(piAsk.plan, { error: e.message, loading: false });
+    }
+    render();
+    document.querySelector('[data-pi-plan]')?.focus();
+  }
+  // Polls the sessions while an agent request this page sent may still be recording.
+  let piPollTimer = null;
+  function piPollWanted() {
+    if (route().v !== 'overview' || !pid) return false;
+    return [piRSess(), piSess()].some((s) => s && askLog[s.id]?.delivered && Date.now() - askLog[s.id].at < 30 * 60000 && kSessState(s)?.key !== 'finished');
+  }
+  function syncPiPoll() {
+    if (piPollWanted()) { if (!piPollTimer) piPollTimer = setInterval(piPoll, 4000); }
+    else if (piPollTimer) { clearInterval(piPollTimer); piPollTimer = null; }
+  }
+  async function piPoll() {
+    if (!piPollWanted()) return syncPiPoll();
+    const before = JSON.stringify([piRSess()?.progress, piSess()?.progress, (piSess()?.drafts ?? []).length]);
+    await Promise.all([loadKSession(), loadISession()]);
+    const after = JSON.stringify([piRSess()?.progress, piSess()?.progress, (piSess()?.drafts ?? []).length]);
+    if (before !== after) await loadIntel();
+    if (route().v === 'overview') render();
+  }
+
+  // ----- the agent request form, the review plan and the delivery outcome -----
+  const ASK_TITLE = { intelligence: { ar: 'اطلب من وكيلك وصف المنتج والوحدات', en: 'Ask your agent to describe the product and modules' }, flows: { ar: 'اطلب من وكيلك رسم مسارات العمل', en: 'Ask your agent to map the business flows' }, update: { ar: 'اطلب من وكيلك التحقق من هذا الوصف وتحديثه', en: 'Ask your agent to recheck and update this description' } };
+  function piAskForm() {
+    const f = piAsk.form;
+    if (!f) return '';
+    const startOk = agentsOn;
+    return `<form class="pi-askf panel" data-pi-askform data-keep="pi-ask:${esc(f.task)}:${esc(f.target ?? '')}"><h3 class="small">${L(ASK_TITLE[f.task])}${f.target ? ` <span class="ltr tag">${esc(f.target)}</span>` : ''}</h3>
+      <label class="fld small">${f.task === 'update' ? A('ما الذي تغيّر أو يجب التحقق منه؟ (اختياري)', 'What changed or should be checked? (optional)') : A('ركّز على (اختياري)', 'Focus on (optional)')}<input name="focus" maxlength="500" dir="auto" placeholder="${esc(f.task === 'flows' ? A('مثل: الدفع والاسترداد', 'e.g. payment and refunds') : '')}"></label>
+      ${startOk ? `<label class="kx-attest tiny"><input type="checkbox" name="start"> ${A('إن لم تكن هناك جلسة وكيل مفتوحة، ابدأ Codex لهذا الطلب', 'If no agent session is open, start Codex for this request')}</label>` : ''}
+      <p class="tiny muted">${A('يفتح YallaFlow جلسة معرفة مسجّلة ويرسل الطلب لجلسة وكيلك. الوكيل يقرأ الكود ولا يغيّر ملفات المشروع، ويسجّل مسودات تنتظر موافقتك هنا.', 'YallaFlow opens a tracked knowledge session and sends the request to your agent session. The agent reads the code, changes no project file, and records drafts that wait for your approval here.')}</p>
+      <div class="kx-row"><button type="submit" class="btn sm go" ${piAsk.busy ? 'disabled' : ''}>${piAsk.busy ? A('يرسل…', 'Sending…') : A('أرسل إلى وكيلي', 'Send to my agent')}</button><button type="button" class="btn sm ghost" data-pi-ask-cancel>${A('إلغاء', 'Cancel')}</button></div></form>`;
+  }
+  function piPlanPanel() {
+    const p = piAsk.plan;
+    if (!p) return '';
+    const t = p.data?.totals;
+    const files = (p.data?.files ?? []).slice(0, 12);
+    const more = (p.data?.files ?? []).length - files.length;
+    const body = p.loading ? `<p class="tiny muted">${A('يحسب الخطة…', 'Working out the plan…')}</p>`
+      : p.error ? `<p class="tiny" style="color:var(--clay)">${esc(p.error)}</p>`
+      : !t?.facts ? `<p class="small">${A('لا شيء في هذا الاختيار يحتاج مراجعة: أدلة هذه المعلومات لم تتغيّر ولا خلاف عليها.', 'Nothing in this selection needs a review: the evidence of these facts did not change and none is disputed.')}</p>`
+      : `<p class="small"><b>${A(`${t.facts} معلومة · ${t.files} ملف للقراءة`, `${t.facts} fact${t.facts === 1 ? '' : 's'} · ${t.files} file${t.files === 1 ? '' : 's'} to read`)}</b>${t.sharedFiles ? A(` · ${t.sharedFiles} ملف مشترك بين أكثر من معلومة`, ` · ${t.sharedFiles} shared by several facts`) : ''}</p>
+        <p class="tiny muted">${A(`كل ملف يُقرأ مرة واحدة${t.readsSaved ? ` (يوفّر ${t.readsSaved} قراءة)` : ''}؛ حوالي ${Number(t.estimatedInputTokens).toLocaleString('ar')} token (تقدير).`, `Each file is read once${t.readsSaved ? ` (${t.readsSaved} reads saved)` : ''}; about ${Number(t.estimatedInputTokens).toLocaleString('en')} tokens (estimate).`)}</p>
+        ${files.length ? `<ul class="pi-planf">${files.map((g) => `<li><span class="ltr small">${esc(g.path)}</span> <span class="chip ${g.status === 'missing' ? 'fail' : 'wait'} tiny">${g.status === 'missing' ? A('مفقود', 'missing') : A('تغيّر', 'changed')}</span>${g.secret ? ` <span class="chip todo tiny">${A('ملف أسرار: لا يُفتح', 'secret file: not opened')}</span>` : ''} <span class="tiny muted">${A(`${g.facts.length} معلومة`, `${g.facts.length} fact${g.facts.length === 1 ? '' : 's'}`)}: <span class="ltr">${esc(g.facts.slice(0, 6).join(', '))}${g.facts.length > 6 ? '…' : ''}</span></span></li>`).join('')}</ul>${more > 0 ? `<p class="tiny muted">${A(`و ${more} ملف آخر.`, `and ${more} more files.`)}</p>` : ''}` : ''}
+        ${(p.data.unchangedFacts ?? []).length ? `<p class="tiny muted">${A(`${p.data.unchangedFacts.length} معلومة بلا ملف تغيّر (عليها خلاف أو غير محسومة).`, `${p.data.unchangedFacts.length} fact(s) have no changed file (disputed or unresolved).`)}</p>` : ''}`;
+    return `<section class="pi-plan panel" data-pi-plan tabindex="-1" aria-labelledby="pi-plan-h"><h3 id="pi-plan-h" class="small">${A('مراجعة بمساعدة الوكيل', 'Agent-assisted review')}: <span dir="auto">${esc(p.scope.label)}</span></h3>${body}
+      ${t?.facts && agentsOn ? `<label class="kx-attest tiny"><input type="checkbox" data-pi-plan-start ${p.start ? 'checked' : ''}> ${A('إن لم تكن هناك جلسة وكيل مفتوحة، ابدأ Codex لهذا الطلب', 'If no agent session is open, start Codex for this request')}</label>` : ''}
+      <p class="tiny muted">${A('الوكيل يقترح فقط (ما زالت صحيحة، تصحيح، خلاف، لم تعد صحيحة). لا يتغيّر شيء قبل أن تطبّق اقتراحًا بنفسك.', 'The agent only proposes (still valid, correct, dispute, retire). Nothing changes until you apply a proposal yourself.')}</p>
+      <div class="kx-row"><button type="button" class="btn sm go" data-pi-plan-send ${t?.facts && !piAsk.busy ? '' : 'disabled'}>${piAsk.busy ? A('يرسل…', 'Sending…') : A('أرسل إلى وكيلي', 'Send to my agent')}</button><button type="button" class="btn sm ghost" data-pi-plan-cancel>${A('إغلاق', 'Close')}</button></div></section>`;
+  }
+  const DELIVERY_WHY = { 'no-session': { ar: 'لا توجد جلسة وكيل مفتوحة لهذا المشروع، فلم يُرسل شيء.', en: 'No agent session is open for this project, so nothing was sent.' }, 'agents-off': { ar: 'الوكلاء متوقفون في هذا الكونسول، فلم يُرسل شيء.', en: 'Agents are off in this console, so nothing was sent.' } };
+  function piAskResult(tasks) {
+    const r = piAsk.pid === pid ? piAsk.result : null;
+    const err = piAsk.pid === pid ? piAsk.error : null;
+    if (err) return `<section class="pi-res fail panel" role="alert"><b class="small">${A('لم يُرسل الطلب', 'The request was not sent')}</b><p class="tiny" dir="auto">${esc(err)}</p><button type="button" class="btn sm ghost" data-pi-res-close>${A('إغلاق', 'Dismiss')}</button></section>`;
+    if (!r || !tasks.includes(r.task)) return '';
+    const d = r.delivery ?? {};
+    const prov = PROVIDER[d.provider] ?? A('وكيلك', 'your agent');
+    const head = d.delivered
+      ? `<b class="small">✓ ${A(`أُرسل الطلب إلى ${prov}`, `Sent to ${prov}`)}${d.route === 'started' ? A(' (بدأ الكونسول جلسة جديدة)', ' (the console started a new session)') : ''}</b>
+        <p class="tiny">${A(`سجّله YallaFlow في الجلسة ${wcode(r.session)}. ستظهر النتائج هنا عندما يسجّلها الوكيل؛ الصفحة تتابعها كل بضع ثوانٍ.`, `YallaFlow recorded it in session ${wcode(r.session)}. Results appear here as the agent records them; this page checks every few seconds.`)}</p>
+        <p class="tiny muted">${d.provider === 'codex' ? A('للإيقاف: افتح محادثة الوكيل واضغط «أوقف». الإيقاف ينهي دور الوكيل الحالي فقط؛ ما سجّله يبقى اقتراحات لا يُطبّق منها شيء دون قرارك.', 'To stop it: open the agent conversation and press Stop. Stopping ends the agent\'s current turn only; what it recorded stays as proposals and nothing is applied without you.') : A('لإيقافه: أوقفه في نافذة أوامر Claude Code (Esc). ما سجّله يبقى اقتراحات لا يُطبّق منها شيء دون قرارك.', 'To stop it: stop it in the Claude Code terminal (Esc). What it recorded stays as proposals and nothing is applied without you.')}</p>
+        <div class="kx-row"><button type="button" class="btn sm" data-chat-toggle aria-controls="chatwin">${ic('chat')}${A('افتح محادثة الوكيل', 'Open the agent conversation')}</button><a class="btn sm ghost" href="#/team">${teamLabel()}</a><a class="btn sm ghost" href="#/item/${encodeURIComponent(r.session)}">${A('صفحة الجلسة', 'Session page')}</a></div>`
+      : `<b class="small">${A('لم يُرسل الطلب لأي وكيل', 'The request was not sent to an agent')}</b>
+        <p class="tiny" dir="auto">${esc(L(DELIVERY_WHY[d.reason]) || A(`تعذّر الإرسال: ${d.message ?? d.reason ?? ''}`, `Delivery failed: ${d.message ?? d.reason ?? ''}`))} ${A(`الجلسة ${r.session} مفتوحة؛ انسخ الطلب وأعطه لوكيلك، وستظهر نتائجه هنا.`, `Session ${r.session} is open; copy the request, give it to your agent, and its results appear here.`)}</p>
+        <textarea class="pi-prompt ltr" readonly rows="6" aria-label="${esc(A('نص الطلب', 'The request text'))}">${esc(r.prompt ?? '')}</textarea>
+        <div class="kx-row"><button type="button" class="btn sm go" data-copy="${esc(r.prompt ?? '')}" data-copy-what="text">${A('انسخ الطلب', 'Copy the request')}</button>${agentsOn ? '' : `<a class="btn sm ghost" href="#/settings/agents">${A('إعدادات الوكلاء', 'Agent settings')}</a>`}</div>`;
+    return `<section class="pi-res panel ${d.delivered ? 'ok' : 'wait'}" role="status">${head}<button type="button" class="ibtn sm pi-res-x" data-pi-res-close aria-label="${esc(A('إغلاق', 'Dismiss'))}">✕</button></section>`;
+  }
+  const askBtn = (task, label, { target = '', cls = 'btn sm', extra = '' } = {}) => (canDecide() ? `<button type="button" class="${cls}" data-pi-ask="${task}" ${target ? `data-pi-target="${esc(target)}"` : ''} ${extra}>${label}</button>` : '');
+
+  // ----- drafts (intelligence session) -----
+  const draftsOf = (kind) => (piSess()?.drafts ?? []).filter((d) => d.kind === kind);
+  const DRAFT_STATUS = { proposed: { ar: 'مسودة بانتظار موافقتك', en: 'draft · awaiting your approval', c: 'you' }, promoted: { ar: 'اعتُمدت', en: 'approved', c: 'done' }, staged: { ar: 'اعتُمدت، تنتظر الدمج', en: 'approved · staged for integration', c: 'done' }, rejected: { ar: 'رُفضت', en: 'rejected', c: 'todo' } };
+  const draftChip = (d) => { const s = DRAFT_STATUS[d.status] ?? { ar: d.status, en: d.status, c: 'todo' }; return `<span class="chip ${s.c}"><i></i>${L(s)}</span>`; };
+  function draftActions(d) {
+    if (d.status !== 'proposed') return d.rejectionReason ? `<p class="tiny muted">${A('سبب الرفض', 'Rejected because')}: <span dir="auto">${esc(d.rejectionReason)}</span></p>` : '';
+    if (!canDecide()) return viewOnlyNote();
+    const s = piSess();
+    const out = piUi.draft.outcome[d.id];
+    const rej = piUi.draft.reject === d.id;
+    return `<div class="pi-dact">${out ? `<p class="tiny ${out.ok ? 't-ok' : ''}" ${out.ok ? '' : 'style="color:var(--clay)"'}>${esc(out.text)}</p>` : ''}<div class="kx-row"><label class="kx-attest tiny"><input type="checkbox" data-pi-dpick="${esc(d.id)}" ${draftPicked.has(d.id) ? 'checked' : ''}> ${A('اختر', 'Select')}</label><button type="button" class="btn sm go" data-pi-dapprove="${esc(d.id)}" ${piBusy || !s ? 'disabled' : ''}>${A('وافق على المسودة', 'Approve the draft')}</button><button type="button" class="btn sm ${rej ? 'on' : ''}" data-pi-dreject="${esc(d.id)}" aria-expanded="${rej}">${A('ارفضها…', 'Reject…')}</button></div>
+      ${d.supersedes ? `<p class="tiny muted">${A('الموافقة تستبدل', 'Approving replaces')} ${factRef(d.supersedes)}</p>` : ''}
+      ${rej ? `<form class="kx-form" data-pi-drejform="${esc(d.id)}" data-keep="pi-drej:${esc(d.id)}"><label class="fld">${A('لماذا ترفضها؟', 'Why do you reject it?')}<textarea name="reason" rows="2" maxlength="1000" dir="auto" required></textarea></label><div class="kx-row"><button type="submit" class="btn sm danger" ${piBusy ? 'disabled' : ''}>${A('ارفض المسودة', 'Reject the draft')}</button><button type="button" class="btn sm ghost" data-pi-dreject="${esc(d.id)}">${A('إلغاء', 'Cancel')}</button></div></form>` : ''}</div>`;
+  }
+  function draftBatchBar(kind) {
+    const pending = draftsOf(kind).filter((d) => d.status === 'proposed');
+    if (!pending.length || !canDecide()) return '';
+    const picked = pending.filter((d) => draftPicked.has(d.id));
+    return `<div class="pi-batch"><span class="tiny muted">${A(`${pending.length} مسودة بانتظار موافقتك`, `${pending.length} draft${pending.length === 1 ? '' : 's'} await${pending.length === 1 ? 's' : ''} your approval`)}</span><button type="button" class="btn sm go" data-pi-dapprove-picked="${esc(kind)}" ${picked.length && !piBusy ? '' : 'disabled'}>${A(`وافق على المختارة (${picked.length})`, `Approve selected (${picked.length})`)}</button></div>`;
+  }
+  function piSessionStrip() {
+    const s = piSess();
+    if (!s) return '';
+    const st = kSessState(s);
+    const p = s.progress ?? {};
+    const canFinish = canDecide() && !p.draftsPending && (s.drafts ?? []).length;
+    return `<div class="kx-tray pi-itray" role="status"><span class="kx-dot ${st.key === 'agent' ? 'busy' : ''}" aria-hidden="true"></span><div class="grow"><b>${A('جلسة وصف المشروع', 'Project intelligence session')}</b> <a class="ltr" href="#/item/${encodeURIComponent(s.id)}">${esc(s.id)}</a> <span class="chip ${st.tone}"><i></i>${esc(st.label)}</span><div class="tiny muted">${A(`${(s.drafts ?? []).length} مسودة · ${p.draftsPending ?? 0} بانتظارك · ${p.draftsApproved ?? 0} معتمدة`, `${(s.drafts ?? []).length} drafts · ${p.draftsPending ?? 0} waiting for you · ${p.draftsApproved ?? 0} approved`)}</div></div>${canFinish ? `<button type="button" class="btn sm you" data-pi-ifinish ${piBusy ? 'disabled' : ''} title="${esc(A('يسجّل فحص الذاكرة ويغلق الجلسة', 'Records a memory check and completes the session'))}">${A('أنهِ الجلسة', 'Finish the session')}</button>` : ''}</div>`;
+  }
+  // Generation in progress / failed, from what this page knows (never guessed).
+  function piGenState(kinds) {
+    const s = piSess();
+    const r = piAsk.pid === pid ? piAsk.result : null;
+    if (r && !r.delivery?.delivered && ['intelligence', 'flows', 'update'].includes(r.task)) return ''; // the outcome panel says it
+    if (!s) return '';
+    const mine = (s.drafts ?? []).filter((d) => kinds.includes(d.kind));
+    if (mine.length) return '';
+    return sessAgentBusy(s)
+      ? `<p class="pi-gen small"><span class="kx-dot busy" aria-hidden="true"></span> ${A(`طُلب من وكيلك وهو يعمل في الجلسة ${wcode(s.id)}. لا مسودات بعد؛ تظهر هنا عندما يسجّلها.`, `Your agent was asked and is working in session ${wcode(s.id)}. No drafts yet; they appear here as it records them.`)}</p>`
+      : `<p class="pi-gen small muted">${A(`جلسة وصف المشروع ${wcode(s.id)} مفتوحة بلا مسودات من هذا النوع. إن طلبت من وكيلك، تظهر مسوداته هنا عندما يسجّلها.`, `Intelligence session ${wcode(s.id)} is open with no drafts of this kind. If you asked your agent, its drafts appear here as it records them.`)}</p>`;
+  }
+
+  // ----- 1. Overview -----
+  function piOverview(o) {
+    const d = piI();
+    const s = d?.structured;
+    const product = s?.product;
+    const b = product?.body;
+    const pDrafts = draftsOf('product').filter((x) => x.status === 'proposed');
+    const card = (title, body, extra = '') => (body ? `<section class="panel pi-card"><h3 class="pi-ch">${title}${extra}</h3>${body}</section>` : '');
+    const missing = [];
+    let productHtml = '';
+    if (b) {
+      const users = piList(b.users, (u) => `<b dir="auto">${esc(u.name)}</b>${u.description ? ` — <span dir="auto">${esc(u.description)}</span>` : ''}`);
+      const caps = piList(b.capabilities, (c) => `<b dir="auto">${esc(c.name)}</b>${c.description ? ` — <span dir="auto">${esc(c.description)}</span>` : ''}`);
+      const apps = piList(b.applications, (a) => `<b dir="auto">${esc(a.name)}</b>${a.path ? ` <span class="ltr tag">${esc(a.path)}</span>` : ''}${a.technology ? ` <span class="tiny muted">${esc(a.technology)}</span>` : ''}${a.description ? `<div class="tiny" dir="auto">${esc(a.description)}</div>` : ''}`);
+      for (const [v, t] of [[users, A('المستخدمون', 'users')], [caps, A('القدرات', 'capabilities')], [apps, A('التطبيقات', 'applications')], [piList(b.risks), A('المخاطر', 'risks')], [piList(b.questions), A('الأسئلة المفتوحة', 'open questions')]]) if (!v) missing.push(t);
+      productHtml = `<section class="panel pi-hero"><div class="row"><h2 class="grow pi-h2" dir="auto">${esc(b.name || A('المنتج', 'The product'))}</h2>${freshChip(product)} ${factRef(product.id)}</div><p class="pi-purpose" dir="auto">${esc(b.purpose)}</p>${askBtn('intelligence', A('اطلب تحديث الوصف', 'Ask for an updated description'), { cls: 'btn sm ghost' })}</section>
+        <div class="pi-grid">${card(A('المستخدمون والأطراف', 'Users and actors'), users)}${card(A('القدرات', 'Capabilities'), caps)}${card(A('التطبيقات والخدمات', 'Applications and services'), apps)}${card(A('القيود', 'Constraints'), piList(b.constraints))}${card(A('المخاطر', 'Risks'), piList(b.risks))}${card(A('أسئلة مفتوحة', 'Open questions'), piList(b.questions))}</div>
+        ${missing.length ? `<p class="tiny muted">${A('لم يُوصف بعد:', 'Not described yet:')} ${missing.join(A('، ', ', '))}.</p>` : ''}`;
+    } else {
+      const pf = d?.projectFacts ?? (o.areas?.project?.facts ?? []);
+      const first = pf[0];
+      const purposeText = String(first?.summary ?? '').trim();
+      const rest = pf.slice(1, 8);
+      const preview = (f) => { const t = String(f.summary ?? ''); const text = `<div class="richtext small">${richText(t)}</div>`; return t.length > 220 ? disclosure(`${pid}:pf:${f.id}`, `<span class="fact-preview" dir="auto">${esc(t.replace(/\s+/g, ' ').slice(0, 180))}…</span>`, text, 'fact-detail') : text; };
+      productHtml = `<section class="panel pi-hero"><div class="row"><h2 class="grow pi-h2">${A('ما هذا المشروع', 'What this project is')}</h2>${first ? `${freshChip(first)} ${factRef(first.id)}` : ''}</div>
+        ${purposeText ? `<div class="pi-purpose">${preview(first)}</div>` : `<p class="small muted">${A('لا يوجد وصف معتمد للمشروع بعد.', 'There is no approved project description yet.')}</p>`}
+        <div class="pi-empty-note"><p class="small">${A('لا يوجد وصف منتج منظّم معتمد بعد (الغرض، المستخدمون، القدرات، التطبيقات، المخاطر). اطلب من وكيلك كتابة مسودة من الكود؛ لا يصبح شيء منها معرفة للمشروع قبل موافقتك.', 'There is no approved structured product description yet (purpose, users, capabilities, applications, risks). Ask your agent to draft one from the code; nothing in it becomes project knowledge before you approve it.')}</p>${askBtn('intelligence', A('أنشئ وصف المشروع', 'Generate project intelligence'), { cls: 'btn sm go' })}</div></section>
+        ${rest.length ? `<section class="panel pi-card"><h3 class="pi-ch">${A('ما تقوله ذاكرة المشروع أيضًا', 'What project memory also says')}</h3><ul class="pi-ul">${rest.map((f) => `<li>${preview(f)}<div class="tiny muted">${factRef(f.id)} ${freshChip(f)}</div></li>`).join('')}</ul></section>` : ''}`;
+    }
+    const ob = o.brief;
+    const briefCard = ob ? `<section class="panel ovbrief" data-overview-brief><div class="row"><h2 class="grow" style="font-size:16px">${A('ملخص الفهم المعتمد', 'Approved understanding brief')}</h2><a class="tiny" href="#/item/${encodeURIComponent(ob.baselineId)}">${A('الفهم المعتمد وكل أدلته', 'The approved understanding and all its evidence')}</a></div>${briefBlock(ob, { factAttr: (id) => `data-overview-fact="${esc(id)}"`, built: builtWith(), coverage: ob.coverage })}</section>` : '';
+    // Applications, important components, constraints, risks and questions from the evidence.
+    const apps = !b?.applications?.length && d?.derived?.apps?.length ? card(A('التطبيقات (من ملفات التعريف)', 'Applications (from manifests)'), piList(d.derived.apps, (a) => `<span class="ltr tag">${esc(a.path === '.' ? A('(الجذر)', '(root)') : a.path)}</span>${a.name ? ` <b class="ltr">${esc(a.name)}</b>` : ''} <span class="tiny muted ltr">${esc(a.manifests.join(', '))}</span>`), ` ${piRel('detected')}`) : '';
+    const top = (d?.derived?.modules ?? []).filter((m) => m.kind === 'code').sort((x, y) => (y.dependents?.length ?? 0) - (x.dependents?.length ?? 0) || y.files - x.files).slice(0, 6);
+    const comps = top.length ? card(A('أهم المكوّنات', 'Important components'), `<p class="tiny muted">${A('الوحدات التي تعتمد عليها أكثر الوحدات الأخرى (من أوامر import).', 'The modules most other modules depend on (from import statements).')}</p>${piList(top, (m) => `<button type="button" class="linkish ltr" data-pi-mod="det:${esc(m.id)}">${esc(m.path)}</button> <span class="tiny muted">${A(`${m.dependents?.length ?? 0} وحدة تستخدمها · ${m.files} ملف`, `used by ${m.dependents?.length ?? 0} · ${m.files} files`)}</span>`)}`, ` ${piRel('detected')}`) : '';
+    const facts = d?.facts ?? [];
+    const rules = facts.filter((f) => f.area === 'business-rule').slice(0, 5);
+    const rulesCard = !b?.constraints?.length && rules.length ? card(A('قيود وقواعد عمل', 'Constraints and business rules'), `${piList(rules, (f) => `<span dir="auto" class="small">${esc(String(f.summary).replace(/\s+/g, ' ').slice(0, 180))}${String(f.summary).length > 180 ? '…' : ''}</span> ${factRef(f.id)}`)}<button type="button" class="linkish small" data-pi-kgo="area:business-rule">${A(`كل قواعد العمل (${d.health?.byArea?.['business-rule']?.active ?? rules.length})`, `All business rules (${d.health?.byArea?.['business-rule']?.active ?? rules.length})`)}</button>`) : '';
+    const open = facts.filter((f) => f.confidence === 'unresolved' || f.state === 'disputed').slice(0, 6);
+    const riskCard = open.length ? card(A('ما لم يُحسم بعد', 'Not settled yet'), piList(open, (f) => `${f.state === 'disputed' ? `<span class="chip fail tiny"><i></i>${A('عليها خلاف', 'disputed')}</span>` : `<span class="chip you tiny">${A('غير محسومة', 'unresolved')}</span>`} <span dir="auto" class="small">${esc(String(f.summary).replace(/\s+/g, ' ').slice(0, 160))}</span> ${factRef(f.id)}`)) : '';
+    const notEstablished = o.understanding.state !== 'PROJECT_UNDERSTANDING_ESTABLISHED' ? understandingCard(o.understanding) : '';
+    const productDrafts = pDrafts.length ? `<section class="panel pi-card pi-draft"><h3 class="pi-ch">${A('مسودة وصف المنتج من الوكيل', 'Product description drafted by your agent')}</h3>${pDrafts.map((x) => `<div class="pi-drow"><div class="row">${draftChip(x)} <b dir="auto">${esc(x.body?.name ?? x.name ?? '')}</b></div><p class="small" dir="auto">${esc(x.body?.purpose ?? x.summary)}</p>${(x.body?.users ?? []).length ? `<p class="tiny">${A('المستخدمون', 'Users')}: ${x.body.users.map((u) => `<span dir="auto">${esc(u.name)}</span>`).join(A('، ', ', '))}</p>` : ''}${(x.body?.capabilities ?? []).length ? `<p class="tiny">${A('القدرات', 'Capabilities')}: ${x.body.capabilities.map((c) => `<span dir="auto">${esc(c.name)}</span>`).join(A('، ', ', '))}</p>` : ''}${draftActions(x)}</div>`).join('')}${draftBatchBar('product')}</section>` : '';
+    const sec = (k, n, text) => `<a class="pi-go" href="#/overview/${k}" data-pi-tab-link="${k}"><b>${L(PI_TAB_TEXT[k])}</b><span class="tiny muted">${text}</span>${n !== null ? `<span class="pbadge">${n}</span>` : ''}</a>`;
+    const nav = `<nav class="pi-gogrid" aria-label="${esc(A('أقسام معرفة المشروع', 'Project knowledge sections'))}">${sec('architecture', d ? d.architecture.nodes.length : null, A('الوحدات وعلاقاتها والخدمات الخارجية', 'Modules, their relationships and external services'))}${sec('flows', d ? s.flows.length : null, A('العمليات من البداية للنهاية', 'Processes from start to finish'))}${sec('modules', d ? s.modules.length + (d.derived.modules ?? []).filter((m) => m.kind === 'code').length : null, A('وحدات العمل والمجلدات المكتشفة', 'Business modules and detected folders'))}${sec('stack', d ? d.stack.components.length : null, A('التقنيات والاعتماديات', 'Technologies and dependencies'))}${sec('knowledge', d ? d.health.needsCare : null, A('المعلومات، المراجعة، والتاريخ', 'Facts, review and history'))}</nav>`;
+    return `${notEstablished}${productDrafts}${piGenState(['product'])}${productHtml}${briefCard}<div class="pi-grid">${apps}${comps}${rulesCard}${riskCard}</div>${nav}`;
+  }
+  function piHealth(o) {
+    const d = piI();
+    const h = d?.health;
+    const m = o.memory;
+    const n = (k, fb) => (h ? h[k] : fb);
+    const total = h ? h.active : factTotal(m);
+    const care = h ? h.needsCare : careCount(m);
+    const chip = (tone, v, label, go) => (v ? `<button type="button" class="chip ${tone} pi-hchip" data-pi-kgo="${go}"><i></i><b>${v}</b> ${label}</button>` : '');
+    const when = h?.lastUpdatedAt || h?.lastVerifiedAt;
+    return `<div class="pi-health" role="group" aria-label="${esc(A('صحة المعرفة', 'Knowledge health'))}"><span class="small"><b>${total ?? '—'}</b> ${A('معلومة حالية', 'current facts')}</span>${chip('done', n('fresh', m?.fresh), A('حديثة', 'fresh'), 'status:fresh')}${chip('wait', n('mayBeStale', m?.mayBeStale), A('قد تكون قديمة', 'may be stale'), 'status:stale')}${chip('fail', n('staleEvidence', m?.staleEvidence), A('دليلها مفقود', 'stale evidence'), 'status:stale')}${chip('fail', n('disputed', m?.disputed), A('عليها خلاف', 'disputed'), 'status:disputed')}${chip('you', n('unresolved', m?.unresolved), A('غير محسومة', 'unresolved'), 'status:unresolved')}${care ? chip('wait', care, A('تحتاج مراجعة', 'need care'), 'status:care') : total ? `<span class="chip done"><i></i>${A('كل المعلومات مراجعة', 'Everything is reviewed')}</span>` : ''}${when ? `<span class="tiny muted">${A('آخر تحديث', 'Last updated')} ${esc(ago(when))}${h?.lastVerifiedAt ? ` · ${A('آخر تحقق', 'last verified')} ${esc(ago(h.lastVerifiedAt))}` : ''}</span>` : ''}</div>`;
+  }
+  // The project's readiness, in one line: the full checklist folds under it.
+  function piReadiness() {
+    const data = readiness?.pid === pid ? readiness.data : null;
+    if (!data || data.level === 'ready') return '';
+    const left = data.steps.filter((st) => !st.optional && !['done', 'unknown'].includes(st.status)).length;
+    return `<details class="pi-ready" data-overview="${esc(`${pid}:pi-ready`)}" ${overviewExpanded.has(`${pid}:pi-ready`) ? 'open' : ''}><summary><span class="chip ${data.level === 'attention' ? 'fail' : 'wait'}"><i></i>${data.level === 'attention' ? A('يحتاج انتباهًا', 'Needs attention') : A('قيد التجهيز', 'Getting ready')}</span> <span class="small">${A(`المتبقي ${left} خطوة قبل العمل الجديد`, `${left} step${left === 1 ? '' : 's'} left before new work`)}</span></summary>${readinessCard({ always: true })}</details>`;
+  }
+
+  // ----- 2. Architecture -----
+  function archModel() {
+    const d = piI();
+    const all = d?.architecture ?? { nodes: [], edges: [] };
+    const nodes = all.nodes;
+    const ids = new Set(nodes.map((n) => n.id));
+    const edgesAll = all.edges.filter((e) => ids.has(e.from) && ids.has(e.to) && e.from !== e.to);
+    const auto = edgesAll.length > 80 ? 2 : 1;
+    const minW = piUi.arch.minWeight ?? auto;
+    const basis = piUi.arch.basis;
+    const edges = edgesAll.filter((e) => (e.basis !== 'detected' || (e.weight ?? 1) >= minW) && (basis === 'all' || e.basis === basis));
+    // Layered layout: importers on the start side, what they import towards the end; data and
+    // external services last. Cycles are broken for the layout only (every edge is still drawn).
+    const mods = nodes.filter((n) => n.layer === 'module');
+    const modIds = new Set(mods.map((n) => n.id));
+    const adj = new Map(mods.map((n) => [n.id, []]));
+    for (const e of edges) if (modIds.has(e.from) && modIds.has(e.to)) adj.get(e.from).push(e.to);
+    const mark = new Map();
+    const back = new Set();
+    const dfs = (n) => { mark.set(n, 1); for (const t of adj.get(n)) { if (mark.get(t) === 1) back.add(`${n}>${t}`); else if (!mark.get(t)) dfs(t); } mark.set(n, 2); };
+    for (const n of mods) if (!mark.get(n.id)) dfs(n.id);
+    const indeg = new Map(mods.map((n) => [n.id, 0]));
+    for (const [f, ts] of adj) for (const t of ts) if (!back.has(`${f}>${t}`)) indeg.set(t, indeg.get(t) + 1);
+    const rank = new Map(mods.map((n) => [n.id, 0]));
+    const queue = mods.filter((n) => !indeg.get(n.id)).map((n) => n.id);
+    while (queue.length) {
+      const n = queue.shift();
+      for (const t of adj.get(n)) {
+        if (back.has(`${n}>${t}`)) continue;
+        rank.set(t, Math.max(rank.get(t), rank.get(n) + 1));
+        indeg.set(t, indeg.get(t) - 1);
+        if (!indeg.get(t)) queue.push(t);
+      }
+    }
+    const linked = new Set(edges.flatMap((e) => [e.from, e.to]));
+    const maxRank = Math.max(0, ...mods.map((n) => rank.get(n.id)));
+    const cols = [];
+    // A long dependency chain (common once folders merge into business modules) is folded into at
+    // most five columns, keeping importers before what they import, so the map stays compact.
+    const bands = Math.min(maxRank + 1, 5);
+    const band = (n) => Math.floor((rank.get(n.id) * bands) / (maxRank + 1));
+    for (let r = 0; r < bands; r++) {
+      const list = mods.filter((n) => band(n) === r && linked.has(n.id)).sort((a, b) => (b.files ?? 0) - (a.files ?? 0) || a.label.localeCompare(b.label));
+      if (list.length) cols.push({ title: r === 0 ? A('الوحدات', 'Modules') : '', layer: 'module', list });
+    }
+    const loose = mods.filter((n) => !linked.has(n.id)).sort((a, b) => a.label.localeCompare(b.label));
+    if (loose.length) cols.push({ title: A('بلا علاقات ظاهرة', 'No visible relationships'), layer: 'module', list: loose });
+    const data = nodes.filter((n) => n.layer === 'data');
+    const ext = nodes.filter((n) => n.layer === 'external');
+    if (data.length) cols.push({ title: A('البيانات', 'Data'), layer: 'data', list: data });
+    if (ext.length) cols.push({ title: A('خدمات خارجية', 'External services'), layer: 'external', list: ext });
+    // Long columns wrap so the map stays readable.
+    const MAX = 12;
+    const split = [];
+    for (const c of cols) for (let i = 0; i < c.list.length; i += MAX) split.push({ ...c, title: i ? '' : c.title, list: c.list.slice(i, i + MAX) });
+    return { nodes, edges, edgesAll, minW, auto, cols: split, tests: (d?.derived?.modules ?? []).filter((m) => m.kind === 'tests').length };
+  }
+  // The map opens fitted to its box (never larger than 100%, never smaller than 80%); zoom changes it after.
+  function piAutoFit() {
+    // The selected section tab stays in view in the scrolling tab bar (phones).
+    const tab = document.querySelector('.pi-tabs [aria-selected="true"]');
+    if (tab) { const bar = tab.parentElement.getBoundingClientRect(), r = tab.getBoundingClientRect(); if (r.left < bar.left || r.right > bar.right) tab.parentElement.scrollLeft += (r.left + r.width / 2) - (bar.left + bar.width / 2); }
+    if (piUi.arch.zoom !== null) return;
+    const svg = document.querySelector('.pi-canvas .pi-svg[data-pi-w]');
+    const box = document.querySelector('[data-pi-canvas]');
+    if (!svg || !box || !box.clientWidth) return;
+    piUi.arch.zoom = Math.max(0.8, Math.min(1, Math.floor(((box.clientWidth - 8) / Number(svg.dataset.piW)) * 10) / 10));
+    if (piUi.arch.zoom !== 1) render();
+  }
+  const AW = 172, AH = 50, AGX = 52, AGY = 14, ATOP = 34;
+  let archPos = {};
+  function archSvg(m) {
+    const rtl = lang === 'ar';
+    const width = m.cols.length * (AW + AGX) + AGX;
+    const height = ATOP + Math.max(1, ...m.cols.map((c) => c.list.length)) * (AH + AGY) + 16;
+    const pos = {};
+    m.cols.forEach((c, ci) => c.list.forEach((n, i) => { const x0 = AGX + ci * (AW + AGX); pos[n.id] = { x: rtl ? width - x0 - AW : x0, y: ATOP + i * (AH + AGY), col: ci, row: i }; }));
+    archPos = pos;
+    const sel = piUi.arch.sel && pos[piUi.arch.sel] ? piUi.arch.sel : null;
+    const near = new Set(sel ? [sel, ...m.edges.filter((e) => e.from === sel || e.to === sel).flatMap((e) => [e.from, e.to])] : []);
+    const factsById = new Map((piI()?.facts ?? []).map((f) => [f.id, f]));
+    const path = (a, b) => {
+      const p = pos[a], q = pos[b];
+      if (!p || !q) return '';
+      if (p.col === q.col) { const xs = rtl ? p.x : p.x + AW; const o = rtl ? -30 : 30; return `M${xs} ${p.y + AH / 2} C ${xs + o} ${p.y + AH / 2}, ${xs + o} ${q.y + AH / 2}, ${xs} ${q.y + AH / 2}`; }
+      const fwd = q.x > p.x;
+      const x1 = fwd ? p.x + AW : p.x, x2 = fwd ? q.x : q.x + AW, y1 = p.y + AH / 2, y2 = q.y + AH / 2, mx = (x1 + x2) / 2;
+      // A relationship that skips columns arcs through the gap between rows, not across the nodes it passes.
+      if (Math.abs(q.col - p.col) > 1) { const lift = 44, dx = (x2 - x1) / 4; return `M${x1} ${y1} C ${x1 + dx} ${y1 - lift}, ${x2 - dx} ${y2 - lift}, ${x2} ${y2}`; }
+      return `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+    };
+    const label = (id) => m.nodes.find((n) => n.id === id)?.label ?? id;
+    const edges = m.edges.map((e) => `<path class="pe e-${esc(e.basis)} ${sel ? (e.from === sel || e.to === sel ? 'on' : 'dim') : ''}" d="${path(e.from, e.to)}" stroke-width="${(1 + Math.min((e.weight ?? 1) / 8, 2)).toFixed(2)}" marker-end="url(#pim-${esc(e.basis)})"><title>${esc(label(e.from))} → ${esc(label(e.to))} · ${esc(L(piBasisText[e.basis] ?? { ar: e.basis, en: e.basis }))}${e.basis === 'detected' ? ` · ${A(`${e.weight} import`, `${e.weight} import${e.weight === 1 ? '' : 's'}`)}` : ''}</title></path>`).join('');
+    const heads = m.cols.map((c, ci) => { if (!c.title) return ''; const x0 = AGX + ci * (AW + AGX); return `<text class="pi-lane" x="${rtl ? width - x0 - AW / 2 : x0 + AW / 2}" y="20" text-anchor="middle">${esc(c.title)}</text>`; }).join('');
+    const cut = (s, n) => (String(s).length > n ? `${String(s).slice(0, n - 1)}…` : String(s));
+    const nodes = m.cols.flatMap((c) => c.list).map((n) => {
+      const p = pos[n.id];
+      const care = (n.facts ?? []).map((id) => factsById.get(id)).filter((f) => f && (f.freshness === 'may-be-stale' || f.freshness === 'stale-evidence' || f.state === 'disputed' || f.confidence === 'unresolved')).length;
+      const sub = n.layer === 'module' ? (n.files !== null && n.files !== undefined ? A(`${n.files} ملف · ${(n.facts ?? []).length} معلومة`, `${n.files} files · ${(n.facts ?? []).length} facts`) : A('من معلومة معتمدة', 'from an approved fact')) : L(KIND_TEXT[n.kind] ?? { ar: n.kind ?? '', en: n.kind ?? '' });
+      const name = `${n.label}${n.path && n.path !== n.label ? ` (${n.path})` : ''}. ${sub}. ${L(piBasisText[n.basis] ?? piBasisText.detected)}${care ? `. ${A(`${care} معلومة تحتاج مراجعة`, `${care} fact(s) need care`)}` : ''}`;
+      return `<g class="an an-${esc(n.layer)} b-${esc(n.basis)} ${sel === n.id ? 'on' : ''} ${sel && !near.has(n.id) ? 'dim' : ''}" role="button" tabindex="0" aria-pressed="${sel === n.id}" aria-label="${esc(name)}" data-an="${esc(n.id)}" transform="translate(${p.x},${p.y})"><rect class="box" width="${AW}" height="${AH}" rx="6"/>${n.module ? `<rect class="appr" x="${rtl ? AW - 5 : 0}" y="0" width="5" height="${AH}" rx="2"/>` : ''}${care ? `<circle class="care" cx="${rtl ? 10 : AW - 10}" cy="10" r="4"/>` : ''}<text class="t" x="${AW / 2}" y="21" text-anchor="middle" direction="${tdir(n.label)}">${esc(cut(n.label, 22))}</text><text class="s" x="${AW / 2}" y="38" text-anchor="middle" direction="${tdir(sub)}">${esc(cut(sub, 30))}</text></g>`;
+    }).join('');
+    const marker = (b) => `<marker id="pim-${b}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pm m-${b}" d="M0 0 L8 4 L0 8 z"/></marker>`;
+    const z = piUi.arch.zoom ?? 1;
+    return `<svg class="pi-svg" data-pi-w="${width}" style="width:${Math.round(width * z)}px;height:auto" viewBox="0 0 ${width} ${height}" role="group" aria-label="${esc(A('خريطة المعمارية', 'Architecture map'))}"><defs>${['detected', 'verified', 'inferred', 'unresolved'].map(marker).join('')}</defs>${heads}${edges}${nodes}</svg>`;
+  }
+  function archMermaid(m) {
+    const ids = new Map(m.nodes.map((n, i) => [n.id, piMermaidId(n.label, i)]));
+    const lines = ['flowchart LR', '  %% YallaFlow architecture map. --> detected from code; ==> verified fact; -.-> inferred or unresolved'];
+    for (const [layer, title] of [['module', 'Modules'], ['data', 'Data'], ['external', 'External services']]) {
+      const list = m.nodes.filter((n) => n.layer === layer && m.cols.some((c) => c.list.includes(n)));
+      if (!list.length) continue;
+      lines.push(`  subgraph ${layer}["${title}"]`);
+      for (const n of list) lines.push(`    ${ids.get(n.id)}["${mmText(n.label)}"]`);
+      lines.push('  end');
+    }
+    for (const e of m.edges) {
+      const arrow = e.basis === 'verified' ? '==>' : e.basis === 'detected' ? '-->' : '-.->';
+      const tag = e.basis === 'detected' ? `${e.weight}` : e.basis;
+      lines.push(`  ${ids.get(e.from)} ${arrow}|${mmText(tag)}| ${ids.get(e.to)}`);
+    }
+    return lines.join('\n');
+  }
+  function archInspector(m) {
+    const n = m.nodes.find((x) => x.id === piUi.arch.sel);
+    if (!n) return `<aside class="panel pi-insp"><p class="small muted">${A('اختر عقدة لترى غرضها وتقنيتها وملفاتها وعلاقاتها والمعلومات المرتبطة بها.', 'Select a node to see its purpose, technology, files, relationships and the facts linked to it.')}</p><p class="tiny muted">${A('Tab للتنقل، الأسهم بين العقد، Enter للاختيار، Esc للإلغاء، + و − للتكبير.', 'Tab to reach the map, arrows between nodes, Enter to select, Esc to clear, + and − to zoom.')}</p></aside>`;
+    const d = piI();
+    const approved = n.module ? d.structured.modules.find((x) => x.id === n.module) : null;
+    const det = (d.derived.modules ?? []).find((x) => x.id === n.id);
+    const factsById = new Map((d.facts ?? []).map((f) => [f.id, f]));
+    const lab = (id) => m.nodes.find((x) => x.id === id)?.label ?? id;
+    const rel = (e, other) => `<li><button type="button" class="linkish ltr" data-an-go="${esc(other)}">${esc(lab(other))}</button> ${piRel(e.basis)}${e.basis === 'detected' ? ` <span class="tiny muted">${A(`${e.weight} import`, `${e.weight} import${e.weight === 1 ? '' : 's'}`)}</span>` : ''}${e.reason ? `<div class="tiny" dir="auto">${esc(e.reason)}</div>` : ''}${e.fact ? ` ${factRef(e.fact)}` : ''}${(e.samples ?? []).length ? `<div class="tiny muted ltr">${e.samples.slice(0, 2).map((x) => esc(x.file ? `${x.file} → ${x.import}` : `${x.path ?? ''}${x.locator ? ` · ${x.locator}` : ''}`)).join('<br>')}</div>` : ''}</li>`;
+    const out = m.edgesAll.filter((e) => e.from === n.id);
+    const into = m.edgesAll.filter((e) => e.to === n.id);
+    const langs = Object.entries(n.languages ?? {}).map(([k, v]) => `${esc(k)} (${v})`).join(A('، ', ', '));
+    const facts = (n.facts ?? []).map((id) => factsById.get(id)).filter(Boolean);
+    const hidden = out.length + into.length - m.edges.filter((e) => e.from === n.id || e.to === n.id).length;
+    return `<aside class="panel pi-insp" aria-labelledby="pi-insp-h"><div class="row"><h3 id="pi-insp-h" class="grow small" dir="auto">${esc(n.label)}</h3>${piRel(n.basis)}<button type="button" class="ibtn sm" data-an-clear aria-label="${esc(A('أغلق', 'Close'))}">✕</button></div>
+      ${n.path ? `<p class="tiny ltr muted">${esc(n.path)}</p>` : ''}
+      ${approved ? `<p class="small" dir="auto">${esc(approved.body.responsibility)}</p><p class="tiny">${factRef(approved.id)} ${freshChip(approved)}</p>` : n.layer === 'module' ? `<p class="tiny muted">${A('لا وحدة عمل معتمدة تصف هذا المجلد بعد.', 'No approved business module describes this folder yet.')}</p>` : ''}
+      <dl class="gkv">${langs ? `<dt>${A('التقنية', 'Technology')}</dt><dd>${langs}</dd>` : n.kind ? `<dt>${A('النوع', 'Kind')}</dt><dd>${L(KIND_TEXT[n.kind] ?? { ar: n.kind, en: n.kind })}</dd>` : ''}${n.files !== null && n.files !== undefined ? `<dt>${A('الملفات', 'Files')}</dt><dd>${n.files}</dd>` : ''}${(n.entryPoints ?? []).length ? `<dt>${A('نقاط الدخول', 'Entry points')}</dt><dd>${n.entryPoints.map((p) => `<span class="pi-ev ltr">${esc(p)}</span>`).join(' ')}</dd>` : ''}${n.dependencyData === 'none' ? `<dt>${A('العلاقات', 'Relationships')}</dt><dd class="tiny muted">${A('لغة هذا المجلد لا تُقرأ أوامر import فيها: لا بيانات اعتماد.', 'This folder\'s language has no import parsing: no dependency data.')}</dd>` : ''}${(n.sources ?? []).length ? `<dt>${A('الدليل', 'Evidence')}</dt><dd>${n.sources.map((s) => `<span class="pi-ev ltr">${esc(`${s.path ?? ''}${s.locator ? ` · ${s.locator}` : ''}`)}</span>`).join(' ')}</dd>` : ''}</dl>
+      <h4 class="tiny pi-h4">${A(`يعتمد على (${out.length})`, `Depends on (${out.length})`)}</h4>${out.length ? `<ul class="pi-ul">${out.slice(0, 12).map((e) => rel(e, e.to)).join('')}</ul>` : `<p class="tiny muted">—</p>`}
+      <h4 class="tiny pi-h4">${A(`يستخدمه (${into.length})`, `Used by (${into.length})`)}</h4>${into.length ? `<ul class="pi-ul">${into.slice(0, 12).map((e) => rel(e, e.from)).join('')}</ul>` : `<p class="tiny muted">—</p>`}
+      ${hidden > 0 ? `<p class="tiny muted">${A(`${hidden} علاقة مخفية بالمرشّح الحالي.`, `${hidden} relationship(s) hidden by the current filter.`)}</p>` : ''}
+      <h4 class="tiny pi-h4">${A(`معلومات مرتبطة (${facts.length})`, `Linked facts (${facts.length})`)}</h4>${facts.length ? `<ul class="pi-ul">${facts.slice(0, 8).map((f) => `<li>${freshChip(f)} <span class="small" dir="auto">${esc(String(f.summary).replace(/\s+/g, ' ').slice(0, 120))}</span> ${factRef(f.id)}</li>`).join('')}</ul>` : `<p class="tiny muted">${A('لا معلومة تستشهد بملفاته.', 'No fact cites its files.')}</p>`}
+      <div class="kx-row">${det ? `<button type="button" class="btn sm" data-pi-mod="det:${esc(det.id)}">${A('افتحه في الوحدات', 'Open in Modules')}</button>` : ''}${approved ? `<button type="button" class="btn sm" data-pi-mod="app:${esc(approved.id)}">${A('وحدة العمل', 'Business module')}</button>` : ''}${n.path && n.layer === 'module' ? `<button type="button" class="btn sm ghost" data-pi-kgo="path:${esc(n.path)}">${A('معلومات هذا المجلد', 'Facts in this folder')}</button>` : ''}</div></aside>`;
+  }
+  function piArchitecture() {
+    const d = piI();
+    if (!d) return piLoading();
+    const m = archModel();
+    if (!m.nodes.length) return `<section class="panel pi-empty"><p class="small">${A('لم يجد YallaFlow وحدات كود يرسمها: لا ملفات كود معروفة في هذا المشروع بعد، أو لغتها لا تُقرأ.', 'YallaFlow found no code modules to draw: there is no recognised source code in this project yet, or its language is not parsed.')}</p></section>`;
+    const z = piUi.arch.zoom ?? 1;
+    const wOpt = (v, t) => `<option value="${v}" ${m.minW === v ? 'selected' : ''}>${t}</option>`;
+    const bOpt = (v, t) => `<option value="${v}" ${piUi.arch.basis === v ? 'selected' : ''}>${t}</option>`;
+    const tools = `<div class="pi-tools"><label class="tiny">${A('العلاقات المكتشفة', 'Detected relationships')} <select data-pi-arch-w>${wOpt(1, A('كلها', 'all'))}${wOpt(2, A('2 import أو أكثر', '2+ imports'))}${wOpt(3, A('3 أو أكثر', '3+ imports'))}${wOpt(5, A('5 أو أكثر', '5+ imports'))}${wOpt(10, A('10 أو أكثر', '10+ imports'))}</select></label><label class="tiny">${A('الأساس', 'Basis')} <select data-pi-arch-b>${bOpt('all', A('الكل', 'all'))}${['detected', 'verified', 'inferred', 'unresolved'].map((b) => bOpt(b, L(piBasisText[b]))).join('')}</select></label>
+      <span class="tiny muted" role="status">${A(`${m.edges.length} من ${m.edgesAll.length} علاقة ظاهرة`, `${m.edges.length} of ${m.edgesAll.length} relationships shown`)}${m.minW > 1 && piUi.arch.minWeight === null ? A(' (العلاقات الضعيفة مطوية تلقائيًا)', ' (weak ones folded automatically)') : ''}</span><span class="grow"></span>
+      <div class="pi-zoom" role="group" aria-label="${esc(A('التكبير', 'Zoom'))}"><button type="button" class="btn sm" data-pi-zoom="-1" aria-label="${esc(A('تصغير', 'Zoom out'))}" ${z <= 0.4 ? 'disabled' : ''}>−</button><span class="tiny ltr" aria-live="polite">${Math.round(z * 100)}%</span><button type="button" class="btn sm" data-pi-zoom="1" aria-label="${esc(A('تكبير', 'Zoom in'))}" ${z >= 2 ? 'disabled' : ''}>+</button><button type="button" class="btn sm" data-pi-zoom="0">${A('ملاءمة', 'Fit')}</button></div><button type="button" class="btn sm" data-pi-mermaid="arch">${A('انسخ كـ Mermaid', 'Copy as Mermaid')}</button></div>`;
+    const list = `<div class="pi-alist">${[['module', A('الوحدات', 'Modules')], ['data', A('البيانات', 'Data')], ['external', A('خدمات خارجية', 'External services')]].map(([layer, t]) => { const ns = m.nodes.filter((n) => n.layer === layer); return ns.length ? `<section><h3 class="tiny pi-h4">${t} (${ns.length})</h3><ul class="pi-ul">${ns.map((n) => `<li><button type="button" class="linkish" data-an-go="${esc(n.id)}" aria-pressed="${piUi.arch.sel === n.id}"><span dir="auto">${esc(n.label)}</span></button> <span class="tiny muted">${n.files !== null && n.files !== undefined ? A(`${n.files} ملف`, `${n.files} files`) : L(KIND_TEXT[n.kind] ?? { ar: n.kind ?? '', en: n.kind ?? '' })} · ${A(`${m.edgesAll.filter((e) => e.from === n.id).length} يعتمد عليه`, `${m.edgesAll.filter((e) => e.from === n.id).length} out`)}</span></li>`).join('')}</ul></section>` : ''; }).join('')}</div>`;
+    const note = `<p class="tiny muted">${A(`مشتقة من أوامر import وملفات التعريف لحظة القراءة، بلا ذكاء اصطناعي. مجلدات الاختبار لا تُرسم${m.tests ? ` (${m.tests})` : ''}. الشريط على يسار العقدة: وحدة عمل معتمدة؛ النقطة: معلومة تحتاج مراجعة. الاتجاه: من يستورد ← ما يستورده.`, `Derived from import statements and manifests when read, without AI. Test folders are not drawn${m.tests ? ` (${m.tests})` : ''}. The bar on a node: an approved business module; the dot: a fact needs care. Direction: importer → imported.`)}</p>`;
+    return `${tools}${piLegend()}<div class="pi-arch"><div class="pi-archmain"><div class="pi-canvas" data-pi-canvas tabindex="-1">${archSvg(m)}</div>${list}${note}</div>${archInspector(m)}</div>`;
+  }
+
+  // ----- 3. Business flows -----
+  function flowEntries() {
+    const d = piI();
+    const approved = (d?.structured?.flows ?? []).map((f) => ({ key: `f:${f.id}`, kind: 'approved', id: f.id, body: f.body, fact: f, steps: new Map((f.steps ?? []).map((s) => [s.id, s.evidence])) }));
+    const drafts = draftsOf('business-flow').filter((x) => x.status !== 'promoted' || !approved.some((a) => a.id === x.factId)).map((x) => ({ key: `d:${x.id}`, kind: 'draft', id: x.id, body: x.body, draft: x, steps: new Map() }));
+    return { approved, drafts };
+  }
+  const flowPaths = (b) => [...new Set([...(b.steps ?? []).flatMap((s) => s.evidence ?? []), ...(b.entryPoints ?? []).map((e) => e.ref).filter(Boolean), ...(b.evidence ?? []), ...[...(b.alternatives ?? []), ...(b.failures ?? [])].flatMap((x) => x.evidence ?? [])].map(refPath).filter(Boolean))];
+  function flowGraph(f) {
+    const b = f.body;
+    const steps = b.steps ?? [];
+    const actors = [...new Set([...(b.actors ?? []), ...steps.map((s) => s.actor).filter(Boolean)])];
+    if (steps.some((s) => !s.actor)) actors.push('—');
+    const side = [...(b.alternatives ?? []).map((x, i) => ({ ...x, sid: `A${i + 1}`, kind: 'alt' })), ...(b.failures ?? []).map((x, i) => ({ ...x, sid: `F${i + 1}`, kind: 'fail' }))];
+    const lanes = side.length ? [...actors, '⤳'] : actors;
+    return { steps, actors, lanes, side };
+  }
+  const FW = 180, FH = 50, FLW = 204, FRH = 82, FTOP = 40;
+  function flowSvg(f) {
+    const { steps, lanes, side } = flowGraph(f);
+    const rtl = lang === 'ar';
+    const width = lanes.length * FLW;
+    const endRow = steps.length;
+    const needsEnd = steps.some((s) => (s.next ?? []).some((t) => /^(end|done)$/i.test(t)) || (s.decision?.branches ?? []).some((br) => /^(end|done)$/i.test(br.to))) || (steps.length && !(steps.at(-1).next ?? []).length && !steps.at(-1).decision);
+    const height = FTOP + (endRow + (needsEnd ? 1 : 0)) * FRH + 10;
+    const laneX = (li) => { const x = li * FLW + (FLW - FW) / 2; return rtl ? width - x - FW : x; };
+    const pos = {};
+    steps.forEach((s, i) => { pos[s.id] = { x: laneX(lanes.indexOf(s.actor || '—')), y: FTOP + i * FRH }; });
+    side.forEach((x) => { const from = pos[x.from]; pos[x.sid] = { x: laneX(lanes.length - 1), y: from ? from.y : FTOP }; });
+    const lastLane = lanes.indexOf(steps.at(-1)?.actor || '—');
+    if (needsEnd) pos.END = { x: laneX(Math.max(0, lastLane)), y: FTOP + endRow * FRH };
+    const link = (a, bId, cls, labelText) => {
+      const p = pos[a], q = pos[bId];
+      if (!p || !q) return '';
+      let d;
+      if (q.y - p.y > FRH) { const o = rtl ? -1 : 1; const x1 = o > 0 ? p.x + FW : p.x, x2 = o > 0 ? q.x + FW : q.x, sx = (o > 0 ? Math.max(x1, x2) : Math.min(x1, x2)) + 18 * o; d = `M${x1} ${p.y + FH / 2} C ${sx} ${p.y + FH / 2}, ${sx} ${q.y + FH / 2}, ${x2} ${q.y + FH / 2}`; } // a jump over rows passes beside the steps, not through them
+      else if (q.y > p.y) { const x1 = p.x + FW / 2, y1 = p.y + FH, x2 = q.x + FW / 2, y2 = q.y, my = (y1 + y2) / 2; d = `M${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`; }
+      else if (q.y === p.y) { const fwd = q.x > p.x; const x1 = fwd ? p.x + FW : p.x, x2 = fwd ? q.x : q.x + FW, y = p.y + FH / 2; d = `M${x1} ${y} L ${x2} ${y}`; }
+      else { const o = rtl ? -1 : 1; const x1 = o > 0 ? p.x + FW : p.x, x2 = o > 0 ? q.x + FW : q.x, sx = Math.max(x1, x2) * (o > 0 ? 1 : 0) + Math.min(x1, x2) * (o > 0 ? 0 : 1) + 26 * o; d = `M${x1} ${p.y + FH / 2} C ${sx} ${p.y + FH / 2}, ${sx} ${q.y + FH / 2}, ${x2} ${q.y + FH / 2}`; }
+      const lx = (p.x + q.x) / 2 + FW / 2, ly = (p.y + FH + q.y) / 2;
+      return `<path class="pe ${cls}" d="${d}" marker-end="url(#pfm-${cls.includes('f-fail') ? 'fail' : cls.includes('f-alt') ? 'alt' : 'main'})"/>${labelText ? `<text class="pi-elab" x="${lx}" y="${ly}" text-anchor="middle" direction="${tdir(labelText)}">${esc(String(labelText).slice(0, 22))}</text>` : ''}`;
+    };
+    const edges = [];
+    steps.forEach((s, i) => {
+      const nextOf = (t) => (/^(end|done)$/i.test(t) ? 'END' : t);
+      if (s.decision) for (const br of s.decision.branches ?? []) edges.push(link(s.id, nextOf(br.to), 'f-main', br.label));
+      else if ((s.next ?? []).length) for (const t of s.next) edges.push(link(s.id, nextOf(t), 'f-main', ''));
+      else if (steps[i + 1]) edges.push(link(s.id, steps[i + 1].id, 'f-main', ''));
+      else if (needsEnd) edges.push(link(s.id, 'END', 'f-main', ''));
+    });
+    for (const x of side) if (pos[x.from]) edges.push(link(x.from, x.sid, x.kind === 'fail' ? 'f-fail' : 'f-alt', ''));
+    const sel = piUi.flow.step;
+    const cut = (s, n) => (String(s).length > n ? `${String(s).slice(0, n - 1)}…` : String(s));
+    const lanesBg = lanes.map((a, li) => { const x = rtl ? width - (li + 1) * FLW : li * FLW; return `<rect class="pi-laneb ${li % 2 ? 'odd' : ''}" x="${x}" y="0" width="${FLW}" height="${height}"/><text class="pi-lane" x="${x + FLW / 2}" y="22" text-anchor="middle" direction="${tdir(a)}">${esc(a === '⤳' ? A('بدائل وأعطال', 'Alternatives & failures') : a === '—' ? A('بلا طرف', 'No actor') : cut(a, 24))}</text>`; }).join('');
+    const node = (id, cls, title, sub, aria) => { const p = pos[id]; return `<g class="fn ${cls} ${sel === id ? 'on' : ''}" role="button" tabindex="0" aria-pressed="${sel === id}" aria-label="${esc(aria)}" data-fstep="${esc(id)}" transform="translate(${p.x},${p.y})"><rect class="box" width="${FW}" height="${FH}" rx="${cls.includes('dec') ? 12 : 6}"/><text class="t" x="${FW / 2}" y="20" text-anchor="middle" direction="${tdir(title)}">${esc(cut(title, 28))}</text><text class="s" x="${FW / 2}" y="38" text-anchor="middle" direction="${tdir(sub)}">${esc(cut(sub, 32))}</text></g>`; };
+    const nodes = steps.map((s) => {
+      const ev = f.steps.get(s.id);
+      const evCls = ev === 'changed' ? 'ev-changed' : ev === 'missing' ? 'ev-missing' : '';
+      return node(s.id, `sb-${esc(s.basis ?? 'code')} ${s.decision ? 'dec' : ''} ${evCls}`, `${s.id} · ${s.action}`, s.decision ? `◆ ${s.decision.question}` : L(STEP_BASIS_TEXT[s.basis ?? 'code']), `${s.id}: ${s.action}. ${s.actor ?? ''}. ${L(STEP_BASIS_TEXT[s.basis ?? 'code'])}${ev && ev !== 'unchanged' && STEP_EV_TEXT[ev] ? `. ${L(STEP_EV_TEXT[ev])}` : ''}`);
+    }).join('') + side.map((x) => node(x.sid, x.kind === 'fail' ? 'side fail' : 'side alt', `${x.kind === 'fail' ? '✕' : '⤳'} ${x.name || x.condition || x.description || x.sid}`, x.outcome || x.description || '', `${x.kind === 'fail' ? A('مسار فشل', 'Failure path') : A('مسار بديل', 'Alternative path')} ${A('من', 'from')} ${x.from ?? ''}: ${x.name || x.condition || x.description || ''}`)).join('')
+      + (needsEnd ? `<g class="fn end" transform="translate(${pos.END.x},${pos.END.y})"><rect class="box" width="${FW}" height="${FH - 14}" rx="18"/><text class="t" x="${FW / 2}" y="23" text-anchor="middle">${A('النهاية', 'End')}</text></g>` : '');
+    const mk = (k) => `<marker id="pfm-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pm mf-${k}" d="M0 0 L8 4 L0 8 z"/></marker>`;
+    return `<div class="pi-canvas pi-fcanvas"><svg class="pi-svg" style="width:${width}px;max-width:none;height:auto" viewBox="0 0 ${width} ${height}" role="group" aria-label="${esc(A(`رسم المسار: ${b0(f)}`, `Flow diagram: ${b0(f)}`))}"><defs>${['main', 'alt', 'fail'].map(mk).join('')}</defs>${lanesBg}${edges.join('')}${nodes}</svg></div>`;
+  }
+  const b0 = (f) => f.body?.name ?? '';
+  function flowMermaid(f) {
+    const { steps, actors, side } = flowGraph(f);
+    const lines = ['flowchart TD', `  %% ${mmText(f.body.name)} — YallaFlow business flow`];
+    actors.forEach((a, i) => {
+      const own = steps.filter((s) => (s.actor || '—') === a);
+      if (!own.length) return;
+      lines.push(`  subgraph L${i}["${mmText(a)}"]`);
+      for (const s of own) lines.push(s.decision ? `    ${s.id}{"${mmText(`${s.id} ${s.decision.question}`)}"}` : `    ${s.id}["${mmText(`${s.id} ${s.action}`)}"]`);
+      lines.push('  end');
+    });
+    let end = false;
+    const to = (t) => { if (/^(end|done)$/i.test(t)) { end = true; return 'END'; } return t; };
+    steps.forEach((s, i) => {
+      if (s.decision) for (const br of s.decision.branches) lines.push(`  ${s.id} -->|${mmText(br.label)}| ${to(br.to)}`);
+      else if ((s.next ?? []).length) for (const t of s.next) lines.push(`  ${s.id} --> ${to(t)}`);
+      else if (steps[i + 1]) lines.push(`  ${s.id} --> ${steps[i + 1].id}`);
+    });
+    for (const x of side) { lines.push(`  ${x.sid}["${x.kind === 'fail' ? 'x ' : ''}${mmText(x.name || x.condition || x.description || x.sid)}"]`); if (x.from) lines.push(`  ${x.from} -.-> ${x.sid}`); }
+    if (end) lines.push('  END(["End"])');
+    return lines.join('\n');
+  }
+  function flowStepPanel(f) {
+    const id = piUi.flow.step;
+    if (!id) return `<p class="tiny muted">${A('اختر خطوة في الرسم لترى ما تفعله وأساسها وأدلتها.', 'Select a step in the diagram to see what it does, its basis and its evidence.')}</p>`;
+    const s = (f.body.steps ?? []).find((x) => x.id === id);
+    if (s) {
+      const ev = f.steps.get(s.id);
+      return `<div class="pi-step" role="region" aria-label="${esc(A(`الخطوة ${s.id}`, `Step ${s.id}`))}"><div class="row"><b class="small">${esc(s.id)}</b>${s.actor ? `<span class="tag" dir="auto">${esc(s.actor)}</span>` : ''}${stepBasis(s.basis)}${ev && STEP_EV_TEXT[ev] ? `<span class="chip ${STEP_EV_TEXT[ev].c} tiny"><i></i>${L(STEP_EV_TEXT[ev])}</span>` : ''}</div><p class="small" dir="auto">${esc(s.action)}</p>
+        ${(s.evidence ?? []).length ? `<div class="pi-evs">${s.evidence.map((r) => evRef(r)).join(' ')}</div>` : `<p class="tiny muted">${s.basis === 'question' ? A('سؤال مفتوح: لم يجد الوكيل هذا في الكود.', 'An open question: the agent did not find this in the code.') : A('بلا دليل مسجّل.', 'No evidence recorded.')}</p>`}
+        ${s.decision ? `<p class="tiny"><b>◆ <span dir="auto">${esc(s.decision.question)}</span></b> ${s.decision.branches.map((br) => `<span class="tag"><span dir="auto">${esc(br.label)}</span> → <span class="ltr">${esc(br.to)}</span></span>`).join(' ')}</p>` : (s.next ?? []).length ? `<p class="tiny muted">${A('التالي', 'Next')}: <span class="ltr">${esc(s.next.join(', '))}</span></p>` : ''}</div>`;
+    }
+    const { side } = flowGraph(f);
+    const x = side.find((y) => y.sid === id);
+    if (!x) return '';
+    return `<div class="pi-step"><div class="row"><b class="small">${x.kind === 'fail' ? A('مسار فشل', 'Failure path') : A('مسار بديل', 'Alternative path')}</b> <span class="tiny muted">${A('من', 'from')} <span class="ltr">${esc(x.from ?? '')}</span></span></div>${x.name ? `<p class="small" dir="auto"><b>${esc(x.name)}</b></p>` : ''}${x.condition ? `<p class="small" dir="auto">${A('عندما', 'When')}: ${esc(x.condition)}</p>` : ''}${x.description ? `<p class="small" dir="auto">${esc(x.description)}</p>` : ''}${x.outcome ? `<p class="small" dir="auto">${A('النتيجة', 'Outcome')}: ${esc(x.outcome)}</p>` : ''}${(x.evidence ?? []).length ? `<div class="pi-evs">${x.evidence.map((r) => evRef(r)).join(' ')}</div>` : ''}</div>`;
+  }
+  function flowDetail(f) {
+    const b = f.body;
+    const d = piI();
+    const modName = (name) => { const ap = (d?.structured?.modules ?? []).find((x) => x.body.name.toLowerCase() === String(name).toLowerCase()); const det = (d?.derived?.modules ?? []).find((x) => x.path === name || x.name === name); return ap ? `<button type="button" class="tag linkish" data-pi-mod="app:${esc(ap.id)}" dir="auto">${esc(name)}</button>` : det ? `<button type="button" class="tag linkish ltr" data-pi-mod="det:${esc(det.id)}">${esc(name)}</button>` : `<span class="tag" dir="auto">${esc(name)}</span>`; };
+    const status = f.kind === 'approved' ? `<span class="chip done"><i></i>${A('معتمد · ذاكرة المشروع', 'approved · project memory')}</span> ${freshChip(f.fact)} ${factRef(f.id)}` : draftChip(f.draft);
+    const changedSteps = f.kind === 'approved' ? [...f.steps.entries()].filter(([, v]) => v === 'changed' || v === 'missing').map(([k]) => k) : [];
+    const acts = f.kind === 'approved' ? askBtn('update', A('حدّث هذا المسار', 'Update this flow'), { target: f.id }) : '';
+    return `<article class="panel pi-flow" aria-labelledby="pi-flow-h"><header class="row"><h2 id="pi-flow-h" class="grow pi-h2" dir="auto">${esc(b.name)}</h2>${status}</header>
+      <p class="pi-purpose" dir="auto">${esc(b.purpose)}</p>
+      ${changedSteps.length ? `<p class="tiny pi-warn">${A(`تغيّر دليل ${changedSteps.length} خطوة منذ الاعتماد (${changedSteps.join(', ')}): قد لا يطابق المسار الكود الآن.`, `The evidence of ${changedSteps.length} step(s) changed since approval (${changedSteps.join(', ')}): the flow may no longer match the code.`)}</p>` : ''}
+      <div class="kx-row">${acts}<button type="button" class="btn sm" data-pi-mermaid="flow">${A('انسخ كـ Mermaid', 'Copy as Mermaid')}</button></div>
+      ${f.kind === 'draft' ? draftActions(f.draft) : ''}
+      <div class="pi-legend" role="note"><span class="tiny muted">${A('أساس الخطوة:', 'Step basis:')}</span>${['code', 'documented', 'inferred', 'question'].map(stepBasis).join('')}<span class="tiny muted">${A('الخط المتقطع: بديل أو فشل.', 'Dashed: an alternative or a failure.')}</span></div>
+      ${flowSvg(f)}${flowStepPanel(f)}
+      <div class="pi-grid pi-fgrid">
+        <section><h3 class="tiny pi-h4">${A('الأطراف', 'Actors')}</h3><p>${(b.actors ?? []).map((a) => `<span class="tag" dir="auto">${esc(a)}</span>`).join(' ')}</p></section>
+        ${(b.preconditions ?? []).length ? `<section><h3 class="tiny pi-h4">${A('شروط البدء', 'Preconditions')}</h3>${piList(b.preconditions)}</section>` : ''}
+        ${(b.entryPoints ?? []).length ? `<section><h3 class="tiny pi-h4">${A('نقاط الدخول', 'Entry points')}</h3>${piList(b.entryPoints, (e) => `<span dir="auto">${esc(e.label)}</span>${e.ref ? ` ${evRef(e.ref)}` : ''}`)}</section>` : ''}
+        ${(b.rules ?? []).length ? `<section><h3 class="tiny pi-h4">${A('قواعد العمل', 'Business rules')}</h3>${piList(b.rules, (r) => `<span dir="auto">${esc(r.text)}</span>${r.factId ? ` ${factRef(r.factId)}` : ''}`)}</section>` : ''}
+        ${(b.modules ?? []).length ? `<section><h3 class="tiny pi-h4">${A('الوحدات', 'Modules')}</h3><p>${b.modules.map(modName).join(' ')}</p></section>` : ''}
+        ${(b.apis ?? []).length ? `<section><h3 class="tiny pi-h4">${A('الواجهات والأوامر', 'APIs and commands')}</h3>${piList(b.apis, (x) => `<code class="ltr">${esc(x)}</code>`)}</section>` : ''}
+        ${(b.entities ?? []).length ? `<section><h3 class="tiny pi-h4">${A('البيانات', 'Entities')}</h3><p>${b.entities.map((x) => `<span class="tag" dir="auto">${esc(x)}</span>`).join(' ')}</p></section>` : ''}
+        ${(b.alternatives ?? []).length ? `<section><h3 class="tiny pi-h4">${A('مسارات بديلة', 'Alternative paths')}</h3>${piList(b.alternatives, (x) => `<span class="ltr tiny">${esc(x.from ?? '')}</span> <span dir="auto">${esc(x.name || x.condition || x.description || '')}${x.outcome ? ` → ${esc(x.outcome)}` : ''}</span>`)}</section>` : ''}
+        ${(b.failures ?? []).length ? `<section><h3 class="tiny pi-h4">${A('مسارات الفشل', 'Failure paths')}</h3>${piList(b.failures, (x) => `<span class="ltr tiny">${esc(x.from ?? '')}</span> <span dir="auto">${esc(x.condition || x.name || x.description || '')}${x.outcome ? ` → ${esc(x.outcome)}` : ''}</span>`)}</section>` : ''}
+      </div>
+      ${f.kind === 'approved' ? `<p class="tiny muted">${A('يُتابع كمعلومة: إذا تغيّر أحد ملفات الأدلة يصبح المسار «قد يكون قديمًا».', 'Tracked like a fact: when one of its evidence files changes, the flow becomes "may be stale".')}</p>` : `<p class="tiny muted">${A('مسودة من وكيلك: ليست جزءًا من معرفة المشروع قبل موافقتك.', 'A draft by your agent: it is not project knowledge before you approve it.')}</p>`}</article>`;
+  }
+  function piFlows() {
+    const d = piI();
+    if (!d) return piLoading();
+    const { approved, drafts } = flowEntries();
+    const pending = drafts.filter((x) => x.draft.status === 'proposed');
+    const other = drafts.filter((x) => x.draft.status !== 'proposed');
+    const all = [...pending, ...approved, ...other];
+    const f = all.find((x) => x.key === piUi.flow.sel) ?? all[0] ?? null;
+    const head = `<div class="pi-tools"><p class="small grow">${A('العمليات الحقيقية في المنتج، خطوة بخطوة، مع أساس كل خطوة ودليلها.', 'The product\'s real processes, step by step, with each step\'s basis and evidence.')}</p>${askBtn('flows', A('أنشئ مسارات العمل', 'Generate business flows'), { cls: `btn sm ${approved.length ? '' : 'go'}` })}</div>`;
+    if (!all.length) return `${head}${piGenState(['business-flow'])}<section class="panel pi-empty"><p class="small">${A('لا توجد مسارات عمل معتمدة ولا مسودات بعد. مسارات العمل يكتبها وكيلك من قراءة الكود (نقاط الدخول، الخدمات، النماذج، الاختبارات)، وكل خطوة تذكر دليلها. لا يصبح أي مسار معرفة للمشروع قبل موافقتك.', 'There are no approved business flows or drafts yet. Your agent writes them from reading the code (entry points, services, models, tests), and every step names its evidence. No flow becomes project knowledge before you approve it.')}</p>${canDecide() ? '' : viewOnlyNote()}</section>`;
+    const item = (x) => { const st = x.kind === 'approved' ? `<span class="chip done tiny"><i></i>${A('معتمد', 'approved')}</span>${x.fact.freshness !== 'fresh' ? ` ${freshChip(x.fact)}` : ''}` : draftChip(x.draft); return `<li><button type="button" class="pi-fitem ${f && x.key === f.key ? 'on' : ''}" data-pi-flow="${esc(x.key)}" aria-current="${f && x.key === f.key}"><b dir="auto">${esc(x.body?.name ?? x.id)}</b><span class="tiny muted">${st} · ${A(`${(x.body?.steps ?? []).length} خطوات`, `${(x.body?.steps ?? []).length} steps`)}</span></button></li>`; };
+    const group = (t, list) => (list.length ? `<h3 class="tiny pi-h4">${t} (${list.length})</h3><ul class="pi-flist">${list.map(item).join('')}</ul>` : '');
+    return `${head}${piAskResult(['flows', 'update'])}${piAskForm()}${piGenState(['business-flow'])}${draftBatchBar('business-flow')}<div class="pi-flows"><nav class="pi-fnav" aria-label="${esc(A('مسارات العمل', 'Business flows'))}">${group(A('بانتظار موافقتك', 'Waiting for your approval'), pending)}${group(A('معتمدة', 'Approved'), approved)}${other.length ? `<details class="pi-fold"><summary class="tiny">${A(`مسودات سابقة (${other.length})`, `Earlier drafts (${other.length})`)}</summary><ul class="pi-flist">${other.map(item).join('')}</ul></details>` : ''}</nav>${f ? flowDetail(f) : ''}</div>`;
+  }
+
+  // ----- 4. Modules -----
+  function moduleFlows(names, paths) {
+    const { approved, drafts } = flowEntries();
+    const lower = names.map((x) => String(x).toLowerCase());
+    return [...approved, ...drafts.filter((x) => x.draft.status === 'proposed')].filter((f) => (f.body.modules ?? []).some((m) => lower.includes(String(m).toLowerCase())) || flowPaths(f.body).some((p) => paths.some((q) => q && (p === q || p.startsWith(`${q}/`)))));
+  }
+  function piModules() {
+    const d = piI();
+    if (!d) return piLoading();
+    const approved = d.structured.modules;
+    const mDrafts = draftsOf('module').filter((x) => x.status === 'proposed');
+    const det = (d.derived.modules ?? []).filter((m) => piUi.mod.tests || m.kind === 'code');
+    const tests = (d.derived.modules ?? []).filter((m) => m.kind === 'tests').length;
+    const sel = piUi.mod.sel ?? (approved[0] ? `app:${approved[0].id}` : mDrafts[0] ? `drf:${mDrafts[0].id}` : det[0] ? `det:${det[0].id}` : null);
+    const factsById = new Map((d.facts ?? []).map((f) => [f.id, f]));
+    const card = (key, name, sub, chips) => `<li><button type="button" class="pi-mitem ${sel === key ? 'on' : ''}" data-pi-mod="${esc(key)}" aria-current="${sel === key}"><b dir="auto">${name}</b><span class="tiny muted">${chips}${sub}</span></button></li>`;
+    const apList = approved.length ? approved.map((m) => card(`app:${m.id}`, esc(m.body.name), ` · <span class="ltr">${esc((m.body.paths ?? []).join(', '))}</span>`, `${freshChip(m)}`)).join('') : '';
+    const drList = mDrafts.map((m) => card(`drf:${m.id}`, esc(m.body?.name ?? m.name ?? m.id), ` · <span class="ltr">${esc((m.body?.paths ?? []).join(', '))}</span>`, draftChip(m))).join('');
+    const detList = det.map((m) => card(`det:${m.id}`, `<span class="ltr">${esc(m.path === '.' ? A('(الجذر)', '(root)') : m.path)}</span>`, ` ${A(`${m.files} ملف · يعتمد على ${m.dependsOn.length} · يستخدمه ${m.dependents.length}`, `${m.files} files · depends on ${m.dependsOn.length} · used by ${m.dependents.length}`)}${m.facts.length ? A(` · ${m.facts.length} معلومة`, ` · ${m.facts.length} facts`) : ''}`, m.kind === 'tests' ? `<span class="tag">${A('اختبارات', 'tests')}</span> ` : '')).join('');
+    const nav = `<nav class="pi-mnav" aria-label="${esc(A('الوحدات', 'Modules'))}">
+      <h3 class="tiny pi-h4">${A(`وحدات العمل المعتمدة (${approved.length})`, `Approved business modules (${approved.length})`)}</h3>${apList ? `<ul class="pi-flist">${apList}</ul>` : `<p class="tiny muted">${A('لا وحدات عمل معتمدة بعد. وحدة العمل تجمع المجلدات حسب مسؤوليتها في المنتج، ويكتبها وكيلك وتوافق عليها أنت.', 'No approved business modules yet. A business module groups folders by their responsibility in the product; your agent drafts it and you approve it.')}</p>${askBtn('intelligence', A('أنشئ وحدات العمل', 'Generate business modules'), { cls: 'btn sm go' })}`}
+      ${drList ? `<h3 class="tiny pi-h4">${A(`مسودات بانتظار موافقتك (${mDrafts.length})`, `Drafts awaiting your approval (${mDrafts.length})`)}</h3><ul class="pi-flist">${drList}</ul>${draftBatchBar('module')}` : ''}
+      <h3 class="tiny pi-h4">${A(`مجلدات مكتشفة (${det.length})`, `Detected technical modules (${det.length})`)}</h3><p class="tiny muted">${A('مكتشفة من المجلدات، وليست مجالات عمل.', 'Detected from folders, not business domains.')}</p>${tests ? `<label class="kx-attest tiny"><input type="checkbox" data-pi-mod-tests ${piUi.mod.tests ? 'checked' : ''}> ${A(`اعرض مجلدات الاختبار (${tests})`, `Show test folders (${tests})`)}</label>` : ''}<ul class="pi-flist">${detList || `<li class="tiny muted">${A('لا مجلدات كود.', 'No code folders.')}</li>`}</ul></nav>`;
+    let detail = '';
+    const factLi = (id) => { const f = factsById.get(id); return f ? `<li>${freshChip(f)} <span class="small" dir="auto">${esc(String(f.summary).replace(/\s+/g, ' ').slice(0, 140))}</span> ${factRef(f.id)}</li>` : ''; };
+    const flowLi = (fl) => `<li><button type="button" class="linkish" data-pi-flow-go="${esc(fl.key)}" dir="auto">${esc(fl.body.name)}</button> ${fl.kind === 'approved' ? '' : draftChip(fl.draft)}</li>`;
+    if (sel?.startsWith('app:') || sel?.startsWith('drf:')) {
+      const isDraft = sel.startsWith('drf:');
+      const m = isDraft ? mDrafts.find((x) => `drf:${x.id}` === sel) : approved.find((x) => `app:${x.id}` === sel);
+      if (m) {
+        const b = m.body;
+        const paths = b.paths ?? [];
+        const depEv = new Map((m.dependsOn ?? []).map((x) => [x.module, x.evidence]));
+        const flows = moduleFlows([b.name], paths);
+        const underPaths = (d.facts ?? []).filter((f) => (f.paths ?? []).some((p) => paths.some((q) => p === q || p.startsWith(`${q}/`)))).map((f) => f.id);
+        detail = `<article class="panel pi-mdet" aria-labelledby="pi-mdet-h"><header class="row"><h2 id="pi-mdet-h" class="grow pi-h2" dir="auto">${esc(b.name)}</h2>${isDraft ? draftChip(m) : `<span class="chip done"><i></i>${A('معتمدة', 'approved')}</span> ${freshChip(m)} ${factRef(m.id)}`}</header>
+          <p class="pi-purpose" dir="auto">${esc(b.responsibility)}</p>
+          <div class="kx-row">${isDraft ? '' : askBtn('update', A('حدّث الوحدة', 'Update'), { target: m.id })}${!isDraft && paths[0] && canDecide() ? `<button type="button" class="btn sm" data-pi-review-path="${esc(paths[0])}">${A('راجع معرفة هذه الوحدة', 'Review this module\'s knowledge')}</button>` : ''}${paths[0] ? `<button type="button" class="btn sm ghost" data-pi-kgo="path:${esc(paths[0])}">${A('المعلومات تحت مسارها', 'Facts under its path')}</button>` : ''}</div>
+          ${isDraft ? draftActions(m) : ''}
+          <div class="pi-grid pi-fgrid">
+            <section><h3 class="tiny pi-h4">${A('المسارات', 'Paths')}</h3><p>${paths.map((p) => `<span class="pi-ev ltr">${esc(p)}</span>`).join(' ')}</p></section>
+            ${(b.capabilities ?? []).length ? `<section><h3 class="tiny pi-h4">${A('القدرات', 'Capabilities')}</h3>${piList(b.capabilities)}</section>` : ''}
+            ${(b.entryPoints ?? []).length ? `<section><h3 class="tiny pi-h4">${A('نقاط الدخول', 'Entry points')}</h3><p>${b.entryPoints.map((r) => evRef(r)).join(' ')}</p></section>` : ''}
+            ${(b.apis ?? []).length ? `<section><h3 class="tiny pi-h4">${A('الواجهات', 'APIs')}</h3>${piList(b.apis, (x) => `<code class="ltr">${esc(x)}</code>`)}</section>` : ''}
+            ${(b.entities ?? []).length ? `<section><h3 class="tiny pi-h4">${A('البيانات', 'Entities')}</h3><p>${b.entities.map((x) => `<span class="tag" dir="auto">${esc(x)}</span>`).join(' ')}</p></section>` : ''}
+            ${(b.dependsOn ?? []).length ? `<section><h3 class="tiny pi-h4">${A('يعتمد على', 'Depends on')}</h3>${piList(b.dependsOn, (x) => `<b dir="auto">${esc(x.module)}</b>${x.reason ? ` — <span dir="auto">${esc(x.reason)}</span>` : ''}${depEv.get(x.module) && STEP_EV_TEXT[depEv.get(x.module)] && depEv.get(x.module) !== 'unchanged' ? ` <span class="chip ${STEP_EV_TEXT[depEv.get(x.module)].c} tiny">${L(STEP_EV_TEXT[depEv.get(x.module)])}</span>` : ''}<div>${(x.evidence ?? []).map((r) => evRef(r)).join(' ')}</div>`)}</section>` : ''}
+            <section><h3 class="tiny pi-h4">${A(`مسارات العمل (${flows.length})`, `Business flows (${flows.length})`)}</h3>${flows.length ? `<ul class="pi-ul">${flows.map(flowLi).join('')}</ul>` : `<p class="tiny muted">${A('لا مسار عمل يذكرها أو يستشهد بملفاتها.', 'No business flow names it or cites its files.')}</p>`}</section>
+            ${(b.constraints ?? []).length ? `<section><h3 class="tiny pi-h4">${A('القيود', 'Constraints')}</h3>${piList(b.constraints)}</section>` : ''}
+            ${(b.questions ?? []).length ? `<section><h3 class="tiny pi-h4">${A('أسئلة مفتوحة', 'Open questions')}</h3>${piList(b.questions)}</section>` : ''}
+            <section><h3 class="tiny pi-h4">${A(`معلومات تستشهد بملفاتها (${underPaths.length})`, `Facts citing its files (${underPaths.length})`)}</h3>${underPaths.length ? `<ul class="pi-ul">${underPaths.slice(0, 8).map(factLi).join('')}</ul>${underPaths.length > 8 ? `<button type="button" class="linkish small" data-pi-kgo="path:${esc(paths[0])}">${A('كلها في إدارة المعرفة', 'All of them in Knowledge management')}</button>` : ''}` : `<p class="tiny muted">—</p>`}</section>
+          </div></article>`;
+      }
+    } else if (sel?.startsWith('det:')) {
+      const m = (d.derived.modules ?? []).find((x) => `det:${x.id}` === sel);
+      if (m) {
+        const node = d.architecture.nodes.find((n) => n.id === m.id);
+        const ap = node?.module ? approved.find((x) => x.id === node.module) : null;
+        const ext = (m.externals ?? []).map((id) => d.derived.externals.find((x) => x.id === id)).filter(Boolean);
+        const flows = moduleFlows([m.name, m.path], [m.path]);
+        const modLink = (id, w) => `<button type="button" class="tag linkish ltr" data-pi-mod="det:${esc(id)}">${esc(id)}</button>${w ? `<span class="tiny muted"> ×${w}</span>` : ''}`;
+        const langs = Object.entries(m.languages ?? {}).map(([k, v]) => `${esc(k)} (${v})`).join(A('، ', ', '));
+        detail = `<article class="panel pi-mdet" aria-labelledby="pi-mdet-h"><header class="row"><h2 id="pi-mdet-h" class="grow pi-h2 ltr">${esc(m.path === '.' ? A('(الجذر)', '(root)') : m.path)}</h2><span class="tag">${A('مجلد مكتشف', 'detected folder')}</span>${piRel('detected')}</header>
+          <p class="tiny muted">${A('مكتشف من المجلدات، وليس مجال عمل. ', 'Detected from folders, not a business domain. ')}${ap ? A('تغطيه وحدة العمل المعتمدة ', 'Covered by the approved business module ') + `<button type="button" class="linkish" data-pi-mod="app:${esc(ap.id)}" dir="auto">${esc(ap.body.name)}</button>.` : A('لا وحدة عمل معتمدة تغطيه بعد.', 'No approved business module covers it yet.')}</p>
+          <div class="kx-row"><button type="button" class="btn sm" data-an-go="${esc(m.id)}" data-pi-tab-to="architecture">${A('اعرضه في المعمارية', 'Show in Architecture')}</button>${canDecide() && m.facts.length ? `<button type="button" class="btn sm" data-pi-review-path="${esc(m.path)}">${A('راجع معرفة هذا المجلد', 'Review this folder\'s knowledge')}</button>` : ''}<button type="button" class="btn sm ghost" data-pi-kgo="path:${esc(m.path)}">${A('المعلومات تحت هذا المسار', 'Facts under this path')}</button></div>
+          <dl class="gkv"><dt>${A('التطبيق', 'Application')}</dt><dd class="ltr">${esc(m.app)}</dd><dt>${A('الملفات', 'Files')}</dt><dd>${m.files}</dd>${langs ? `<dt>${A('اللغات', 'Languages')}</dt><dd>${langs}</dd>` : ''}${m.dependencyData === 'none' ? `<dt>${A('الاعتماد', 'Dependencies')}</dt><dd class="tiny muted">${A('لا تُقرأ أوامر import في هذه اللغة.', 'Imports are not parsed for this language.')}</dd>` : ''}</dl>
+          <div class="pi-grid pi-fgrid">
+            ${m.entryPoints.length ? `<section><h3 class="tiny pi-h4">${A('نقاط دخول محتملة', 'Likely entry points')}</h3><p>${m.entryPoints.map((p) => `<span class="pi-ev ltr">${esc(p)}</span>`).join(' ')}</p></section>` : ''}
+            <section><h3 class="tiny pi-h4">${A(`يعتمد على (${m.dependsOn.length})`, `Depends on (${m.dependsOn.length})`)}</h3><p>${m.dependsOn.map((x) => modLink(x.to, x.weight)).join(' ') || '—'}</p></section>
+            <section><h3 class="tiny pi-h4">${A(`يستخدمه (${m.dependents.length})`, `Used by (${m.dependents.length})`)}</h3><p>${m.dependents.map((x) => modLink(x.from, x.weight)).join(' ') || '—'}</p></section>
+            ${m.packages.length ? `<section><h3 class="tiny pi-h4">${A(`حزم يستوردها (${m.packages.length})`, `Packages it imports (${m.packages.length})`)}</h3><p>${m.packages.map((x) => `<span class="tag ltr">${esc(x)}</span>`).join(' ')}</p></section>` : ''}
+            ${ext.length ? `<section><h3 class="tiny pi-h4">${A('خدمات خارجية', 'External services')}</h3><p>${ext.map((x) => `<span class="tag">${esc(x.label)}</span>`).join(' ')}</p></section>` : ''}
+            <section><h3 class="tiny pi-h4">${A(`مسارات العمل (${flows.length})`, `Business flows (${flows.length})`)}</h3>${flows.length ? `<ul class="pi-ul">${flows.map(flowLi).join('')}</ul>` : `<p class="tiny muted">—</p>`}</section>
+            <section><h3 class="tiny pi-h4">${A(`معلومات تستشهد بملفاته (${m.facts.length})`, `Facts citing its files (${m.facts.length})`)}</h3>${m.facts.length ? `<ul class="pi-ul">${m.facts.slice(0, 8).map(factLi).join('')}</ul>` : `<p class="tiny muted">—</p>`}</section>
+            <section><h3 class="tiny pi-h4">${A('عيّنة ملفات', 'Sample files')}</h3><p>${(m.sampleFiles ?? []).map((p) => `<span class="pi-ev ltr">${esc(p)}</span>`).join(' ')}</p></section>
+          </div></article>`;
+      }
+    }
+    return `${piAskResult(['intelligence', 'update'])}${piAskForm()}${piGenState(['module'])}<div class="pi-mods">${nav}${detail || `<p class="small muted">${A('اختر وحدة.', 'Select a module.')}</p>`}</div>`;
+  }
+
+  // ----- 5. Technology stack -----
+  const STACK_ORDER = ['language', 'framework', 'runtime', 'database', 'cache', 'queue', 'search', 'container', 'container image', 'package manager', 'ci', 'ecosystem', 'lockfile'];
+  function piStack() {
+    const d = piI();
+    if (!d) return piLoading();
+    // One row per technology: an ecosystem entry that repeats a runtime or language of the same name is folded into it.
+    const all = d.stack.components ?? [];
+    const comps = all.filter((c) => !(c.kind === 'ecosystem' && all.some((x) => x !== c && x.kind !== 'ecosystem' && String(x.component).toLowerCase() === String(c.component).toLowerCase())));
+    const kinds = [...new Set([...STACK_ORDER.filter((k) => comps.some((c) => c.kind === k)), ...comps.map((c) => c.kind).filter((k) => !STACK_ORDER.includes(k))])];
+    const src = (list) => { const s = (list ?? []).filter((x) => x.path || x.locator); return s.length ? `<details class="pi-src"><summary class="tiny">${A(`الدليل (${s.length})`, `Evidence (${s.length})`)}</summary><ul class="pi-ul">${s.map((x) => `<li class="tiny ltr">${esc(x.path ?? '')}${x.locator ? ` · ${esc(x.locator)}` : ''}</li>`).join('')}</ul></details>` : '<span class="tiny muted">—</span>'; };
+    const compRow = (c) => `<tr><td>${esc(c.component)}</td><td class="ltr">${esc((c.declared ?? []).filter(Boolean).join(' / ') || '—')}</td><td><span class="tag basis-${esc(c.basis)}">${L(BASIS_TEXT[c.basis] ?? { ar: c.basis ?? '—', en: c.basis ?? '—' })}</span></td><td>${Number.isInteger(c.count) ? c.count : '—'}</td><td>${src(c.sources)}</td></tr>`;
+    const compSec = kinds.length ? kinds.map((k) => `<section class="pi-stk"><h3 class="tiny pi-h4">${L(KIND_TEXT[k] ?? { ar: k, en: k })}</h3><div class="tablewrap"><table class="stack"><thead><tr><th>${A('المكوّن', 'Component')}</th><th>${A('الإصدار المعلن', 'Declared version')}</th><th>${A('الأساس', 'Basis')}</th><th>${A('العدد', 'Count')}</th><th>${A('الدليل', 'Evidence')}</th></tr></thead><tbody>${comps.filter((c) => c.kind === k).map(compRow).join('')}</tbody></table></div></section>`).join('') : `<p class="small muted">${A('لا تقنيات معلنة في الملفات التي قُرئت.', 'No technology is declared in the files that were read.')}</p>`;
+    const f = piUi.stack;
+    const deps = (d.stack.dependencies ?? []).filter((x) => (f.dev === 'all' || (f.dev === 'dev') === Boolean(x.dev)) && (f.used === 'all' || String(x.used) === f.used));
+    const USED = { true: { ar: 'مستورد في الكود', en: 'imported', c: 'done' }, false: { ar: 'معلن، لا import له', en: 'declared, no import found', c: 'wait' }, null: { ar: 'غير معروف', en: 'unknown', c: 'todo' } };
+    const used = (v) => { const u = USED[String(v)] ?? USED.null; return `<span class="chip ${u.c} tiny"><i></i>${L(u)}</span>`; };
+    const groups = [...new Set(deps.map((x) => x.manifest))];
+    const depRow = (x) => `<tr><td class="ltr">${esc(x.name)}</td><td class="ltr">${esc(x.version ?? '—')}</td><td>${x.dev ? `<span class="tag">${A('تطوير', 'dev')}</span>` : `<span class="tag">${A('تشغيل', 'runtime')}</span>`}</td><td>${used(x.used)}</td><td>${(x.usedBy ?? []).slice(0, 6).map((m) => `<button type="button" class="tag linkish ltr" data-pi-mod="det:${esc(m)}">${esc(m)}</button>`).join(' ')}${(x.usedBy ?? []).length > 6 ? ` <span class="tiny muted">+${x.usedBy.length - 6}</span>` : ''}</td></tr>`;
+    const depTable = (list) => `<div class="tablewrap"><table class="stack"><thead><tr><th>${A('الحزمة', 'Package')}</th><th>${A('الإصدار', 'Version')}</th><th>${A('النوع', 'Type')}</th><th>${A('الاستخدام', 'Use')}</th><th>${A('تستوردها', 'Imported by')}</th></tr></thead><tbody>${list.map(depRow).join('')}</tbody></table></div>`;
+    const sel = (attr, cur, opts) => `<select ${attr}>${opts.map(([v, t]) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+    const depSec = `<section class="pi-stk"><div class="pi-tools"><h3 class="small grow">${A(`الاعتماديات (${(d.stack.dependencies ?? []).length})`, `Dependencies (${(d.stack.dependencies ?? []).length})`)}</h3><label class="tiny">${A('النوع', 'Type')} ${sel('data-pi-dep-dev', f.dev, [['all', A('الكل', 'all')], ['runtime', A('تشغيل', 'runtime')], ['dev', A('تطوير', 'dev')]])}</label><label class="tiny">${A('الاستخدام', 'Use')} ${sel('data-pi-dep-used', f.used, [['all', A('الكل', 'all')], ['true', L(USED.true)], ['false', L(USED.false)], ['null', L(USED.null)]])}</label></div>
+      <p class="tiny muted">${A('«معلن، لا import له» يعني أن YallaFlow لم يجد أمر import لها في الكود المقروء؛ قد تُستخدم بطريقة أخرى (أداة، سكربت). «غير معروف»: اسم الاستيراد قد يختلف عن اسم الحزمة.', '"Declared, no import found" means YallaFlow found no import of it in the code it read; it may be used another way (a tool, a script). "Unknown": the import name may differ from the package name.')}</p>
+      ${groups.length ? groups.map((g) => { const list = deps.filter((x) => x.manifest === g); return `<h4 class="tiny pi-h4 ltr">${esc(g)} <span class="muted">(${list.length})</span></h4>${list.length > 60 ? `${depTable(list.slice(0, 60))}${disclosure(`${pid}:deps:${g}`, `<span>${A(`${list.length - 60} حزمة أخرى`, `${list.length - 60} more packages`)}</span>`, depTable(list.slice(60)), 'area-more')}` : depTable(list)}`; }).join('') : `<p class="small muted">${A('لا اعتماديات بهذا المرشّح.', 'No dependency matches this filter.')}</p>`}</section>`;
+    const ext = d.stack.externals ?? [];
+    const extKinds = [...new Set(ext.map((x) => x.kind))];
+    const extSec = `<section class="pi-stk"><h3 class="small">${A(`الخدمات الخارجية (${ext.length})`, `External services (${ext.length})`)}</h3>${ext.length ? extKinds.map((k) => `<h4 class="tiny pi-h4">${L(KIND_TEXT[k] ?? (k === 'integration' ? { ar: 'تكامل', en: 'integration' } : k === 'storage' ? { ar: 'تخزين', en: 'storage' } : { ar: k, en: k }))}</h4><ul class="pi-ul">${ext.filter((x) => x.kind === k).map((x) => `<li><b>${esc(x.label)}</b> ${piRel('detected')} <span class="tiny muted">${(x.usedBy ?? []).length ? A('تستخدمه', 'used by') + ' ' + x.usedBy.map((m) => `<button type="button" class="tag linkish ltr" data-pi-mod="det:${esc(m)}">${esc(m)}</button>`).join(' ') : A('معلن فقط', 'declared only')}</span>${src(x.sources)}</li>`).join('')}</ul>`).join('') : `<p class="small muted">${A('لم يُكتشف أي قاعدة بيانات أو تخزين مؤقت أو طابور أو تكامل معروف من الحزم.', 'No known database, cache, queue or integration was detected from the packages.')}</p>`}</section>`;
+    const sc = d.derived.scan;
+    const scan = sc ? `<p class="tiny muted">${A(`قُرئ ${sc.parsedFiles} من ${sc.sourceFiles} ملف كود`, `${sc.parsedFiles} of ${sc.sourceFiles} source files parsed`)}${sc.parsedLanguages?.length ? ` · ${esc(sc.parsedLanguages.join(', '))}` : ''}${sc.unparsed?.length ? A(` · بلا تحليل: ${sc.unparsed.map((u) => `${u.extension} (${u.files})`).join('، ')}`, ` · not parsed: ${sc.unparsed.map((u) => `${u.extension} (${u.files})`).join(', ')}`) : ''}${sc.truncated ? ` · <b>${A('توقف عند الحد', 'stopped at the limit')}</b>` : ''}. ${A('ملفات .env والمفاتيح لا تُقرأ أبدًا.', '.env and key files are never read.')}</p>` : '';
+    return `<p class="small">${A('من أدلة المستودع. «معلن» يعني أن ملفًا يذكره، وليس إثباتًا أن الكود يستخدمه؛ عمود الاستخدام في الاعتماديات يقول إن وُجد import له.', 'From repository evidence. "Declared" means a file says so, not proof the code uses it; the dependencies\' Use column says whether an import was found.')}</p>${compSec}${extSec}${depSec}${scan}`;
+  }
+
+  // ----- 6. Knowledge management (PF-0223/PF-0233 kept, with agent-assisted review) -----
+  function piReviewBar() {
+    if (!canDecide()) return viewOnlyNote();
+    const q = factsView.pid === pid ? factsView.query : { area: 'all', path: '' };
+    const care = piI()?.health?.needsCare ?? careCount(projectOverview?.data?.memory);
+    return `<div class="pi-rbar" role="group" aria-label="${esc(A('اطلب مراجعة من وكيلك', 'Ask your agent to review'))}"><span class="small"><b>${A('اطلب مراجعة من وكيلك:', 'Ask your agent to review:')}</b></span>
+      <button type="button" class="btn sm" data-pi-review="picked" ${kxPicked.size ? '' : 'disabled'}>${A(`المعلومات المختارة (${kxPicked.size})`, `Selected facts (${kxPicked.size})`)}</button>
+      <button type="button" class="btn sm" data-pi-review="stale" ${care ? '' : 'disabled'}>${A(`كل ما يحتاج مراجعة (${care})`, `Everything that needs review (${care})`)}</button>
+      ${q.area && q.area !== 'all' ? `<button type="button" class="btn sm" data-pi-review="area">${A(`هذه المنطقة: ${L(AREA_TEXT[q.area] ?? { ar: q.area, en: q.area })}`, `This area: ${L(AREA_TEXT[q.area] ?? { ar: q.area, en: q.area })}`)}</button>` : ''}
+      ${q.path ? `<button type="button" class="btn sm" data-pi-review="path">${A('هذا المجلد', 'This folder')} <span class="ltr">${esc(q.path)}</span></button>` : ''}
+      ${kxPicked.size ? `<button type="button" class="linkish tiny" data-pi-pick-clear>${A('ألغِ الاختيار', 'Clear selection')}</button>` : ''}</div>`;
+  }
+  const VERDICT = { valid: { ar: 'ما زالت صحيحة', en: 'still valid', c: 'done' }, correct: { ar: 'تحتاج تصحيحًا', en: 'needs a correction', c: 'wait' }, dispute: { ar: 'عليها خلاف', en: 'disputed', c: 'fail' }, retire: { ar: 'لم تعد صحيحة', en: 'no longer true', c: 'fail' } };
+  const PROP_STATUS = { pending: { ar: 'بانتظار قرارك', en: 'awaiting your decision', c: 'you' }, applied: { ar: 'طُبّق', en: 'applied', c: 'done' }, declined: { ar: 'رُفض', en: 'declined', c: 'todo' }, refused: { ar: 'رفضه YallaFlow', en: 'refused by YallaFlow', c: 'fail' }, replaced: { ar: 'استُبدل باقتراح أحدث', en: 'replaced by a newer proposal', c: 'todo' } };
+  function piProposals() {
+    const s = piRSess();
+    if (!s) return '';
+    const props = s.proposals ?? [];
+    const st = kSessState(s);
+    const p = s.progress ?? {};
+    if (!props.length && st.key !== 'agent' && !askLog[s.id]) return '';
+    const factsById = new Map((piI()?.facts ?? []).map((f) => [f.id, f]));
+    const act = canDecide();
+    const pend = props.filter((x) => x.status === 'pending');
+    const picked = pend.filter((x) => propPicked.has(x.id));
+    const valid = pend.filter((x) => x.verdict === 'valid');
+    const order = { pending: 0, refused: 1, applied: 2, declined: 3, replaced: 4 };
+    const pct = p.facts ? Math.round((Math.min(p.proposed, p.facts) / p.facts) * 100) : 0;
+    const row = (x) => {
+      const v = VERDICT[x.verdict] ?? { ar: x.verdict, en: x.verdict, c: 'todo' };
+      const ps = PROP_STATUS[x.status] ?? { ar: x.status, en: x.status, c: 'todo' };
+      const f = factsById.get(x.factId);
+      const out = piUi.prop.outcome[x.id];
+      const dec = piUi.prop.decline === x.id;
+      return `<li class="kp kp-${esc(x.status)}"><div class="row">${act && x.status === 'pending' ? `<input type="checkbox" data-pi-ppick="${esc(x.id)}" ${propPicked.has(x.id) ? 'checked' : ''} aria-label="${esc(A(`اختر ${x.id}`, `Select ${x.id}`))}">` : ''}<span class="ltr tag">${esc(x.id)}</span>${factRef(x.factId)}<span class="chip ${v.c}"><i></i>${L(v)}</span><span class="grow"></span><span class="chip ${ps.c} tiny">${L(ps)}</span></div>
+        ${f ? `<p class="small kp-fact" dir="auto">${esc(String(f.summary).replace(/\s+/g, ' ').slice(0, 220))}</p>` : ''}
+        <p class="small" dir="auto"><b>${A('لماذا', 'Why')}:</b> ${esc(x.reasoning)}</p>
+        ${x.summary ? `<p class="small kp-new" dir="auto"><b>${A('الصياغة المقترحة', 'Proposed statement')}:</b> ${esc(x.summary)}</p>` : ''}
+        ${(x.evidence ?? []).length ? `<div class="pi-evs">${x.evidence.map((r) => evRef(r)).join(' ')}</div>` : ''}
+        ${x.refusal ? `<p class="tiny" style="color:var(--clay)" dir="auto">${esc(x.refusal)}</p>` : ''}${x.declineReason ? `<p class="tiny muted" dir="auto">${A('سبب الرفض', 'Declined because')}: ${esc(x.declineReason)}</p>` : ''}
+        ${out ? `<p class="tiny ${out.ok ? 't-ok' : ''}" ${out.ok ? '' : 'style="color:var(--clay)"'} dir="auto">${esc(out.text)}</p>` : ''}
+        ${act && x.status === 'pending' ? `<div class="kx-row"><button type="button" class="btn sm go" data-pi-papply="${esc(x.id)}" ${piBusy ? 'disabled' : ''}>${A('طبّق', 'Apply')}</button><button type="button" class="btn sm ${dec ? 'on' : ''}" data-pi-pdecline="${esc(x.id)}" aria-expanded="${dec}">${A('ارفض…', 'Decline…')}</button></div>${dec ? `<form class="kx-form" data-pi-pdecform="${esc(x.id)}" data-keep="pi-pdec:${esc(x.id)}"><label class="fld">${A('لماذا ترفض الاقتراح؟', 'Why do you decline it?')}<textarea name="reason" rows="2" maxlength="1000" dir="auto" required></textarea></label><div class="kx-row"><button type="submit" class="btn sm danger" ${piBusy ? 'disabled' : ''}>${A('ارفض الاقتراح', 'Decline the proposal')}</button><button type="button" class="btn sm ghost" data-pi-pdecline="${esc(x.id)}">${A('إلغاء', 'Cancel')}</button></div></form>` : ''}` : ''}</li>`;
+    };
+    return `<section class="panel pi-props" aria-labelledby="pi-props-h"><div class="row"><h3 id="pi-props-h" class="grow small">${A('اقتراحات الوكيل', 'Agent proposals')} <a class="ltr tiny" href="#/item/${encodeURIComponent(s.id)}">${esc(s.id)}</a></h3><span class="chip ${st.tone}"><i></i>${esc(st.label)}</span></div>
+      <div class="pi-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${p.facts ?? 0}" aria-valuenow="${Math.min(p.proposed ?? 0, p.facts ?? 0)}" aria-label="${esc(A('تقدّم المراجعة', 'Review progress'))}"><i style="width:${pct}%"></i></div>
+      <p class="tiny muted">${A(`اقترح الوكيل لـ ${p.proposed ?? 0} من ${p.facts ?? 0} معلومة · ${p.pending ?? 0} بانتظارك · ${p.applied ?? 0} طُبّقت · ${p.declined ?? 0} رُفضت · ${p.refused ?? 0} رفضها YallaFlow`, `The agent proposed for ${p.proposed ?? 0} of ${p.facts ?? 0} facts · ${p.pending ?? 0} waiting for you · ${p.applied ?? 0} applied · ${p.declined ?? 0} declined · ${p.refused ?? 0} refused`)}</p>
+      <p class="tiny muted">${A('يرفض YallaFlow تطبيق اقتراح إذا تغيّرت المعلومة أو ملف دليلها بعد أن قرأه الوكيل.', 'YallaFlow refuses to apply a proposal when the fact or one of its evidence files changed after the agent read it.')}</p>
+      ${act && pend.length ? `<div class="pi-batch"><button type="button" class="btn sm go" data-pi-papply-picked ${picked.length && !piBusy ? '' : 'disabled'}>${A(`طبّق المختارة (${picked.length})`, `Apply selected (${picked.length})`)}</button><button type="button" class="btn sm" data-pi-papply-valid ${valid.length && !piBusy ? '' : 'disabled'}>${A(`طبّق كل «ما زالت صحيحة» (${valid.length})`, `Apply all still-valid (${valid.length})`)}</button></div>` : ''}
+      ${props.length ? `<ul class="kp-list">${props.slice().sort((a, b) => (order[a.status] ?? 5) - (order[b.status] ?? 5)).map(row).join('')}</ul>` : `<p class="small muted">${A('لا اقتراحات بعد. تظهر هنا عندما يسجّلها الوكيل.', 'No proposals yet. They appear here as the agent records them.')}</p>`}</section>`;
+  }
+  function piKnowledge() {
+    return `${piAskResult(['review'])}${piPlanPanel()}${piProposals()}${piReviewBar()}${factsBrowser()}`;
+  }
+
+  const piLoading = () => (intel.pid === pid && intel.error ? `<section class="errbar data" role="alert"><b>${A('تعذّرت قراءة معرفة المشروع المحسوبة', 'The computed project intelligence could not be read')}</b><p class="small">${esc(intel.error)}</p><button type="button" class="btn sm" data-pi-refresh>${A('حاول مرة أخرى', 'Try again')}</button></section>` : `<p class="small muted pi-loading" role="status">${A('يقرأ الكود وذاكرة المشروع…', 'Reading the code and project memory…')}</p>`);
   function viewOverview() {
     if (!projectOverview || projectOverview.pid !== pid) return projectPage('overview', `<p class="muted" style="margin-top:30px">${A('جارٍ قراءة المشروع…', 'Reading the project…')}</p>`);
     if (projectOverview.error) return projectPage('overview', `<section class="errbar data" role="alert"><b>${A('تعذّرت قراءة نظرة المشروع', 'The project overview could not be read')}</b><p class="small">${esc(projectOverview.error)}</p></section>`);
     const o = projectOverview.data;
     // PF-0132: team mode lives in Settings and in the header, no longer on the Overview.
-    if (o.project.kind === 'greenfield' && !(o.memory?.current > 0)) return projectPage('overview', readinessCard() + greenfieldOverview(o));
-    const m = o.memory;
-    const facts = (area) => (o.areas[area]?.facts ?? []);
-    const factList = (area, empty) => {
-      const list = facts(area);
-      if (!list.length) return `<p class="small muted">${empty}</p>`;
-      const more = (o.areas[area].total ?? 0) - list.length;
-      const item = (f) => {
-        const summary = String(f.summary ?? '');
-        const preview = summary.replace(/\s+/g, ' ').slice(0, 180);
-        const text = `<div class="richtext small">${richText(summary)}</div>`;
-        return `<li>${summary.length > 220 ? disclosure(`${pid}:${f.id}`, `<span class="fact-preview" dir="auto">${esc(preview)}…</span>`, text, 'fact-detail') : text}<div class="fact-meta tiny muted"><span class="ltr">${esc(f.id)}</span> · ${esc(f.confidence ?? '')} · <span class="fresh-${esc(f.freshness)}">${L(FRESH_TEXT[f.freshness] ?? FRESH_TEXT.unknown)}</span>${f.state === 'disputed' ? ` · <b>${A('عليه خلاف', 'disputed')}</b>` : ''}</div></li>`;
-      };
-      return `<ul class="facts">${list.slice(0, 3).map(item).join('')}</ul>${list.length > 3 ? disclosure(`${pid}:${area}`, `<span>${A(`${list.length - 3} حقائق إضافية`, `${list.length - 3} more facts`)}</span>`, `<ul class="facts">${list.slice(3).map(item).join('')}</ul>`, 'area-more') : ''}${more > 0 ? `<p class="tiny muted">${A(`و ${more} أخرى في ذاكرة المشروع.`, `+${more} more in project memory.`)}</p>` : ''}`;
-    };
-    const main = o.stack.entries.filter((e) => e.kind !== 'language' && e.kind !== 'lockfile' && e.kind !== 'ecosystem' && e.kind !== 'ci');
-    const langs = o.stack.entries.filter((e) => e.kind === 'language');
-    const row = (e) => `<tr><td>${esc(e.component)}</td><td class="ltr">${esc(e.declared ?? '—')}</td><td>${esc(e.kind)}</td><td><span class="tag basis-${esc(e.basis)}">${L(BASIS_TEXT[e.basis])}</span></td><td class="ltr tiny">${esc(e.path ?? '')}${e.locator ? ` · ${esc(e.locator)}` : ''}</td></tr>`;
-    const stackTable = main.length
-      ? `<div class="tablewrap"><table class="stack"><thead><tr><th>${A('المكوّن', 'Component')}</th><th>${A('الإصدار المُعلن', 'Declared')}</th><th>${A('النوع', 'Kind')}</th><th>${A('الأساس', 'Basis')}</th><th>${A('الدليل', 'Evidence')}</th></tr></thead><tbody>${main.map(row).join('')}</tbody></table></div>`
-      : `<p class="small muted">${A('لا يوجد إطار عمل أو خدمة معلنة في الملفات التي قُرئت.', 'No framework or service is declared in the files that were read.')}</p>`;
-    const memLine = m.available
-      ? `<div class="row tiny" style="margin-top:6px"><span class="chip done"><i></i>${m.fresh} ${A('حديث', 'fresh')}</span><span class="chip wait">${m.mayBeStale + m.staleEvidence} ${A('يحتاج مراجعة', 'to revalidate')}</span><span class="chip todo">${m.unknown} ${A('بلا نقطة تحقق', 'no check point')}</span>${m.disputed ? `<span class="chip fail"><i></i>${m.disputed} ${A('عليه خلاف', 'disputed')}</span>` : ''}${m.unresolved ? `<span class="chip you">${m.unresolved} ${A('غير محسوم', 'unresolved')}</span>` : ''}</div><p class="tiny muted" style="margin-top:6px">${A('«قد يكون قديمًا» يعني أن ملف الدليل تغيّر، وليس أن الحقيقة خاطئة.', '"May be stale" means an evidence file changed, not that the fact is wrong.')}</p>`
-      : `<p class="small" style="color:var(--clay)">${A('ذاكرة المشروع غير متاحة:', 'Project memory unavailable:')} ${esc(m.error ?? '')}</p>`;
-    const modules = o.modules.length
-      ? `<ul class="modules">${o.modules.map((mod) => `<li><b class="ltr">${mod.path === '.' ? A('(الجذر)', '(root)') : esc(mod.path)}</b> <span class="small">${esc(mod.ecosystems.join(', ') || '—')}${mod.frameworks.length ? ` · ${esc(mod.frameworks.join(', '))}` : ''}</span>${mod.lockfiles.length ? `<span class="tiny muted ltr"> · ${esc(mod.lockfiles.join(', '))}</span>` : ''}${mod.conflicts.map((c) => `<p class="tiny" style="color:var(--clay)">⚠ ${esc(c)}</p>`).join('')}</li>`).join('')}</ul>`
-      : `<p class="small muted">${A('لا توجد ملفات تعريف (manifests) معروفة.', 'No recognized manifests.')}</p>`;
-    const cov = o.coverage;
-    const coverage = cov.available
-      ? `${A(`قُرئ ${cov.scannedEntries} عنصر · ${cov.sourceFiles} ملف كود · ${cov.manifests} ملف تعريف`, `${cov.scannedEntries} entries scanned · ${cov.sourceFiles} source files · ${cov.manifests} manifests`)}${cov.truncated ? ` · <b>${A('توقف الفحص عند الحد', 'scan truncated at its limit')}</b>` : ''}`
-      : `${A('الجرد غير متاح:', 'Inventory unavailable:')} ${esc(cov.error ?? '')}`;
-    const unread = o.stack.unread.length ? `<p class="tiny" style="margin-top:6px">${A('لم يُقرأ:', 'Not read:')} ${o.stack.unread.map((u) => `<span class="ltr">${esc(u.path)}</span> (${esc(u.reason)})`).join(' · ')}</p>` : '';
-    const cmds = [o.understanding.command, 'yallaflow overview', 'yallaflow context status', 'yallaflow inspect'].filter(Boolean);
-    // Summary and key numbers.
-    const areaKeys = Object.keys(o.areas ?? {});
-    const care = areaKeys.flatMap((area) => facts(area).filter(needsCareFact).map((f) => ({ ...f, area })));
-    const careTotal = careCount(m);
-    const purpose = String(facts('project')[0]?.summary ?? '').replace(/\s+/g, ' ').trim();
-    const u = o.understanding;
-    const ut = UNDERSTANDING_TEXT[u.state] ?? UNDERSTANDING_TEXT.PROJECT_UNDERSTANDING_UNAVAILABLE;
-    const keyN = (n, label) => `<div class="keynum"><span class="tiny muted">${label}</span><b>${n}</b></div>`;
-    const summary = `<section class="panel ovsum" aria-labelledby="h-ov-u"><div class="row ov-h"><h2 id="h-ov-u" class="grow">${A('فهم المشروع', 'Project understanding')}</h2><span class="chip ${ut.tone}"><i></i>${L(ut.title)}</span></div><span class="tiny muted ov-k">${A('الغرض', 'Purpose')}</span>
-      <p class="ovpurpose" dir="auto">${purpose ? `${esc(purpose.slice(0, 320))}${purpose.length > 320 ? '…' : ''}` : `<span class="muted">${A('لا يوجد وصف معتمد للمشروع بعد.', 'No approved project description yet.')}</span>`}</p>
-      <div class="keynums">${keyN(m.available ? m.current : '—', A('معلومة في الذاكرة', 'Facts in memory'))}${keyN(o.modules.length, A('وحدات', 'Modules'))}${keyN(main.length, A('مكوّنات', 'Components'))}${keyN(careTotal, A('تحتاج مراجعة', 'Need care'))}</div></section>`;
-    const careChip = (f) => (f.state === 'disputed' ? `<span class="chip fail"><i></i>${A('عليه خلاف', 'disputed')}</span>` : f.confidence === 'unresolved' && !['may-be-stale', 'stale-evidence'].includes(f.freshness) ? `<span class="chip you">${A('غير محسوم', 'unresolved')}</span>` : `<span class="chip wait"><i></i>${L(FRESH_TEXT[f.freshness] ?? FRESH_TEXT.unknown)}</span>`);
-    const careRow = (f) => { const s = String(f.summary ?? '').replace(/\s+/g, ' '); return `<tr><td><div class="small" dir="auto">${esc(s.slice(0, 160))}${s.length > 160 ? '…' : ''}</div><span class="tiny muted ltr">${esc(f.id)}</span></td><td class="small">${L(AREA_TEXT[f.area] ?? { ar: f.area, en: f.area })}</td><td>${careChip(f)}</td></tr>`; };
-    const careSec = `<section class="ovsec" id="ov-care"><div class="ovsec-h"><h2>${A('تحتاج مراجعة', 'Needs care')}</h2><p class="tiny muted">${A('معلومات تغيّر دليلها أو ما زالت غير محسومة. يراجعها الوكيل عندما يلمسها العمل، قبل أن يعتمد عليها.', 'Facts whose evidence changed or that are not settled. The agent rechecks them when work touches them, before relying on them.')}</p></div>
-      ${care.length ? `<div class="tablewrap panel flush"><table class="caretable"><thead><tr><th>${A('المعلومة', 'Fact')}</th><th>${A('المنطقة', 'Area')}</th><th>${A('الحالة', 'State')}</th></tr></thead><tbody>${care.slice(0, 5).map(careRow).join('')}</tbody></table></div>${care.length > 5 ? disclosure(`${pid}:care`, `<span>${A(`${care.length - 5} أخرى`, `${care.length - 5} more`)}</span>`, `<div class="tablewrap panel flush"><table class="caretable"><tbody>${care.slice(5).map(careRow).join('')}</tbody></table></div>`, 'area-more') : ''}` : `<p class="small muted panel">${careTotal ? A('المعلومات التي تحتاج مراجعة خارج المناطق الظاهرة هنا؛ انظر الأرقام أدناه.', 'The facts that need care are outside the areas shown here; see the counts below.') : A('لا شيء يحتاج مراجعة.', 'Nothing needs care.')}</p>`}${memLine}</section>`;
-    const areaBox = (key, title, count, careN, body) => `<details class="panel area" data-overview="${esc(key)}" ${overviewExpanded.has(key) ? 'open' : ''}><summary><b class="grow">${title}</b>${careN ? `<span class="pbadge wait" title="${esc(A('تحتاج مراجعة', 'need care'))}">${careN}</span>` : ''}<span class="pbadge">${count}</span></summary><div class="area-body">${body}</div></details>`;
-    const areasSec = `<section class="ovsec" id="ov-areas"><div class="ovsec-h"><h2>${A('المناطق', 'Areas')}</h2><p class="tiny muted">${A('ما تعرفه ذاكرة المشروع، منطقة بمنطقة. افتح أي منطقة للتفاصيل.', 'What project memory knows, area by area. Open one for details.')}</p></div>
-      <div class="areas">${areaKeys.map((area) => areaBox(`${pid}:area:${area}`, L(AREA_TEXT[area] ?? { ar: area, en: area }), o.areas[area].total ?? 0, facts(area).filter(needsCareFact).length, factList(area, A('لا توجد معلومات معتمدة هنا بعد.', 'No approved facts here yet.')))).join('')}${areaBox(`${pid}:area:modules`, A('الوحدات', 'Modules'), o.modules.length, 0, modules)}</div></section>`;
-    const stackSec = `<section class="ovsec" id="ov-stack"><div class="ovsec-h"><h2>${A('التقنيات', 'Stack')}</h2><p class="tiny muted">${A('من أدلة المستودع. «مُعلن» يعني أن ملفًا يذكر ذلك، وليس إثباتًا أن الكود يستخدمه. ملفات .env لا تُقرأ أبدًا.', 'From repository evidence. "Declared" means a file says so, not proof the code uses it. .env files are never read.')}</p></div><div class="panel flush">${stackTable}</div>${langs.length ? `<p class="small" style="margin-top:8px">${A('اللغات (مستنتجة من عدد الملفات):', 'Languages (inferred from file counts):')} ${langs.map((l) => `${esc(l.component)} <span class="muted">(${l.count})</span>`).join(' · ')}</p>` : ''}${unread}</section>`;
-    const freshPct = m.available && m.current ? Math.round((m.fresh / m.current) * 100) : 0;
-    const memCard = `<section class="panel sidecard"><h2>${A('ذاكرة المشروع', 'Project memory')}</h2><p class="tiny muted">${m.available ? A(`${m.current} معلومة · ${careTotal} تحتاج مراجعة`, `${m.current} facts · ${careTotal} need care`) : esc(m.error ?? '')}</p>${m.available && m.current ? `<div class="membar" role="img" aria-label="${esc(A(`${freshPct}% حديثة`, `${freshPct}% fresh`))}"><i style="width:${freshPct}%"></i></div><p class="tiny muted">${A(`${freshPct}% حديثة`, `${freshPct}% fresh`)}</p>` : ''}</section>`;
-    const side = memCard + readinessCard({ always: true });
-    const notEstablished = u.state !== 'PROJECT_UNDERSTANDING_ESTABLISHED' ? understandingCard(u) : '';
-    // PF-0152: the approved brief, read through project memory; its facts open the record.
-    const ob = o.brief;
-    const briefCard = ob ? `<section class="panel ovbrief" data-overview-brief><div class="row"><h2 class="grow" style="font-size:18px">${A('ملخص المشروع', 'Project brief')}</h2><a class="tiny" href="#/item/${encodeURIComponent(ob.baselineId)}">${A('الفهم المعتمد وكل أدلته', 'The approved understanding and all its evidence')}</a></div>${briefBlock(ob, { factAttr: (id) => `data-overview-fact="${esc(id)}"`, built: builtWith(), coverage: ob.coverage })}<p class="tiny muted">${A('ملخص مبني على معلومات ذاكرة المشروع أدناه؛ إذا تغيّرت معلومة، يُعلَّم سطرها.', 'A summary built on the project-memory facts below; when a fact changes, its line is marked.')}</p></section>` : '';
-    return projectPage('overview', `<div class="pcols"><div class="pmain">${notEstablished}${briefCard}${summary}${careSec}${areasSec}${stackSec}
-      <p class="tiny muted" style="margin-top:12px">${coverage} · ${A('للقراءة فقط — لا شيء يتغيّر من هنا.', 'Read-only — nothing changes from here.')}</p>
-      ${devPanel(A('أوامر نظرة المشروع', 'Overview commands'), cmds)}</div><aside class="pside" aria-label="${A('ملخص', 'Summary')}">${side}</aside></div>`);
+    if (o.project.kind === 'greenfield' && !(factTotal(o.memory) > 0) && !piI()?.derived?.modules?.length) return projectPage('overview', readinessCard() + greenfieldOverview(o));
+    piResetFor();
+    const cur = piTab();
+    const d = piI();
+    const rs = piRSess();
+    const is = piSess();
+    const counts = { overview: null, architecture: d ? d.architecture.nodes.length : null, flows: d ? d.structured.flows.length + draftsOf('business-flow').filter((x) => x.status === 'proposed').length : null, modules: d ? d.structured.modules.length : null, stack: d ? (d.stack.components ?? []).length : null, knowledge: d ? d.health.needsCare : careCount(o.memory) };
+    const pendingBadge = { flows: draftsOf('business-flow').filter((x) => x.status === 'proposed').length, modules: draftsOf('module').filter((x) => x.status === 'proposed').length, overview: draftsOf('product').filter((x) => x.status === 'proposed').length, knowledge: rs?.progress?.pending ?? 0 };
+    const tabs = `<div class="pi-tabs" role="tablist" aria-label="${esc(A('أقسام معرفة المشروع', 'Project knowledge sections'))}">${PI_TABS.map((k) => `<a role="tab" id="pit-${k}" href="#/overview/${k}" aria-selected="${k === cur}" aria-controls="pi-panel" tabindex="${k === cur ? 0 : -1}" data-pi-tab="${k}">${L(PI_TAB_TEXT[k])}${pendingBadge[k] ? ` <span class="pbadge you" title="${esc(A('بانتظار قرارك', 'awaiting your decision'))}">◆${pendingBadge[k]}</span>` : counts[k] !== null && counts[k] !== undefined && k !== 'overview' ? ` <span class="pbadge ${k === 'knowledge' && counts[k] ? 'wait' : ''}">${counts[k]}</span>` : ''}</a>`).join('')}</div>`;
+    const tools = `<div class="pi-bar">${piHealth(o)}<span class="grow"></span>${intel.loading && d ? `<span class="tiny muted" role="status">${A('يحدّث…', 'Updating…')}</span>` : ''}<button type="button" class="btn sm ghost" data-pi-refresh ${intel.loading ? 'disabled' : ''} title="${esc(A('يعيد حساب المعمارية والتقنيات من الكود الآن، دون وكيل', 'Recomputes architecture and stack from the code now, without an agent'))}">↻ ${A('حدّث', 'Refresh')}</button>${askBtn('intelligence', A('أنشئ وصف المشروع', 'Generate project intelligence'), { cls: 'btn sm go' })}</div>`;
+    // Each session's tray where its work is decided: drafts on Overview, Flows and Modules; the review on Knowledge management.
+    const trays = `${is && ['overview', 'flows', 'modules'].includes(cur) ? piSessionStrip() : ''}${rs && cur === 'knowledge' ? kxTray() : ''}`;
+    const panel = cur === 'overview' ? `${piAskResult(['intelligence'])}${piAskForm()}${d || intel.error ? '' : piLoading()}${piOverview(o)}${devPanel(A('أوامر معرفة المشروع', 'Project knowledge commands'), ['yallaflow intelligence', 'yallaflow context status', 'yallaflow knowledge session status'])}`
+      : cur === 'architecture' ? piArchitecture() : cur === 'flows' ? piFlows() : cur === 'modules' ? piModules() : cur === 'stack' ? piStack() : piKnowledge();
+    return projectPage('overview', `<div class="pi">${piReadiness()}${tools}${tabs}${piMinBox()}${trays}<section class="pi-panel" id="pi-panel" role="tabpanel" aria-labelledby="pit-${cur}">${panel}</section></div>`);
   }
 
   // ---------- the Project destination (PF-0132): one page head and three tabs ----------
   // Overview (project memory), Run (services) and Settings (agents, team mode, service
   // definitions, the project folder). #/overview, #/run and #/settings; #/setup lands on Run.
-  const AREA_TEXT = { project: { ar: 'الغرض', en: 'Purpose' }, architecture: { ar: 'المعمارية', en: 'Architecture' }, 'tech-stack': { ar: 'التقنيات', en: 'Stack' }, database: { ar: 'البيانات', en: 'Data' }, integration: { ar: 'التكاملات', en: 'Integrations' }, environment: { ar: 'البيئات والإعدادات', en: 'Environments and configuration' } };
+  const AREA_TEXT = { project: { ar: 'الغرض', en: 'Purpose' }, architecture: { ar: 'المعمارية', en: 'Architecture' }, 'tech-stack': { ar: 'التقنيات', en: 'Stack' }, database: { ar: 'البيانات', en: 'Data' }, integration: { ar: 'التكاملات', en: 'Integrations' }, environment: { ar: 'البيئات والإعدادات', en: 'Environments and configuration' }, convention: { ar: 'الأعراف', en: 'Conventions' }, 'business-rule': { ar: 'قواعد العمل', en: 'Business rules' }, module: { ar: 'الوحدات', en: 'Modules' }, 'business-flow': { ar: 'مسارات العمل', en: 'Business flows' } };
+  // PF-0222: every memory area, in reading order (the Core sends all eight).
+  const AREA_ORDER = ['project', 'architecture', 'business-rule', 'tech-stack', 'database', 'integration', 'environment', 'convention'];
   const needsCareFact = (f) => f.freshness === 'may-be-stale' || f.freshness === 'stale-evidence' || f.state === 'disputed' || f.confidence === 'unresolved';
-  const careCount = (m) => (m?.available ? (m.mayBeStale ?? 0) + (m.staleEvidence ?? 0) + (m.disputed ?? 0) + (m.unresolved ?? 0) : 0);
+  // PF-0222: each fact counted once, by the Core (summary.needsCare's rule); an older Core without
+  // the field falls back to the freshness buckets, which never count a fact twice.
+  const careCount = (m) => (m?.available ? (m.needsCare ?? (m.mayBeStale ?? 0) + (m.staleEvidence ?? 0)) : 0);
+  const factTotal = (m) => m?.facts ?? m?.current ?? 0;
   function projHead(tab) {
     const current = projects.find((p) => p.id === pid);
     const level = readiness?.pid === pid ? readiness.data?.level : null;
@@ -5554,7 +6770,8 @@
   const DECISION_KIND = {
     gate: { ar: 'بوابة مراجعة', en: 'Review gate' }, question: { ar: 'سؤال لك', en: 'Question for you' }, baseline: { ar: 'مسودة فهم المشروع', en: 'Understanding draft' },
     perm: { ar: 'إذن للوكيل', en: 'Agent permission' }, cmd: { ar: 'موافقة على أمر', en: 'Command approval' }, stop: { ar: 'الوكيل متوقف', en: 'Agent stopped' },
-    you: { ar: 'بانتظارك', en: 'Waiting for you' }, fail: { ar: 'فحص فشل', en: 'Failed check' }
+    you: { ar: 'بانتظارك', en: 'Waiting for you' }, fail: { ar: 'فحص فشل', en: 'Failed check' },
+    kreview: { ar: 'مراجعة معرفة', en: 'Knowledge review' }, kproposals: { ar: 'اقتراحات الوكيل', en: 'Agent proposals' }, kdrafts: { ar: 'مسودات الوكيل', en: 'Agent drafts' }
   };
   const gateLabel = (g) => L(GATE_AR[g] ?? { ar: esc(g), en: esc(g) });
   // The items of a project as this page knows them: the open project's live snapshot, else the
@@ -5577,6 +6794,12 @@
     const failing = [];
     for (const projectId of sources) for (const it of itemsOf(projectId)) {
       if (it.state === 'you') waiting.push({ kind: it.waitingFor?.kind === 'review' ? 'gate' : it.waitingFor?.kind === 'question' ? 'question' : it.waitingFor?.kind === 'baseline' ? 'baseline' : 'you', project: projectId, work: it.id, it, at: it.lastActivityAt ?? it.updatedAt ?? null });
+      // PF-0233: an open knowledge review session waits for the developer's review decisions.
+      else if (it.type === 'knowledge-review' && it.stage === 'REVIEW' && !['done', 'closed', 'held'].includes(it.state)) {
+        // PF-0239: one status with the tray and the session page; an agent still answering is not yet the developer's turn.
+        const ks = projectId === pid ? kItemState(it) : null;
+        if (ks?.key !== 'agent') waiting.push({ kind: ks?.key === 'proposals' ? 'kproposals' : ks?.key === 'drafts' ? 'kdrafts' : 'kreview', project: projectId, work: it.id, it, ks, sess: projectId === pid ? sessFor(it.id) : null, at: it.lastActivityAt ?? it.createdAt ?? null });
+      }
       else if (it.state === 'fail') failing.push({ kind: 'fail', project: projectId, work: it.id, it, at: it.latestVerification?.at ?? it.lastActivityAt ?? null });
     }
     waiting.sort((a, b) => String(a.at ?? '').localeCompare(String(b.at ?? '')));
@@ -5660,6 +6883,38 @@
         why: sv.trust.reason === 'changed' ? A('تعريف الخدمة تغيّر بعد موافقتك السابقة، فالأمر يحتاج موافقتك من جديد.', 'The service definition changed after your earlier approval, so its exact command needs your approval again.') : A('الخدمة معرّفة لكنها لا تعمل قبل موافقتك على أمرها.', 'The service is defined, but it does not run before you approve its command.')
       };
     }
+    if (d.kind === 'kproposals' || d.kind === 'kdrafts') {
+      const n = d.ks?.n ?? 0;
+      const props = d.kind === 'kproposals';
+      const where = props ? '#/overview/knowledge' : (d.sess?.drafts ?? []).some((x) => x.status === 'proposed' && x.kind === 'business-flow') ? '#/overview/flows' : (d.sess?.drafts ?? []).some((x) => x.status === 'proposed' && x.kind === 'module') ? '#/overview/modules' : '#/overview/overview';
+      return {
+        title: props ? A(`${n} اقتراح من الوكيل بانتظار قرارك`, `${n} agent proposal${n === 1 ? '' : 's'} await${n === 1 ? 's' : ''} your decision`) : A(`${n} مسودة بانتظار موافقتك`, `${n} draft${n === 1 ? '' : 's'} await${n === 1 ? 's' : ''} approval`),
+        next: props ? A('قرّر في اقتراحات الوكيل', 'Decide on the agent proposals') : A('راجع مسودات الوكيل', 'Review the agent drafts'),
+        body: titleOf,
+        rule: props ? A('لا يتغيّر شيء في ذاكرة المشروع قبل أن تطبّق اقتراحًا. يرفض YallaFlow أي اقتراح تغيّر دليله بعد أن قرأه الوكيل.', 'Nothing changes in project memory until you apply a proposal. YallaFlow refuses one whose evidence changed after the agent read it.') : A('لا تصبح مسودة معرفةً للمشروع قبل موافقتك.', 'No draft becomes project knowledge before you approve it.'),
+        primary: d.project === pid ? `<a class="btn you" href="${where}">${props ? A('قرّر الآن', 'Decide now') : A('راجع المسودات', 'Review the drafts')}</a>` : itemLink(d, A(`افتح ${it.id}`, `Open ${it.id}`), 'btn'),
+        more: d.project === pid ? itemLink(d, A('افتح الجلسة', 'Open the session')) : '',
+        why: props ? A('الوكيل أنهى جزءًا من المراجعة وينتظر قرارك على كل اقتراح.', 'The agent finished part of the review and waits for your decision on each proposal.') : A('الوكيل كتب مسودات من الكود وتنتظر قرارك.', 'The agent drafted descriptions from the code and they wait for your decision.')
+      };
+    }
+    if (d.kind === 'kreview' && d.sess?.purpose === 'intelligence') return {
+      title: A('جلسة وصف المشروع مفتوحة', 'A project intelligence session is open'),
+      next: A(`تابع جلسة ${it.id}`, `Continue session ${it.id}`),
+      body: titleOf,
+      rule: A('لا تصبح مسودة معرفةً للمشروع قبل موافقتك.', 'No draft becomes project knowledge before you approve it.'),
+      primary: d.project === pid ? `<a class="btn you" href="#/overview/overview">${A('افتح معرفة المشروع', 'Open Project knowledge')}</a>` : itemLink(d, A(`افتح ${it.id}`, `Open ${it.id}`), 'btn'),
+      more: d.project === pid ? itemLink(d, A('افتح الجلسة', 'Open the session')) : '',
+      why: A('الجلسة مفتوحة بلا مسودات تنتظرك: اطلب من وكيلك، أو أنهِها.', 'The session is open with no drafts waiting for you: ask your agent, or finish it.')
+    };
+    if (d.kind === 'kreview') return {
+      title: A('مراجعة معرفة المشروع بانتظارك', 'A project knowledge review waits for you'),
+      next: A(`راجع المعلومات في ${it.id}`, `Review the facts in ${it.id}`),
+      body: titleOf,
+      rule: A('أنت من يقرر إن كانت المعلومة ما زالت صحيحة. التأكيد يتطلب مراجعة كل ملف تغيّر.', 'You decide whether a fact is still true. Confirming needs a review of every changed file.'),
+      primary: here ? `<a class="btn you" href="#/overview/knowledge">${A('افتح معرفة المشروع', 'Open Project knowledge')}</a>` : itemLink(d, A(`افتح ${it.id}`, `Open ${it.id}`), 'btn'),
+      more: here ? itemLink(d, A('افتح جلسة المراجعة', 'Open the review session')) : '',
+      why: A('الجلسة مفتوحة: أكّد المعلومات أو صحّحها أو أعلن أنها لم تعد صحيحة، ثم أنهِ المراجعة.', 'The session is open: confirm, correct or retire its facts, then finish the review.')
+    };
     if (d.kind === 'fail') {
       const v = it.latestVerification;
       return {
@@ -5706,6 +6961,15 @@
     const open = items().filter((it) => OPEN_STATES.includes(it.state));
     return open.find((it) => it.id === snap?.project?.activeWork) ?? [...open].sort(byRecent)[0] ?? null;
   }
+  function nextLine({ kind, tone, badge, title, body = '', chips = '', primary = '', why = '' }) {
+    const plain = (h) => String(h ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    const full = [plain(title), plain(body)].filter(Boolean).join(' · ');
+    const more = Boolean(body || chips || why);
+    return `<section class="nba nba-line t-${tone}" aria-labelledby="nba-h-ws" data-next="${kind}"><span class="nl-k">${ic('compass')}<span>${badge}</span></span>
+      <p class="nl-t" title="${esc(full)}"><span class="nba-t" id="nba-h-ws">${title}</span>${body ? `<span class="nl-b"> · ${body}</span>` : ''}</p>
+      <span class="nl-a">${primary.replace(/class="btn( [^"]*)?"/, (m, c) => `class="btn sm${c ?? ''}"`)}${more ? `<button type="button" class="btn sm ghost" data-next-why aria-expanded="${nextWhyOpen}" aria-controls="nba-why-ws">${nextWhyOpen ? A('أخفِ التفاصيل', 'Hide details') : A('التفاصيل', 'Details')}</button>` : ''}</span>
+      ${more ? `<div class="nl-more" id="nba-why-ws" ${nextWhyOpen ? '' : 'hidden'}><p class="nl-full">${title}${body ? ` · ${body}` : ''}</p>${chips ? `<div class="nba-c">${chips}</div>` : ''}${why ? `<p class="nba-why">${why}</p>` : ''}</div>` : ''}</section>`;
+  }
   function nextStep(scope = 'ws') {
     const list = decisions(scope);
     const first = list.find((d) => d.kind !== 'fail') ?? list.find((d) => d.kind === 'fail');
@@ -5739,9 +7003,17 @@
       primary = `<a class="btn go" href="#/item/${encodeURIComponent(it.id)}">${A(`افتح ${esc(it.id)}`, `Open ${esc(it.id)}`)}</a>`;
       why = `${it.id === snap?.project?.activeWork ? A('هذه المهمة النشطة في المشروع.', 'It is the project\'s active work item.') : A('هذه أحدث مهمة مفتوحة.', 'It is the most recent open work item.')}${it.nextAction ? ` ${A('خطوة YallaFlow التالية لها:', 'YallaFlow\'s next step for it:')} <code class="ltr">${esc(it.nextAction)}</code>` : ''}`;
     } else {
+      if (scope === 'ws') return nextLine({ kind: 'none', tone: 'calm', badge: A('لا شيء ينتظرك', 'Nothing needs you'), title: A('لا قرار ينتظرك ولا فحص فاشل.', 'No decision waits for you and no check is failing.') });
       return `<section class="nba calm" aria-labelledby="nba-h-${scope}" data-next="none"><div class="nba-k">${ic('compass')}<span>${A('التالي', 'Next')}</span></div><h2 class="nba-t" id="nba-h-${scope}">${A('لا شيء ينتظرك', 'Nothing needs you')}</h2><p class="nba-b">${A('لا قرار ينتظرك ولا فحص فاشل.', 'No decision waits for you and no check is failing.')}</p>${scope === 'ws' && !readOnly && !createBlockedReason() ? `<div class="nba-a"><button type="button" class="btn go" data-create>${ic('plus')}${A('مهمة جديدة', 'Create work')}</button></div>` : ''}</section>`;
     }
-    return `<section class="nba t-${tone}" aria-labelledby="nba-h-${scope}" data-next="${first ? first.kind : readinessNext() ? 'readiness' : 'item'}"><div class="nba-k">${ic('compass')}<span>${k}</span></div>
+    const kind = first ? first.kind : readinessNext() ? 'readiness' : 'item';
+    // PF-0206: on the Workspace the next step is one line; its badge names the state, and Details
+    // opens the full text, the waiting time and the reason, so nothing is lost to truncation.
+    if (scope === 'ws') {
+      const badge = first ? (first.kind === 'fail' ? A('به مشكلة', 'Problem') : first.kind === 'perm' ? A('بانتظار إذنك', 'Needs your approval') : A('قرارك', 'Your decision')) : kind === 'readiness' ? A('إعداد المشروع', 'Project setup') : A('التالي', 'Next');
+      return nextLine({ kind, tone, badge, title, body, chips, primary, why });
+    }
+    return `<section class="nba t-${tone}" aria-labelledby="nba-h-${scope}" data-next="${kind}"><div class="nba-k">${ic('compass')}<span>${k}</span></div>
       <h2 class="nba-t" id="nba-h-${scope}">${title}</h2>${body ? `<p class="nba-b">${body}</p>` : ''}${chips ? `<div class="nba-c">${chips}</div>` : ''}
       <div class="nba-a">${primary}<button type="button" class="btn ghost" data-next-why aria-expanded="${nextWhyOpen}" aria-controls="nba-why-${scope}">${A('لماذا هذا؟', 'Why this?')}</button></div>
       <p class="nba-why" id="nba-why-${scope}" ${nextWhyOpen ? '' : 'hidden'}>${why}</p></section>`;
@@ -6064,7 +7336,7 @@
       const chain = ids.map((id, i) => {
         const it = itemsOf(s.parent).find((x) => x.id === id);
         const task = s.lane.runs.flatMap((run) => run.lanes?.flatMap((entry) => entry.tasks ?? []) ?? []).find((t) => t.workId === id);
-        const state = task ? L(TASK_LABEL[task.state] ?? { ar: task.state, en: task.state }) : it ? L(STATE[it.state] ?? { ar: it.state, en: it.state }) : '';
+        const state = task ? L(TASK_LABEL[task.state] ?? { ar: task.state, en: task.state }) : it ? (kItemState(it)?.label ?? L(STATE[it.state] ?? { ar: it.state, en: it.state })) : '';
         const inner = `<span class="gn-h">${wcode(id)}${it ? `<span class="gn-st" style="--hue:${stHue(curIndex(it))}">${esc(stName(curIndex(it)))}</span>` : ''}</span>
           <span class="gn-tt" dir="auto">${esc(it?.title ?? '')}</span><span class="gn-l tiny muted">${esc(state)}${i === 0 ? ` ${placeTag(workPlace(id), true)}` : ''}</span>`;
         const next = ids[i + 1] ? [`item:${ids[i + 1]}`] : [];
@@ -6137,7 +7409,7 @@
     const v = it.latestVerification;
     const s = itemProvider(it.id);
     return `<div class="iq"><h3 class="iq-t" dir="auto">${esc(it.title)}</h3>
-      <p class="iq-m small">${it.type ? `<span class="tag">${esc(L(TYPE[it.type] ?? { ar: it.type, en: it.type }))}</span>` : ''}${it.scope ? ` <span class="tag">${esc(it.scope)}</span>` : ''} ${chip(it.state)} <span class="gn-st" style="--hue:${stHue(curIndex(it))}">${esc(stName(curIndex(it)))}</span></p>
+      <p class="iq-m small">${it.type ? `<span class="tag">${esc(L(TYPE[it.type] ?? { ar: it.type, en: it.type }))}</span>` : ''}${it.scope ? ` <span class="tag">${esc(it.scope)}</span>` : ''} ${itemChip(it)} <span class="gn-st" style="--hue:${stHue(curIndex(it))}">${esc(stName(curIndex(it)))}</span></p>
       <p class="small iq-now">${esc(nowText(it))}</p>
       <dl class="gkv">${s ? `<dt>${A('الوكيل', 'Agent')}</dt><dd>${provChip(s)} ${PROV_NAME[s] ?? esc(s)}</dd>` : ''}${pl ? `<dt>${A('الفرع ونسخة العمل', 'Branch & worktree')}</dt><dd>${placeTag(pl)}</dd>` : ''}${v ? `<dt>${A('آخر تحقق', 'Latest check')}</dt><dd><span class="chip ${v.success ? 'done' : 'fail'}"><i></i><bdi class="ltr">${esc(v.id)}</bdi> ${v.success ? A('نجح', 'passed') : A('فشل', 'failed')}</span>${v.at ? ` <span class="tiny muted">${esc(ago(v.at))}</span>` : ''}</dd>` : ''}</dl>
       <div class="gctl"><a class="btn sm go" href="#/item/${encodeURIComponent(it.id)}">${A('افتح الصفحة الكاملة', 'Open full page')}</a>${canAct(pid) && !readOnly && agentsOn ? `<button type="button" class="btn sm" data-chat-item="${esc(it.id)}" data-chat-draft="">${ic('chat')}${A('المحادثة', 'Conversation')}</button>` : ''}</div></div>`;
@@ -6358,29 +7630,39 @@
     runs.sort((a, b) => String(b.at ?? '').localeCompare(String(a.at ?? '')));
     if (forPid === pid) verifyRuns = { pid: forPid, sig, runs, unread, more: withRuns.length - list.length };
   }
-  // ---------- 1.6.0 Tracker Inbox (PF-0199): approved tickets from the project's tracker ----------
-  // Read through `yallaflow inbox list --json` when the page opens or on Refresh (never polled);
-  // Pull runs `yallaflow inbox pull`, so Core keeps every rule (approval first, claim first).
+  // ---------- 1.6.0 Ticket Hub (PF-0220; was Approved tickets, PF-0199/PF-0200/PF-0211) ----------
+  // Tickets a person approved for development, from the project's ticket sources, and the
+  // work they became. Read through `yallaflow inbox list --json` when the page opens or on
+  // Refresh (never polled); pulls, board choice and decisions run the canonical CLI commands,
+  // so Core keeps every rule (approval first, claim first, board scope, write-back opt-in).
+  // Linked work comes from local records (`/tracker/linked`), so it shows while offline.
+  // #/tickets is the Tickets tab, #/tickets/sources the Sources tab (setup apart from work).
   let tickets = null; // { pid, data, at, loading }
-  let ticketBusy = null; // ticket id being pulled
-  // PF-0200: this developer's task-system connection (never the token) and the Configure panel.
+  let ticketBusy = null; // "<source>\0<id>" being pulled
+  // PF-0200: this developer's connection (never the token) and every source's state.
   let trackerConn = null; // { pid, info }
+  let linkedTickets = null; // { pid, items }
   let tcfg = { open: false, busy: false, error: '' };
+  // PF-0211: choosing a source's board (`tracker map`); the Inbox refuses until it is set.
+  let tmap = { busy: false, error: '', board: '', source: null, open: false };
+  let thView = { filter: 'all', seg: 'waiting' };
+  // PF-0219/PF-0220: a person's ticket-readiness decision on a linked ticket.
+  let tready = { id: null, busy: false, error: '' };
   async function loadTickets(force = false) {
     const forPid = pid;
     if (!force && tickets?.pid === forPid && tickets.data && Date.now() - tickets.at < 60000) return;
     tickets = { pid: forPid, data: tickets?.pid === forPid ? tickets.data : null, at: tickets?.at ?? 0, loading: true };
     render();
-    let data;
-    let info = null;
-    [data, info] = await Promise.all([
+    const [data, info, linked] = await Promise.all([
       api(`/api/p/${forPid}/inbox`).catch((err) => ({ tickets: [], error: { code: err.code ?? 'INBOX_FAILED', message: why(err) } })),
-      api(`/api/p/${forPid}/tracker/connection`).catch(() => null)
+      api(`/api/p/${forPid}/tracker/connection`).catch(() => null),
+      api(`/api/p/${forPid}/tracker/linked`).catch(() => ({ items: [] }))
     ]);
     if (forPid === pid) {
       tickets = { pid: forPid, data, at: Date.now(), loading: false };
       trackerConn = { pid: forPid, info };
-      if (data.error && ['TRACKER_NOT_CONFIGURED', 'TRACKER_TOKEN_MISSING', 'unauthenticated', 'forbidden'].includes(data.error.code)) tcfg.open = true;
+      linkedTickets = { pid: forPid, items: linked?.items ?? [] };
+      if (data.error && ['TRACKER_TOKEN_MISSING', 'unauthenticated', 'forbidden'].includes(data.error.code)) tcfg.open = true;
     }
   }
   const ticketsBadge = () => {
@@ -6388,61 +7670,200 @@
     return n ? ['', '', n, A(`${n} تذكرة معتمدة بانتظار السحب`, `${n} approved ticket(s) waiting`)] : null;
   };
   const REQ_TYPE = { bug: { ar: 'خلل', en: 'Bug' }, feature: { ar: 'ميزة', en: 'Feature' }, data_ops: { ar: 'عملية بيانات', en: 'Data operation' } };
-  function trackerButton() {
-    const info = trackerConn?.pid === pid ? trackerConn.info : null;
-    const label = info?.connected ? `${esc(info.name ?? 'Tasks Sys')}` : 'Tasks Sys';
-    const state = info?.connected ? `<span class="chip done" style="margin-inline-start:6px">${A('متصل', 'Connected')}</span>` : `<span class="chip" style="margin-inline-start:6px">${A('غير متصل', 'Not connected')}</span>`;
-    if (readOnly) return `<span class="tiny muted"><span aria-hidden="true">🔗</span> ${label}${state}</span>`;
-    return `<button type="button" class="btn sm" data-tracker-config aria-expanded="${tcfg.open}" title="${esc(info?.baseUrl ?? '')}" style="white-space:nowrap"><span aria-hidden="true">🔗</span> <bdi>${label}</bdi>${state}<span style="margin-inline-start:6px">⚙ ${A('إعداد', 'Configure')}</span></button>`;
-  }
 
-  function trackerPanel() {
+  // Provider marks on one white plate, the same size for every provider (preview PF-0213).
+  // GitHub, GitLab, Jira: Simple Icons 13.21.0 paths (CC0-1.0; trademarks of their owners).
+  // Tasks Sys: the TaskManagment app's own logo, cropped to its symbol. Azure DevOps has no
+  // freely licensed mark, so a neutral monogram stands in until the official icon is added.
+  const TH_PATHS = {"github": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12", "gitlab": "m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z", "jira": "M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"};
+  const TH_LOGO = {
+    'tracker-api': '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="115 65 290 290"><g><circle fill="#00c28b" cx="196.9" cy="146.84" r="14.67"/><circle fill="#00c28b" cx="227.3" cy="115.18" r="11.04"/><circle fill="#00c28b" cx="293.69" cy="115.18" r="11.04"/><circle fill="#00c28b" cx="195.55" cy="115.18" r="11.68"/><circle fill="#000970" cx="197.3" cy="179.02" r="9.6"/><circle fill="#00c28b" cx="134.99" cy="179.02" r="5.68"/><circle fill="#00c28b" cx="133.65" cy="210.01" r="7.03"/><circle fill="#00c28b" cx="387.63" cy="210.01" r="7.03"/><circle fill="#00c28b" cx="387.63" cy="179.02" r="5.68"/><circle fill="#00c28b" cx="134.99" cy="240.99" r="5.68"/><circle fill="#00c28b" cx="387.63" cy="240.99" r="5.68"/><circle fill="#000970" cx="197.3" cy="210.01" r="8.23"/><circle fill="#000970" cx="197.3" cy="240.99" r="9.6"/><circle fill="#000970" cx="230.1" cy="179.02" r="9.6"/><circle fill="#000970" cx="230.1" cy="210.01" r="8.23"/><circle fill="#000970" cx="230.1" cy="240.99" r="9.6"/><circle fill="#000970" cx="259.6" cy="240.99" r="9.6"/><circle fill="#000970" cx="288.05" cy="179.02" r="9.6"/><circle fill="#000970" cx="288.05" cy="210.01" r="8.23"/><circle fill="#000970" cx="288.05" cy="240.99" r="9.6"/><circle fill="#000970" cx="323.54" cy="179.02" r="9.6"/><circle fill="#000970" cx="323.54" cy="210.01" r="8.23"/><circle fill="#000970" cx="323.54" cy="240.99" r="9.6"/><circle fill="#00c28b" cx="323.54" cy="115.18" r="11.68"/><circle fill="#000970" cx="260.37" cy="115.18" r="15.62"/><circle fill="#00c28b" cx="195.55" cy="305.57" r="11.68"/><circle fill="#00c28b" cx="323.54" cy="305.57" r="11.68"/><circle fill="#00c28b" cx="260.37" cy="305.57" r="15.62"/><circle fill="#00c28b" cx="165.62" cy="177.78" r="12.59"/><circle fill="#00c28b" cx="355.58" cy="177.78" r="12.59"/><circle fill="#00c28b" cx="165.62" cy="241.66" r="12.59"/><circle fill="#00c28b" cx="355.58" cy="241.66" r="12.59"/><circle fill="#00c28b" cx="165.62" cy="210.01" r="14.67"/><circle fill="#00c28b" cx="165.62" cy="273.31" r="11.87"/><circle fill="#00c28b" cx="165.62" cy="146.84" r="11.87"/><circle fill="#00c28b" cx="355.58" cy="306.39" r="5.07"/><circle fill="#00c28b" cx="165.62" cy="306.39" r="5.07"/><circle fill="#00c28b" cx="355.58" cy="115.18" r="5.07"/><circle fill="#00c28b" cx="165.62" cy="115.18" r="5.07"/><circle fill="#00c28b" cx="227.3" cy="83.73" r="5.93"/><circle fill="#00c28b" cx="291.91" cy="83.73" r="5.93"/><circle fill="#00c28b" cx="259.6" cy="83.73" r="8.12"/><circle fill="#00c28b" cx="227.3" cy="336.62" r="5.93"/><circle fill="#00c28b" cx="291.91" cy="336.62" r="5.93"/><circle fill="#00c28b" cx="259.6" cy="336.62" r="8.12"/><circle fill="#000970" cx="230.1" cy="146.84" r="11.87"/><circle fill="#00c28b" cx="321.25" cy="146.84" r="14.67"/><circle fill="#000970" cx="288.05" cy="146.84" r="11.87"/><circle fill="#000970" cx="196.9" cy="273.31" r="14.67"/><circle fill="#000970" cx="321.25" cy="273.31" r="14.67"/><circle fill="#00c28b" cx="355.58" cy="210.01" r="14.67"/><circle fill="#00c28b" cx="355.58" cy="273.31" r="11.87"/><circle fill="#00c28b" cx="355.58" cy="146.84" r="11.87"/></g><g><path fill="#000970" d="M592.11,254.36V106.79h35.2l44.27,90.86,44.06-90.86h35.42v147.57h-29.51v-97.6l-38.37,76.95h-23.4l-38.16-76.73v97.39h-29.51Z"/><polygon fill="#000970" points="769.82 254.36 823.58 106.79 857.31 106.79 911.06 254.36 879.65 254.36 840.23 140.31 800.6 254.36 769.82 254.36"/><polygon fill="#000970" points="424.9 254.36 478.65 106.79 512.38 106.79 566.14 254.36 534.73 254.36 495.31 140.31 455.68 254.36 424.9 254.36"/><path fill="#000970" d="M981.05,256.89c-10.54,0-20.03-1.83-28.46-5.48-8.43-3.65-15.07-8.99-19.92-16.02-4.85-7.03-7.42-15.53-7.7-25.51h31.2c.28,4.22,1.44,8.01,3.48,11.38,2.04,3.37,4.85,6.05,8.43,8.01,3.58,1.97,7.91,2.95,12.96,2.95,4.22,0,7.91-.7,11.07-2.11,3.16-1.4,5.66-3.37,7.48-5.9,1.82-2.53,2.74-5.62,2.74-9.28,0-3.93-1.02-7.27-3.06-10.01-2.04-2.74-4.82-5.09-8.33-7.06-3.51-1.97-7.62-3.76-12.33-5.37-4.71-1.61-9.59-3.27-14.65-4.95-11.67-3.79-20.55-8.89-26.67-15.28-6.11-6.39-9.17-14.86-9.17-25.4,0-8.99,2.14-16.65,6.43-22.98,4.29-6.32,10.26-11.17,17.92-14.55,7.66-3.37,16.34-5.06,26.04-5.06s18.97,1.72,26.56,5.17c7.59,3.45,13.6,8.4,18.02,14.86,4.43,6.47,6.78,14.12,7.06,22.98h-31.83c0-3.23-.88-6.22-2.64-8.96-1.76-2.74-4.11-4.95-7.06-6.64-2.95-1.69-6.4-2.53-10.33-2.53-3.66-.14-6.92.39-9.8,1.58-2.88,1.2-5.17,2.95-6.85,5.27-1.69,2.32-2.53,5.24-2.53,8.75s.84,6.43,2.53,8.75c1.69,2.32,4.07,4.32,7.17,6.01,3.09,1.69,6.67,3.27,10.75,4.74,4.07,1.48,8.5,2.99,13.28,4.53,7.45,2.53,14.26,5.52,20.45,8.96,6.18,3.45,11.1,7.91,14.76,13.39,3.65,5.48,5.48,12.72,5.48,21.71,0,7.87-2,15.14-6.01,21.82-4,6.68-9.91,12.05-17.71,16.13-7.8,4.07-17.39,6.11-28.78,6.11Z"/><path fill="#000970" d="M1057.79,254.36V106.79h29.51v147.57h-29.51Z"/></g><g><path fill="#000970" d="M435.82,283.31c6.57,0,9.85,2.37,9.85,7.12,0,1.33-.33,2.5-1,3.52-.66,1.02-1.65,1.75-2.95,2.19,1.59.34,2.78,1.07,3.56,2.19.78,1.12,1.17,2.48,1.17,4.07,0,2.58-.8,4.48-2.4,5.69-1.6,1.21-4.02,1.82-7.25,1.82h-12.04v-26.58h11.06ZM435.62,294.49c1.75,0,3.06-.26,3.95-.78.89-.52,1.33-1.47,1.33-2.85s-.44-2.34-1.33-2.87c-.89-.53-2.2-.8-3.95-.8h-6.18v7.31h6.18ZM429.45,298.17v7.86h7.15c1.69,0,2.96-.3,3.81-.9.85-.6,1.27-1.6,1.27-3.01s-.42-2.45-1.27-3.05c-.85-.6-2.12-.9-3.81-.9h-7.15Z"/><path fill="#000970" d="M477.26,309.9v-26.58h18.69v3.87h-14v7.19h12.63l.59,3.87h-13.21v7.78h14.39v3.87h-19.08Z"/><path fill="#000970" d="M539.34,301.22v8.68h-4.69v-8.76l-9.89-17.55,4.69-.59,7.66,13.72,7.43-13.41h4.96l-10.16,17.91Z"/><path fill="#000970" d="M602.32,306.4c-2.53,2.59-5.98,3.89-10.36,3.89s-7.84-1.3-10.38-3.89c-2.54-2.59-3.81-5.86-3.81-9.79s1.27-7.2,3.81-9.79c2.54-2.59,6-3.89,10.38-3.89s7.8,1.3,10.34,3.89c2.54,2.59,3.81,5.86,3.81,9.79s-1.26,7.2-3.79,9.79ZM598.81,289.49c-1.67-1.8-3.96-2.7-6.88-2.7s-5.21.9-6.88,2.7c-1.67,1.8-2.5,4.17-2.5,7.12s.83,5.32,2.5,7.12c1.67,1.8,3.96,2.7,6.88,2.7s5.21-.9,6.88-2.7c1.67-1.8,2.5-4.17,2.5-7.12s-.83-5.32-2.5-7.12Z"/><path fill="#000970" d="M641.15,290.35v19.55h-4.26v-26.58h4.61l14.58,19.35v-19.08l4.26-.59v26.9h-4.57l-14.62-19.55Z"/><path fill="#000970" d="M692.59,309.9v-26.58h9.81c4.35,0,7.8,1.25,10.34,3.73s3.81,5.67,3.81,9.56-1.27,7.1-3.81,9.58c-2.54,2.48-5.99,3.71-10.34,3.71h-9.81ZM702.41,306.03c2.89,0,5.17-.85,6.84-2.54s2.5-3.99,2.5-6.88-.83-5.19-2.5-6.88-3.95-2.54-6.84-2.54h-5.12v18.84h5.12Z"/><path fill="#000970" d="M782.51,309.9v-26.58h9.81c4.35,0,7.8,1.25,10.34,3.73s3.81,5.67,3.81,9.56-1.27,7.1-3.81,9.58c-2.54,2.48-5.99,3.71-10.34,3.71h-9.81ZM792.33,306.03c2.89,0,5.17-.85,6.84-2.54s2.5-3.99,2.5-6.88-.83-5.19-2.5-6.88-3.95-2.54-6.84-2.54h-5.12v18.84h5.12Z"/><path fill="#000970" d="M842.33,309.9h-4.69v-26.31l4.69-.59v26.9Z"/><path fill="#000970" d="M891.51,297.07l4.5-.59v11.92c-2.55,1.25-5.66,1.88-9.3,1.88-4.12,0-7.41-1.24-9.87-3.71-2.46-2.48-3.7-5.8-3.7-9.97s1.23-7.49,3.7-9.97c2.46-2.48,5.75-3.71,9.87-3.71,3.36,0,6.33.74,8.91,2.23l-.59,4.1c-2.45-1.64-5.12-2.46-8.01-2.46-2.74,0-4.93.87-6.59,2.6-1.66,1.73-2.48,4.14-2.48,7.21s.83,5.48,2.48,7.21c1.65,1.73,3.85,2.6,6.59,2.6,1.75,0,3.25-.26,4.5-.78v-8.56Z"/><path fill="#000970" d="M932.05,309.9h-4.69v-26.31l4.69-.59v26.9Z"/><path fill="#000970" d="M970.48,309.9v-22.71h-8.8v-3.87h22.28l-.59,3.87h-8.21v22.71h-4.69Z"/><path fill="#000970" d="M1033.11,310.21l-2.38-6.1h-12.78l-2.27,5.79h-4.85l10.83-26.51,5.47-.59,10.67,26.78-4.69.62ZM1019.47,300.24h9.73l-4.85-12.43-4.89,12.43Z"/><path fill="#000970" d="M1067.32,309.9v-26.31l4.69-.59v23.03h13.88l.59,3.87h-19.16Z"/></g><g><path fill="#00c28b" d="M1112.14,112.67h-11.84v-6.8h33.14v6.8h-12.75v34.17h-8.54v-34.17Z"/><path fill="#00c28b" d="M1159.19,134.8h-20.19c.17,1.98.98,3.64,2.43,4.95,1.45,1.32,3.16,1.97,5.15,1.97,2.8,0,5.74-.86,8.8-2.59l2.07,4.34c-3.11,2.76-6.99,4.14-11.65,4.14-5,0-8.91-1.42-11.71-4.27-2.68-2.67-4.01-6.36-4.01-11.07s1.51-8.43,4.53-11.46c2.72-2.76,6.17-4.14,10.36-4.14,4.66,0,8.28,1.58,10.87,4.72,2.24,2.68,3.37,6.15,3.37,10.42v2.98ZM1138.55,128.78h12.49c-.22-4.23-2.26-6.34-6.15-6.34s-5.87,2.11-6.34,6.34Z"/><path fill="#00c28b" d="M1188.12,143.08c-3.06,3.02-6.69,4.53-10.87,4.53-5,0-8.97-1.6-11.91-4.79-2.55-2.8-3.82-6.32-3.82-10.55,0-4.75,1.64-8.63,4.92-11.65,2.85-2.63,6.32-3.95,10.42-3.95,4.53,0,8.18,1.42,10.94,4.27l-2.46,4.4c-2.2-1.94-4.59-2.91-7.18-2.91-2.42,0-4.4.94-5.95,2.82-1.55,1.88-2.33,4.28-2.33,7.22,0,2.72.77,4.95,2.3,6.7,1.53,1.75,3.48,2.62,5.86,2.62,2.85,0,5.28-1.06,7.31-3.17l2.78,4.47Z"/><path fill="#00c28b" d="M1191.75,109.56l8.16-4.47v15.86c.69-1.34,2.11-2.48,4.27-3.43,1.42-.6,2.76-.91,4.01-.91,3.75,0,6.48,1.03,8.19,3.07,1.7,2.05,2.56,5.34,2.56,9.87v17.28h-8.16v-16.96c0-4.23-1.81-6.34-5.44-6.34-2.63,0-4.44.73-5.44,2.2v21.1h-8.16v-37.28Z"/></g></svg>',
+    github: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#181717" d="${TH_PATHS.github}"/></svg>`,
+    jira: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0052CC" d="${TH_PATHS.jira}"/></svg>`,
+    gitlab: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FC6D26" d="${TH_PATHS.gitlab}"/></svg>`
+  };
+  const TH_FUTURE = () => [
+    ['github', 'GitHub Issues', 2, A('وسم أو حالة في Projects', 'A label or a Projects status')],
+    ['jira', 'Jira', 3, A('حالة أو مرشّح JQL', 'A status or a JQL filter')],
+    ['azure-devops', 'Azure DevOps Boards', 4, A('حالة أو وسم عنصر العمل', 'A work item state or tag')],
+    ['gitlab', 'GitLab Issues', 5, A('وسم ذو نطاق مثل workflow::ready', 'A scoped label such as workflow::ready')]
+  ];
+  const thLogo = (provider, size = '') => (TH_LOGO[provider]
+    ? `<span class="th-logo ${size}" aria-hidden="true">${TH_LOGO[provider]}</span>`
+    : `<span class="th-logo mono ${size}" aria-hidden="true">${provider === 'azure-devops' ? 'ADO' : '?'}</span>`);
+  const srcName = (s) => s?.name ?? (s?.provider === 'tracker-api' ? 'Tasks Sys' : s?.id ?? '');
+  const thIcon = {
+    shield: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 1.8 3 3.6v4c0 3 2.1 5.4 5 6.6 2.9-1.2 5-3.6 5-6.6v-4L8 1.8Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m5.6 8 1.7 1.7 3.2-3.3"/></svg>',
+    tag: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 2h5.5L14 8.5 8.5 14 2 7.5V2Z"/><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg>',
+    hand: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 1.5v7M5 8.5l3 3 3-3M3 14.5h10"/></svg>'
+  };
+
+  // Every source with what this page knows about it: the connection's state, and the
+  // inbox's per-source outcome (count or error).
+  function thSources() {
+    const info = trackerConn?.pid === pid ? trackerConn.info : null;
+    const data = tickets?.pid === pid ? tickets.data : null;
+    const listed = data?.sources ?? [];
+    return (info?.sources ?? []).map((s) => ({ ...s, outcome: listed.find((o) => o.id === s.id) ?? null }));
+  }
+  function thState(s) {
+    const t = tickets?.pid === pid ? tickets : null;
+    if (t?.loading && !t.data) return ['load', A('يقرأ…', 'Reading…')];
+    if (s.state === 'needs-scope') return ['you', A('يلزم اختيار لوحة', 'Board needed')];
+    if (s.state === 'needs-token') return ['you', A('يلزم رمزك', 'Needs your token')];
+    if (s.state === 'invalid') return ['fail', A('إعداد غير صالح', 'Invalid setup')];
+    const err = s.outcome?.error ?? (t?.data?.error && thSources().length === 1 ? t.data.error : null);
+    if (err) return ['fail', ['unauthenticated', 'forbidden', 'TRACKER_TOKEN_MISSING'].includes(err.code) ? A('رُفض الرمز', 'Token refused') : A('تعذّر الوصول', 'Unreachable')];
+    return ['ok', A('متصل', 'Connected')];
+  }
+  const thScope = (s) => (s.boardId ? A(`لوحة ${s.boardId}`, `Board ${s.boardId}`) : A('لا توجد لوحة', 'No board yet'));
+  function thStrip(sources) {
+    if (!sources.length) return '';
+    const tiles = sources.map((s) => {
+      const [dot, label] = thState(s);
+      return `<a class="th-src" href="#/tickets/sources" data-th-source="${esc(s.id)}">${thLogo(s.provider)}<span class="t"><b dir="auto">${esc(srcName(s))}</b><span>${esc(thScope(s))}</span></span><span class="th-dot ${dot}" aria-hidden="true"></span><span class="tiny muted">${label}</span></a>`;
+    }).join('');
+    return `<div class="th-strip" role="list" aria-label="${A('مصادر التذاكر', 'Ticket sources')}">${tiles}${readOnly ? '' : `<a class="th-src add" href="#/tickets/sources">＋ ${A('مصدر', 'Source')}</a>`}</div>`;
+  }
+  function thProv(tk) {
+    const ap = tk.approval;
+    if (!ap) return '';
+    if (ap.kind === 'configured') return `<span class="th-prov cfg" title="${esc(A('جاهزية مُعدّة: علامة وضعها شخص، وليست موافقة يفرضها المزوّد', 'Configured readiness: a marker set by a person, not an approval the provider enforces'))}">${thIcon.tag}${A(`وضعها ${esc(ap.by ?? '—')}`, `Set by ${esc(ap.by ?? '—')}`)} · ${A('جاهزية مُعدّة', 'Configured')}</span>`;
+    return `<span class="th-prov enf" title="${esc(A('الموافقة يفرضها نظام المهام: لا يستطيع رمز YallaFlow الموافقة', 'Approval is enforced by the tracker: the YallaFlow token cannot approve'))}">${thIcon.shield}${A(`وافق عليها ${esc(ap.by ?? '—')}`, `Approved by ${esc(ap.by ?? '—')}`)}${ap.at ? ` · ${esc(ago(ap.at))}` : ''} · ${A('موافقة مفروضة', 'Enforced')}</span>`;
+  }
+  function thRow(tk, sources) {
+    const s = sources.find((x) => x.id === tk.source) ?? sources[0] ?? { provider: 'tracker-api' };
+    const linked = (tk.linkedWork ?? []).find((w) => w.open) ?? tk.linkedWork?.[0] ?? null;
+    const type = REQ_TYPE[tk.requestType] ? L(REQ_TYPE[tk.requestType]) : tk.requestType ? esc(tk.requestType) : null;
+    const key = `${tk.source ?? ''}\0${tk.id}`;
+    const action = linked
+      ? `<a class="btn sm" href="#/item/${encodeURIComponent(linked.id)}">${A('افتح المهمة', 'Open the work item')} ${wcode(linked.id)}</a>`
+      : readOnly ? '' : `<button type="button" class="btn sm go" data-ticket-pull="${esc(String(tk.id))}" data-ticket-source="${esc(tk.source ?? '')}" ${ticketBusy ? 'disabled' : ''}>${ticketBusy === key ? A('يسحب…', 'Pulling…') : A('اسحب إلى YallaFlow', 'Pull into YallaFlow')}</button>`;
+    const link = httpLink(tk.url) ? `<a href="${esc(httpLink(tk.url))}" target="_blank" rel="noopener noreferrer">${A(`افتح في ${esc(srcName(s))} ↗`, `Open in ${esc(srcName(s))} ↗`)}</a>` : '';
+    return `<li class="card th-row" data-ticket="${esc(String(tk.id))}">${thLogo(s.provider, 'sm')}<div><span class="k ltr">#${esc(String(tk.id))}</span> <b class="ti" dir="auto">${esc(tk.title)}</b></div><div class="act">${action}</div>
+      <div class="meta">${type ? `<span class="chip">${type}</span>` : ''}${tk.priority ? `<span class="chip ${tk.priority === 'high' ? 'fail' : ''}">${esc(tk.priority)}</span>` : ''}${thProv(tk)}${tk.createdBy ? `<span>${A('أنشأها', 'Filed by')} <bdi>${esc(tk.createdBy)}</bdi></span>` : ''}${link}</div></li>`;
+  }
+  function thLinkedState(it) {
+    if (it.readinessDecision && it.readinessDecision !== 'approved') return `<span class="th-prov you">${thIcon.hand}${it.readinessDecision === 'changes_requested' ? A('طُلبت تغييرات على الجاهزية', 'Readiness: changes requested') : A('بانتظار قرارك: هل التذكرة جاهزة؟', 'Waiting for your readiness decision')}</span>`;
+    if (it.lastEvent && !it.lastEvent.ok) return `<span class="th-sync-fail">✕ ${A('تعذّر تحديث التذكرة', 'Ticket update failed')}</span>`;
+    if (it.lastSync?.stage === 'DONE') return `<span class="chip done">${A('أُبلغت التذكرة بالإنجاز', 'Ticket updated: done')}</span>`;
+    if (it.lifecycle === 'closed') return `<span class="chip">${A('أُغلقت دون تسليم', 'Closed without delivery')}</span>`;
+    if (it.stage === 'PENDING') return `<span class="chip">${A('بانتظار التصنيف', 'Waiting to be routed')}</span>`;
+    return `<span class="chip">${it.stage === 'DONE' ? A('منجزة', 'Done') : A('قيد التنفيذ', 'In progress')}</span>`;
+  }
+  function thReadinessForm(it) {
+    if (readOnly || !(it.readinessDecision && it.readinessDecision !== 'approved')) return '';
+    if (tready.id !== it.workId) return `<button type="button" class="btn sm you" data-ready-open="${esc(it.workId)}">${A('قرّر الجاهزية…', 'Decide readiness…')}</button>`;
+    return `<div class="th-ready" data-ready-form="${esc(it.workId)}"><p class="small">${A('هذه التذكرة جاهزة بعلامة مُعدّة لا يقبلها YallaFlow وحده', 'This ticket is ready by a configured marker YallaFlow cannot accept by itself')}${it.approval?.reason ? ` (${esc(it.approval.reason)})` : ''}. ${A('القرار لك أنت، وليس للوكيل.', 'This is your decision, not the agent\'s.')}</p>
+      <label class="th-field">${A('ملاحظتك', 'Your note')}<textarea id="tready-note" rows="2" maxlength="1000" dir="auto"></textarea></label>
+      <label class="small"><input type="checkbox" id="tready-ok"> ${A('راجعت التذكرة، وهذا قراري', 'I checked the ticket and this is my decision')}</label>
+      ${tready.error ? `<p class="small" role="alert" style="color:var(--fail)">${esc(tready.error)}</p>` : ''}
+      <div class="row" style="gap:8px"><button type="button" class="btn sm go" data-ready-decide="approve" ${tready.busy ? 'disabled' : ''}>${A('جاهزة للتطوير', 'Ready for development')}</button><button type="button" class="btn sm" data-ready-decide="request_changes" ${tready.busy ? 'disabled' : ''}>${A('ليست جاهزة', 'Not ready')}</button><button type="button" class="btn sm" data-ready-close>${A('إلغاء', 'Cancel')}</button></div></div>`;
+  }
+  function thLinkedRow(it, sources) {
+    const s = sources.find((x) => x.id === it.source) ?? { provider: it.provider };
+    const retry = !readOnly && it.lastEvent && !it.lastEvent.ok && it.held && it.writeBack ? `<button type="button" class="btn sm" data-tracker-retry="${esc(it.workId)}">${A('أعد المحاولة', 'Retry')}</button>` : '';
+    return `<li class="card th-row" data-linked="${esc(it.workId)}">${thLogo(s.provider, 'sm')}<div><span class="k ltr">#${esc(String(it.ticket.id ?? ''))}</span> <b class="ti" dir="auto">${esc(it.ticket.title ?? it.title)}</b></div><div class="act"><a class="btn sm" href="#/item/${encodeURIComponent(it.workId)}">${A('افتح المهمة', 'Open the work item')} ${wcode(it.workId)}</a></div>
+      <div class="meta th-link">${thLinkedState(it)}${retry}${it.lastSync?.at ? `<span>${A('آخر تحديث للتذكرة', 'Last ticket update')} ${esc(ago(it.lastSync.at))}</span>` : ''}</div>${thReadinessForm(it)}</li>`;
+  }
+  const thSection = (title, n, note, body, attrs = '') => `<section class="sec tm-sec" ${attrs}><div class="sec-h"><h2>${title}</h2><span class="cnt">${n}</span>${note ? `<span class="small muted sec-note">${note}</span>` : ''}</div>${body}</section>`;
+  function thBoardCard(s) {
+    const base = s?.baseUrl ?? '';
+    const form = readOnly ? `<p class="small muted">${A('في وحدة التحكم للقراءة فقط لا يمكن اختيار اللوحة. شغّل:', 'The read-only console cannot choose the board. Run:')} <code class="ltr" dir="ltr">yallaflow tracker map &lt;board link&gt;</code></p>`
+      : `<label class="th-field">${A('رابط لوحة المشروع', 'Project board link')}<input id="tmap-board" class="ltr" dir="ltr" type="url" inputmode="url" autocomplete="off" placeholder="${esc(base ? `${base}/boards/2` : 'https://tasks.example.com/boards/2')}" value="${esc(tmap.board)}"></label>
+        ${tmap.error ? `<p class="small" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-tracker-map-error>${esc(tmap.error)}</p>` : ''}
+        <div class="row" style="gap:8px"><button type="button" class="btn sm go" data-tracker-map data-map-source="${esc(s?.id ?? '')}" ${tmap.busy ? 'disabled' : ''}>${tmap.busy ? A('يتحقق…', 'Checking…') : A('اربط هذه اللوحة', 'Use this board')}</button></div>`;
+    return `<section class="card th-card" style="max-width:720px" data-tickets-error="TRACKER_BOARD_REQUIRED" data-tracker-board-panel><div class="th-card-h">${thLogo(s?.provider ?? 'tracker-api', 'lg')}<div class="grow"><b>${A('اختر لوحة هذا المشروع', 'Choose this project\'s board')}</b><span class="small muted">${A(`أنت متصل بـ ${esc(srcName(s))}، لكن المشروع غير مربوط بلوحة بعد.`, `You are connected to ${esc(srcName(s))}, but this project is not linked to a board yet.`)}</span></div></div>
+      <p class="small">${A('لا يعرض YallaFlow تذاكر كل اللوحات التي يراها رمزك. افتح اللوحة في نظام المهام وانسخ رابطها.', 'YallaFlow never lists every board your token can see. Open the board in the task system and copy its link.')}</p>
+      ${form}<p class="tiny muted">${A('تُحفظ اللوحة في ‎.yallaflow/config.yaml‎ لكل الفريق، ويبقى رمزك على هذا الجهاز فقط.', 'The board is saved in .yallaflow/config.yaml for the whole team; your token stays on this computer only.')} <span class="th-where">config.yaml · ${A('مشترك', 'shared')}</span></p></section>`;
+  }
+  function thTicketsTab() {
+    const t = tickets?.pid === pid ? tickets : null;
+    const data = t?.data;
+    const sources = thSources();
+    const linked = (linkedTickets?.pid === pid ? linkedTickets.items : []).filter((it) => thView.filter === 'all' || it.source === thView.filter);
+    if (!data) {
+      const sk = '<li class="card th-row"><span class="th-logo sm"></span><div style="display:grid;gap:8px"><span class="th-skel" style="inline-size:60%"></span><span class="th-skel" style="inline-size:35%"></span></div><div class="act"><span class="th-skel" style="inline-size:120px;block-size:28px"></span></div></li>';
+      return thStrip(sources) + thSection(A('بانتظار السحب', 'Waiting to be pulled'), '…', A('يقرأ التذاكر المعتمدة…', 'Reading approved tickets…'), `<ul class="th-list" aria-busy="true">${sk}${sk}${sk}</ul>`);
+    }
+    const linkedSec = thSection(A('مرتبطة بمهام', 'Linked to work'), linked.length, A('من سجلات YallaFlow المحلية', 'From YallaFlow\'s own records'), linked.length ? `<ul class="th-list">${linked.map((it) => thLinkedRow(it, sources)).join('')}</ul>` : `<p class="card empty-s small muted">${A('لا توجد تذاكر مسحوبة في هذه النسخة بعد.', 'No pulled tickets in this checkout yet.')}</p>`, 'data-th-linked');
+    const err = data.error;
+    if (err?.code === 'TRACKER_NOT_CONFIGURED' && !sources.length) {
+      return `<section class="card th-empty" data-tickets-error="TRACKER_NOT_CONFIGURED"><div class="marks">${thLogo('tracker-api', 'lg')}</div><h2 class="dp-h">${A('اربط مصدر تذاكر', 'Connect a ticket source')}</h2><p class="small muted" style="max-width:520px">${A('تصل التذاكر إلى YallaFlow فقط بعد أن يوافق عليها شخص للتطوير. ابدأ بـ Tasks Sys؛ المزوّدون الآخرون قادمون لاحقًا.', 'Tickets reach YallaFlow only after a person approves them for development. Start with Tasks Sys; other providers come later.')}</p>
+        <div class="row" style="justify-content:center;gap:8px">${readOnly ? '' : `<a class="btn go" href="#/tickets/sources" data-tracker-connect-open>${A('اربط Tasks Sys', 'Connect Tasks Sys')}</a>`}<a class="btn" href="#/tickets/sources">${A('كل المصادر', 'All sources')}</a></div></section>`;
+    }
+    if (err?.code === 'TRACKER_BOARD_REQUIRED') return thStrip(sources) + thBoardCard(sources.find((s) => s.state === 'needs-scope') ?? sources[0]) + linkedSec;
+    if (err && ['TRACKER_TOKEN_MISSING', 'unauthenticated', 'forbidden'].includes(err.code)) {
+      const s = sources[0];
+      return thStrip(sources) + `<div class="th-note you" data-tickets-error="${esc(err.code)}"><div><b>${s?.boardId ? A(`هذا المشروع يستخدم ${esc(srcName(s))} · لوحة ${s.boardId}`, `This project uses ${esc(srcName(s))} · board ${s.boardId}`) : A('يلزم رمزك', 'Your token is needed')}</b><br>${err.code === 'TRACKER_TOKEN_MISSING' ? A('الإعداد مشترك في config.yaml. اتصل برمزك أنت لترى التذاكر — لا يُحفظ أي رمز في المستودع.', 'The setup is shared in config.yaml. Connect with your own token to see the tickets — no token is ever stored in the repository.') : esc(err.message)}</div><span class="grow"></span>${readOnly ? '' : `<a class="btn sm go" href="#/tickets/sources" data-tracker-connect-open>${A('اتصل برمزك', 'Connect with your token')}</a>`}</div>` + linkedSec;
+    }
+    if (err) {
+      return thStrip(sources) + `<div class="th-note fail" role="alert" data-tickets-error="${esc(err.code)}"><div><b>${A('تعذّرت قراءة التذاكر', 'The tickets could not be read')}</b><br><span dir="auto">${esc(err.message)}</span><br><span class="tiny muted">${A('لم يتغيّر شيء في المشروع ولا في أداة التتبع.', 'Nothing changed in the project or in the tracker.')}</span></div><span class="grow"></span><button type="button" class="btn sm" data-tickets-refresh>${A('أعد المحاولة', 'Try again')}</button></div>` + linkedSec;
+    }
+    const failed = (data.sources ?? []).filter((o) => o.error);
+    const notes = failed.map((o) => `<div class="th-note fail" data-source-error="${esc(o.id)}"><div><b dir="auto">${esc(srcName(o))}</b>: <span dir="auto">${esc(o.error.message)}</span> ${A('تظهر تذاكر المصادر الأخرى كالمعتاد.', 'Tickets from the other sources are shown as usual.')}</div></div>`).join('');
+    const several = sources.length > 1;
+    const all = (data.tickets ?? []).filter((tk) => !(tk.linkedWork ?? []).some((w) => w.open));
+    const rows = all.filter((tk) => thView.filter === 'all' || tk.source === thView.filter);
+    const counts = Object.fromEntries(sources.map((s) => [s.id, all.filter((tk) => tk.source === s.id).length]));
+    const filters = `<div class="th-filters" role="group" aria-label="${A('تصفية حسب المصدر', 'Filter by source')}">${several ? `<button type="button" class="fchip ${thView.filter === 'all' ? 'on' : ''}" data-th-filter="all" aria-pressed="${thView.filter === 'all'}">${A('الكل', 'All')} <span class="muted">${all.length}</span></button>${sources.map((s) => `<button type="button" class="fchip ${thView.filter === s.id ? 'on' : ''}" data-th-filter="${esc(s.id)}" aria-pressed="${thView.filter === s.id}">${thLogo(s.provider, 'sm')}<bdi>${esc(srcName(s))}</bdi> <span class="muted">${counts[s.id] ?? 0}</span></button>`).join('')}` : ''}<span class="grow"></span><div class="seg" role="group" aria-label="${A('العرض', 'Show')}"><button type="button" class="segb" data-th-seg="waiting" aria-pressed="${thView.seg === 'waiting'}">${A('بانتظار السحب', 'Waiting')}</button><button type="button" class="segb" data-th-seg="linked" aria-pressed="${thView.seg === 'linked'}">${A('مرتبطة بمهام', 'Linked')}</button></div></div>`;
+    const writeOff = (sources.length ? sources : [{ writeBack: data.tracker?.writeBack }]).some((s) => s.writeBack === false) ? `<p class="small muted" data-tickets-readonly>${A('الكتابة إلى أداة التتبع متوقفة لمصدر هنا: السحب يستورد التذكرة دون تعليمها كمأخوذة، فقد يسحبها شخص آخر أيضًا.', 'Writing to the tracker is off for a source here: pulling imports the ticket without marking it as picked up, so someone else may pull it too.')}</p>` : '';
+    const exclusive = `<p class="tiny muted" style="margin:10px 0 0">${A('Tasks Sys: السحب حصري عند تفعيل الكتابة — يحجز النظام التذكرة لشخص واحد فقط.', 'Tasks Sys: with write-back on, pick-up is exclusive — the tracker holds a ticket for one person only.')}</p>`;
+    const more = data.more ? `<p class="small muted">${A('توجد تذاكر معتمدة أخرى في أداة التتبع أكثر مما يظهر هنا.', 'More approved tickets are waiting in the tracker than are shown here.')}</p>` : '';
+    const waiting = thSection(A('بانتظار السحب', 'Waiting to be pulled'), rows.length, A('الأقدم موافقةً أولًا', 'Oldest approval first'), rows.length ? `<ul class="th-list tklist">${rows.map((tk) => thRow(tk, sources)).join('')}</ul>${more}${exclusive}` : `<p class="card empty-s small muted" data-tickets-none>${A('لا توجد تذاكر معتمدة بانتظار السحب. يوافق مالك اللوحة أو مسؤولها على التذكرة في أداة التتبع لترسلها إلى هنا.', 'No approved tickets are waiting. A board owner or admin approves a ticket in the tracker to send it here.')}</p>`);
+    return thStrip(sources) + notes + filters + writeOff + (thView.seg === 'linked' ? linkedSec : waiting + linkedSec);
+  }
+  function thConfigure() {
     const info = trackerConn?.pid === pid ? trackerConn.info : null;
     const projectSet = info?.source === 'project';
-    return `<section class="card" data-tracker-panel style="margin-bottom:14px"><h2 class="dp-h">${A('ربط نظام المهام (Tasks Sys)', 'Connect the task system (Tasks Sys)')}</h2>
-      <p class="small muted">${A('أنشئ رمزًا من نظام المهام: الإعدادات ← YallaFlow connection، ثم ألصق الرابط والرمز هنا مرة واحدة. يُحفظ الرمز لك أنت فقط على هذا الجهاز، وليس داخل المشروع.', 'Create a token in the task system (Settings → YallaFlow connection), then paste the link and token here once. The token is saved for you only, on this computer, never in the project.')}</p>
-      ${projectSet ? `<p class="small" data-tracker-project>${A('هذا المشروع يحدد أداة التتبع في config.yaml؛ الرمز الذي تحفظه هنا يُستخدم لها إذا كان الرابط نفسه.', 'This project sets its tracker in config.yaml; the token you save here is used for it when the link matches.')}</p>` : ''}
-      <div style="display:grid;gap:10px;max-width:560px">
-        <label class="small">${A('رابط نظام المهام', 'Task system link')}<input id="tcfg-url" class="ltr" dir="ltr" type="url" inputmode="url" autocomplete="off" placeholder="https://tasks.example.com" value="${esc(tcfg.url ?? info?.user?.baseUrl ?? info?.baseUrl ?? '')}" style="width:100%"></label>
-        <label class="small">${A('الرمز (Token)', 'Token')}<input id="tcfg-token" class="ltr" dir="ltr" type="password" autocomplete="off" spellcheck="false" placeholder="${info?.user ? A('محفوظ — ألصق رمزًا جديدًا لاستبداله', 'Saved — paste a new token to replace it') : '1|…'}" style="width:100%"></label>
-      </div>
-      ${tcfg.error ? `<p class="small" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-tracker-error>${esc(tcfg.error)}</p>` : ''}
-      <div class="row" style="margin-top:12px;gap:8px"><button type="button" class="btn sm go" data-tracker-save ${tcfg.busy ? 'disabled' : ''}>${tcfg.busy ? A('يتحقق…', 'Checking…') : A('احفظ واتصل', 'Save and connect')}</button>
-        ${info?.user ? `<button type="button" class="btn sm" data-tracker-disconnect ${tcfg.busy ? 'disabled' : ''}>${A('افصل', 'Disconnect')}</button>` : ''}
-        ${info?.connected ? `<button type="button" class="btn sm" data-tracker-close>${A('إغلاق', 'Close')}</button>` : ''}</div></section>`;
+    const s = thSources()[0];
+    return `<section class="card th-card" data-tracker-panel aria-label="${A('إعداد Tasks Sys', 'Configure Tasks Sys')}"><div class="th-card-h">${thLogo('tracker-api', 'lg')}<div class="grow"><b>${A('إعداد Tasks Sys', 'Configure Tasks Sys')}</b><span class="small muted">${A('خطوتان: رمزك، ثم لوحة المشروع', 'Two steps: your token, then the project board')}</span></div></div><div class="th-steps">
+      <div class="th-step ${info?.user ? 'done' : ''}"><span class="n">${info?.user ? '✓' : '1'}</span><div class="th-field"><b>${A('رمزك', 'Your token')} <span class="th-where">${A('شخصي · هذا الجهاز', 'personal · this computer')}</span></b>
+        <input id="tcfg-url" class="ltr" dir="ltr" type="url" inputmode="url" autocomplete="off" aria-label="${A('رابط نظام المهام', 'Task system link')}" placeholder="https://tasks.example.com" value="${esc(tcfg.url ?? info?.user?.baseUrl ?? info?.baseUrl ?? '')}">
+        <input id="tcfg-token" class="ltr" dir="ltr" type="password" autocomplete="off" spellcheck="false" aria-label="${A('الرمز', 'Token')}" placeholder="${info?.user ? A('محفوظ — ألصق رمزًا جديدًا لاستبداله', 'Saved — paste a new token to replace it') : '1|…'}">
+        <span class="tiny muted">${A('أنشئ الرمز في نظام المهام: الإعدادات ← YallaFlow connection. لا يستطيع هذا الرمز الموافقة على التذاكر، ولا يُحفظ داخل المشروع.', 'Create it in the task system: Settings → YallaFlow connection. This token cannot approve tickets and is never stored in the project.')}</span>
+        ${projectSet ? `<span class="tiny muted" data-tracker-project>${A('هذا المشروع يحدد أداة التتبع في config.yaml؛ يُستخدم رمزك لها إذا كان الرابط نفسه.', 'This project sets its tracker in config.yaml; your token is used for it when the link matches.')}</span>` : ''}
+        ${tcfg.error ? `<p class="small" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-tracker-error>${esc(tcfg.error)}</p>` : ''}
+        <div class="row" style="gap:8px"><button type="button" class="btn sm go" data-tracker-save ${tcfg.busy ? 'disabled' : ''}>${tcfg.busy ? A('يتحقق…', 'Checking…') : A('احفظ واتصل', 'Save and connect')}</button>${info?.user ? `<button type="button" class="btn sm" data-tracker-disconnect ${tcfg.busy ? 'disabled' : ''}>${A('افصل', 'Disconnect')}</button>` : ''}</div></div></div>
+      <div class="th-step ${s?.boardId ? 'done' : ''}"><span class="n">${s?.boardId ? '✓' : '2'}</span><div class="th-field"><b>${A('لوحة المشروع', 'Project board')} <span class="th-where">config.yaml · ${A('مشترك', 'shared')}</span></b>
+        <input id="tmap-board" class="ltr" dir="ltr" type="url" inputmode="url" autocomplete="off" aria-label="${A('رابط اللوحة', 'Board link')}" placeholder="${esc((s?.baseUrl ?? 'https://tasks.example.com') + '/boards/2')}" value="${esc(tmap.board)}">
+        <span class="tiny muted">${A('يتحقق YallaFlow أن حسابك يرى اللوحة قبل الحفظ.', 'YallaFlow checks that your account can see the board before saving.')}${s?.boardId ? ` ${A(`الحالية: ${s.boardId}`, `Current: ${s.boardId}`)}` : ''}</span>
+        ${tmap.error ? `<p class="small" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-tracker-map-error>${esc(tmap.error)}</p>` : ''}
+        <div class="row"><button type="button" class="btn sm go" data-tracker-map data-map-source="${esc(s?.id ?? '')}" ${tmap.busy ? 'disabled' : ''}>${tmap.busy ? A('يتحقق…', 'Checking…') : A('اربط هذه اللوحة', 'Use this board')}</button></div></div></div></div>
+      <div class="row"><button type="button" class="btn sm" data-tracker-close>${A('إغلاق', 'Close')}</button></div></section>`;
+  }
+  function thSourceCard(s) {
+    const info = trackerConn?.pid === pid ? trackerConn.info : null;
+    const [dot, label] = thState(s);
+    const account = s.state === 'needs-token' ? A('لا يوجد رمز على هذا الجهاز', 'No token on this computer') : info?.user ? A('رمزك محفوظ على هذا الجهاز', 'Your token, saved on this computer') : A('من متغير البيئة', 'From an environment variable');
+    const acts = readOnly ? '' : `<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-tracker-config>${s.boardId ? A('غيّر اللوحة', 'Change board') : A('اختر اللوحة', 'Choose board')}</button><button type="button" class="btn sm" data-tracker-config>${s.state === 'needs-token' ? A('اتصل برمزك', 'Connect with your token') : A('استبدل الرمز', 'Replace token')}</button>${info?.user ? `<button type="button" class="btn sm" data-tracker-disconnect ${tcfg.busy ? 'disabled' : ''}>${A('افصل', 'Disconnect')}</button>` : ''}</div>`;
+    return `<section class="card th-card" data-source-card="${esc(s.id)}"><div class="th-card-h">${thLogo(s.provider, 'lg')}<div class="grow"><b dir="auto">${esc(srcName(s))}</b><span class="small"><span class="th-dot ${dot}" style="display:inline-block;margin-inline-end:6px" aria-hidden="true"></span>${label}</span></div>${s.implicit ? `<span class="th-where">${A('من اتصالك فقط', 'from your connection only')}</span>` : ''}</div>
+      <dl class="th-kv"><dt>${A('العنوان', 'Address')}</dt><dd class="ltr" dir="ltr">${esc(s.origin ?? '—')}</dd>
+      <dt>${A('الحساب', 'Account')}</dt><dd>${account} <span class="th-where">${A('شخصي', 'personal')}</span></dd>
+      <dt>${A('لوحة المشروع', 'Project board')}</dt><dd>${s.boardId ? esc(String(s.boardId)) : A('لم تُختر بعد', 'Not chosen yet')} <span class="th-where">config.yaml · ${A('مشترك', 'shared')}</span></dd>
+      <dt>${A('الموافقة', 'Approval')}</dt><dd>${s.readiness === 'configured' ? `<span class="th-prov cfg">${thIcon.tag}${A('جاهزية مُعدّة', 'Configured readiness')}</span>` : `<span class="th-prov enf">${thIcon.shield}${A('مفروضة من أداة التتبع', 'Enforced by the tracker')}</span>`}</dd>
+      <dt>${A('السحب', 'Pick-up')}</dt><dd>${s.writeBack ? A('حصري (حجز ذرّي)', 'Exclusive (atomic claim)') : A('غير حصري: الكتابة متوقفة، تحمي YallaFlow هذه النسخة فقط', 'Not exclusive: write-back is off, only this checkout is protected')}</dd>
+      <dt>${A('الكتابة إلى التذكرة', 'Write-back')}</dt><dd>${s.writeBack ? A(`مفعّلة · عند الإنجاز ← ${s.doneState === 'done' ? 'منجزة' : 'قيد المراجعة'}`, `On · when done → ${s.doneState === 'done' ? 'Done' : 'In review'}`) : A('متوقفة', 'Off')}</dd></dl>
+      ${s.state === 'invalid' && s.reason ? `<p class="small" role="alert" style="color:var(--fail)" dir="auto">${esc(s.reason)}</p>` : ''}${acts}</section>`;
+  }
+  function thSourcesTab() {
+    const sources = thSources();
+    const soon = TH_FUTURE().map(([id, name, order, how]) => `<section class="card th-card th-off" aria-disabled="true" data-future-provider="${id}"><div class="th-card-h">${thLogo(id, 'lg')}<div class="grow"><b>${esc(name)}</b><span class="small muted">${how}</span></div><span class="th-soon">${A('غير متاح بعد', 'Not available yet')}</span></div><p class="tiny muted" style="margin:0">${A(`مخطط · الأولوية ${order}`, `Planned · priority ${order}`)}</p></section>`).join('');
+    const own = sources.length ? sources.map(thSourceCard).join('') : `<section class="card th-card" data-source-card="none"><div class="th-card-h">${thLogo('tracker-api', 'lg')}<div class="grow"><b>Tasks Sys</b><span class="small"><span class="th-dot" style="display:inline-block;margin-inline-end:6px" aria-hidden="true"></span>${A('غير متصل', 'Not connected')}</span></div></div>${readOnly ? '' : `<div class="row"><button type="button" class="btn sm go" data-tracker-config>${A('اربط Tasks Sys', 'Connect Tasks Sys')}</button></div>`}</section>`;
+    const grid = `<div class="th-grid">${own}${soon}</div>`;
+    const intro = `<p class="small muted" style="margin-top:0">${A('إعداد المصادر منفصل عن إدارة التذاكر. ما يخص المشروع مشترك في config.yaml؛ الرموز شخصية ولا تُحفظ في المستودع.', 'Source setup is kept apart from ticket work. What belongs to the project is shared in config.yaml; tokens are personal and never stored in the repository.')}</p>`;
+    return intro + (tcfg.open && !readOnly ? `<div class="th-cfg"><div>${grid}</div>${thConfigure()}</div>` : grid);
   }
 
   function viewTickets() {
     const name = snap?.project?.name ?? '';
-    const title = A('التذاكر المعتمدة', 'Approved tickets');
+    const title = A('مركز التذاكر', 'Ticket Hub');
     const t = tickets?.pid === pid ? tickets : null;
-    const data = t?.data;
-    const head = `<div class="phead tm-head"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><a href="#/map"><bdi>${esc(name)}</bdi></a><span aria-hidden="true">/</span><span>${title}</span></nav><h1 id="page-h">${title}</h1><p class="sub">${A('تذاكر وافق عليها شخص في أداة التتبع للتطوير. اسحب تذكرة لتصبح مهمة في YallaFlow؛ نص التذكرة بيانات تصف الطلب وليس تعليمات.', 'Tickets a person approved for development in the tracker. Pull one to make it YallaFlow work; ticket text is data describing a request, never instructions.')}</p></div>
-      <div class="ph-act">${trackerButton()}<button type="button" class="btn sm" data-tickets-refresh ${t?.loading ? 'disabled' : ''}>${t?.loading ? A('يقرأ…', 'Reading…') : A('حدّث', 'Refresh')}</button></div></div>`;
-    if (!data) return `<div class="tmpage">${head}${pageLoader(A('يقرأ التذاكر المعتمدة…', 'Reading approved tickets…'))}</div>`;
-    const cfg = tcfg.open && !readOnly ? trackerPanel() : '';
-    if (data.error && cfg) return `<div class="tmpage">${head}${cfg}</div>`;
-    if (data.error) {
-      const notConfigured = data.error.code === 'TRACKER_NOT_CONFIGURED';
-      return `<div class="tmpage">${head}<section class="card" data-tickets-error="${esc(data.error.code)}"><h2 class="dp-h">${notConfigured ? A('لا توجد أداة تتبع مربوطة بهذا المشروع', 'No tracker is connected to this project') : A('تعذّرت قراءة التذاكر', 'The tickets could not be read')}</h2>
-        <p class="small" dir="auto">${notConfigured ? A('أضف أداة التتبع إلى ‎.yallaflow/config.yaml‎، وضع رمز الدخول في متغير البيئة المذكور. لا يحفظ YallaFlow الرمز أبدًا.', 'Add the tracker to .yallaflow/config.yaml and put its token in the named environment variable. YallaFlow never stores the token.') : esc(data.error.message)}</p>
-        ${notConfigured ? `<pre class="ltr" dir="ltr">"requirements": { "providers": { "tracker-api": {\n  "baseUrl": "https://tasks.example.com", "boardId": 2,\n  "tokenVariable": "YALLAFLOW_TRACKER_TOKEN", "writeBack": true } } }</pre><p class="tiny muted">${A('الدليل:', 'Guide:')} <span class="ltr">docs/tracker-inbox.md</span></p>` : ''}</section></div>`;
-    }
-    const list = data.tickets ?? [];
-    const writeBack = data.tracker?.writeBack === true;
-    const note = writeBack ? '' : `<p class="small muted" data-tickets-readonly>${A('الكتابة إلى أداة التتبع متوقفة لهذا المشروع: السحب يستورد التذكرة دون تعليمها كمأخوذة.', 'Writing to the tracker is off for this project: pulling imports the ticket without marking it as picked up.')}</p>`;
-    if (!list.length) return `<div class="tmpage">${head}${cfg}${note}<p class="card empty-s small muted" data-tickets-none>${A('لا توجد تذاكر معتمدة بانتظار السحب. يوافق مالك اللوحة أو مسؤولها على التذكرة في أداة التتبع لترسلها إلى هنا.', 'No approved tickets are waiting. A board owner or admin approves a ticket in the tracker to send it here.')}</p></div>`;
-    const card = (tk) => {
-      const linked = (tk.linkedWork ?? []).find((w) => w.open) ?? tk.linkedWork?.[0] ?? null;
-      const type = REQ_TYPE[tk.requestType] ? L(REQ_TYPE[tk.requestType]) : tk.requestType ? esc(tk.requestType) : null;
-      const action = linked
-        ? `<a class="btn sm" href="#/item/${encodeURIComponent(linked.id)}">${A('افتح المهمة', 'Open the work item')} ${wcode(linked.id)}</a>`
-        : readOnly ? '' : `<button type="button" class="btn sm go" data-ticket-pull="${esc(String(tk.id))}" ${ticketBusy ? 'disabled' : ''}>${ticketBusy === String(tk.id) ? A('يسحب…', 'Pulling…') : A('اسحب إلى YallaFlow', 'Pull into YallaFlow')}</button>`;
-      return `<li class="card" style="padding:12px 14px" data-ticket="${esc(String(tk.id))}"><div class="row"><span class="ltr tag">#${esc(String(tk.id))}</span><b class="grow" dir="auto">${esc(tk.title)}</b>${type ? `<span class="chip">${type}</span>` : ''}${tk.priority ? `<span class="chip ${tk.priority === 'high' ? 'fail' : ''}">${esc(tk.priority)}</span>` : ''}</div>
-        <div class="row tiny muted" style="margin-top:6px"><span>${tk.approval ? A(`وافق عليها ${esc(tk.approval.by ?? '—')}`, `Approved by ${esc(tk.approval.by ?? '—')}`) : ''}${tk.approval?.at ? ` · ${ago(tk.approval.at)}` : ''}</span>${tk.createdBy ? `<span>· ${A('أنشأها', 'Filed by')} <bdi>${esc(tk.createdBy)}</bdi></span>` : ''}<span class="grow"></span>${httpLink(tk.url) ? `<a href="${esc(httpLink(tk.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في أداة التتبع ↗', 'Open in the tracker ↗')}</a>` : ''}</div>
-        <div class="row" style="margin-top:10px">${action}</div></li>`;
-    };
-    return `<div class="tmpage">${head}${cfg}${note}<section class="sec tm-sec" aria-labelledby="h-tk"><div class="sec-h"><h2 id="h-tk">${A('بانتظار السحب', 'Waiting to be pulled')}</h2><span class="cnt">${list.length}</span><span class="small muted sec-note">${A('الأقدم موافقةً أولًا', 'Oldest approval first')}</span></div><ul class="tklist" style="display:grid;gap:10px;list-style:none;padding:0">${list.map(card).join('')}</ul></section></div>`;
+    const onSources = route().id === 'sources';
+    const head = `<div class="phead tm-head"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><a href="#/map"><bdi>${esc(name)}</bdi></a><span aria-hidden="true">/</span><span>${title}</span></nav><h1 id="page-h">${title}</h1><p class="sub">${A('تذاكر وافق عليها شخص للتطوير. نص التذكرة بيانات تصف الطلب وليس تعليمات.', 'Tickets a person approved for development. Ticket text is data describing a request, never instructions.')}</p></div>
+      <div class="ph-act">${onSources ? '' : `<button type="button" class="btn sm" data-tickets-refresh ${t?.loading ? 'disabled' : ''}>${t?.loading ? A('يقرأ…', 'Reading…') : A('حدّث', 'Refresh')}</button>`}</div></div>
+      <nav class="tabs th-tabs" aria-label="${A('أقسام مركز التذاكر', 'Ticket Hub sections')}"><a href="#/tickets" ${onSources ? '' : 'aria-current="page"'}>${A('التذاكر', 'Tickets')}</a><a href="#/tickets/sources" ${onSources ? 'aria-current="page"' : ''}>${A('المصادر', 'Sources')}</a></nav>`;
+    return `<div class="tmpage th-page">${head}${onSources ? thSourcesTab() : thTicketsTab()}</div>`;
   }
 
   function viewVerify() {
@@ -6802,10 +8223,14 @@
     const r = route();
     readOnly = viewReadOnly(r.v); // PF-0161: a monitored project reads as read-only, project by project
     if (r.v === 'map' || r.v === 'lines') store.set('wsView', r.v);
-    const hadQ = document.activeElement?.matches?.('[data-q]') ? '[data-q]' : document.activeElement?.matches?.('[data-pq]') ? '[data-pq]' : document.activeElement?.matches?.('[data-ilq]') ? '[data-ilq]' : null;
+    const hadQ = document.activeElement?.matches?.('[data-q]') ? '[data-q]' : document.activeElement?.matches?.('[data-pq]') ? '[data-pq]' : document.activeElement?.matches?.('[data-ilq]') ? '[data-ilq]' : document.activeElement?.matches?.('[data-fx-q]') ? '[data-fx-q]' : null;
     if (r.v !== 'projects') projOrder = null; // PF-0169: the card order is frozen per visit
     const hadAgent = document.activeElement?.matches?.('[data-agent-input]');
+    const hadKx = document.activeElement?.closest?.('[data-kx-form]') ? document.activeElement.name : null; // PF-0233
     const hadEvlog = document.activeElement?.matches?.('[data-evlog-toggle]');
+    // PF-0238: a focused map node, flow step or section tab keeps focus across live redraws.
+    const pf = document.activeElement?.closest?.('[data-an],[data-fstep],[data-pi-tab]');
+    const hadPi = pf ? (pf.dataset.an ? `[data-an="${CSS.escape(pf.dataset.an)}"]` : pf.dataset.fstep ? `[data-fstep="${CSS.escape(pf.dataset.fstep)}"]` : `[data-pi-tab="${pf.dataset.piTab}"]`) : null;
     // PF-0198: a focused graph node or inspector tab keeps focus across live redraws.
     const gf = document.activeElement?.closest?.('[data-gnode][data-gpage], [data-gtab]');
     const hadG = gf ? (gf.dataset.gtab ? `[data-gtab="${CSS.escape(gf.dataset.gtab)}"]` : `[data-gnode="${CSS.escape(gf.dataset.gnode)}"][data-gpage="${gf.dataset.gpage}"]`) : null; // PF-0191 (stage 5): live redraws keep the log toggle focused
@@ -6849,13 +8274,16 @@
       }
       if (k.focus) { const el = form.elements.namedItem(k.focus); if (el?.focus) { el.focus(); if (k.caret !== null && el.setSelectionRange) try { el.setSelectionRange(k.caret, k.caret); } catch { /* not a text field */ } } }
     }
-    requestAnimationFrame(() => { placeConnectors(); placeGraphLinks(); });
+    requestAnimationFrame(() => { placeConnectors(); placeGraphLinks(); fillThumbs(); });
+    if (r.v === 'overview') requestAnimationFrame(piAutoFit); // PF-0238: the map's first fit and the selected section tab
     if (hadQ) { const q = document.querySelector(hadQ); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
     if (hadEvlog) document.querySelector('[data-evlog-toggle]')?.focus();
     if (hadG) document.querySelector(hadG)?.focus();
+    if (piFocus && snap && route().v === 'overview') { const el = document.querySelector(piFocus); if (el) { if (!el.matches('a,button,[tabindex]')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: false }); piFocus = null; } } else if (hadPi) document.querySelector(hadPi)?.focus({ preventScroll: true });
     const qd = document.querySelector('.drawer[data-quick] .bd');
     if (qd) { const qi = items().find((x) => x.id === qd.parentElement.dataset.quick); if (qi && !qd.contains(document.activeElement)) qd.innerHTML = itemQuick(qi); }
     if (hadAgent) { const box = document.querySelector('[data-agent-input]'); if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); } }
+    if (hadKx) { const box = document.querySelector(`[data-kx-form] [name="${hadKx}"]`); if (box) { box.focus(); box.setSelectionRange?.(box.value.length, box.value.length); } }
     if (chatEnd) toChatEnd(); else { const body = document.querySelector('#chatwin .chatbody'); if (body) body.scrollTop = chatTop; }
   }
 
@@ -6887,7 +8315,266 @@
   document.addEventListener('click', (e) => {
     const c = e.target.closest?.('[data-ws-close]');
     if (c) { if (c.dataset.wsClose === 'next') store.set('wsNextHidden', c.dataset.wsKey); else store.set('wsSumHidden', true); render(); document.querySelector('#h-ow')?.focus?.(); return; }
-    if (e.target.closest?.('[data-ws-restore]')) { store.set('wsSumHidden', false); render(); document.querySelector('.wssum .ws-x')?.focus(); }
+    if (e.target.closest?.('[data-ws-sum]')) { store.set('wsSumHidden', store.get('wsSumHidden', false) !== true); render(); document.querySelector('[data-ws-sum]')?.focus(); return; }
+  });
+  // PF-0223: the fact browser's filters and pages.
+  document.addEventListener('change', (e) => {
+    if (e.target.matches('[data-fx-status]')) setFactsQuery({ status: e.target.value, page: 1 });
+    else if (e.target.matches('[data-fx-area]')) setFactsQuery({ area: e.target.value, page: 1 });
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('[data-fx-page]');
+    if (!b || b.disabled) return;
+    setFactsQuery({ page: Number(b.dataset.fxPage) || 1 });
+    document.getElementById('h-fx')?.scrollIntoView({ block: 'nearest' });
+  });
+  // PF-0233: the fact review panel and the review session tray.
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest?.('[data-kx-open],[data-kx-diff],[data-kx-more],[data-kx-reveal],[data-kx-hide],[data-kx-ack],[data-kx-act],[data-kx-cancel],[data-kx-finish]');
+    if (!t || t.disabled) return;
+    if (kx.pid !== pid) kxReset();
+    const id = kx.open;
+    if (t.dataset.kxOpen) {
+      const next = kx.open === t.dataset.kxOpen ? null : t.dataset.kxOpen;
+      Object.assign(kx, { open: next, detail: null, detailError: null, diffs: {}, attest: {}, form: null, draft: {} });
+      render();
+      if (next) loadKDetail(next).then(render);
+      return;
+    }
+    if (t.dataset.kxDiff) { overviewExpanded.add(`${pid}:kxd:${id}:${t.dataset.kxDiff}`); return void loadKDiff(id, t.dataset.kxDiff); }
+    if (t.dataset.kxMore) return void loadKDiff(id, t.dataset.kxMore, { more: true });
+    if (t.dataset.kxReveal) return void loadKDiff(id, t.dataset.kxReveal, { reveal: true });
+    if (t.dataset.kxHide) return void loadKDiff(id, t.dataset.kxHide, { reveal: false });
+    if (t.dataset.kxAck) {
+      const d = kx.diffs[t.dataset.kxAck];
+      if (!d?.revision) return;
+      return void kxSend('review', { fact: id, path: t.dataset.kxAck, revision: d.revision, method: t.dataset.kxMethod === 'full' && !d.remaining ? 'full' : 'attest' });
+    }
+    if (t.dataset.kxAct) { kx.form = kx.form === t.dataset.kxAct ? null : t.dataset.kxAct; kx.draft = {}; render(); document.querySelector('.kx-form textarea')?.focus(); return; }
+    if (t.matches('[data-kx-cancel]')) { kx.form = null; kx.draft = {}; render(); return; }
+    if (t.matches('[data-kx-finish]') && kx.session) kxSend('finish', {}, () => toast(A('اكتملت جلسة المراجعة.', 'The review session is complete.')));
+  });
+  document.addEventListener('input', (e) => { if (e.target.closest?.('[data-kx-form]') && e.target.name) kx.draft[e.target.name] = e.target.value; });
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches?.('[data-kx-attest]')) return;
+    kx.attest[e.target.dataset.kxAttest] = e.target.checked;
+    render();
+  });
+  document.addEventListener('submit', (e) => {
+    const form = e.target.closest?.('[data-kx-form]');
+    if (!form) return;
+    e.preventDefault();
+    const kind = form.dataset.kxForm;
+    const val = (name) => form.elements[name]?.value?.trim() ?? '';
+    const evidence = val('evidence').split(',').map((part) => part.trim()).filter(Boolean);
+    const body = { fact: kx.open, ...(kind === 'confirm' ? { note: val('note') } : kind === 'correct' ? { summary: val('summary'), evidence } : kind === 'dispute' ? { reason: val('reason'), evidence } : { reason: val('reason') }) };
+    const done = { confirm: A('تأكدت المعلومة.', 'The fact is confirmed.'), correct: A('سُجّل التصحيح.', 'The correction is recorded.'), dispute: A('سُجّل الخلاف.', 'The dispute is recorded.'), retire: A('لم تعد المعلومة جزءًا من المعرفة الحالية.', 'The fact is retired.') }[kind];
+    kxSend(kind, body, () => { kx.form = null; kx.draft = {}; toast(done); });
+  });
+  // PF-0238: the Project Intelligence Center — tabs, maps, agent requests and decisions.
+  const piGoKnowledge = (patch) => {
+    if (route().v !== 'overview' || piTab() !== 'knowledge') location.hash = '#/overview/knowledge';
+    setFactsQuery({ q: '', area: 'all', status: 'active', path: '', page: 1, ...patch });
+    requestAnimationFrame(() => document.getElementById('h-fx')?.scrollIntoView({ block: 'start' }));
+  };
+  const reviewScopes = {
+    picked: () => ({ label: A(`${kxPicked.size} معلومة مختارة`, `${kxPicked.size} selected fact(s)`), facts: [...kxPicked] }),
+    stale: () => ({ label: A('كل ما يحتاج مراجعة', 'Everything that needs review'), stale: true }),
+    area: () => ({ label: L(AREA_TEXT[factsView.query.area] ?? { ar: factsView.query.area, en: factsView.query.area }), stale: true, area: factsView.query.area }),
+    path: () => ({ label: factsView.query.path, stale: true, path: factsView.query.path })
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest?.('[data-pi-tab],[data-pi-tab-link],[data-pi-refresh],[data-pi-ask],[data-pi-ask-cancel],[data-pi-res-close],[data-pi-min-send],[data-pi-min-cancel],[data-pi-fact],[data-pi-kgo],[data-pi-zoom],[data-pi-mermaid],[data-an],[data-an-go],[data-an-clear],[data-fstep],[data-pi-flow],[data-pi-flow-go],[data-pi-mod],[data-pi-review],[data-pi-review-fact],[data-pi-review-file],[data-pi-review-path],[data-pi-pick-clear],[data-pi-plan-send],[data-pi-plan-cancel],[data-pi-papply],[data-pi-papply-picked],[data-pi-papply-valid],[data-pi-pdecline],[data-pi-dapprove],[data-pi-dapprove-picked],[data-pi-dreject],[data-pi-ifinish]');
+    if (!t || t.disabled) return;
+    const ds = t.dataset;
+    if (ds.piTab || ds.piTabLink) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const k = ds.piTab ?? ds.piTabLink;
+      piFocus = ds.piTab ? `[data-pi-tab="${k}"]` : '#pi-panel';
+      location.hash = `#/overview/${k}`;
+      return;
+    }
+    if (t.matches('[data-pi-refresh]')) { loadIntel({ fresh: true }).then(render); render(); return; }
+    if (ds.piAsk) {
+      const task = ds.piAsk;
+      piAsk.plan = null; piAsk.error = null;
+      piAsk.form = piAsk.form?.task === task && piAsk.form.target === (ds.piTarget ?? null) ? null : { task, target: ds.piTarget ?? null };
+      if (task === 'intelligence' && piTab() !== 'overview' && piTab() !== 'modules') location.hash = '#/overview/overview';
+      render();
+      document.querySelector('[data-pi-askform] input[name="focus"]')?.focus();
+      return;
+    }
+    if (t.matches('[data-pi-ask-cancel]')) { piAsk.form = null; render(); return; }
+    if (t.matches('[data-pi-res-close]')) { piAsk.result = null; piAsk.error = null; render(); return; }
+    if (t.matches('[data-pi-min-send]')) { const m = piUi.min; piUi.min = null; m?.resend(); return; }
+    if (t.matches('[data-pi-min-cancel]')) { piUi.min = null; render(); return; }
+    if (ds.piFact) { piGoKnowledge({ q: ds.piFact, status: 'all' }); return; }
+    if (ds.piKgo) {
+      const [k, v] = [ds.piKgo.slice(0, ds.piKgo.indexOf(':')), ds.piKgo.slice(ds.piKgo.indexOf(':') + 1)];
+      piGoKnowledge(k === 'status' ? { status: v } : k === 'area' ? { area: v } : { path: v });
+      return;
+    }
+    if (ds.piZoom !== undefined) {
+      const z = piUi.arch.zoom ?? 1;
+      if (ds.piZoom === '0') { const svg = document.querySelector('.pi-canvas .pi-svg[data-pi-w]'); const box = document.querySelector('[data-pi-canvas]'); piUi.arch.zoom = svg && box ? Math.max(0.4, Math.min(2, (box.clientWidth - 8) / Number(svg.dataset.piW))) : 1; }
+      else piUi.arch.zoom = Math.max(0.4, Math.min(2, Math.round((z + (ds.piZoom === '1' ? 0.2 : -0.2)) * 10) / 10));
+      render(); return;
+    }
+    if (ds.piMermaid) {
+      if (ds.piMermaid === 'arch') copy(archMermaid(archModel()), 'text');
+      else { const { approved, drafts } = flowEntries(); const all = [...drafts, ...approved]; const f = all.find((x) => x.key === piUi.flow.sel) ?? [...drafts.filter((x) => x.draft.status === 'proposed'), ...approved, ...drafts][0]; if (f) copy(flowMermaid(f), 'text'); }
+      return;
+    }
+    if (ds.an || ds.anGo) {
+      const id = ds.an ?? ds.anGo;
+      piUi.arch.sel = ds.an && piUi.arch.sel === id ? null : id;
+      if (ds.piTabTo === 'architecture' || (ds.anGo && piTab() !== 'architecture')) { piFocus = `[data-an="${CSS.escape(id)}"]`; location.hash = '#/overview/architecture'; return; }
+      render();
+      const nodeEl = document.querySelector(`[data-an="${CSS.escape(id)}"]`);
+      nodeEl?.focus({ preventScroll: true });
+      nodeEl?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      if (piUi.arch.sel && matchMedia('(max-width: 1000px)').matches) document.querySelector('.pi-insp')?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    if (t.matches('[data-an-clear]')) { const was = piUi.arch.sel; piUi.arch.sel = null; render(); if (was) document.querySelector(`[data-an="${CSS.escape(was)}"]`)?.focus(); return; }
+    if (ds.fstep) { piUi.flow.step = piUi.flow.step === ds.fstep ? null : ds.fstep; render(); document.querySelector(`[data-fstep="${CSS.escape(ds.fstep)}"]`)?.focus(); return; }
+    if (ds.piFlow || ds.piFlowGo) {
+      piUi.flow.sel = ds.piFlow ?? ds.piFlowGo; piUi.flow.step = null;
+      if (ds.piFlowGo && piTab() !== 'flows') { piFocus = '#pi-flow-h'; location.hash = '#/overview/flows'; return; }
+      render();
+      if (matchMedia('(max-width: 1000px)').matches) document.querySelector('.pi-flow')?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    if (ds.piMod) {
+      piUi.mod.sel = ds.piMod;
+      if (piTab() !== 'modules') { piFocus = '#pi-mdet-h'; location.hash = '#/overview/modules'; return; }
+      render();
+      document.querySelector(`[data-pi-mod="${CSS.escape(ds.piMod)}"]`)?.focus();
+      if (matchMedia('(max-width: 1000px)').matches) document.querySelector('.pi-mdet')?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    if (ds.piReview) { loadReviewPlan(reviewScopes[ds.piReview]()); return; }
+    if (ds.piReviewFact) { loadReviewPlan({ label: ds.piReviewFact, facts: [ds.piReviewFact] }); return; }
+    if (ds.piReviewFile) { loadReviewPlan({ label: A(`المعلومات التي تستشهد بـ ${ds.piReviewFile}`, `Facts citing ${ds.piReviewFile}`), stale: true, evidencePath: ds.piReviewFile }); return; }
+    if (ds.piReviewPath) { if (piTab() !== 'knowledge') location.hash = '#/overview/knowledge'; loadReviewPlan({ label: ds.piReviewPath, stale: true, path: ds.piReviewPath }); return; }
+    if (t.matches('[data-pi-pick-clear]')) { kxPicked.clear(); render(); return; }
+    if (t.matches('[data-pi-plan-cancel]')) { piAsk.plan = null; render(); return; }
+    if (t.matches('[data-pi-plan-send]')) {
+      const sc = piAsk.plan?.scope;
+      if (!sc) return;
+      askAgent({ task: 'review', ...(sc.facts?.length ? { facts: sc.facts } : { stale: true }), ...(sc.area ? { area: sc.area } : {}), ...(sc.path ? { path: sc.path } : {}), ...(sc.evidencePath ? { evidencePath: sc.evidencePath } : {}), start: Boolean(piAsk.plan.start) });
+      return;
+    }
+    const rsess = piRSess();
+    const applied = (r) => {
+      const results = r?.result?.results ?? (r?.ok ? (r.result?.results ?? []) : []);
+      for (const x of results) piUi.prop.outcome[x.id] = { ok: x.ok, text: x.ok ? A(`طُبّق${x.staged ? ' (جُهّز للدمج)' : ''}.`, `Applied${x.staged ? ' (staged for integration)' : ''}.`) : x.error ?? A('لم يُطبّق.', 'Not applied.') };
+      for (const x of results) propPicked.delete(x.id);
+      const ok = results.filter((x) => x.ok).length, bad = results.length - ok;
+      toast(bad ? A(`طُبّق ${ok}، ولم يُطبّق ${bad}: السبب بجانب كل اقتراح.`, `${ok} applied, ${bad} not applied: the reason is next to each proposal.`) : A(`طُبّق ${ok}.`, `${ok} applied.`));
+    };
+    if (ds.piPapply && rsess) { kDecide('apply-proposal', { session: rsess.id, ids: [ds.piPapply] }, applied); return; }
+    if (t.matches('[data-pi-papply-picked]') && rsess) { const ids = (rsess.proposals ?? []).filter((x) => x.status === 'pending' && propPicked.has(x.id)).map((x) => x.id); if (ids.length) kDecide('apply-proposal', { session: rsess.id, ids }, applied); return; }
+    if (t.matches('[data-pi-papply-valid]') && rsess) { const ids = (rsess.proposals ?? []).filter((x) => x.status === 'pending' && x.verdict === 'valid').map((x) => x.id); if (ids.length) kDecide('apply-proposal', { session: rsess.id, ids }, applied); return; }
+    if (ds.piPdecline) { piUi.prop.decline = piUi.prop.decline === ds.piPdecline ? null : ds.piPdecline; render(); document.querySelector(`[data-pi-pdecform="${CSS.escape(ds.piPdecline)}"] textarea`)?.focus(); return; }
+    const isess2 = piSess();
+    const approvedDrafts = (r) => {
+      const results = r?.result?.results ?? [];
+      for (const x of results) { piUi.draft.outcome[x.candidateId ?? x.id] = { ok: x.ok, text: x.ok ? A('اعتُمدت.', 'Approved.') : x.error ?? A('لم تُعتمد.', 'Not approved.') }; draftPicked.delete(x.candidateId ?? x.id); }
+      // After an approval, show the next draft still waiting (the approved one leaves the queue).
+      const done = new Set(results.filter((x) => x.ok).map((x) => x.candidateId ?? x.id));
+      const kind = (isess2?.drafts ?? []).find((x) => done.has(x.id))?.kind;
+      const next = (isess2?.drafts ?? []).find((x) => x.status === 'proposed' && x.kind === kind && !done.has(x.id));
+      if (kind === 'module') piUi.mod.sel = next ? `drf:${next.id}` : null;
+      if (kind === 'business-flow') piUi.flow.sel = null;
+      if (!results.length && r?.ok) toast(A('اعتُمدت المسودة.', 'The draft is approved.'));
+      else if (results.length) { const ok = results.filter((x) => x.ok).length; toast(A(`اعتُمد ${ok} من ${results.length}.`, `${ok} of ${results.length} approved.`)); }
+    };
+    if (ds.piDapprove && isess2) { kDecide('approve-draft', { session: isess2.id, ids: [ds.piDapprove] }, approvedDrafts); return; }
+    if (ds.piDapprovePicked && isess2) { const ids = (isess2.drafts ?? []).filter((x) => x.status === 'proposed' && x.kind === ds.piDapprovePicked && draftPicked.has(x.id)).map((x) => x.id); if (ids.length) kDecide('approve-draft', { session: isess2.id, ids }, approvedDrafts); return; }
+    if (ds.piDreject) { piUi.draft.reject = piUi.draft.reject === ds.piDreject ? null : ds.piDreject; render(); document.querySelector(`[data-pi-drejform="${CSS.escape(ds.piDreject)}"] textarea`)?.focus(); return; }
+    if (t.matches('[data-pi-ifinish]') && isess2) kDecide('finish', { session: isess2.id }, () => toast(A('اكتملت جلسة وصف المشروع.', 'The project intelligence session is complete.')));
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.matches?.('[data-kx-pick]')) { if (t.checked) kxPicked.add(t.dataset.kxPick); else kxPicked.delete(t.dataset.kxPick); render(); return; }
+    if (t.matches?.('[data-pi-ppick]')) { if (t.checked) propPicked.add(t.dataset.piPpick); else propPicked.delete(t.dataset.piPpick); render(); return; }
+    if (t.matches?.('[data-pi-dpick]')) { if (t.checked) draftPicked.add(t.dataset.piDpick); else draftPicked.delete(t.dataset.piDpick); render(); return; }
+    if (t.matches?.('[data-pi-min-ack]')) { if (piUi.min) piUi.min.ack = t.checked; render(); return; }
+    if (t.matches?.('[data-pi-plan-start]')) { if (piAsk.plan) piAsk.plan.start = t.checked; return; }
+    if (t.matches?.('[data-pi-arch-w]')) { piUi.arch.minWeight = Number(t.value) || 1; render(); document.querySelector('[data-pi-arch-w]')?.focus(); return; }
+    if (t.matches?.('[data-pi-arch-b]')) { piUi.arch.basis = t.value; render(); document.querySelector('[data-pi-arch-b]')?.focus(); return; }
+    if (t.matches?.('[data-pi-mod-tests]')) { piUi.mod.tests = t.checked; render(); document.querySelector('[data-pi-mod-tests]')?.focus(); return; }
+    if (t.matches?.('[data-pi-dep-dev]')) { piUi.stack.dev = t.value; render(); document.querySelector('[data-pi-dep-dev]')?.focus(); return; }
+    if (t.matches?.('[data-pi-dep-used]')) { piUi.stack.used = t.value; render(); document.querySelector('[data-pi-dep-used]')?.focus(); return; }
+    if (t.matches?.('[data-fx-path]')) setFactsQuery({ path: t.value, page: 1 });
+  });
+  document.addEventListener('submit', (e) => {
+    const f = e.target;
+    if (f.matches?.('[data-pi-askform]')) {
+      e.preventDefault();
+      const form = piAsk.form;
+      if (!form) return;
+      const focus = f.elements.focus?.value?.trim() ?? '';
+      askAgent({ task: form.task, ...(form.target ? { target: form.target } : {}), ...(focus ? { focus } : {}), start: Boolean(f.elements.start?.checked) });
+      return;
+    }
+    if (f.matches?.('[data-pi-pdecform]')) {
+      e.preventDefault();
+      const id = f.dataset.piPdecform;
+      const reason = f.elements.reason.value.trim();
+      const s = piRSess();
+      if (!reason || !s) return;
+      kDecide('decline-proposal', { session: s.id, ids: [id], reason }, () => { piUi.prop.decline = null; piUi.prop.outcome[id] = { ok: true, text: A('رُفض الاقتراح.', 'The proposal is declined.') }; });
+      return;
+    }
+    if (f.matches?.('[data-pi-drejform]')) {
+      e.preventDefault();
+      const id = f.dataset.piDrejform;
+      const reason = f.elements.reason.value.trim();
+      const s = piSess();
+      if (!reason || !s) return;
+      kDecide('reject-draft', { session: s.id, ids: [id], reason }, () => { piUi.draft.reject = null; draftPicked.delete(id); toast(A('رُفضت المسودة.', 'The draft is rejected.')); });
+    }
+  });
+  // Tabs (arrow keys, Home, End), map nodes (arrows between nodes, Enter, Esc), zoom keys.
+  document.addEventListener('keydown', (e) => {
+    const tab = e.target.closest?.('[data-pi-tab]');
+    if (tab && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+      const tabs = [...tab.parentElement.querySelectorAll('[data-pi-tab]')];
+      const at = tabs.indexOf(tab);
+      const fwd = lang === 'ar' ? 'ArrowLeft' : 'ArrowRight';
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (at + (e.key === fwd ? 1 : -1) + tabs.length) % tabs.length;
+      e.preventDefault();
+      tabs[next].click();
+      return;
+    }
+    const node = e.target.closest?.('[data-an],[data-fstep]');
+    if (node && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); node.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
+    if (node?.dataset.an && e.key.startsWith('Arrow')) {
+      const p = archPos[node.dataset.an];
+      if (!p) return;
+      const dx = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      const dy = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      const best = Object.entries(archPos).filter(([id, q]) => id !== node.dataset.an && (dx ? Math.sign(q.x - p.x) === dx : q.x === p.x && Math.sign(q.y - p.y) === dy)).sort(([, a], [, b]) => Math.abs(a.x - p.x) + Math.abs(a.y - p.y) - Math.abs(b.x - p.x) - Math.abs(b.y - p.y))[0];
+      if (best) { e.preventDefault(); const el = document.querySelector(`[data-an="${CSS.escape(best[0])}"]`); el?.focus(); el?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); }
+      return;
+    }
+    if (node?.dataset.fstep && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      const all = [...node.ownerSVGElement.querySelectorAll('[data-fstep]')];
+      const next = all[all.indexOf(node) + (['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : -1)];
+      if (next) { e.preventDefault(); next.focus(); }
+      return;
+    }
+    if (e.key === 'Escape' && e.target.closest?.('.pi-canvas, .pi-insp') && piUi.arch.sel && piTab() === 'architecture') { const was = piUi.arch.sel; piUi.arch.sel = null; render(); document.querySelector(`[data-an="${CSS.escape(was)}"]`)?.focus(); return; }
+    if ((e.key === '+' || e.key === '=' || e.key === '-') && e.target.closest?.('.pi-canvas') && piTab() === 'architecture') {
+      e.preventDefault();
+      piUi.arch.zoom = Math.max(0.4, Math.min(2, Math.round(((piUi.arch.zoom ?? 1) + (e.key === '-' ? -0.2 : 0.2)) * 10) / 10));
+      const focused = e.target.closest('[data-an]')?.dataset.an;
+      render();
+      if (focused) document.querySelector(`[data-an="${CSS.escape(focused)}"]`)?.focus();
+    }
   });
   let drawerOpener = null;
   function openQuick(id, opener) {
@@ -6995,6 +8682,7 @@
   // PF-0132: every project page reads the project overview once (the header's team indicator
   // needs its Git position); Overview and Settings re-read it on each refresh.
   let runtimeReadAt = 0;
+  let kSessReadAt = 0;
   const PROJECT_VIEWS = ['map', 'lines', 'item', 'overview', 'run', 'settings', 'team', 'insights', 'projects', 'verify', 'tickets'];
   async function loadForView() {
     const v = route().v;
@@ -7007,6 +8695,17 @@
     // Projects shows every agent and the Needs-you inbox; Worktrees shows this project's queues.
     if (agentsOn && (['projects', 'team'].includes(v) || !execView)) await loadExecution();
     if (pid && PROJECT_VIEWS.includes(v) && (['overview', 'settings'].includes(v) || projectOverview?.pid !== pid)) await loadProjectOverview();
+    if (pid && v === 'overview') {
+      await Promise.all([loadFacts(), loadKSession(), loadISession()]); // PF-0223, PF-0233, PF-0238
+      // PF-0238: the intelligence document is computed from the code; the page shows what it has
+      // while it is read, and never asks an agent on open.
+      loadIntel().then(() => { if (route().v === 'overview') render(); });
+      kSessReadAt = Date.now();
+    } else if (pid && ['map', 'lines', 'item', 'team', 'projects'].includes(v) && items().some((it) => it.type === 'knowledge-review' && !['done', 'closed'].includes(it.state)) && Date.now() - kSessReadAt > 15000) {
+      // PF-0239: Pending actions, the tray and the session page share one session status.
+      kSessReadAt = Date.now();
+      await Promise.all([loadKSession(), loadISession()]);
+    }
     if (v === 'team') await loadTeam();
     else if (v === 'projects') await loadOverview();
     else if (pid && v === 'overview') { const greenfield = projectOverview?.data?.project?.kind === 'greenfield'; if (greenfield || runtime?.pid !== pid) await loadRuntime(); if (greenfield && !agentsOn) await loadAgentInfo(); }
@@ -7018,6 +8717,7 @@
     // PF-0191: Needs you on Home and the Workspace lists runtime commands awaiting approval.
     if (pid && ['map', 'projects'].includes(v) && (runtime?.pid !== pid || Date.now() - runtimeReadAt > 60000)) { await loadRuntime(); runtimeReadAt = Date.now(); }
     syncRuntimePolling();
+    syncPiPoll();
   }
 
   function diff(prev, next) {
@@ -7086,6 +8786,8 @@
             if (event.type === 'change' && event.project === pid) await refresh();
             else if (event.type === 'agent') { onAgentEvent(event.project, event.event); if (['permission.requested', 'permission.resolved', 'session.started', 'session.ended', 'session.stopped', 'turn.started', 'turn.ended', 'session.connected', 'session.disconnected'].includes(event.event?.type)) scheduleExecution(); }
             else if (event.type === 'execution') scheduleExecution();
+            // PF-0205: the console told a pulled ticket by itself (the records change refreshes the page).
+            else if (event.type === 'tracker' && event.project === pid) toast(esc(event.ok ? A(`حُدّثت تذكرة ${event.work} في أداة التتبع.`, `The tracker ticket for ${event.work} was updated.`) : A(`لم يكتمل تحديث تذكرة ${event.work}: ${event.text}`, `The ticket update for ${event.work} did not complete: ${event.text}`)));
             // 1.4.0 (PF-0057): a project was added, or agents were enabled, in this console.
             else if (event.type === 'projects') { await reloadProjects().catch(() => {}); await leaveRemovedProject().catch(() => {}); if (route().v === 'projects') await loadOverview(); render(); }
             else if (event.type === 'agents') { agentsOn = true; agentsCanEnable = false; render(); }
@@ -7113,6 +8815,7 @@
     else if (!e.shiftKey && (at === last || !dlg.contains(at))) { e.preventDefault(); first.focus(); }
   });
 
+  let hashView = route().v;
   window.addEventListener('hashchange', async () => {
     // A new console link opened in this tab: adopt its token and start over.
     const fresh = /^#token=([0-9a-f]+)/.exec(location.hash);
@@ -7124,8 +8827,9 @@
       render(); await loadPrefs(); await load(); await buildDigest(); render(); listen();
       return;
     }
+    const withinKnowledge = hashView === 'overview' && route().v === 'overview'; hashView = route().v; // PF-0238: switching sections keeps the scroll position
     normalizeRoute();
-    closeDrawer(); bellOpen = false; sheetOpen = false; dtab = null; const v = route().v; if (v === 'item') { detail = null; render(); await load(); await loadForView(); } else if (['team', 'projects', 'overview', 'run', 'settings', 'map', 'lines', 'new', 'insights', 'verify', 'tickets'].includes(v)) { render(); await loadForView(); } else syncRuntimePolling(); render(); scrollTo(0, 0); landOnSection(); });
+    closeDrawer(); bellOpen = false; sheetOpen = false; dtab = null; const v = route().v; if (v === 'item') { detail = null; render(); await load(); await loadForView(); } else if (['team', 'projects', 'overview', 'run', 'settings', 'map', 'lines', 'new', 'insights', 'verify', 'tickets'].includes(v)) { render(); await loadForView(); } else syncRuntimePolling(); render(); if (!withinKnowledge) scrollTo(0, 0); landOnSection(); });
   document.addEventListener('submit', (e) => {
     const step = e.target.closest('[data-wiz-step]');
     if (step) { e.preventDefault(); wizardNext(step); return; }
@@ -7238,7 +8942,36 @@
     if (e.target.closest('[data-plan-wait-cancel]')) { planAwaitAgent = null; render(); return; }
     // 1.6.0 Tracker Inbox (PF-0199)
     if (e.target.closest('[data-tickets-refresh]')) { loadTickets(true).then(render); return; }
-    if (e.target.closest('[data-tracker-config]')) { tcfg = { ...tcfg, open: !tcfg.open, error: '' }; render(); return; }
+    // PF-0220: configuration lives on the Sources tab; these open it there.
+    if (e.target.closest('[data-tracker-config]')) { tcfg = { ...tcfg, open: !tcfg.open, error: '' }; if (route().id !== 'sources') location.hash = '#/tickets/sources'; render(); return; }
+    if (e.target.closest('[data-tracker-connect-open]')) { tcfg = { ...tcfg, open: true, error: '' }; }
+    const thFilter = e.target.closest('[data-th-filter]');
+    if (thFilter) { thView = { ...thView, filter: thFilter.dataset.thFilter }; render(); return; }
+    const thSeg = e.target.closest('[data-th-seg]');
+    if (thSeg) { thView = { ...thView, seg: thSeg.dataset.thSeg }; render(); return; }
+    const readyOpen = e.target.closest('[data-ready-open]');
+    if (readyOpen) { tready = { id: readyOpen.dataset.readyOpen, busy: false, error: '' }; render(); document.getElementById('tready-note')?.focus(); return; }
+    if (e.target.closest('[data-ready-close]')) { tready = { id: null, busy: false, error: '' }; render(); return; }
+    const readyDecide = e.target.closest('[data-ready-decide]');
+    if (readyDecide && tready.id && !tready.busy) {
+      const note = document.getElementById('tready-note')?.value.trim() ?? '';
+      const confirmed = document.getElementById('tready-ok')?.checked === true;
+      if (!note || !confirmed) { tready = { ...tready, error: A('اكتب ملاحظتك وأكّد أن هذا قرارك.', 'Write your note and confirm that this is your decision.') }; render(); return; }
+      const workId = tready.id;
+      tready = { ...tready, busy: true, error: '' }; render();
+      post(`/api/p/${pid}/work/${encodeURIComponent(workId)}/tracker/readiness`, JSON.stringify({ decision: readyDecide.dataset.readyDecide, note, confirmed }), { 'Content-Type': 'application/json' })
+        .then(async () => { toast(esc(A(`سُجّل قرارك على ${workId}.`, `Your decision on ${workId} was recorded.`))); tready = { id: null, busy: false, error: '' }; await loadTickets(true); render(); })
+        .catch((err) => { tready = { id: workId, busy: false, error: why(err) }; render(); });
+      return;
+    }
+    const trRetry = e.target.closest('[data-tracker-retry]');
+    if (trRetry) {
+      trRetry.disabled = true;
+      post(`/api/p/${pid}/work/${encodeURIComponent(trRetry.dataset.trackerRetry)}/tracker/sync`, '{}', { 'Content-Type': 'application/json' })
+        .then(async (res) => { toast(esc((res.output ?? []).join(' ') || A('حُدّثت التذكرة.', 'The ticket was updated.'))); await loadTickets(true); render(); })
+        .catch(async (err) => { toast(esc(why(err))); await loadTickets(true); render(); });
+      return;
+    }
     if (e.target.closest('[data-tracker-close]')) { tcfg = { open: false, busy: false, error: '' }; render(); return; }
     if (e.target.closest('[data-tracker-save]') && !tcfg.busy) {
       const url = document.getElementById('tcfg-url')?.value.trim() ?? '';
@@ -7250,6 +8983,16 @@
         .catch((err) => { tcfg = { open: true, url, busy: false, error: why(err) }; render(); });
       return;
     }
+    if (e.target.closest('[data-tracker-map]') && !tmap.busy) {
+      const board = document.getElementById('tmap-board')?.value.trim() ?? '';
+      if (!board) { tmap = { ...tmap, error: A('ألصق رابط اللوحة.', 'Paste the board link.') }; render(); return; }
+      const source = e.target.closest('[data-tracker-map]').dataset.mapSource || null;
+      tmap = { ...tmap, busy: true, error: '', board, source }; render();
+      post(`/api/p/${pid}/tracker/map`, JSON.stringify({ board, ...(source ? { source } : {}) }), { 'Content-Type': 'application/json' })
+        .then(async (res) => { toast(esc(A(`رُبط المشروع باللوحة ${res.mapped.boardId}.`, `This project now uses board ${res.mapped.boardId}.`))); tmap = { busy: false, error: '', board: '', source: null }; await loadTickets(true); render(); })
+        .catch((err) => { tmap = { ...tmap, busy: false, error: why(err), board }; render(); });
+      return;
+    }
     if (e.target.closest('[data-tracker-disconnect]') && !tcfg.busy) {
       tcfg = { ...tcfg, busy: true }; render();
       post(`/api/p/${pid}/tracker/disconnect`, JSON.stringify({}), { 'Content-Type': 'application/json' })
@@ -7259,9 +9002,12 @@
     }
     const pullBtn = e.target.closest('[data-ticket-pull]');
     if (pullBtn && !ticketBusy) {
-      ticketBusy = pullBtn.dataset.ticketPull; render();
-      post(`/api/p/${pid}/inbox/pull`, JSON.stringify({ ticket: Number(ticketBusy) }), { 'Content-Type': 'application/json' })
-        .then(async (res) => { toast(esc(A(`سُحبت التذكرة #${ticketBusy} إلى ${res.pulled.work}.`, `Ticket #${ticketBusy} was pulled into ${res.pulled.work}.`))); ticketBusy = null; tickets = null; await load(); location.hash = `#/item/${encodeURIComponent(res.pulled.work)}`; })
+      const ticketId = pullBtn.dataset.ticketPull;
+      const source = pullBtn.dataset.ticketSource || null;
+      ticketBusy = `${source ?? ''}\0${ticketId}`; render();
+      // PF-0218: the source goes with the pull when the project has several.
+      post(`/api/p/${pid}/inbox/pull`, JSON.stringify({ ticket: Number(ticketId), ...(source && thSources().length > 1 ? { source } : {}) }), { 'Content-Type': 'application/json' })
+        .then(async (res) => { toast(esc(A(`سُحبت التذكرة #${ticketId} إلى ${res.pulled.work}.`, `Ticket #${ticketId} was pulled into ${res.pulled.work}.`))); ticketBusy = null; tickets = null; await load(); location.hash = `#/item/${encodeURIComponent(res.pulled.work)}`; })
         .catch(async (err) => { toast(esc(why(err))); ticketBusy = null; await loadTickets(true); render(); });
       return;
     }
@@ -7527,7 +9273,7 @@
     else if (x.hasAttribute('data-dev')) { const dev = document.getElementById('dev'); if (dev) { dev.open = true; dev.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } }
     else if (x.dataset.f) { flt.st = flt.st === x.dataset.f ? 'all' : x.dataset.f; render(); }
     else if (x.dataset.moreSt) { const i = +x.dataset.moreSt; if (openSt.has(i)) openSt.delete(i); else openSt.add(i); render(); }
-    else if (x.dataset.dtab) { dtab = x.dataset.dtab; render(); if (x.hasAttribute('data-jump')) document.getElementById('details')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
+    else if (x.dataset.dtab) { dtab = x.dataset.dtab; render(); document.getElementById(`dt-${dtab}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (x.hasAttribute('data-jump')) document.getElementById('details')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
     else if (x.dataset.file) openFile(x.dataset.file);
     else if (x.dataset.art) openArtifact(+x.dataset.art);
     else if (x.hasAttribute('data-more')) { const b = x.previousElementSibling; b.classList.toggle('clamp'); x.textContent = b.classList.contains('clamp') ? A('اقرأ الطلب كله ↓', 'Read the whole request ↓') : A('أقل ↑', 'Less ↑'); }
@@ -7579,7 +9325,7 @@
         for (let node = fact.parentElement; node && node !== document.body; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true;
         fact.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
         fact.classList.add('flash'); setTimeout(() => fact.classList.remove('flash'), 1600);
-      } else toast(esc(A(`${memoryRef.dataset.overviewFact} موجودة في ذاكرة المشروع، وليست ضمن المعروض هنا.`, `${memoryRef.dataset.overviewFact} is in project memory but not among the facts listed here.`)));
+      } else piGoKnowledge({ q: memoryRef.dataset.overviewFact, status: 'all' }); // PF-0238: open it in Knowledge management
       return;
     }
     // "Not right?" on a brief line starts the change request with that line quoted.
@@ -7639,7 +9385,7 @@
   document.addEventListener('dragend', () => { document.querySelectorAll('.station').forEach((st) => st.classList.remove('drop-ok', 'drop-no')); });
   document.addEventListener('dragover', (e) => { const st = e.target.closest?.('.station.drop-ok'); if (st) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; } });
   document.addEventListener('drop', (e) => { const st = e.target.closest?.('.station[data-st]'); if (st && dragged) { e.preventDefault(); dropOn(Number(st.dataset.st)); } });
-  document.addEventListener('input', (e) => { if (e.target.matches('[data-q]')) { flt.q = e.target.value; render(); } else if (e.target.matches('[data-pq]')) { pflt.q = e.target.value; render(); } else if (e.target.matches('[data-ilq]')) { ilq = e.target.value; render(); } else if (e.target.matches('[data-agent-input]')) agentDraft = e.target.value; });
+  document.addEventListener('input', (e) => { if (e.target.matches('[data-q]')) { flt.q = e.target.value; render(); } else if (e.target.matches('[data-pq]')) { pflt.q = e.target.value; render(); } else if (e.target.matches('[data-ilq]')) { ilq = e.target.value; render(); } else if (e.target.matches('[data-fx-q]')) setFactsQuery({ q: e.target.value, page: 1 }, { debounce: true }); else if (e.target.matches('[data-agent-input]')) agentDraft = e.target.value; });
   // PF-0191 (stage 4): ↑/↓ move through the work list beside the item; ←/→ (and Home/End) move
   // between the item's section tabs, following the reading direction.
   document.addEventListener('keydown', (e) => {

@@ -331,3 +331,16 @@ test('PF-0202 AC-001: each session starts with the yallaflow rule once; Stop is 
   assert.equal(rules.view('codex:a:1').length, 0);
   assert.equal(rules.seedDefault('claude:link:s2:b'), true, 'a new session starts with it again');
 });
+
+// PF-0238: the agent's own Project Intelligence commands run under the yallaflow rule; every
+// decision on drafts and proposals, and revealing secret values, still asks.
+test('PF-0238: agents record drafts and proposals without asking; decisions and --reveal always ask', async () => {
+  const { root } = await project();
+  const allowed = (command) => classify({ provider: 'codex', kind: 'execute', command }, { root }).yallaflow;
+  for (const command of ['yallaflow intelligence', 'yallaflow knowledge review-plan --stale --json', 'yallaflow knowledge propose-review PF-0001 CTX-0001 --verdict valid --reasoning ok', 'yallaflow knowledge draft PF-0001 --file /tmp/flow.json', 'yallaflow context diff CTX-0001 src/a.js', 'yallaflow context related src', 'yallaflow knowledge session status PF-0001']) {
+    assert.equal(allowed(command), true, command);
+  }
+  for (const command of ['yallaflow knowledge approve-draft PF-0001 K-001', 'yallaflow knowledge apply-proposal PF-0001 P-001', 'yallaflow knowledge decline-proposal PF-0001 P-001 --reason x', 'yallaflow knowledge reject-draft PF-0001 K-001 --reason x', 'yallaflow knowledge confirm PF-0001 CTX-0001', 'yallaflow knowledge retire PF-0001 CTX-0001 --reason x', 'yallaflow context diff CTX-0001 src/a.js --reveal', 'yallaflow knowledge session finish PF-0001']) {
+    assert.equal(allowed(command), false, command);
+  }
+});

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T11:34:25.378Z",
+      "completedAt": "2026-12-01T11:34:25.378Z",
+      "summary": "viewItem = isplit (irail: stationChips + itemListPane) + itemControl + idetail (itemHead, nowBanner, requestCard, baseline, chatcue, tracePanel, detailsSection, devPanel). Tabs keyed delivery/req/ver/files/q/mem/hist/qc/tracker via .dtabs and data-dtab; files open in the drawer via data-file and the original endpoint (CSP allows blob: images); stepper steps can reuse data-art",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T11:34:25.575Z",
+      "completedAt": "2026-12-01T11:34:25.575Z",
+      "summary": "Owner approved the preview ('تمام اعتمد') after asking for a shortened title, the Request tab first and formatted, a good attachment display and easy navigation between the work description and the decisions",
+      "evidence": [
+        "user:تمام اعتمد"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T11:34:25.779Z",
+      "completedAt": "2026-12-01T11:34:25.779Z",
+      "summary": "viewItem rewrite (head, stepper with data-art, timeline in details, control area = nowBanner + exec row + actionBar, collapsible itemListPane); detailsSection reorder and new req/delivery/q/files panels; ticketBlock from requestCard; thumbnails via api blob with a size cap; lightbox dialog; CSS; tests; screenshots",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T11:51:59.430Z",
+      "completedAt": "2026-12-01T11:51:59.430Z",
+      "summary": "viewItem one column (iv/iv-main, collapsible iv-nav), itemHead with one-line title and Full title, itemSteps/itemFlow (stepper with data-art, trace in details), itemControl (nowBanner + agent & execution + actionBar), tabs reordered (Request first), requestPanel/richText/ticketBlock, criteriaPanel, decisionsPanel, filesPanel with thumbnails and lightbox; old layout CSS removed; tests updated and console-item-page.test.js added",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T12:06:48.328Z",
+      "completedAt": "2026-12-01T12:06:48.328Z",
+      "summary": "Full suite passed (V-002); V-001 failed only on the known flaky Queue end to end test. Browser checks on real items (PF-0140, PF-0198, PF-0112) in Arabic light and English dark at 1440 and 390 wide: gallery with real thumbnails, lightbox arrows follow RTL and Esc returns focus, sticky tabs, no sideways scroll on phones, no console errors",
+      "evidence": [
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T12:06:48.328Z"
+}

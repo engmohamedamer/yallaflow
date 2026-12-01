@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "A lightweight tracked knowledge-review work type (INTAKE, REVIEW, VERIFICATION, DONE; read-only for code) where one session covers one fact or many and never takes the checkout's active work item.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Confirming a fact whose evidence changed requires, in Core, a review acknowledgement per changed file bound to the file's current hash; a file changed again after review, a partial view, or missing evidence is refused.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Confirm, correct and dispute go through the existing knowledge propose/promote (reconfirm with fresh evidence, supersede, dispute), so history, sharing and redaction are unchanged.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Each session keeps a CLI-owned review.yaml of acknowledgements and actions with time and console provenance, and finishes with a recorded memory consistency check.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "knowledge session start creates a knowledge-review item in REVIEW without changing state.activeWork, prints its ID, and a second start reuses it; guide never authorizes code edits for it.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "confirm of a stale fact without acknowledgements is refused; with --full acknowledgements of every changed file it succeeds; after the file changes again it is refused; a partial acknowledgement does not count; --attest counts; missing evidence is refused.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "After confirm the fact is fresh, its history has a reconfirmed event with the session id and the old evidence; correct supersedes it; dispute marks it disputed.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-004",
+      "statement": "review.yaml records each acknowledgement and action with time and, when YALLAFLOW_DECISION_PROVENANCE is set, the console provenance.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-004",
+      "statement": "session finish refuses an empty session, and otherwise records a passing verification run of context status and moves the session to DONE.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-003",
+      "statement": "In a Shared Project on a feature branch, a confirm is staged as the session's memory delta rather than written to canonical memory.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T14:28:39.586Z",
+      "updatedAt": "2026-12-01T14:28:39.586Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-01T14:28:39.586Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T14:28:39.586Z"
+}

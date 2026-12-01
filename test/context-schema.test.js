@@ -123,7 +123,7 @@ test('doctor catches malformed and divergent provenance for both schemas', async
     [(l) => { l.schemaVersion = 2; }, /CTX-0001 uses origin; schema v2 records provenance only in origins/],
     [(l) => { l.schemaVersion = 2; for (const fact of l.facts) { fact.origins = [fact.origin]; } }, /carries both origin and origins \(divergent provenance\); schema v2 records provenance only in origins/],
     [(l) => { l.schemaVersion = 2; for (const fact of l.facts) { fact.origins = []; delete fact.origin; } }, /CTX-0001 requires an origins array with at least its introducing origin/],
-    [(l) => { l.schemaVersion = 7; }, /context schema v7, written by a newer YallaFlow; this CLI supports v1 and v2/]
+    [(l) => { l.schemaVersion = 7; }, /context schema v7, written by a newer YallaFlow; this CLI supports v1, v2, v3/]
   ];
   for (const [corrupt, pattern] of cases) {
     const ledger = structuredClone(v1);
@@ -138,15 +138,15 @@ test('doctor catches malformed and divergent provenance for both schemas', async
 test('a ledger from a newer YallaFlow is refused up front, reported by upgrade status/brief, and never modified', async () => {
   const root = await v036Workspace();
   const file = contextLedgerPath(root);
-  await writeYaml(file, { ...(await readYaml(file)), schemaVersion: 3 });
+  await writeYaml(file, { ...(await readYaml(file)), schemaVersion: 4 });
   const before = await snapshotWorkspace(root);
   for (const args of [['context', 'status'], ['context', 'list'], ['context', 'show', 'CTX-0001'], ['context', 'render']]) {
     const result = cli(root, args, false);
     assert.equal(result.status, 1, args.join(' '));
-    assert.match(result.stderr, /uses context schema v3, written by a newer YallaFlow; this CLI supports v1 and v2\. Upgrade YallaFlow/);
+    assert.match(result.stderr, /uses context schema v4, written by a newer YallaFlow; this CLI supports v1, v2, v3\. Upgrade YallaFlow/);
   }
   const status = cli(root, ['upgrade', 'status']).stdout;
-  assert.match(status, /context schema: v3 — NEWER than this CLI supports \(v1–v2\); upgrade YallaFlow/);
+  assert.match(status, /context schema: v4 — NEWER than this CLI supports \(v1–v3\); upgrade YallaFlow/);
   assert.match(status, /Recommended next action:\n  Upgrade the installed YallaFlow package/);
   assert.match(cli(root, ['brief']).stdout, /Primary next concern: the project context ledger uses a schema this CLI does not support/);
   assert.equal(cli(root, ['doctor'], false).status, 1);

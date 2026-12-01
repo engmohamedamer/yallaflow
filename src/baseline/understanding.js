@@ -2,6 +2,7 @@ import path from 'node:path';
 import { readYaml } from '../core/yaml.js';
 import { validateProjectOrigin, workspacePath } from '../core/workspace.js';
 import { loadContextLedger } from '../context/ledger.js';
+import { isActiveFact } from '../context/constants.js';
 import { classifyProject, inventoryRepository } from '../inventory/inventory.js';
 import { baselineNextStep, findBaselineWork } from './store.js';
 import { shellQuote } from '../security/redact.js';
@@ -27,7 +28,7 @@ export async function assessProjectUnderstanding(root, { kind = null, inventoryK
   let facts = 0;
   try {
     const { ledger } = await loadContextLedger(root);
-    facts = ledger.facts.filter((fact) => fact.state !== 'superseded').length;
+    facts = ledger.facts.filter(isActiveFact).length;
   } catch {
     facts = 0; // an unreadable ledger is reported elsewhere (doctor / upgrade status)
   }

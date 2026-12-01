@@ -1,0 +1,52 @@
+{
+  "id": "PF-0219",
+  "type": "change",
+  "scope": "architectural",
+  "routingStatus": "routed",
+  "rawRequest": "Ticket readiness policy: distinguish enforced approval from configured readiness per ticket source, record approval provenance (kind, actor, time, evidence) on pulled tickets, and require a human ticket-readiness decision inside YallaFlow when the readiness marker was set by the automation identity or no trustworthy actor evidence exists (Phase 2 item 5)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T12:59:27.042Z",
+  "updatedAt": "2026-12-01T13:08:20.084Z",
+  "title": "Ticket readiness policy: distinguish enforced approval from configured readiness per ticket source, record approval provenance (kind, actor, time, evidence) on pulled tickets, and require a human ticket-readiness decision inside YallaFlow when the readiness marker was set by the automation identity or no trustworthy actor evidence exists (Phase 2 item 5)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope architectural`.",
+  "routedAt": "2026-12-01T12:59:27.115Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "brainstorm",
+    "plan",
+    "implement",
+    "verify",
+    "converge",
+    "review"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "design-exploration",
+      "implementation-planning",
+      "implementation",
+      "verification",
+      "delivery-convergence",
+      "code-review"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:08:20.084Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002"
+      ]
+    }
+  ]
+}

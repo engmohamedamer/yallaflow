@@ -25,7 +25,11 @@ import { exists } from '../utils/fs.js';
 import { loadSource, loadSourceText, sourceOriginalPath } from '../core/sources.js';
 import { isSourceId, isWorkId } from '../core/ids.js';
 import { HttpError, MAX_JSON_BYTES, attachFile, createWork, validateCreateBody } from './create.js';
-import { connectTrackerFromConsole, disconnectTracker, pullTicket, readInbox, trackerAction, trackerConnection } from './inbox.js';
+import { createAutoSync } from './autosync.js';
+import { readEvidenceDiff, readFactDetail, readFacts } from './facts.js';
+import { dropIntelligence, readIntelligence, readKnowledgeSession, readReviewPlan, runKnowledgeAction } from './knowledge.js';
+import { deliverToAgent, prepareAgentRequest } from './intelligence.js';
+import { connectTrackerFromConsole, disconnectTracker, mapTrackerBoardFromConsole, pullTicket, readInbox, readLinked, trackerAction, trackerConnection } from './inbox.js';
 import { changeRuntimePort, editRuntimeService, installRuntimePrerequisites, resetRuntimeOverride, isServiceId, runRuntimeAction, runRuntimePlanAction, runRuntimeProjectAction } from './runtime.js';
 import { wizardCatalog, wizardCreate, wizardPlan, wizardProgress, wizardTools } from './newproject.js';
 import { AgentBridge } from '../agents/bridge.js';
@@ -78,7 +82,9 @@ const UI_FILES = Object.freeze({
 // 1.4.0: work-item actions and review-gate decisions (PF-0043) join Create Work.
 // 1.4.0 Greenfield journey (PF-0057): register a project, enable agents for this run, Git init,
 // add a runtime service, attach a planned file to a new project's first work item.
-const WRITE_ROUTE = /^(?:\/api\/preferences|\/api\/p\/[0-9a-f]{10}\/mode|\/api\/p\/[0-9a-f]{10}\/(?:work(?:\/[^/]+\/(?:sources|revision-sources|actions\/[a-z]+|gates\/[a-z]+\/decision|quality-report|tracker\/(?:sync|release)))?|inbox\/pull|tracker\/(?:connect|disconnect)|runtime\/[a-z][a-z0-9-]{0,31}\/(?:trust|start|stop|restart|edit|port|install|reset)|runtime\/services|runtime\/(?:start|stop)-all|runtime\/analyze|runtime\/plan\/save|agents\/(?:settings|launch-files|approval-wait|open-terminal)|setup\/(?:scan|step)|git\/init|open-folder)$|^\/api\/new\/(?:plan|create|draft|plans\/NP-\d{14}-[0-9a-f]{6}\/files)$|^\/api\/(?:projects|projects\/remove|projects\/connect|agents\/enable|fs\/mkdir|machine\/codex\/(?:install|login|verify)|machine\/job\/cancel))$/;
+const WRITE_ROUTE = /^(?:\/api\/preferences|\/api\/p\/[0-9a-f]{10}\/mode|\/api\/p\/[0-9a-f]{10}\/(?:work(?:\/[^/]+\/(?:sources|revision-sources|actions\/[a-z]+|gates\/[a-z]+\/decision|quality-report|tracker\/(?:sync|release|readiness)))?|inbox\/pull|tracker\/(?:connect|disconnect|map)|runtime\/[a-z][a-z0-9-]{0,31}\/(?:trust|start|stop|restart|edit|port|install|reset)|runtime\/services|runtime\/(?:start|stop)-all|runtime\/analyze|runtime\/plan\/save|agents\/(?:settings|launch-files|approval-wait|open-terminal)|setup\/(?:scan|step)|git\/init|open-folder)$|^\/api\/new\/(?:plan|create|draft|plans\/NP-\d{14}-[0-9a-f]{6}\/files)$|^\/api\/(?:projects|projects\/remove|projects\/connect|agents\/enable|fs\/mkdir|machine\/codex\/(?:install|login|verify)|machine\/job\/cancel))$/;
+// PF-0233: Project knowledge actions, kept as their own pattern (the line above is not reformatted).
+const KNOWLEDGE_WRITE_ROUTE = /^\/api\/p\/[0-9a-f]{10}\/knowledge\/(?:review|confirm|correct|dispute|retire|finish|approve-draft|reject-draft|apply-proposal|decline-proposal|ask)$/;
 // Agent Interaction (v1.3.0, only with --agents): the Agent Workspace's actions.
 const AGENT_ROUTE = /^\/api\/p\/[0-9a-f]{10}\/agent\/(start|message|permission|rule|run-to-finish|rule-stop|cancel|end|resume|connect|disconnect|activate|clear-history)$/;
 // PF-0112: execution actions (queues): create a run and the developer's run/task controls.
@@ -130,7 +136,7 @@ async function projectEntry(root) {
 const PARALLEL_OFF = 'Parallel is turned off in YallaFlow 1.5.0 until a real-agent test confirms that a lane\'s agent cannot change your repository\'s shared Git settings or the agent settings the console loads. Run tasks one after another with a queue instead.';
 const parallelOn = () => process.env.YALLAFLOW_EXPERIMENTAL_PARALLEL === '1';
 
-export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', token = randomBytes(24).toString('hex'), poll = false, missing = [], readOnly = false, agents = false, experimentalClaude = false, agentEnv = process.env, openFolder = openInFileManager, openReport = openReportFile, openTerminalFor = (root, command) => openTerminal(root, command, { env: agentEnv }) } = {}) {
+export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', token = randomBytes(24).toString('hex'), poll = false, missing = [], readOnly = false, trackerAutoSync = true, agents = false, experimentalClaude = false, agentEnv = process.env, openFolder = openInFileManager, openReport = openReportFile, openTerminalFor = (root, command) => openTerminal(root, command, { env: agentEnv }) } = {}) {
   // Agent Interaction needs writes; --read-only keeps the console genuinely read-only.
   // Agents start on with --agents, or later for this run only by an explicit, confirmed
   // action in a non-read-only console (owner decision, PF-0057 Q-001).
@@ -176,13 +182,26 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
   const clients = new Set();
   const tokenBuffer = Buffer.from(token);
 
+  // PF-0205: a pulled ticket is told by itself when its work item becomes DONE or is closed
+  // (the same `tracker sync` as the button, once per state). Not in a read-only console,
+  // a monitored project or a lane.
+  const autoSync = readOnly || !trackerAutoSync ? null : createAutoSync(runner, {
+    onResult: ({ root, id, ok, output }) => {
+      const entry = projects.find((candidate) => candidate.root === root);
+      const message = `data: ${JSON.stringify({ type: 'tracker', project: entry?.id ?? null, work: id, ok, text: output.split('\n').filter(Boolean).slice(-1)[0] ?? '' })}\n\n`;
+      for (const client of clients) client.write(message);
+    }
+  });
+  const syncTickets = (project) => { if (autoSync && !monitored(project) && project.kind !== 'lane') autoSync.check(project.root); };
   const watch = (project) => watchWorkspace(project.root, () => {
     runner.invalidate(project.root);
     execution?.onWorkspaceChange(project.id).catch(() => {});
     const message = `data: ${JSON.stringify({ type: 'change', project: project.id, at: new Date().toISOString() })}\n\n`;
     for (const client of clients) client.write(message);
+    syncTickets(project);
   }, { poll });
   const watchers = projects.map(watch);
+  for (const project of projects) syncTickets(project);
 
   // Adds a workspace to this running console and to the saved list (no duplicates).
   // Registrations run one at a time (security review, PF-0057): parallel requests for the
@@ -223,6 +242,7 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
     projects.push(entry);
     byId.set(entry.id, entry);
     watchers.push(watch(entry));
+    syncTickets(entry);
     if (!monitored(entry)) await attach(entry);
     // PF-0175: first-run setup is complete once a project really joined (not when an intent was clicked).
     if (!readOnly) await savePreferences({ onboarding: { completed: true } }).catch(() => {});
@@ -393,7 +413,7 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
     }
     if (request.method === 'POST') {
       // Writes: only the Create Work routes, only with the token, our own Origin and the exact type.
-      if (readOnly || !WRITE_ROUTE.test(url.pathname)) return send(response, 405, { error: { code: 'READ_ONLY', message: readOnly ? 'This console was started with --read-only.' : 'Only Create Work, work-item actions, gate decisions, runtime actions, project registration, agent enablement, Git init and the New Project Wizard accept POST.' } }, { Allow: 'GET, HEAD' });
+      if (readOnly || (!WRITE_ROUTE.test(url.pathname) && !KNOWLEDGE_WRITE_ROUTE.test(url.pathname))) return send(response, 405, { error: { code: 'READ_ONLY', message: readOnly ? 'This console was started with --read-only.' : 'Only Create Work, work-item actions, gate decisions, runtime actions, project registration, agent enablement, Git init and the New Project Wizard accept POST.' } }, { Allow: 'GET, HEAD' });
       if (!authorized(request)) return send(response, 401, { error: { code: 'UNAUTHORIZED', message: 'Missing or wrong console token. Open the link printed by `yallaflow console`.' } });
       if (!origin) return send(response, 403, { error: { code: 'FORBIDDEN_ORIGIN', message: 'A write needs the console page as its Origin.' } });
       return handleWrite(request, response, url);
@@ -487,6 +507,16 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
       return send(response, 200, await runner.readFresh(project.root, ['runtime', 'logs', rest[1], '--lines', String(lines), '--json']));
     }
     // 1.4.0: the project itself — memory, evidence-based stack, onboarding status. Read-only.
+    // PF-0223: every project-memory fact, searched, filtered and paged (read-only).
+    if (rest.length === 1 && rest[0] === 'facts') return send(response, 200, await readFacts(project.root, runner, url.searchParams));
+    // PF-0230: one fact for review, and one evidence file's change (local content: never cached).
+    if (rest.length === 2 && rest[0] === 'facts') return send(response, 200, await readFactDetail(project.root, runner, rest[1]), { 'Cache-Control': 'no-store' });
+    if (rest.length === 3 && rest[0] === 'facts' && rest[2] === 'diff') return send(response, 200, await readEvidenceDiff(project.root, runner, rest[1], url.searchParams), { 'Cache-Control': 'no-store' });
+    // PF-0233: the open knowledge review session (or null).
+    if (rest.length === 2 && rest[0] === 'knowledge' && rest[1] === 'session') return send(response, 200, await readKnowledgeSession(project.root, runner, url.searchParams.get('purpose') === 'intelligence' ? 'intelligence' : 'review'), { 'Cache-Control': 'no-store' });
+    // PF-0238: the Project Intelligence document and a review plan (read-only; no agent runs).
+    if (rest.length === 1 && rest[0] === 'intelligence') return send(response, 200, await readIntelligence(project.root, runner, { fresh: url.searchParams.get('refresh') === '1' }), { 'Cache-Control': 'no-store' });
+    if (rest.length === 2 && rest[0] === 'knowledge' && rest[1] === 'plan') return send(response, 200, await readReviewPlan(project.root, runner, url.searchParams), { 'Cache-Control': 'no-store' });
     if (rest.length === 1 && rest[0] === 'overview') {
       // PF-0113: the CLI document stays as it is; the console adds this checkout's Git position.
       return send(response, 200, { ...await runner.readFresh(project.root, ['overview', '--json']), git: await gitPosition(project) });
@@ -499,6 +529,8 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
     if (rest.length === 1 && rest[0] === 'inbox') return send(response, 200, await readInbox(project.root, runner));
     // PF-0200: which task system this developer is connected to (never the token).
     if (rest.length === 2 && rest[0] === 'tracker' && rest[1] === 'connection') return send(response, 200, await trackerConnection(project.root));
+    // PF-0220: pulled tickets and their work items, from local records (works offline).
+    if (rest.length === 2 && rest[0] === 'tracker' && rest[1] === 'linked') return send(response, 200, await readLinked(project.root));
     // 1.4.0: what a review-gate decision is about, with the digest the decision must match.
     if (rest.length === 4 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'gates') {
       return send(response, 200, await gateReview(project.root, rest[1], rest[3], runner));
@@ -682,9 +714,29 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
       const body = await readJsonBody(request);
       return send(response, 200, rest[1] === 'connect' ? await connectTrackerFromConsole(project.root, body) : await disconnectTracker(project.root));
     }
+    // PF-0211: link this project to one tracker board (`yallaflow tracker map`, config.yaml).
+    if (rest.length === 2 && rest[0] === 'tracker' && rest[1] === 'map') {
+      if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });
+      return send(response, 200, await mapTrackerBoardFromConsole(project.root, await readJsonBody(request), runner));
+    }
     if (rest.length === 4 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'tracker') {
       if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });
       return send(response, 200, await trackerAction(project.root, rest[1], rest[3], await readJsonBody(request), runner));
+    }
+    // PF-0233: Project knowledge actions (review, confirm, correct, dispute, retire, finish).
+    if (rest.length === 2 && rest[0] === 'knowledge') {
+      if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });
+      // PF-0238: an explicit request for agent help — a tracked session, then delivery to the agent.
+      if (rest[1] === 'ask') {
+        const body = await readJsonBody(request);
+        const prepared = await prepareAgentRequest(project.root, runner, body, { readPlan: (params) => readReviewPlan(project.root, runner, params) });
+        const delivery = agentsOn ? await deliverToAgent(bridge, project.id, prepared.prompt, { session: prepared.session, start: body.start === true }) : { delivered: false, reason: 'agents-off' };
+        dropIntelligence(project.root);
+        return send(response, 200, { ok: true, task: prepared.task, session: prepared.session, created: prepared.created, delivery, prompt: prepared.prompt, plan: prepared.plan ? { totals: prepared.plan.totals } : null });
+      }
+      const outcome = await runKnowledgeAction(project.root, rest[1], await readJsonBody(request), runner);
+      dropIntelligence(project.root);
+      return send(response, 200, outcome);
     }
     if (rest.length === 5 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'gates' && rest[4] === 'decision') {
       if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });

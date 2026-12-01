@@ -190,6 +190,8 @@ export function workSections(type, scope = null) {
     ? '## Reproduction\n\n## Evidence\n\n## Hypothesis\n\n## Root Cause\n\n'
     : type === 'investigation'
       ? '## Investigation Question\n\n## Evidence\n\n## Findings\n\n## Conclusion\n\n'
+      : type === 'knowledge-review'
+        ? '## Facts in this session\n\n## Review notes\n\n'
       : '## Requirement\n\n## Business Rules\n\n## Acceptance Criteria\n\n';
 
   return `## Intake\n\n## Known Facts\n\n## Open Questions\n\n${specific}## Discovery\n\n## Specification / Expected Behavior\n\n## Implementation Plan\n\n## Verification Evidence\n\n## Decisions / Rulings\n\n## Knowledge Updates\n\n## Result\n`;

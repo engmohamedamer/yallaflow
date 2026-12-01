@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:17:24.783Z",
+      "completedAt": "2026-12-01T14:17:24.783Z",
+      "summary": "Contract v13 (src/agent/contract.js:70) is unreleased (v1.5.5 shipped v12), so its body can be extended without a bump; 'Work routing before editing' is the place; agent refresh regenerates .yallaflow/AGENT.md's managed block; PF-0226 found guessed IDs and the shared activeWork as the cause of two incidents",
+      "evidence": [
+        "src/agent/contract.js:70"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:17:24.998Z",
+      "completedAt": "2026-12-01T14:17:24.998Z",
+      "summary": "Owner approved recommendation A: never guess IDs, capture and reuse the printed ID, avoid the global active item in concurrent sessions; report the contract refresh's file changes",
+      "evidence": [
+        "user:Approve recommendation A immediately"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:17:25.217Z",
+      "completedAt": "2026-12-01T14:17:25.217Z",
+      "summary": "Add a 'Work item identity' paragraph to the contract body, refresh this repository's AGENT.md with yallaflow agent refresh, add a contract test, report the changed files",
+      "evidence": [
+        "src/agent/contract.js"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:18:19.470Z",
+      "completedAt": "2026-12-01T14:18:19.470Z",
+      "summary": "src/agent/contract.js: 'Work item identity' paragraph in Work routing before editing (v13, unreleased, no bump); .yallaflow/AGENT.md refreshed with node src/cli.js agent refresh (managed block only; it also carried the pending Tracker Inbox wording from another session); AGENTS.md and CLAUDE.md unchanged; test in test/agent-contract.test.js",
+      "evidence": [
+        "src/agent/contract.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T14:18:34.171Z",
+      "completedAt": "2026-12-01T14:18:34.171Z",
+      "summary": "Contract suites pass (41 tests); brief reports Agent contract v13 current after the refresh",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T14:18:34.171Z"
+}

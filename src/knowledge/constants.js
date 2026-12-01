@@ -8,8 +8,12 @@ export const KNOWLEDGE_POLICY_VERSION = 1;
 //       of misreading. Every other ledger stays v1, byte-for-byte readable by v0.3.9.
 export const KNOWLEDGE_SCHEMA_V1 = 1;
 export const KNOWLEDGE_SCHEMA_V2 = 2;
-export const KNOWLEDGE_SCHEMA_VERSION = KNOWLEDGE_SCHEMA_V2;
-export const SUPPORTED_KNOWLEDGE_SCHEMAS = Object.freeze([KNOWLEDGE_SCHEMA_V1, KNOWLEDGE_SCHEMA_V2]);
+//   3 — 1.6.0 (PF-0237): a candidate with a structured body, of kind module or business-flow,
+//       or that retires a fact. YallaFlow before 1.6.0 refuses v3 ("written by a newer
+//       YallaFlow") instead of reporting the ledger as malformed.
+export const KNOWLEDGE_SCHEMA_V3 = 3;
+export const KNOWLEDGE_SCHEMA_VERSION = KNOWLEDGE_SCHEMA_V3;
+export const SUPPORTED_KNOWLEDGE_SCHEMAS = Object.freeze([KNOWLEDGE_SCHEMA_V1, KNOWLEDGE_SCHEMA_V2, KNOWLEDGE_SCHEMA_V3]);
 
 export const KNOWLEDGE_KINDS = Object.freeze([
   'architecture',
@@ -20,7 +24,10 @@ export const KNOWLEDGE_KINDS = Object.freeze([
   'business-rule',
   'decision',
   'project',
-  'tech-stack'
+  'tech-stack',
+  // PF-0237 (1.6.0): structured knowledge with a body (src/knowledge/structured.js)
+  'module',
+  'business-flow'
 ]);
 
 // 'staged' (v0.3.10, Shared Projects only): reviewed and approved for project memory,
@@ -42,7 +49,9 @@ export const CONTEXT_TARGETS = Object.freeze({
   convention: 'context/conventions.md',
   'business-rule': 'context/business-rules.md',
   project: 'PROJECT.md',
-  'tech-stack': 'context/tech-stack.md'
+  'tech-stack': 'context/tech-stack.md',
+  module: 'context/modules.md',
+  'business-flow': 'context/business-flows.md'
 });
 
 // The heading a durable target document is created with when it does not yet exist.
@@ -55,5 +64,7 @@ export const CONTEXT_HEADINGS = Object.freeze({
   convention: '# Engineering Conventions',
   'business-rule': '# Business Rules',
   project: null,
-  'tech-stack': '# Tech Stack'
+  'tech-stack': '# Tech Stack',
+  module: '# Modules',
+  'business-flow': '# Business Flows'
 });

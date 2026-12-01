@@ -1,8 +1,11 @@
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import { gitHead, gitWorkingTreeStates, WORKING_TREE_STATES } from '../core/git.js';
 import { EVIDENCE_TYPES } from './constants.js';
+import { evidenceFingerprint } from './fingerprint.js';
+
+const MAX_FINGERPRINT_BYTES = 2 * 1024 * 1024;
 
 // Normalizes the agent's `--evidence` references into structured, freshness-capable
 // evidence. Nothing here reads meaning from content: a repository path records only
@@ -53,11 +56,18 @@ async function normalizeOne(root, ref, { workId, verificationRuns, head, adopted
       // hash now would falsely claim it was verified against today's content.
       return { type: 'repository', path: repository.path, ...repository.locator };
     }
+    // PF-0237: a symbol or range citation also records a fingerprint of just that part.
+    let fingerprint = null;
+    if (repository.isFile && (repository.locator.symbol || repository.locator.range)) {
+      const text = await readFile(repository.absolute, 'utf8').catch(() => null);
+      if (text !== null && text.length <= MAX_FINGERPRINT_BYTES) fingerprint = evidenceFingerprint(text, repository.locator);
+    }
     return {
       type: 'repository',
       path: repository.path,
       ...repository.locator,
       ...(repository.isFile ? { contentHash: await hashFile(repository.absolute) } : {}),
+      ...(fingerprint ? { fingerprint } : {}),
       ...(head ? { gitCommit: head } : {})
     };
   }
@@ -85,6 +95,11 @@ async function resolveRepositoryPath(root, ref) {
   let info;
   try {
     info = await stat(absolute);
+    // PF-0237 review: a path that resolves outside the project through a symbolic link is not
+    // repository evidence (its content is never hashed or shown).
+    const [realRoot, realTarget] = await Promise.all([realpath(root), realpath(absolute)]);
+    const inside = path.relative(realRoot, realTarget);
+    if (inside.startsWith('..') || path.isAbsolute(inside)) return null;
   } catch {
     return null;
   }
@@ -143,6 +158,7 @@ export function validateEvidenceEntry(entry) {
     if (path.isAbsolute(entry.path) || entry.path.split('/').includes('..')) return `repository evidence path ${JSON.stringify(entry.path)} must be relative to the project root`;
     if (entry.contentHash !== undefined && !/^sha256:[0-9a-f]{64}$/.test(entry.contentHash)) return `repository evidence ${entry.path} has a malformed contentHash`;
     if (entry.gitCommit !== undefined && !/^[0-9a-f]{7,64}$/.test(entry.gitCommit)) return `repository evidence ${entry.path} has a malformed gitCommit`;
+    if (entry.fingerprint !== undefined && (!/^sha256:[0-9a-f]{64}$/.test(entry.fingerprint) || (!entry.symbol && !entry.range))) return `repository evidence ${entry.path} has a malformed fingerprint`;
     if (entry.workingTree !== undefined && !WORKING_TREE_STATES.includes(entry.workingTree)) return `repository evidence ${entry.path} has an unknown workingTree ${JSON.stringify(entry.workingTree)}`;
   }
   if (['runtime', 'user-confirmed'].includes(entry.type) && !isNonEmptyString(entry.description)) return `${entry.type} evidence requires a description`;

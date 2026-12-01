@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: a new workspace gets a versioned, current agent contract and no warnings
+ok 1 - a new workspace gets a versioned, current agent contract and no warnings
+  ---
+  duration_ms: 979.453241
+  type: 'test'
+  ...
+# Subtest: an unmodified v0.3.5 AGENT.md is detected read-only and replaced only by refresh
+ok 2 - an unmodified v0.3.5 AGENT.md is detected read-only and replaced only by refresh
+  ---
+  duration_ms: 1291.83598
+  type: 'test'
+  ...
+# Subtest: an unmodified v0.1–v0.3.4 AGENT.md is detected read-only and replaced only by refresh
+ok 3 - an unmodified v0.1–v0.3.4 AGENT.md is detected read-only and replaced only by refresh
+  ---
+  duration_ms: 1312.591284
+  type: 'test'
+  ...
+# Subtest: a customized pre-v0.3.6 AGENT.md is never silently replaced; --preserve-existing keeps it verbatim
+ok 4 - a customized pre-v0.3.6 AGENT.md is never silently replaced; --preserve-existing keeps it verbatim
+  ---
+  duration_ms: 889.908012
+  type: 'test'
+  ...
+# Subtest: an outdated managed block is updated in place; content outside the block is untouched
+ok 5 - an outdated managed block is updated in place; content outside the block is untouched
+  ---
+  duration_ms: 604.049708
+  type: 'test'
+  ...
+# Subtest: hand edits inside the managed block are detected and preserved, never overwritten
+ok 6 - hand edits inside the managed block are detected and preserved, never overwritten
+  ---
+  duration_ms: 480.906023
+  type: 'test'
+  ...
+# Subtest: a contract from a newer YallaFlow is not downgraded
+ok 7 - a contract from a newer YallaFlow is not downgraded
+  ---
+  duration_ms: 294.863777
+  type: 'test'
+  ...
+# Subtest: a missing AGENT.md is recreated by refresh
+ok 8 - a missing AGENT.md is recreated by refresh
+  ---
+  duration_ms: 339.443168
+  type: 'test'
+  ...
+# Subtest: agent contract (v2+) teaches scope-required direct commands
+ok 9 - agent contract (v2+) teaches scope-required direct commands
+  ---
+  duration_ms: 1.412022
+  type: 'test'
+  ...
+# Subtest: a v1 managed contract is reported outdated, read-only, by agent status, status, and doctor
+ok 10 - a v1 managed contract is reported outdated, read-only, by agent status, status, and doctor
+  ---
+  duration_ms: 903.378229
+  type: 'test'
+  ...
+# Subtest: refresh upgrades a v1 block to the installed contract in place, preserves custom instructions, and is idempotent
+ok 11 - refresh upgrades a v1 block to the installed contract in place, preserves custom instructions, and is idempotent
+  ---
+  duration_ms: 468.684775
+  type: 'test'
+  ...
+# Subtest: a hand-edited v1 block is still never overwritten without --preserve-existing
+ok 12 - a hand-edited v1 block is still never overwritten without --preserve-existing
+  ---
+  duration_ms: 453.509349
+  type: 'test'
+  ...
+# Subtest: the installed CLI refuses to downgrade a newer contract
+ok 13 - the installed CLI refuses to downgrade a newer contract
+  ---
+  duration_ms: 311.560143
+  type: 'test'
+  ...
+# Subtest: agent contract (v3+) teaches reconciliation, immutable history, and state ownership
+ok 14 - agent contract (v3+) teaches reconciliation, immutable history, and state ownership
+  ---
+  duration_ms: 1.237891
+  type: 'test'
+  ...
+# Subtest: a real v0.3.6 (v2) managed block upgrades to the installed contract in place and keeps project text
+ok 15 - a real v0.3.6 (v2) managed block upgrades to the installed contract in place and keeps project text
+  ---
+  duration_ms: 552.929183
+  type: 'test'
+  ...
+# Subtest: agent contract v4+ teaches requirement identity, convergence, and change impact
+ok 16 - agent contract v4+ teaches requirement identity, convergence, and change impact
+  ---
+  duration_ms: 0.693339
+  type: 'test'
+  ...
+# Subtest: a real v0.3.7 (v3) managed block upgrades to the current contract in place and keeps project text
+ok 17 - a real v0.3.7 (v3) managed block upgrades to the current contract in place and keeps project text
+  ---
+  duration_ms: 710.987538
+  type: 'test'
+  ...
+# Subtest: v0.3.9: agent contract v5 teaches Brownfield onboarding, the app-code vs read-only distinction, documents, NEEDS CARE, and Git-free freshness
+ok 18 - v0.3.9: agent contract v5 teaches Brownfield onboarding, the app-code vs read-only distinction, documents, NEEDS CARE, and Git-free freshness
+  ---
+  duration_ms: 1.053682
+  type: 'test'
+  ...
+# Subtest: v0.3.9: a real v0.3.8 (v4) managed block is reported outdated, never rewritten on read, and upgrades to v5 only on explicit refresh
+ok 19 - v0.3.9: a real v0.3.8 (v4) managed block is reported outdated, never rewritten on read, and upgrades to v5 only on explicit refresh
+  ---
+  duration_ms: 1741.693659
+  type: 'test'
+  ...
+# Subtest: agent contract: work item identity — capture the printed ID, never guess, name the item when sessions share a checkout
+ok 20 - agent contract: work item identity — capture the printed ID, never guess, name the item when sessions share a checkout
+  ---
+  duration_ms: 0.792604
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-004: knowledge actions need the token, the Origin and JSON; they start one session, record console provenance and return Core refusals
+ok 21 - AC-002/AC-004: knowledge actions need the token, the Origin and JSON; they start one session, record console provenance and return Core refusals
+  ---
+  duration_ms: 4166.626147
+  type: 'test'
+  ...
+# Subtest: AC-002: a read-only console refuses knowledge actions
+ok 22 - AC-002: a read-only console refuses knowledge actions
+  ---
+  duration_ms: 769.451456
+  type: 'test'
+  ...
+# Subtest: every workflow stage except INTAKE and DONE maps to exactly one station
+ok 23 - every workflow stage except INTAKE and DONE maps to exactly one station
+  ---
+  duration_ms: 4.361402
+  type: 'test'
+  ...
+# Subtest: a bug at ROOT_CAUSE: Understand done, Decide current with half of the step in progress
+ok 24 - a bug at ROOT_CAUSE: Understand done, Decide current with half of the step in progress
+  ---
+  duration_ms: 4.426996
+  type: 'test'
+  ...
+# Subtest: an investigation never changes code: Change is not applicable and counts in full
+ok 25 - an investigation never changes code: Change is not applicable and counts in full
+  ---
+  duration_ms: 0.819196
+  type: 'test'
+  ...
+# Subtest: the final stage counts as finished once verification is complete; Remember becomes current
+ok 26 - the final stage counts as finished once verification is complete; Remember becomes current
+  ---
+  duration_ms: 0.765683
+  type: 'test'
+  ...
+# Subtest: pinned convergence and code-review are Verify steps
+ok 27 - pinned convergence and code-review are Verify steps
+  ---
+  duration_ms: 0.892797
+  type: 'test'
+  ...
+# Subtest: DONE is 100% and every station is done; a new item is 0% with no current station
+ok 28 - DONE is 100% and every station is done; a new item is 0% with no current station
+  ---
+  duration_ms: 1.225342
+  type: 'test'
+  ...
+# Subtest: item state: a person is waited on before failure, activity, or pause
+ok 29 - item state: a person is waited on before failure, activity, or pause
+  ---
+  duration_ms: 0.694026
+  type: 'test'
+  ...
+# Subtest: completion formula is the documented arithmetic
+ok 30 - completion formula is the documented arithmetic
+  ---
+  duration_ms: 0.495816
+  type: 'test'
+  ...
+# Subtest: refactor and release place their stages and compute completion
+ok 31 - refactor and release place their stages and compute completion
+  ---
+  duration_ms: 1.5979
+  type: 'test'
+  ...
+# Subtest: evidence, not checkpoint flags, finishes Verify: stale runs or convergence keep it open
+ok 32 - evidence, not checkpoint flags, finishes Verify: stale runs or convergence keep it open
+  ---
+  duration_ms: 1.849263
+  type: 'test'
+  ...
+# Subtest: a checkpoint reopened behind the current stage brings its station back
+ok 33 - a checkpoint reopened behind the current stage brings its station back
+  ---
+  duration_ms: 0.902065
+  type: 'test'
+  ...
+# Subtest: a decomposed parent shows its children as Change progress
+ok 34 - a decomposed parent shows its children as Change progress
+  ---
+  duration_ms: 0.742419
+  type: 'test'
+  ...
+# Subtest: AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+ok 35 - AC-001: a session is a knowledge-review item in REVIEW that never takes the active work item, and is reused
+  ---
+  duration_ms: 1755.595527
+  type: 'test'
+  ...
+# Subtest: AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+ok 36 - AC-002: the Core guard — no review, a changed-again file, a partial view and missing evidence are refused; a full review or an attestation counts
+  ---
+  duration_ms: 3648.119245
+  type: 'test'
+  ...
+# Subtest: AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+ok 37 - AC-003: confirm reconfirms with today's evidence and keeps history; correct supersedes; dispute disputes
+  ---
+  duration_ms: 2448.904633
+  type: 'test'
+  ...
+# Subtest: AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+ok 38 - AC-004/AC-005: review.yaml records acknowledgements and actions with console provenance; finish checks memory and completes
+  ---
+  duration_ms: 2308.59349
+  type: 'test'
+  ...
+# Subtest: AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+ok 39 - AC-006: on a Shared Project feature branch, a confirmation is staged as the session's memory delta
+  ---
+  duration_ms: 1685.489996
+  type: 'test'
+  ...
+# Subtest: 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+ok 40 - 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+  ---
+  duration_ms: 2965.821957
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+ok 41 - 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+  ---
+  duration_ms: 1042.886588
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing structured state is detected deterministically
+ok 42 - 55. hand-editing structured state is detected deterministically
+  ---
+  duration_ms: 2949.884736
+  type: 'test'
+  ...
+# Subtest: 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+ok 43 - 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+  ---
+  duration_ms: 2813.405465
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12021.410834

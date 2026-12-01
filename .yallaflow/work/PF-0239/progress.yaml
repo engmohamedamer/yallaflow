@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:52:08.959Z",
+      "completedAt": "2026-12-01T19:52:08.959Z",
+      "summary": "Known issues from the PF-0230..0234 report: the item page shows an open knowledge-review session as the agent's turn (snapshot state paused), boardItems() hides sessions so an agent on one may be invisible in the Agent Control Center, and the tray, Pending actions and item page derive session status separately. Shared staged retire compatibility is fixed in PF-0237 (minimum-version guard).",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:52:16.859Z",
+      "completedAt": "2026-12-01T19:52:16.859Z",
+      "summary": "Confirmed: resources/console/app.js:160 maps snapshot state paused to \"agent's turn\" and app.js:1163 falls back to \"Agent's turn\" for any item that is not yours/failing/working, which includes a manual knowledge-review session; boardItems() filters knowledge-review items for the board and its result is reused elsewhere. Fix in the console presentation.",
+      "evidence": [
+        "resources/console/app.js:160",
+        "resources/console/app.js:1163"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T19:52:24.193Z",
+      "completedAt": "2026-12-01T21:42:25.614Z",
+      "summary": "Knowledge sessions get their own status (kItemState, kSessState) on the item chip, now banner, item list, palette and Agent Control Center instead of \"agent's turn\"; \"Agent reviewing/drafting\" only while an agent works on the session; the Agent Control Center lookups use the full item list (verified with a real Codex session on PF-0241 in the installed console); tray, Pending actions (kproposals, kdrafts) and item page share one status. Shared staged retirement compatibility is fixed in PF-0237.",
+      "evidence": [
+        "resources/console/app.js",
+        "test/console-intelligence.test.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T21:42:33.811Z",
+      "completedAt": "2026-12-01T21:42:33.811Z",
+      "summary": "V-001 passes; Agent Control Center showed the Codex session working on PF-0241 in the installed console (screenshot 30-acc-agent-on-session-en-dark.png).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "The PF-0239 console edits (kItemState, kSessState, Pending-actions kproposals/kdrafts in resources/console/app.js) were made by the PF-0238 UI work in the same change; part of it may have started minutes before PF-0239 reached IMPLEMENTATION",
+      "reason": "Both items were implemented together by one delegated console change; recorded so the timing is not misread as authorized earlier",
+      "costIfWrong": "None for behaviour; the audit trail shows the overlap",
+      "createdAt": "2026-12-01T21:42:25.416Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T21:42:33.811Z"
+}

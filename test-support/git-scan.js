@@ -32,7 +32,9 @@ const INIT_FILES = new Set([path.join('newproject', 'project.js'), path.join('co
 // Codex packages, argv, no shell, no sudo, after explicit confirmation) and codex (`login status`,
 // `login --device-auth`), both resolved on PATH like agents/detect.js.
 // runtime/process.js (PF-0176): System32 powershell.exe with a constant, read-only Win32_Process query.
-export const DYNAMIC_PROGRAMS = new Set(['commands/console.js', 'commands/verify.js', 'agents/detect.js', 'agents/setup.js', 'agents/acp.js', 'runtime/supervisor.js', 'runtime/observe.js', 'runtime/process.js', 'console/runner.js', 'console/greenfield.js', 'execution/merge.js', 'newproject/project.js'].map((entry) => entry.split('/').join(path.sep)));
+// knowledge/session.js (PF-0231): process.execPath running YallaFlow's own src/cli.js with the fixed,
+// read-only argv `context status` (the recorded memory check when a review session finishes).
+export const DYNAMIC_PROGRAMS = new Set(['commands/console.js', 'commands/verify.js', 'agents/detect.js', 'agents/setup.js', 'agents/acp.js', 'runtime/supervisor.js', 'runtime/observe.js', 'runtime/process.js', 'console/runner.js', 'console/greenfield.js', 'execution/merge.js', 'newproject/project.js', 'knowledge/session.js'].map((entry) => entry.split('/').join(path.sep)));
 // The only shell: `yallaflow verify --shell`, the developer's own explicit choice.
 const SHELL_FILES = new Set([path.join('commands', 'verify.js')]);
 const GIT_SUBCOMMANDS = new Set(['init', 'clone', 'push', 'pull', 'fetch', 'rebase', 'reset', 'revert', 'cherry-pick', 'stash', 'clean', 'checkout', 'switch', 'restore', 'branch', 'tag', 'update-ref', 'gc', 'prune', 'remote', 'am', 'apply', 'rm', 'mv', 'notes', 'replace', 'filter-branch', 'maintenance', 'worktree', 'merge', 'commit', 'add', 'read-tree', 'write-tree', 'commit-tree', 'merge-tree']);

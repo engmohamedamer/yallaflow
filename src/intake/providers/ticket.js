@@ -86,6 +86,12 @@ function optionalTrackerFields(ticket) {
   if (ticket.approval !== undefined && ticket.approval !== null) {
     if (typeof ticket.approval !== 'object' || !isNonEmptyString(ticket.approval.at)) throw new Error('Normalized ticket approval must be {"by", "at"} with an approval time.');
     extra.approval = { by: isNonEmptyString(ticket.approval.by) ? ticket.approval.by.trim() : null, at: ticket.approval.at.trim() };
+    // PF-0219: enforced (the tracker's own approval) or configured (readiness, not approval).
+    if (ticket.approval.kind !== undefined) {
+      if (!['enforced', 'configured'].includes(ticket.approval.kind)) throw new Error('Normalized ticket approval kind must be enforced or configured.');
+      extra.approval.kind = ticket.approval.kind;
+    }
+    if (isNonEmptyString(ticket.approval.evidence)) extra.approval.evidence = ticket.approval.evidence.trim().slice(0, 200);
   } else if (ticket.approval === null) {
     extra.approval = null;
   }
@@ -115,7 +121,9 @@ export function renderTicketMarkdown(ticket, { providerLabel, maxComments = DEFA
     ['Request type', ticket.requestType],
     ['Priority', ticket.priority],
     ['State', ticket.state],
-    ['Approved for development', ticket.approval ? `${ticket.approval.by ?? 'unknown reviewer'} — ${ticket.approval.at}` : (ticket.approval === null ? 'not approved' : null)],
+    ...(ticket.approval?.kind === 'configured'
+      ? [['Ready for development (configured rule, not an approval)', `set by ${ticket.approval.by ?? 'an unknown account'} — ${ticket.approval.at}${ticket.approval.evidence ? ` (${ticket.approval.evidence})` : ''}`]]
+      : [['Approved for development', ticket.approval ? `${ticket.approval.by ?? 'unknown reviewer'} — ${ticket.approval.at}` : (ticket.approval === null ? 'not approved' : null)]]),
     ['Labels', ticket.labels.length ? ticket.labels.join(', ') : null],
     ['Author', ticket.author],
     ['Updated', ticket.updatedAt],

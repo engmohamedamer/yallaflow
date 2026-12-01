@@ -1,0 +1,43 @@
+{
+  "id": "PF-0239",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Knowledge review stabilization: manual review sessions labelled as the agent's turn, sessions with a running agent missing from the Agent Control Center, and session status consistency between the tray, Pending actions and the item page",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T19:48:12.465Z",
+  "updatedAt": "2026-12-01T21:42:34.205Z",
+  "title": "Knowledge review stabilization: manual review sessions labelled as the agent's turn, sessions with a running agent missing from the Agent Control Center, and session status consistency between the tray, Pending actions and the item page",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-01T19:48:12.550Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T21:42:34.205Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

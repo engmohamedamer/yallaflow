@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "business-rule",
+      "source": "implementation-runtime",
+      "summary": "Stale facts are reconfirmed in a knowledge-review session (a bounded, read-only work type that never takes the active work item). knowledge confirm is refused until every changed repository evidence file has a full or attested review bound to its current sha256; a file that changes again needs a new review, and missing evidence must be corrected or retired. Sessions keep hashes and paths in work/<id>/review.yaml, never file content.",
+      "evidence": [
+        "src/knowledge/session.js",
+        "test/knowledge-review-session.test.js",
+        "verification:V-002"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-01T16:07:42.927Z",
+      "factId": "CTX-0225",
+      "promotedAt": "2026-12-01T16:07:45.815Z",
+      "target": "context/business-rules.md"
+    }
+  ],
+  "updatedAt": "2026-12-01T16:07:45.815Z",
+  "reviewedAt": "2026-12-01T16:07:45.815Z"
+}

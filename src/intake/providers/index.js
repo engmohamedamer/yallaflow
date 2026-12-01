@@ -9,7 +9,7 @@ import * as trackerApi from './tracker-api.js';
 //   describeRef(ref)           -> display key
 //   normalize(rawPayload)      -> normalized ticket (pure; see ticket.js)
 //   fetchTicket(ref, opts)     -> { payload, credential }   (only for --fetch)
-//   attachmentRequest(ref, o)  -> { headers, allowedOrigin? } for attachment downloads
+//   attachmentRequest(ref, o)  -> { headers, allowedOrigin? } (or a promise of it) for attachment downloads
 // Adding a provider means adding one module here; the intake core never changes.
 export const PROVIDERS = Object.freeze({ [github.id]: github, [jira.id]: jira, [azureDevops.id]: azureDevops, [trackerApi.id]: trackerApi });
 export const PROVIDER_IDS = Object.freeze(Object.keys(PROVIDERS));

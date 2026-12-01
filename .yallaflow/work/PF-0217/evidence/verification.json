@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/tracker-connections.test.js test/tracker-sources.test.js test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/v110-compatibility.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/tracker-connections.test.js",
+        "test/tracker-sources.test.js",
+        "test/tracker-inbox.test.js",
+        "test/console-tracker-autosync.test.js",
+        "test/ticket-intake.test.js",
+        "test/intake.test.js",
+        "test/state-ownership.test.js",
+        "test/recursive-help-safety.test.js",
+        "test/v110-compatibility.test.js"
+      ],
+      "displayCommand": "node --test test/tracker-connections.test.js test/tracker-sources.test.js test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/ticket-intake.test.js test/intake.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/v110-compatibility.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T12:54:14.891Z",
+      "finishedAt": "2026-12-01T12:54:52.215Z",
+      "verifiedAt": "2026-12-01T12:54:52.215Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

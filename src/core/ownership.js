@@ -21,6 +21,8 @@ export const STATE_OWNERSHIP = Object.freeze([
   { path: 'work/<id>/progress.yaml', owner: 'cli', via: 'checkpoint, checkpoint revise', pattern: new RegExp(`^work/${WORK_ID_SOURCE}/progress\\.yaml$`) },
   { path: 'work/<id>/progress.md', owner: 'cli', via: 'append-only lifecycle log written by every lifecycle command', pattern: new RegExp(`^work/${WORK_ID_SOURCE}/progress\\.md$`) },
   { path: 'work/<id>/knowledge.yaml', owner: 'cli', via: 'knowledge propose|promote|reject|review', pattern: new RegExp(`^work/${WORK_ID_SOURCE}/knowledge\\.yaml$`) },
+  // PF-0231: a knowledge review session's acknowledgements and actions.
+  { path: 'work/<id>/review.yaml', owner: 'cli', via: 'knowledge session|review-evidence|confirm|correct|dispute|retire', pattern: new RegExp(`^work/${WORK_ID_SOURCE}/review\\.yaml$`) },
   { path: 'work/<id>/reviews.yaml', owner: 'cli', via: 'approve, feedback, baseline approve|feedback, context reconcile approve|feedback', pattern: new RegExp(`^work/${WORK_ID_SOURCE}/reviews\\.yaml$`) },
   { path: 'work/<id>/questions.yaml', owner: 'cli', via: 'question add|answer|resolve', pattern: new RegExp(`^work/${WORK_ID_SOURCE}/questions\\.yaml$`) },
   { path: 'work/<id>/baseline.yaml', owner: 'cli', via: 'baseline draft|approve|feedback', pattern: new RegExp(`^work/${WORK_ID_SOURCE}/baseline\\.yaml$`) },

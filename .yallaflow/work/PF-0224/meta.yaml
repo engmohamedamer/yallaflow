@@ -1,0 +1,43 @@
+{
+  "id": "PF-0224",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Technology stack on Project knowledge: a TypeScript dependency shows as 'TypeScript (undefined)', the same technology repeats once per manifest and source, test fixture manifests count as project modules, and cache/queue/search services are dropped from Built with. Add a deduplicated component view with every source, mark fixture modules, and fix the language and Built-with output in the console and CLI",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T13:21:40.657Z",
+  "updatedAt": "2026-12-01T13:49:30.128Z",
+  "title": "Technology stack on Project knowledge: a TypeScript dependency shows as 'TypeScript (undefined)', the same technology repeats once per manifest and source, test fixture manifests count as project modules, and cache/queue/search services are dropped from Built with. Add a deduplicated component view with every source, mark fixture modules, and fix the language and Built-with output in the console and CLI",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-01T13:21:40.964Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T13:49:30.128Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

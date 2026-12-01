@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "test -s research/project-intelligence/phase-2-plan.md && test -s research/project-intelligence/release-scope.md && grep -q 'knowledge retire' research/project-intelligence/phase-2-plan.md && grep -q '1.6.0' research/project-intelligence/release-scope.md && for p in src/context/constants.js src/reviews/store.js src/knowledge/store.js src/shared/memory.js; do test -f $p || exit 1; done",
+      "executionMode": "shell",
+      "executable": "test -s research/project-intelligence/phase-2-plan.md && test -s research/project-intelligence/release-scope.md && grep -q 'knowledge retire' research/project-intelligence/phase-2-plan.md && grep -q '1.6.0' research/project-intelligence/release-scope.md && for p in src/context/constants.js src/reviews/store.js src/knowledge/store.js src/shared/memory.js; do test -f $p || exit 1; done",
+      "args": [],
+      "displayCommand": "test -s research/project-intelligence/phase-2-plan.md && test -s research/project-intelligence/release-scope.md && grep -q 'knowledge retire' research/project-intelligence/phase-2-plan.md && grep -q '1.6.0' research/project-intelligence/release-scope.md && for p in src/context/constants.js src/reviews/store.js src/knowledge/store.js src/shared/memory.js; do test -f $p || exit 1; done",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T13:36:10.209Z",
+      "finishedAt": "2026-12-01T13:36:10.226Z",
+      "verifiedAt": "2026-12-01T13:36:10.226Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

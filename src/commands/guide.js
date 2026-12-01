@@ -28,6 +28,13 @@ export async function guideCommand(requestedWorkId) {
     console.log(`${meta.id} — ${meta.rawRequest}`);
     if (meta.sources?.length) console.log(`\nSource:\n${formatSourceList(meta.sources)}`);
     console.log('\nRouting: pending');
+    const { ticketReadinessBlocker } = await import('../tracker/readiness-gate.js');
+    const waiting = await ticketReadinessBlocker(root, meta.id);
+    if (waiting) {
+      console.log(`\nBLOCKER:\n${waiting}`);
+      console.log('Next engineering objective: Ask the developer to confirm the ticket is ready for development; do not route it before that.');
+      return;
+    }
     console.log(meta.sources?.length
       ? 'Next engineering objective: Review the source and classify work type and scope with `yallaflow route`.'
       : 'Next engineering objective: Classify work type and scope with `yallaflow route`.');

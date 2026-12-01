@@ -1,0 +1,1102 @@
+TAP version 13
+# Subtest: a new workspace gets a versioned, current agent contract and no warnings
+ok 1 - a new workspace gets a versioned, current agent contract and no warnings
+  ---
+  duration_ms: 1158.497664
+  type: 'test'
+  ...
+# Subtest: an unmodified v0.3.5 AGENT.md is detected read-only and replaced only by refresh
+ok 2 - an unmodified v0.3.5 AGENT.md is detected read-only and replaced only by refresh
+  ---
+  duration_ms: 1826.518922
+  type: 'test'
+  ...
+# Subtest: an unmodified v0.1–v0.3.4 AGENT.md is detected read-only and replaced only by refresh
+ok 3 - an unmodified v0.1–v0.3.4 AGENT.md is detected read-only and replaced only by refresh
+  ---
+  duration_ms: 1796.550574
+  type: 'test'
+  ...
+# Subtest: a customized pre-v0.3.6 AGENT.md is never silently replaced; --preserve-existing keeps it verbatim
+ok 4 - a customized pre-v0.3.6 AGENT.md is never silently replaced; --preserve-existing keeps it verbatim
+  ---
+  duration_ms: 1162.38431
+  type: 'test'
+  ...
+# Subtest: an outdated managed block is updated in place; content outside the block is untouched
+ok 5 - an outdated managed block is updated in place; content outside the block is untouched
+  ---
+  duration_ms: 892.831473
+  type: 'test'
+  ...
+# Subtest: hand edits inside the managed block are detected and preserved, never overwritten
+ok 6 - hand edits inside the managed block are detected and preserved, never overwritten
+  ---
+  duration_ms: 693.504406
+  type: 'test'
+  ...
+# Subtest: a contract from a newer YallaFlow is not downgraded
+ok 7 - a contract from a newer YallaFlow is not downgraded
+  ---
+  duration_ms: 481.41819
+  type: 'test'
+  ...
+# Subtest: a missing AGENT.md is recreated by refresh
+ok 8 - a missing AGENT.md is recreated by refresh
+  ---
+  duration_ms: 534.56387
+  type: 'test'
+  ...
+# Subtest: agent contract (v2+) teaches scope-required direct commands
+ok 9 - agent contract (v2+) teaches scope-required direct commands
+  ---
+  duration_ms: 1.652763
+  type: 'test'
+  ...
+# Subtest: a v1 managed contract is reported outdated, read-only, by agent status, status, and doctor
+ok 10 - a v1 managed contract is reported outdated, read-only, by agent status, status, and doctor
+  ---
+  duration_ms: 1357.012857
+  type: 'test'
+  ...
+# Subtest: refresh upgrades a v1 block to the installed contract in place, preserves custom instructions, and is idempotent
+ok 11 - refresh upgrades a v1 block to the installed contract in place, preserves custom instructions, and is idempotent
+  ---
+  duration_ms: 714.856742
+  type: 'test'
+  ...
+# Subtest: a hand-edited v1 block is still never overwritten without --preserve-existing
+ok 12 - a hand-edited v1 block is still never overwritten without --preserve-existing
+  ---
+  duration_ms: 763.044391
+  type: 'test'
+  ...
+# Subtest: the installed CLI refuses to downgrade a newer contract
+ok 13 - the installed CLI refuses to downgrade a newer contract
+  ---
+  duration_ms: 520.47232
+  type: 'test'
+  ...
+# Subtest: agent contract (v3+) teaches reconciliation, immutable history, and state ownership
+ok 14 - agent contract (v3+) teaches reconciliation, immutable history, and state ownership
+  ---
+  duration_ms: 1.508252
+  type: 'test'
+  ...
+# Subtest: a real v0.3.6 (v2) managed block upgrades to the installed contract in place and keeps project text
+ok 15 - a real v0.3.6 (v2) managed block upgrades to the installed contract in place and keeps project text
+  ---
+  duration_ms: 873.207081
+  type: 'test'
+  ...
+# Subtest: agent contract v4+ teaches requirement identity, convergence, and change impact
+ok 16 - agent contract v4+ teaches requirement identity, convergence, and change impact
+  ---
+  duration_ms: 0.978901
+  type: 'test'
+  ...
+# Subtest: a real v0.3.7 (v3) managed block upgrades to the current contract in place and keeps project text
+ok 17 - a real v0.3.7 (v3) managed block upgrades to the current contract in place and keeps project text
+  ---
+  duration_ms: 937.82833
+  type: 'test'
+  ...
+# Subtest: v0.3.9: agent contract v5 teaches Brownfield onboarding, the app-code vs read-only distinction, documents, NEEDS CARE, and Git-free freshness
+ok 18 - v0.3.9: agent contract v5 teaches Brownfield onboarding, the app-code vs read-only distinction, documents, NEEDS CARE, and Git-free freshness
+  ---
+  duration_ms: 1.280393
+  type: 'test'
+  ...
+# Subtest: v0.3.9: a real v0.3.8 (v4) managed block is reported outdated, never rewritten on read, and upgrades to v5 only on explicit refresh
+ok 19 - v0.3.9: a real v0.3.8 (v4) managed block is reported outdated, never rewritten on read, and upgrades to v5 only on explicit refresh
+  ---
+  duration_ms: 2911.888967
+  type: 'test'
+  ...
+# Subtest: start --help creates no work and prints help
+ok 20 - start --help creates no work and prints help
+  ---
+  duration_ms: 266.025955
+  type: 'test'
+  ...
+# Subtest: start -h creates no work
+ok 21 - start -h creates no work
+  ---
+  duration_ms: 245.397058
+  type: 'test'
+  ...
+# Subtest: verify --help never attempts to run a verification command
+ok 22 - verify --help never attempts to run a verification command
+  ---
+  duration_ms: 230.429829
+  type: 'test'
+  ...
+# Subtest: help is non-mutating across every command namespace
+ok 23 - help is non-mutating across every command namespace
+  ---
+  duration_ms: 7320.834055
+  type: 'test'
+  ...
+# Subtest: an unknown option returns an actionable error without mutating state
+ok 24 - an unknown option returns an actionable error without mutating state
+  ---
+  duration_ms: 263.806967
+  type: 'test'
+  ...
+# Subtest: work-item actions run the canonical commands: same records as the CLI, Core refusals passed through
+ok 25 - work-item actions run the canonical commands: same records as the CLI, Core refusals passed through
+  ---
+  duration_ms: 6315.936569
+  type: 'test'
+  ...
+# Subtest: request edits use full text before work starts and refuse stale or invalid saves
+ok 26 - request edits use full text before work starts and refuse stale or invalid saves
+  ---
+  duration_ms: 3273.639721
+  type: 'test'
+  ...
+# Subtest: action input is validated and values never become options
+ok 27 - action input is validated and values never become options
+  ---
+  duration_ms: 1135.828069
+  type: 'test'
+  ...
+# Subtest: security: token, Origin, content type and read-only consoles guard every action and decision
+ok 28 - security: token, Origin, content type and read-only consoles guard every action and decision
+  ---
+  duration_ms: 966.316729
+  type: 'test'
+  ...
+# Subtest: gate decisions: material shown first, exact confirmation, stale and duplicate protection, console provenance
+ok 29 - gate decisions: material shown first, exact confirmation, stale and duplicate protection, console provenance
+  ---
+  duration_ms: 7079.534672
+  type: 'test'
+  ...
+# Subtest: CLI decisions are recorded exactly as before (no provenance), and a bad provenance channel records nothing
+ok 30 - CLI decisions are recorded exactly as before (no provenance), and a bad provenance channel records nothing
+  ---
+  duration_ms: 4159.13368
+  type: 'test'
+  ...
+# Subtest: the Agent Workspace never reaches gate decisions, and agents never inherit the provenance channel
+ok 31 - the Agent Workspace never reaches gate decisions, and agents never inherit the provenance channel
+  ---
+  duration_ms: 5.182736
+  type: 'test'
+  ...
+# Subtest: review findings: re-deciding after "request changes", request ids per gate, malformed bodies, provenance limits, strict doctor
+ok 32 - review findings: re-deciding after "request changes", request ids per gate, malformed bodies, provenance limits, strict doctor
+  ---
+  duration_ms: 5462.920698
+  type: 'test'
+  ...
+# Subtest: revision attachments preserve bytes, deduplicate retries and respect request-edit and HTTP guards
+ok 33 - revision attachments preserve bytes, deduplicate retries and respect request-edit and HTTP guards
+  ---
+  duration_ms: 3171.142206
+  type: 'test'
+  ...
+# Subtest: revision upload rechecks eligibility in the CLI if work starts after its queued check
+ok 34 - revision upload rechecks eligibility in the CLI if work starts after its queued check
+  ---
+  duration_ms: 1082.580918
+  type: 'test'
+  ...
+# Subtest: gate decisions: a required gate that was never requested can be decided while the item waits on it
+ok 35 - gate decisions: a required gate that was never requested can be decided while the item waits on it
+  ---
+  duration_ms: 3295.263395
+  type: 'test'
+  ...
+# Subtest: a DONE or closed item is due once; other stages, released tickets and write-back off are not
+ok 36 - a DONE or closed item is due once; other stages, released tickets and write-back off are not
+  ---
+  duration_ms: 3.379454
+  type: 'test'
+  ...
+# Subtest: the console runs tracker sync once for a DONE item and does not retry a failure by itself
+ok 37 - the console runs tracker sync once for a DONE item and does not retry a failure by itself
+  ---
+  duration_ms: 324.236051
+  type: 'test'
+  ...
+# Subtest: a work item that is not DONE is left alone
+ok 38 - a work item that is not DONE is left alone
+  ---
+  duration_ms: 161.994645
+  type: 'test'
+  ...
+# Subtest: the server wires it for managed projects only, and the page shows the outcome
+ok 39 - the server wires it for managed projects only, and the page shows the outcome
+  ---
+  duration_ms: 35.139791
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.txt
+ok 40 - native text intake: sample.txt
+  ---
+  duration_ms: 516.974756
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.md
+ok 41 - native text intake: sample.md
+  ---
+  duration_ms: 494.226426
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.json
+ok 42 - native text intake: sample.json
+  ---
+  duration_ms: 625.639228
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.jsonl
+ok 43 - native text intake: sample.jsonl
+  ---
+  duration_ms: 500.469719
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.yaml
+ok 44 - native text intake: sample.yaml
+  ---
+  duration_ms: 475.006685
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.xml
+ok 45 - native text intake: sample.xml
+  ---
+  duration_ms: 505.578981
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.html
+ok 46 - native text intake: sample.html
+  ---
+  duration_ms: 512.940112
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.csv
+ok 47 - native text intake: sample.csv
+  ---
+  duration_ms: 496.474748
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.tsv
+ok 48 - native text intake: sample.tsv
+  ---
+  duration_ms: 495.23743
+  type: 'test'
+  ...
+# Subtest: native text intake: sample.toml
+ok 49 - native text intake: sample.toml
+  ---
+  duration_ms: 467.842804
+  type: 'test'
+  ...
+# Subtest: office intake: docx
+ok 50 - office intake: docx
+  ---
+  duration_ms: 584.675154
+  type: 'test'
+  ...
+# Subtest: office intake: pptx produces per-slide sections
+ok 51 - office intake: pptx produces per-slide sections
+  ---
+  duration_ms: 574.698968
+  type: 'test'
+  ...
+# Subtest: office intake: xlsx produces a sheet table with the real sheet name
+ok 52 - office intake: xlsx produces a sheet table with the real sheet name
+  ---
+  duration_ms: 531.846317
+  type: 'test'
+  ...
+# Subtest: office intake: rtf
+ok 53 - office intake: rtf
+  ---
+  duration_ms: 468.762342
+  type: 'test'
+  ...
+# Subtest: office intake: odt
+ok 54 - office intake: odt
+  ---
+  duration_ms: 516.239989
+  type: 'test'
+  ...
+# Subtest: office intake: ods
+ok 55 - office intake: ods
+  ---
+  duration_ms: 567.963115
+  type: 'test'
+  ...
+# Subtest: office intake: odp
+ok 56 - office intake: odp
+  ---
+  duration_ms: 570.286776
+  type: 'test'
+  ...
+# Subtest: PDF intake produces per-page sections
+ok 57 - PDF intake produces per-page sections
+  ---
+  duration_ms: 1418.948275
+  type: 'test'
+  ...
+# Subtest: image intake preserves original without claiming extraction: sample.png
+ok 58 - image intake preserves original without claiming extraction: sample.png
+  ---
+  duration_ms: 474.634185
+  type: 'test'
+  ...
+# Subtest: image intake preserves original without claiming extraction: sample.jpg
+ok 59 - image intake preserves original without claiming extraction: sample.jpg
+  ---
+  duration_ms: 472.116439
+  type: 'test'
+  ...
+# Subtest: image intake preserves original without claiming extraction: sample.svg
+ok 60 - image intake preserves original without claiming extraction: sample.svg
+  ---
+  duration_ms: 450.302266
+  type: 'test'
+  ...
+# Subtest: PNG dimensions are read from the header
+ok 61 - PNG dimensions are read from the header
+  ---
+  duration_ms: 467.383963
+  type: 'test'
+  ...
+# Subtest: unsupported binary is accepted as original-only, not rejected
+ok 62 - unsupported binary is accepted as original-only, not rejected
+  ---
+  duration_ms: 478.096675
+  type: 'test'
+  ...
+# Subtest: a dangerous archive extension is preserved, never auto-unpacked
+ok 63 - a dangerous archive extension is preserved, never auto-unpacked
+  ---
+  duration_ms: 495.08487
+  type: 'test'
+  ...
+# Subtest: corrupt DOCX degrades to original-only instead of failing intake
+ok 64 - corrupt DOCX degrades to original-only instead of failing intake
+  ---
+  duration_ms: 478.640836
+  type: 'test'
+  ...
+# Subtest: corrupt PDF degrades to original-only instead of failing intake
+ok 65 - corrupt PDF degrades to original-only instead of failing intake
+  ---
+  duration_ms: 1287.829169
+  type: 'test'
+  ...
+# Subtest: fake extension (non-zip content named .docx) is detected and preserved as binary
+ok 66 - fake extension (non-zip content named .docx) is detected and preserved as binary
+  ---
+  duration_ms: 520.456395
+  type: 'test'
+  ...
+# Subtest: path traversal attempts are rejected at the validation boundary
+ok 67 - path traversal attempts are rejected at the validation boundary
+  ---
+  duration_ms: 32.367281
+  type: 'test'
+  ...
+# Subtest: malicious filename with embedded traversal sequences is sanitized to its basename
+ok 68 - malicious filename with embedded traversal sequences is sanitized to its basename
+  ---
+  duration_ms: 485.951921
+  type: 'test'
+  ...
+# Subtest: zero-byte file is rejected
+ok 69 - zero-byte file is rejected
+  ---
+  duration_ms: 432.213012
+  type: 'test'
+  ...
+# Subtest: oversize source file is rejected with a clear error, never silently truncated
+ok 70 - oversize source file is rejected with a clear error, never silently truncated
+  ---
+  duration_ms: 423.953319
+  type: 'test'
+  ...
+# Subtest: a file exceeding the extraction limit is preserved as original-only rather than parsed
+ok 71 - a file exceeding the extraction limit is preserved as original-only rather than parsed
+  ---
+  duration_ms: 810.684507
+  type: 'test'
+  ...
+# Subtest: rollback: a persisted source can be removed if the owning work item fails to be created
+ok 72 - rollback: a persisted source can be removed if the owning work item fails to be created
+  ---
+  duration_ms: 43.442488
+  type: 'test'
+  ...
+# Subtest: duplicate intake does not overwrite; checksum match is reported
+ok 73 - duplicate intake does not overwrite; checksum match is reported
+  ---
+  duration_ms: 849.842768
+  type: 'test'
+  ...
+# Subtest: restart preserves source relationship and checksum
+ok 74 - restart preserves source relationship and checksum
+  ---
+  duration_ms: 481.526629
+  type: 'test'
+  ...
+# Subtest: intake accepts multiple files at once, creating one work item with several sources
+ok 75 - intake accepts multiple files at once, creating one work item with several sources
+  ---
+  duration_ms: 500.048729
+  type: 'test'
+  ...
+# Subtest: intake add attaches an additional source to an existing work item
+ok 76 - intake add attaches an additional source to an existing work item
+  ---
+  duration_ms: 860.672146
+  type: 'test'
+  ...
+# Subtest: intake add works after the work item has been routed
+ok 77 - intake add works after the work item has been routed
+  ---
+  duration_ms: 1390.719734
+  type: 'test'
+  ...
+# Subtest: source list shows format and content availability
+ok 78 - source list shows format and content availability
+  ---
+  duration_ms: 644.166625
+  type: 'test'
+  ...
+# Subtest: source show --content explains when no text representation exists
+ok 79 - source show --content explains when no text representation exists
+  ---
+  duration_ms: 529.781673
+  type: 'test'
+  ...
+# Subtest: source show --content prints extracted text for office documents
+ok 80 - source show --content prints extracted text for office documents
+  ---
+  duration_ms: 621.501185
+  type: 'test'
+  ...
+# Subtest: guide and resume expose format and content availability
+ok 81 - guide and resume expose format and content availability
+  ---
+  duration_ms: 879.716039
+  type: 'test'
+  ...
+# Subtest: legacy (schemaVersion 1) sources remain readable without migration
+ok 82 - legacy (schemaVersion 1) sources remain readable without migration
+  ---
+  duration_ms: 358.463825
+  type: 'test'
+  ...
+# Subtest: new sources are always written as the current schema version
+ok 83 - new sources are always written as the current schema version
+  ---
+  duration_ms: 388.052355
+  type: 'test'
+  ...
+# Subtest: existing text start still works, unaffected by universal file intake
+ok 84 - existing text start still works, unaffected by universal file intake
+  ---
+  duration_ms: 262.496582
+  type: 'test'
+  ...
+# Subtest: old workspace without sources/ loads, and read-only commands never create it
+ok 85 - old workspace without sources/ loads, and read-only commands never create it
+  ---
+  duration_ms: 661.226155
+  type: 'test'
+  ...
+# Subtest: optional title and no routing inference
+ok 86 - optional title and no routing inference
+  ---
+  duration_ms: 393.5461
+  type: 'test'
+  ...
+# Subtest: 1–4. start detects every legacy item as a candidate and preserves its full origin
+ok 87 - 1–4. start detects every legacy item as a candidate and preserves its full origin
+  ---
+  duration_ms: 487.761749
+  type: 'test'
+  ...
+# Subtest: 2. RC IDs are stable: identical workspaces produce identical candidates, and start is idempotent
+ok 88 - 2. RC IDs are stable: identical workspaces produce identical candidates, and start is idempotent
+  ---
+  duration_ms: 1319.367576
+  type: 'test'
+  ...
+# Subtest: 5–6. an existing v0.3.6 ledger is supported; start and preview never touch memory, legacy docs, or history
+ok 89 - 5–6. an existing v0.3.6 ledger is supported; start and preview never touch memory, legacy docs, or history
+  ---
+  duration_ms: 1471.841919
+  type: 'test'
+  ...
+# Subtest: start is refused, with no mutation, when nothing legacy is pending
+ok 90 - start is refused, with no mutation, when nothing legacy is pending
+  ---
+  duration_ms: 311.692269
+  type: 'test'
+  ...
+# Subtest: 17 (exact duplicates). identical area + normalized text + evidence is flagged, never discarded
+ok 91 - 17 (exact duplicates). identical area + normalized text + evidence is flagged, never discarded
+  ---
+  duration_ms: 347.042349
+  type: 'test'
+  ...
+# Subtest: 7 + 11 + 14. NEW creates one fact; MERGE_WITH yields one semantic fact carrying both origins
+ok 92 - 7 + 11 + 14. NEW creates one fact; MERGE_WITH yields one semantic fact carrying both origins
+  ---
+  duration_ms: 557.756306
+  type: 'test'
+  ...
+# Subtest: 15. a three-way merge (chained merge-with / reconfirms) preserves every origin on one fact
+ok 93 - 15. a three-way merge (chained merge-with / reconfirms) preserves every origin on one fact
+  ---
+  duration_ms: 295.919792
+  type: 'test'
+  ...
+# Subtest: 8 + 38 + 39 + 41. RECONFIRMS / MERGE_WITH into an existing CTX add provenance only; its evidence, freshness, and history stay valid
+ok 94 - 8 + 38 + 39 + 41. RECONFIRMS / MERGE_WITH into an existing CTX add provenance only; its evidence, freshness, and history stay valid
+  ---
+  duration_ms: 719.984183
+  type: 'test'
+  ...
+# Subtest: 9 + 40. SUPERSEDES an existing CTX: the legacy candidate becomes current, CTX-0001 becomes lineage
+ok 95 - 9 + 40. SUPERSEDES an existing CTX: the legacy candidate becomes current, CTX-0001 becomes lineage
+  ---
+  duration_ms: 917.584738
+  type: 'test'
+  ...
+# Subtest: SUPERSEDES between candidates keeps both as lineage (refinement recorded as supersession)
+ok 96 - SUPERSEDES between candidates keeps both as lineage (refinement recorded as supersession)
+  ---
+  duration_ms: 356.601229
+  type: 'test'
+  ...
+# Subtest: 10. DISPUTES an existing CTX marks it disputed with the conflicting evidence; the candidate is not a fact
+ok 97 - 10. DISPUTES an existing CTX marks it disputed with the conflicting evidence; the candidate is not a fact
+  ---
+  duration_ms: 1027.489791
+  type: 'test'
+  ...
+# Subtest: 12. SKIP requires a reason and never enters project memory
+ok 98 - 12. SKIP requires a reason and never enters project memory
+  ---
+  duration_ms: 263.457162
+  type: 'test'
+  ...
+# Subtest: 13. LIMITATION requires a type, is recorded as a work-scoped limitation, and never enters project memory
+ok 99 - 13. LIMITATION requires a type, is recorded as a work-scoped limitation, and never enters project memory
+  ---
+  duration_ms: 993.894867
+  type: 'test'
+  ...
+# Subtest: 16–17. single-origin v1 facts stay valid; duplicate origins are rejected within and across facts
+ok 100 - 16–17. single-origin v1 facts stay valid; duplicate origins are rejected within and across facts
+  ---
+  duration_ms: 374.729882
+  type: 'test'
+  ...
+# Subtest: 18–23. unknown RC/CTX, cycles, self-merge, conflicting and dangling relations are rejected with zero mutation
+ok 101 - 18–23. unknown RC/CTX, cycles, self-merge, conflicting and dangling relations are rejected with zero mutation
+  ---
+  duration_ms: 6567.811033
+  type: 'test'
+  ...
+# Subtest: 23. a hand-corrupted plan cannot be applied and nothing is mutated
+ok 102 - 23. a hand-corrupted plan cannot be applied and nothing is mutated
+  ---
+  duration_ms: 1301.612003
+  type: 'test'
+  ...
+# Subtest: 24–26. only an approved plan applies; changes-requested blocks; approval needs the checkpoint
+ok 103 - 24–26. only an approved plan applies; changes-requested blocks; approval needs the checkpoint
+  ---
+  duration_ms: 620.746248
+  type: 'test'
+  ...
+# Subtest: 27. an approved plan changed afterward requires re-review (via plan, or tampered by hand)
+ok 104 - 27. an approved plan changed afterward requires re-review (via plan, or tampered by hand)
+  ---
+  duration_ms: 932.825337
+  type: 'test'
+  ...
+# Subtest: 28–31. preview is read-only and shows counts, resulting facts, merges, skips, limitations, and pending items
+ok 105 - 28–31. preview is read-only and shows counts, resulting facts, merges, skips, limitations, and pending items
+  ---
+  duration_ms: 802.050421
+  type: 'test'
+  ...
+# Subtest: 32–34. repeated apply is idempotent: no duplicate facts, origins, or history
+ok 106 - 32–34. repeated apply is idempotent: no duplicate facts, origins, or history
+  ---
+  duration_ms: 646.970233
+  type: 'test'
+  ...
+# Subtest: 35–36. a projection failure leaves canonical memory intact; render repairs; retry finishes without duplicates
+ok 107 - 35–36. a projection failure leaves canonical memory intact; render repairs; retry finishes without duplicates
+  ---
+  duration_ms: 1775.07163
+  type: 'test'
+  ...
+# Subtest: 37. no half-applied merge group: a failed ledger write applies nothing; the retry applies the whole group
+ok 108 - 37. no half-applied merge group: a failed ledger write applies nothing; the retry applies the whole group
+  ---
+  duration_ms: 248.549969
+  type: 'test'
+  ...
+# Subtest: 16 (questions). an ambiguous pair stays pending with a question while the approved subset applies
+ok 109 - 16 (questions). an ambiguous pair stays pending with a question while the approved subset applies
+  ---
+  duration_ms: 2260.487101
+  type: 'test'
+  ...
+# Subtest: applied decisions are history: they cannot be changed afterward
+ok 110 - applied decisions are history: they cannot be changed afterward
+  ---
+  duration_ms: 245.480885
+  type: 'test'
+  ...
+# Subtest: 42–45. reconciled sections stop being parallel truth, are archived verbatim, and hand-edited ones are kept for review
+ok 111 - 42–45. reconciled sections stop being parallel truth, are archived verbatim, and hand-edited ones are kept for review
+  ---
+  duration_ms: 1146.854452
+  type: 'test'
+  ...
+# Subtest: doctor: missing origins, orphaned plans, broken lineage, and a second open reconciliation are errors
+ok 112 - doctor: missing origins, orphaned plans, broken lineage, and a second open reconciliation are errors
+  ---
+  duration_ms: 1887.415926
+  type: 'test'
+  ...
+# Subtest: resolvePlan reports relations the ledger has moved past as state issues, not structural errors
+ok 113 - resolvePlan reports relations the ledger has moved past as state issues, not structural errors
+  ---
+  duration_ms: 171.206896
+  type: 'test'
+  ...
+# Subtest: help for every reconcile action never mutates, even on an approved plan
+ok 114 - help for every reconcile action never mutates, even on an approved plan
+  ---
+  duration_ms: 1387.031179
+  type: 'test'
+  ...
+# Subtest: a reconciliation work item cannot be advanced to DONE around its plan
+ok 115 - a reconciliation work item cannot be advanced to DONE around its plan
+  ---
+  duration_ms: 616.36768
+  type: 'test'
+  ...
+# Subtest: default mode is adaptive
+ok 116 - default mode is adaptive
+  ---
+  duration_ms: 61.956811
+  type: 'test'
+  ...
+# Subtest: autonomous mode never adds an optional review blocker
+ok 117 - autonomous mode never adds an optional review blocker
+  ---
+  duration_ms: 200.658731
+  type: 'test'
+  ...
+# Subtest: adaptive mode blocks at the configured specification boundary until approved
+ok 118 - adaptive mode blocks at the configured specification boundary until approved
+  ---
+  duration_ms: 338.747336
+  type: 'test'
+  ...
+# Subtest: gated mode blocks at every configured stage boundary
+ok 119 - gated mode blocks at every configured stage boundary
+  ---
+  duration_ms: 102.541317
+  type: 'test'
+  ...
+# Subtest: changes_requested keeps the gate blocked
+ok 120 - changes_requested keeps the gate blocked
+  ---
+  duration_ms: 349.67457
+  type: 'test'
+  ...
+# Subtest: a material revision invalidates an existing approval, preserving history
+ok 121 - a material revision invalidates an existing approval, preserving history
+  ---
+  duration_ms: 156.351571
+  type: 'test'
+  ...
+# Subtest: hard safety gates cannot be bypassed by autonomous mode
+ok 122 - hard safety gates cannot be bypassed by autonomous mode
+  ---
+  duration_ms: 139.415002
+  type: 'test'
+  ...
+# Subtest: 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+ok 123 - 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+  ---
+  duration_ms: 4108.875072
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+ok 124 - 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+  ---
+  duration_ms: 1349.17729
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing structured state is detected deterministically
+ok 125 - 55. hand-editing structured state is detected deterministically
+  ---
+  duration_ms: 4459.831671
+  type: 'test'
+  ...
+# Subtest: 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+ok 126 - 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+  ---
+  duration_ms: 4383.266933
+  type: 'test'
+  ...
+# Subtest: github adapter normalizes gh CLI JSON: criteria from the heading, bot comments flagged, uploaded files as attachments
+ok 127 - github adapter normalizes gh CLI JSON: criteria from the heading, bot comments flagged, uploaded files as attachments
+  ---
+  duration_ms: 61.829124
+  type: 'test'
+  ...
+# Subtest: github adapter normalizes the REST issue + comments wrapper
+ok 128 - github adapter normalizes the REST issue + comments wrapper
+  ---
+  duration_ms: 8.608052
+  type: 'test'
+  ...
+# Subtest: jira adapter reads ADF, finds the custom Acceptance Criteria field by name, and flags app comments
+ok 129 - jira adapter reads ADF, finds the custom Acceptance Criteria field by name, and flags app comments
+  ---
+  duration_ms: 6.987096
+  type: 'test'
+  ...
+# Subtest: azure devops adapter converts rich text, reads the acceptance-criteria field, and keeps only attached files
+ok 130 - azure devops adapter converts rich text, reads the acceptance-criteria field, and keeps only attached files
+  ---
+  duration_ms: 7.983573
+  type: 'test'
+  ...
+# Subtest: references resolve to exactly one provider; unrelated input does not
+ok 131 - references resolve to exactly one provider; unrelated input does not
+  ---
+  duration_ms: 4.030048
+  type: 'test'
+  ...
+# Subtest: markup helpers are mechanical: headings, lists, entities, scripts dropped
+ok 132 - markup helpers are mechanical: headings, lists, entities, scripts dropped
+  ---
+  duration_ms: 1.119427
+  type: 'test'
+  ...
+# Subtest: acceptance criteria are found in the formats real trackers use (found in live acceptance)
+ok 133 - acceptance criteria are found in the formats real trackers use (found in live acceptance)
+  ---
+  duration_ms: 2.478362
+  type: 'test'
+  ...
+# Subtest: a credentialed request never follows a redirect to another origin
+ok 134 - a credentialed request never follows a redirect to another origin
+  ---
+  duration_ms: 8.881067
+  type: 'test'
+  ...
+# Subtest: intake ticket imports an agent-supplied payload offline into a pending intake with a preserved original
+ok 135 - intake ticket imports an agent-supplied payload offline into a pending intake with a preserved original
+  ---
+  duration_ms: 1364.891491
+  type: 'test'
+  ...
+# Subtest: a normalized ticket needs no --provider; a raw payload without one is refused without writing
+ok 136 - a normalized ticket needs no --provider; a raw payload without one is refused without writing
+  ---
+  duration_ms: 1605.903618
+  type: 'test'
+  ...
+# Subtest: a ticket reference without --fetch stays offline and explains both paths
+ok 137 - a ticket reference without --fetch stays offline and explains both paths
+  ---
+  duration_ms: 784.39167
+  type: 'test'
+  ...
+# Subtest: re-importing a ticket creates a new source that names the previous one; the earlier source never changes
+ok 138 - re-importing a ticket creates a new source that names the previous one; the earlier source never changes
+  ---
+  duration_ms: 1300.002223
+  type: 'test'
+  ...
+# Subtest: --work attaches like intake add: impact after intent is fixed, and DONE work needs --reason
+ok 139 - --work attaches like intake add: impact after intent is fixed, and DONE work needs --reason
+  ---
+  duration_ms: 9209.36157
+  type: 'test'
+  ...
+# Subtest: --attachment preserves agent-saved attachment files as their own linked sources
+ok 140 - --attachment preserves agent-saved attachment files as their own linked sources
+  ---
+  duration_ms: 723.609162
+  type: 'test'
+  ...
+# Subtest: the Brownfield understanding gate refuses a new ticket intake before any write
+ok 141 - the Brownfield understanding gate refuses a new ticket intake before any write
+  ---
+  duration_ms: 687.526959
+  type: 'test'
+  ...
+# Subtest: --fetch (GitHub) issues only GET requests with the env token, which never reaches state or output
+ok 142 - --fetch (GitHub) issues only GET requests with the env token, which never reaches state or output
+  ---
+  duration_ms: 1179.648615
+  type: 'test'
+  ...
+# Subtest: --fetch --attachments (Jira) downloads attachments from the same site as their own sources
+ok 143 - --fetch --attachments (Jira) downloads attachments from the same site as their own sources
+  ---
+  duration_ms: 835.834565
+  type: 'test'
+  ...
+# Subtest: --fetch without credentials names the variable and writes nothing
+ok 144 - --fetch without credentials names the variable and writes nothing
+  ---
+  duration_ms: 572.678778
+  type: 'test'
+  ...
+# Subtest: --fetch (Azure DevOps) reads the work item and its comments with the PAT
+ok 145 - --fetch (Azure DevOps) reads the work item and its comments with the PAT
+  ---
+  duration_ms: 711.134089
+  type: 'test'
+  ...
+# Subtest: credentials only go to the hosted tracker or an explicitly configured host — never to a host named by a ticket URL
+ok 146 - credentials only go to the hosted tracker or an explicitly configured host — never to a host named by a ticket URL
+  ---
+  duration_ms: 2221.873724
+  type: 'test'
+  ...
+# Subtest: GitHub attachments download only from GitHub attachment hosts, never from look-alikes
+ok 147 - GitHub attachments download only from GitHub attachment hosts, never from look-alikes
+  ---
+  duration_ms: 1.589117
+  type: 'test'
+  ...
+# Subtest: no other command touches the network: init, start, route, intake, ticket import, verify, brief, status, doctor, finish
+ok 148 - no other command touches the network: init, start, route, intake, ticket import, verify, brief, status, doctor, finish
+  ---
+  duration_ms: 7693.940099
+  type: 'test'
+  ...
+# Subtest: config: requirements.providers is validated, and credentials are refused in config
+ok 149 - config: requirements.providers is validated, and credentials are refused in config
+  ---
+  duration_ms: 692.043723
+  type: 'test'
+  ...
+# Subtest: --fetch does not hold the workspace lock during the network request (v1.2.0)
+ok 150 - --fetch does not hold the workspace lock during the network request (v1.2.0)
+  ---
+  duration_ms: 1148.365288
+  type: 'test'
+  ...
+# Subtest: the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+ok 151 - the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+  ---
+  duration_ms: 45.946664
+  type: 'test'
+  ...
+# Subtest: config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+ok 152 - config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+  ---
+  duration_ms: 4.969458
+  type: 'test'
+  ...
+# Subtest: resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+ok 153 - resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+  ---
+  duration_ms: 290.721411
+  type: 'test'
+  ...
+# Subtest: tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+ok 154 - tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+  ---
+  duration_ms: 2375.74827
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 155 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 600.243195
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 156 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 2.97313
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 157 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 9.10168
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 158 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 4.781935
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 159 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 8862.878371
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 160 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 1214.74702
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 161 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 952.203396
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 162 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 1459.098059
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 163 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 1267.26115
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 164 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2811.455707
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 165 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 1043.18084
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 166 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 726.717243
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 167 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 991.540242
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 168 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 664.914924
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 169 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 183.392618
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 170 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 1624.321141
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 171 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 1025.819314
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 172 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1364.309532
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 173 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 1986.387222
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 174 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 3547.59232
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 175 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1864.471101
+  type: 'test'
+  ...
+# Subtest: several sources: listed side by side, a failing one never hides the others, pulls name their source
+ok 176 - several sources: listed side by side, a failing one never hides the others, pulls name their source
+  ---
+  duration_ms: 2611.362624
+  type: 'test'
+  ...
+# Subtest: decideReadiness: enforced, accepted, needs-human and not-ready
+ok 177 - decideReadiness: enforced, accepted, needs-human and not-ready
+  ---
+  duration_ms: 3.85152
+  type: 'test'
+  ...
+# Subtest: configured readiness: a human-set label is accepted without being called approved; an automation-set or unknown marker waits for a person
+ok 178 - configured readiness: a human-set label is accepted without being called approved; an automation-set or unknown marker waits for a person
+  ---
+  duration_ms: 3159.082055
+  type: 'test'
+  ...
+# Subtest: human-in-yallaflow policy: every configured ticket waits for a person, even with a human actor
+ok 179 - human-in-yallaflow policy: every configured ticket waits for a person, even with a human actor
+  ---
+  duration_ms: 502.213998
+  type: 'test'
+  ...
+# Subtest: the registry names Tasks Sys with enforced approval and an atomic claim
+ok 180 - the registry names Tasks Sys with enforced approval and an atomic claim
+  ---
+  duration_ms: 5.924469
+  type: 'test'
+  ...
+# Subtest: readiness, identity and scope come from the tracker payload
+ok 181 - readiness, identity and scope come from the tracker payload
+  ---
+  duration_ms: 2.383058
+  type: 'test'
+  ...
+# Subtest: a missing capability is refused with a plain reason
+ok 182 - a missing capability is refused with a plain reason
+  ---
+  duration_ms: 4.19567
+  type: 'test'
+  ...
+1..182
+# tests 182
+# suites 0
+# pass 182
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46690.624669

@@ -1,0 +1,45 @@
+{
+  "id": "PF-0214",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Project Intelligence investigation and visual proposal: investigate the knowledge system (understanding, baseline, memory facts, evidence, freshness, review, editing, agent updates, work links, sharing, security) and the Project Knowledge page issues; propose an Overview, Architecture, Business Flows, Modules, Technology Stack and Knowledge Review experience, a diagram and flow generation approach and a review workflow; interactive HTML prototypes and a report under research/project-intelligence/; no application code, knowledge or approval state changes",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T12:25:45.675Z",
+  "updatedAt": "2026-12-01T12:42:03.880Z",
+  "title": "Project Intelligence investigation and visual proposal: investigate the knowledge system (understanding, baseline, memory facts, evidence, freshness, review, editing, agent updates, work links, sharing, security) and the Project Knowledge page issues; propose an Overview, Architecture, Business Flows, Modules, Technology Stack and Knowledge Review experience, a diagram and flow generation approach and a review workflow; interactive HTML prototypes and a report under research/project-intelligence/; no application code, knowledge or approval state changes",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T12:25:45.754Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T12:42:03.880Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

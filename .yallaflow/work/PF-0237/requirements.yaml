@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Structured product, module and business-flow knowledge is stored as project-memory facts with a validated body; freshness, history and sharing are reused.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Agents draft structured knowledge; only a human approval promotes it.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Agents record review proposals bound to evidence revisions; a human applies or declines them individually or in a batch, and a changed revision refuses the proposal.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Review planning groups facts by shared changed evidence so each file is read once.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "Symbol and range evidence carries a narrow fingerprint used for freshness, with file-level fallback and no silent upgrade.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "Older YallaFlow versions never silently misread or skip 1.6.0 records: schema v3 when needed, and the Shared Project minimum-version guard.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "knowledge draft validates a business-flow, module or product body (refusing unknown fields, missing evidence on non-inferred steps, oversized text) and records a pending candidate whose evidence is the union of its references.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "An approved structured fact keeps its body, appears in context show, brief, context related and the projection, and becomes MAY_BE_STALE when a cited file changes.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "approve-draft promotes, reject-draft rejects with a reason, a draft with --supersedes replaces an approved flow; nothing is promoted without approve-draft.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "propose-review records P-### with verdict, reasoning, evidence and the sha256 of each evidence file; correct needs a summary and evidence.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-003",
+      "statement": "apply-proposal of a valid proposal reconfirms the fact without separate diff review, recording the proposal as the review; correct/dispute/retire proposals use the existing transitions.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-003",
+      "statement": "apply-proposal is refused for a proposal whose fact or bound evidence changed since it was recorded; batch apply reports each proposal and applies the others; decline-proposal records a reason.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-004",
+      "statement": "review-plan groups the selected or stale facts by changed evidence file with changed-line counts and an estimate, each file listed once.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-008",
+      "requirement": "REQ-005",
+      "statement": "Evidence cited as path#Symbol or path:a-b records a fingerprint; edits elsewhere in the file keep the fact FRESH; an edit inside the symbol or range makes it MAY_BE_STALE; a moved range is found by content; a missing symbol is stale evidence.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-009",
+      "requirement": "REQ-005",
+      "statement": "Evidence without a fingerprint keeps the file-level freshness; existing evidence is not upgraded silently.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-010",
+      "requirement": "REQ-006",
+      "statement": "The ledger stays at its schema until a 1.6.0 record is written, then v3; YallaFlow 1.5.5 refuses it.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-011",
+      "requirement": "REQ-006",
+      "statement": "In a Shared Project, staging a 1.6.0-only change below minimumVersion 1.6.0 is refused without --accept-minimum-version 1.6.0 and writes nothing; with it, the raise and the staging are written together and 1.5.5 refuses to change the project.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    },
+    {
+      "id": "AC-012",
+      "requirement": "REQ-002",
+      "statement": "Bodies, reasoning and notes are redacted before being written; approval and application record the decision provenance.",
+      "provenance": [
+        {
+          "type": "specification",
+          "section": "Functional Requirements and Business Rules"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-01T18:13:05.017Z",
+      "updatedAt": "2026-12-01T18:13:05.017Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-006",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-008",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-009",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-010",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-011",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-012",
+      "at": "2026-12-01T18:13:05.017Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-01T18:13:05.017Z"
+}

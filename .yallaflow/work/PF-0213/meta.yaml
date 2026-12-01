@@ -1,0 +1,45 @@
+{
+  "id": "PF-0213",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Phase 3 Ticket Hub high-fidelity visual previews (static HTML under research/ticket-hub/previews/ using the production console design; all states; illustrative multi-provider) for owner approval; no console code changes",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T12:22:49.480Z",
+  "updatedAt": "2026-12-01T12:33:11.519Z",
+  "title": "Phase 3 Ticket Hub high-fidelity visual previews (static HTML under research/ticket-hub/previews/ using the production console design; all states; illustrative multi-provider) for owner approval; no console code changes",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T12:22:49.600Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T12:33:11.519Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

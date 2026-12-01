@@ -6,7 +6,7 @@ import { gitHead } from '../core/git.js';
 import { listVerificationRuns } from '../core/evidence.js';
 import { isWorkId } from '../core/ids.js';
 import { appliedTransition, findFact, loadContextLedger, mutateContextLedger } from '../context/ledger.js';
-import { FACT_ID_PATTERN } from '../context/constants.js';
+import { FACT_ID_PATTERN, RELATION_TYPES, isActiveFact } from '../context/constants.js';
 import { normalizeEvidenceRefs } from '../context/evidence.js';
 import { CONTEXT_TARGETS } from '../knowledge/constants.js';
 import { loadWorkKnowledge, writeKnowledgeLedger, updateReviewStatus } from '../knowledge/store.js';
@@ -44,7 +44,7 @@ const MEMORY_FIELDS = new Set(['schemaVersion', 'workId', 'createdBy', 'contextB
 const BASE_FIELDS = new Set(['ledgerFingerprint', 'contextSchemaVersion', 'factCount', 'facts', 'gitCommit', 'branch', 'capturedAt', 'capturedLate']);
 const STAGED_FIELDS = new Set(['candidate', 'stagedAt', 'actor', 'branch', 'relation']);
 const INTEGRATION_FIELDS = new Set(['candidate', 'factId', 'action', 'integratedAt', 'branch', 'ledgerFingerprint']);
-export const INTEGRATION_ACTIONS = Object.freeze(['introduced', 'superseded', 'reconfirmed', 'disputed', 'merged-duplicate']);
+export const INTEGRATION_ACTIONS = Object.freeze(['introduced', 'superseded', 'reconfirmed', 'disputed', 'retired', 'merged-duplicate']);
 
 export function memoryFilePath(root, workId) {
   return path.join(workspacePath(root), 'work', workId, 'memory.yaml');
@@ -69,7 +69,7 @@ async function writeWorkMemory(root, record) {
 // needs no Git (gitCommit is informational and null outside Git).
 export async function captureContextBase(root, now = new Date().toISOString()) {
   const { exists: hasLedger, ledger } = await loadContextLedger(root);
-  const live = ledger.facts.filter((fact) => fact.state !== 'superseded');
+  const live = ledger.facts.filter(isActiveFact);
   return {
     ledgerFingerprint: ledgerFingerprint(ledger),
     contextSchemaVersion: hasLedger ? ledger.schemaVersion : null,
@@ -107,10 +107,10 @@ export function diffAgainstBase(base, ledger) {
   for (const [id, fingerprint] of Object.entries(base?.facts ?? {})) {
     const fact = current.get(id);
     if (!fact) changed.push({ id, change: 'missing' });
-    else if (factFingerprint(fact) !== fingerprint) changed.push({ id, change: fact.state === 'superseded' ? `superseded by ${fact.supersededBy}` : fact.state === 'disputed' ? 'disputed' : 'updated', area: fact.area });
+    else if (factFingerprint(fact) !== fingerprint) changed.push({ id, change: fact.state === 'superseded' ? `superseded by ${fact.supersededBy}` : fact.state === 'retired' ? 'retired' : fact.state === 'disputed' ? 'disputed' : 'updated', area: fact.area });
   }
   const known = new Set(Object.keys(base?.facts ?? {}));
-  const added = ledger.facts.filter((fact) => fact.state !== 'superseded' && !known.has(fact.id) && !(fact.supersedes ?? []).some((id) => known.has(id)))
+  const added = ledger.facts.filter((fact) => isActiveFact(fact) && !known.has(fact.id) && !(fact.supersedes ?? []).some((id) => known.has(id)))
     .map((fact) => ({ id: fact.id, area: fact.area }));
   return {
     unchanged: base?.ledgerFingerprint === ledgerFingerprint(ledger),
@@ -176,7 +176,7 @@ export async function collectPendingDeltas(root) {
 //   introduce         independent new knowledge
 //   duplicate         exactly the same statement already exists as a current fact in that area → recorded as an
 //                     additional origin of that fact (mechanically provable; nothing semantic is inferred)
-//   supersede | reconfirm | dispute   the related fact is unchanged since the Agent related to it
+//   supersede | reconfirm | dispute | retire   the related fact is unchanged since the Agent related to it
 //   blocked           reconciliation required (see blocker codes below); nothing is applied for it
 //
 // Blocker codes:
@@ -213,7 +213,10 @@ export function planIntegration(ledger, pending) {
   for (const [factId, group] of byFact) {
     const works = new Set(group.map((item) => item.workId));
     const changing = group.some((item) => item.relation.type !== 'reconfirms');
-    if ((works.size > 1 && changing) || (group.length > 1 && new Set(group.map((item) => item.relation.type)).size > 1)) {
+    // PF-0232 review: one work changing the same fact twice (e.g. two staged retirements) is a
+    // competing update too; applying both would abort the whole integration.
+    const repeatedChange = group.filter((item) => item.relation.type !== 'reconfirms').length > 1;
+    if ((works.size > 1 && changing) || repeatedChange || (group.length > 1 && new Set(group.map((item) => item.relation.type)).size > 1)) {
       for (const item of group) {
         const others = group.filter((other) => other !== item).map((other) => `${other.workId} ${other.candidateId} (${other.relation.type})`);
         item.blockers.push({ code: 'competing-update', message: `${factId} is also changed by ${others.join(', ')} — parallel work disagrees about this fact` });
@@ -232,10 +235,10 @@ export function planIntegration(ledger, pending) {
       } else if (!item.relation.factFingerprint) {
         item.blockers.push({ code: 'no-base', message: `${item.relation.factId} was related without a recorded fingerprint, so a parallel change cannot be ruled out` });
       } else if (factFingerprint(fact) !== item.relation.factFingerprint) {
-        const now = fact.state === 'superseded' ? `superseded by ${fact.supersededBy}` : fact.state === 'disputed' ? 'now disputed' : 'updated (e.g. reconfirmed with new evidence)';
+        const now = fact.state === 'superseded' ? `superseded by ${fact.supersededBy}` : fact.state === 'retired' ? 'now retired' : fact.state === 'disputed' ? 'now disputed' : 'updated (e.g. reconfirmed with new evidence)';
         item.blockers.push({ code: 'changed-since-base', message: `${item.relation.factId} changed after this work related to it — ${now}` });
       }
-      if (!item.blockers.length) item.action = { supersedes: 'supersede', reconfirms: 'reconfirm', disputes: 'dispute' }[item.relation.type];
+      if (!item.blockers.length) item.action = { supersedes: 'supersede', reconfirms: 'reconfirm', disputes: 'dispute', retires: 'retire' }[item.relation.type];
     } else if (!item.blockers.length) {
       const existing = ledger.facts.find((fact) => fact.state === 'current' && fact.area === item.kind && sameStatement(fact.summary, item.summary));
       const earlier = plannedNew.find((other) => other.kind === item.kind && sameStatement(other.summary, item.summary));
@@ -251,6 +254,20 @@ export function planIntegration(ledger, pending) {
       }
     }
     if (item.blockers.length) item.action = 'blocked';
+  }
+  // PF-0232 review: a re-assertion (duplicate) of a fact that other pending work supersedes,
+  // disputes or retires competes with that change; neither order is safe to apply.
+  const ending = items.filter((item) => item.relation && ['supersedes', 'retires', 'disputes'].includes(item.relation.type) && item.action !== 'already-applied');
+  for (const item of items) {
+    if (item.action !== 'duplicate' || !/^CTX-/.test(item.duplicateOf ?? '')) continue;
+    const rivals = ending.filter((other) => other.relation.factId === item.duplicateOf);
+    if (!rivals.length) continue;
+    item.blockers.push({ code: 'competing-update', message: `${item.duplicateOf} is re-asserted here while ${rivals.map((other) => `${other.workId} ${other.candidateId} (${other.relation.type})`).join(', ')} changes it — parallel work disagrees about this fact` });
+    item.action = 'blocked';
+    for (const other of rivals) {
+      other.blockers.push({ code: 'competing-update', message: `${item.duplicateOf} is re-asserted by ${item.workId} ${item.candidateId} — parallel work disagrees about this fact` });
+      other.action = 'blocked';
+    }
   }
   return {
     items,
@@ -315,9 +332,10 @@ export async function integrateSharedMemory(root, { onlyWorkIds = null, dryRun =
         Object.assign(entry, { factId: done.id, action: appliedAction(done, origin) });
         continue;
       }
-      const input = { area: candidate.kind, summary: candidate.summary, confidence: candidate.confidence, provenance: candidate.provenance, evidence, origin };
+      const input = { area: candidate.kind, summary: candidate.summary, confidence: candidate.confidence, provenance: candidate.provenance, evidence, origin, ...(candidate.body ? { body: candidate.body } : {}) };
       if (item.action === 'duplicate') {
         const same = ops.ledger.facts.find((fact) => fact.state === 'current' && fact.area === candidate.kind && sameStatement(fact.summary, candidate.summary));
+        if (!same) throw new Error(`${item.workId} ${item.candidateId} re-asserts a fact that is no longer current; run yallaflow shared status and revalidate it. Nothing was integrated.`);
         ops.attachOrigin(same.id, origin, 'reconfirmed');
         Object.assign(entry, { factId: same.id, action: 'merged-duplicate' });
       } else if (item.action === 'introduce') {
@@ -328,6 +346,8 @@ export async function integrateSharedMemory(root, { onlyWorkIds = null, dryRun =
         Object.assign(entry, { factId: ops.reconfirm(item.relation.factId, { evidence, confidence: candidate.confidence, origin }).fact.id, action: 'reconfirmed' });
       } else if (item.action === 'dispute') {
         Object.assign(entry, { factId: ops.dispute(item.relation.factId, { summary: candidate.summary, evidence, origin }).fact.id, action: 'disputed' });
+      } else if (item.action === 'retire') {
+        Object.assign(entry, { factId: ops.retire(item.relation.factId, { reason: candidate.summary, origin }).fact.id, action: 'retired' });
       }
     }
   }, at);
@@ -393,7 +413,7 @@ function appliedAction(fact, origin) {
   const origins = fact.origins ?? (fact.origin ? [fact.origin] : []);
   if (same(origins[0])) return (fact.supersedes ?? []).length ? 'superseded' : 'introduced';
   if (origins.slice(1).some(same)) return 'merged-duplicate';
-  const event = [...(fact.history ?? [])].reverse().find((item) => same(item) && ['reconfirmed', 'disputed'].includes(item.action));
+  const event = [...(fact.history ?? [])].reverse().find((item) => same(item) && ['reconfirmed', 'disputed', 'retired'].includes(item.action));
   return event?.action ?? 'introduced';
 }
 
@@ -442,7 +462,7 @@ export function validateWorkMemory(record, workId) {
       if (seen.has(entry?.candidate)) errors.push(`${label} stages ${entry.candidate} twice.`);
       seen.add(entry?.candidate);
       errors.push(...validateActor(entry?.actor, `${label} staged ${entry?.candidate}`));
-      if (entry?.relation !== undefined && (!['supersedes', 'reconfirms', 'disputes'].includes(entry.relation?.type) || !FACT_ID_PATTERN.test(entry.relation?.factId ?? ''))) {
+      if (entry?.relation !== undefined && (!RELATION_TYPES.includes(entry.relation?.type) || !FACT_ID_PATTERN.test(entry.relation?.factId ?? ''))) {
         errors.push(`${label} staged ${entry.candidate} has a malformed relation.`);
       }
     }

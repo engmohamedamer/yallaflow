@@ -1,0 +1,47 @@
+{
+  "id": "PF-0205",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "The console updates the tracker ticket by itself: when a work item pulled from the tracker becomes DONE (or is closed), the running console runs yallaflow tracker sync for it once, with the same rules as the manual button (write-back on, ticket still held, same tracker); a failure is shown and not retried until the item changes or the developer presses Update the ticket now",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-01T09:16:06.538Z",
+  "updatedAt": "2026-12-01T09:35:15.397Z",
+  "title": "The console updates the tracker ticket by itself: when a work item pulled from the tracker becomes DONE (or is closed), the running console runs yallaflow tracker sync for it once, with the same rules as the manual button (write-back on, ticket still held, same tracker); a failure is shown and not retried until the item changes or the developer presses Update the ticket now",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-01T09:16:06.598Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 9,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-01T09:35:15.397Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003"
+      ]
+    }
+  ]
+}

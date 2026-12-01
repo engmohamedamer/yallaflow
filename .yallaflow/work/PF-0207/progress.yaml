@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:38:45.913Z",
+      "completedAt": "2026-12-01T10:38:46.124Z",
+      "summary": "Read the tracker integration end to end: src/tracker/*, src/commands/inbox.js, src/commands/tracker.js, src/intake/providers/* (registry + tracker-api/github/jira/azure-devops adapters), src/intake/ticket.js, src/console/inbox.js, src/console/autosync.js, finish trackerFollowUp, console Approved tickets page, docs/tracker-inbox.md, tests; and the Tasks Sys server side read-only (~/Amasi/DockerApps/tasks routes/api.php, EngineeringTaskController, TaskApprovalController, EngineeringWorkflow). Found: provider-neutral intake layer exists (4 adapters), but inbox/tracker/connection/ledger/autosync are tracker-api only (single connection, numeric ids). Gap: attachments of a pulled ticket are not downloaded when the token comes from the user connection (attachmentRequest needs config.baseUrl + env token).",
+      "evidence": [
+        "src/tracker/config.js",
+        "src/intake/providers/tracker-api.js",
+        "src/commands/inbox.js"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:42:53.517Z",
+      "completedAt": "2026-12-01T10:42:53.707Z",
+      "summary": "Attachment defect isolated to src/intake/providers/tracker-api.js attachmentRequest: with the saved user connection rawConfig is {} so new URL('') throws Invalid URL; reproduced with a node one-liner. Not fixed (investigation is read-only).",
+      "evidence": [
+        "src/intake/providers/tracker-api.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T10:42:53.911Z",
+      "completedAt": "2026-12-01T10:42:54.117Z",
+      "summary": "Targeted tracker/ticket tests pass 46/46 (V-001); server contract checked by reading Tasks Sys source; findings in research/ticket-hub/README.md.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T10:42:54.117Z"
+}

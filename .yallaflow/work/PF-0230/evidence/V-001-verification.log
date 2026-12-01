@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+ok 1 - context list --json: every fact with freshness, changed evidence, flags, origins and supersession
+  ---
+  duration_ms: 543.123697
+  type: 'test'
+  ...
+# Subtest: fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+ok 2 - fact browser filter: need care counts each fact once; search covers evidence and work items; pages are bounded
+  ---
+  duration_ms: 207.110983
+  type: 'test'
+  ...
+# Subtest: console GET /facts: token required, paged and filtered, read-only
+ok 3 - console GET /facts: token required, paged and filtered, read-only
+  ---
+  duration_ms: 316.47299
+  type: 'test'
+  ...
+# Subtest: console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+ok 4 - console page: the fact browser replaces the 12-per-area care table and keeps its search focus
+  ---
+  duration_ms: 22.811863
+  type: 'test'
+  ...
+# Subtest: AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+ok 5 - AC-001: context show --json gives each evidence file its own status, revision and change size, plus lineage and history
+  ---
+  duration_ms: 486.275831
+  type: 'test'
+  ...
+# Subtest: AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+ok 6 - AC-002/AC-004: the diff masks secret values by default, reveals them on request, carries its revision, and writes nothing
+  ---
+  duration_ms: 877.73652
+  type: 'test'
+  ...
+# Subtest: AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+ok 7 - AC-003: refusals (not evidence, escape, symlink out, secret files, binary) and honest pages and history
+  ---
+  duration_ms: 2045.105876
+  type: 'test'
+  ...
+# Subtest: AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+ok 8 - AC-005: console read routes need the token, return the CLI documents uncached, and offer no write
+  ---
+  duration_ms: 887.782038
+  type: 'test'
+  ...
+# Subtest: overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+ok 9 - overview: evidence-based stack with declared / detected / inferred kept apart; no secret is read
+  ---
+  duration_ms: 327.569711
+  type: 'test'
+  ...
+# Subtest: overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+ok 10 - overview: greenfield intent, a legacy workspace and a damaged ledger all yield a valid document
+  ---
+  duration_ms: 840.52502
+  type: 'test'
+  ...
+# Subtest: overview: memory facts come with confidence and mechanical freshness
+ok 11 - overview: memory facts come with confidence and mechanical freshness
+  ---
+  duration_ms: 178.215819
+  type: 'test'
+  ...
+# Subtest: composeImages: tags, digests, quotes and variables
+ok 12 - composeImages: tags, digests, quotes and variables
+  ---
+  duration_ms: 1.66748
+  type: 'test'
+  ...
+# Subtest: console: GET overview is token-protected, read-only and returns the contract
+ok 13 - console: GET overview is token-protected, read-only and returns the contract
+  ---
+  duration_ms: 338.325316
+  type: 'test'
+  ...
+# Subtest: overview: need care counts each fact once, all eight areas are present, and the totals add up
+ok 14 - overview: need care counts each fact once, all eight areas are present, and the totals add up
+  ---
+  duration_ms: 550.345872
+  type: 'test'
+  ...
+# Subtest: console: the need-care number comes from the Core, and every area has a label
+ok 15 - console: the need-care number comes from the Core, and every area has a label
+  ---
+  duration_ms: 19.432767
+  type: 'test'
+  ...
+# Subtest: overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+ok 16 - overview: stack components merge sources, a dependency-only language has a null count, fixtures are flagged
+  ---
+  duration_ms: 421.464058
+  type: 'test'
+  ...
+# Subtest: overview: a .ts file count and the typescript dependency become one TypeScript row
+ok 17 - overview: a .ts file count and the typescript dependency become one TypeScript row
+  ---
+  duration_ms: 199.241052
+  type: 'test'
+  ...
+# Subtest: console: the stack reads merged components, names services, and never prints a missing count
+ok 18 - console: the stack reads merged components, names services, and never prints a missing count
+  ---
+  duration_ms: 15.219975
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4682.641673

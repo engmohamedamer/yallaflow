@@ -19,7 +19,13 @@ export const GATE_NAMES = Object.freeze([
   // legacy-context reconciliation plan always requires an explicit human approval via
   // `yallaflow context reconcile approve`, which binds the approval to the exact plan
   // content (a generic `approve --stage reconciliation` is refused).
-  'reconciliation'
+  'reconciliation',
+  // 'ticket-readiness' (1.6.0, PF-0219): a person confirms that a pulled ticket is ready for
+  // development when its source's readiness is a configured marker that YallaFlow cannot
+  // trust (set by YallaFlow's own account, no known actor, or a project that asks every
+  // time). Requested by `inbox pull` and enforced in every mode for that work item only;
+  // never part of a mode's stage-exit checks.
+  'ticket-readiness'
 ]);
 
 const ALL_FALSE = Object.freeze(Object.fromEntries(GATE_NAMES.map((name) => [name, false])));

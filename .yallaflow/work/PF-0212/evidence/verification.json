@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "f=research/ticket-hub/phase-2-plan.md; for h in \"## 3. The\" \"## 4. Connection\" \"## 5. Readiness\" \"## 6. Identity\" \"## 7. Pagination\" \"## 8. Migration\" \"## 9. Work items\" \"## 11. Decisions\"; do grep -q \"^$h\" $f || exit 1; done; ! grep -qiE \"token\\\"?: *\\\"[A-Za-z0-9|]{12,}\" $f",
+      "executionMode": "shell",
+      "executable": "f=research/ticket-hub/phase-2-plan.md; for h in \"## 3. The\" \"## 4. Connection\" \"## 5. Readiness\" \"## 6. Identity\" \"## 7. Pagination\" \"## 8. Migration\" \"## 9. Work items\" \"## 11. Decisions\"; do grep -q \"^$h\" $f || exit 1; done; ! grep -qiE \"token\\\"?: *\\\"[A-Za-z0-9|]{12,}\" $f",
+      "args": [],
+      "displayCommand": "f=research/ticket-hub/phase-2-plan.md; for h in \"## 3. The\" \"## 4. Connection\" \"## 5. Readiness\" \"## 6. Identity\" \"## 7. Pagination\" \"## 8. Migration\" \"## 9. Work items\" \"## 11. Decisions\"; do grep -q \"^$h\" $f || exit 1; done; ! grep -qiE \"token\\\"?: *\\\"[A-Za-z0-9|]{12,}\" $f",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T12:24:01.448Z",
+      "finishedAt": "2026-12-01T12:24:01.472Z",
+      "verifiedAt": "2026-12-01T12:24:01.472Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

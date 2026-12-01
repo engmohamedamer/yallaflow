@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-01T18:10:43.313Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "Modules by source root with files, languages, entry points, dependsOn/dependents from imports; edges basis detected with samples (test 1, 2).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intelligence/derive.js",
+              "contentHash": "sha256:e16ab60879fd9864e6d5799f3e59a7bd4926af80daccbaecd0f35167c94b1330",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/intelligence-derive.test.js test/overview.test.js (passed)",
+              "workId": "PF-0236",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Ruby module listed with dependencyData none and scan.unparsed reports .rb (test 2).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/intelligence-derive.test.js",
+              "contentHash": "sha256:903905cfe84fde9dd6dea25f8c64b307bab01cb6bece2ff84a64f2afe4feb47c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/intelligence-derive.test.js test/overview.test.js (passed)",
+              "workId": "PF-0236",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "dependencies[].used true/false/null; externals from known packages; one row per dependency (test 1).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intelligence/derive.js",
+              "contentHash": "sha256:e16ab60879fd9864e6d5799f3e59a7bd4926af80daccbaecd0f35167c94b1330",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/intelligence-derive.test.js test/overview.test.js (passed)",
+              "workId": "PF-0236",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Facts linked by evidence path; node_modules, fixtures and symlinks skipped; .env never read (test 3).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/intelligence-derive.test.js",
+              "contentHash": "sha256:903905cfe84fde9dd6dea25f8c64b307bab01cb6bece2ff84a64f2afe4feb47c",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/intelligence-derive.test.js test/overview.test.js (passed)",
+              "workId": "PF-0236",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "MAX_SOURCE_FILES and MAX_FILE_BYTES caps; scan.truncated and unreadable reported.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/intelligence/derive.js",
+              "contentHash": "sha256:e16ab60879fd9864e6d5799f3e59a7bd4926af80daccbaecd0f35167c94b1330",
+              "gitCommit": "bbecef1e65e1908af193c201e4ee887199e70cf8",
+              "workingTree": "untracked"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-01T18:10:43.313Z"
+}

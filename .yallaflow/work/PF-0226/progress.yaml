@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:33:46.689Z",
+      "completedAt": "2026-12-01T13:33:46.689Z",
+      "summary": "Two incidents traced to guessed sequential ids; no session binding in Core (transitions.js:29-45, checkpoint.js:9,26, verify.js:52,154); id-less commands share state.activeWork per checkout; damage is limited (append-only, gates) but not prevented; options A/B/C recorded in work.md",
+      "evidence": [
+        "src/core/transitions.js:29-45"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:33:52.879Z",
+      "completedAt": "2026-12-01T13:33:52.879Z",
+      "summary": "Root cause of both incidents: ids guessed instead of read from command output, and no Core check that the acting session created or holds the item; not a defect in a single command",
+      "evidence": [
+        "src/core/workspace.js:147-153"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-01T13:34:03.609Z",
+      "completedAt": "2026-12-01T13:34:03.609Z",
+      "summary": "Reproduced read-only: every mutating command resolves an explicit id or the shared activeWork with no session check, and no session-ownership field exists in src/core or src/commands",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-01T13:34:03.609Z"
+}

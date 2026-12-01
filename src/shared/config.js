@@ -123,8 +123,9 @@ export function validateRequirementsConfig(block) {
   if (block === undefined) return [];
   if (!block || typeof block !== 'object' || Array.isArray(block)) return ['config.yaml requirements must be an object.'];
   const errors = [];
-  const extra = Object.keys(block).filter((key) => key !== 'providers');
+  const extra = Object.keys(block).filter((key) => key !== 'providers' && key !== 'sources');
   if (extra.length) errors.push(`config.yaml requirements has unknown field(s): ${extra.join(', ')}.`);
+  if (block.sources !== undefined) errors.push(...ticketSourceErrors(block.sources, block.providers));
   if (block.providers === undefined) return errors;
   if (!block.providers || typeof block.providers !== 'object' || Array.isArray(block.providers)) return [...errors, 'config.yaml requirements.providers must be an object.'];
   for (const [provider, settings] of Object.entries(block.providers)) {
@@ -142,6 +143,53 @@ export function validateRequirementsConfig(block) {
     if (settings[field] !== undefined && !/^https?:\/\/[^\s]+$/.test(String(settings[field]))) errors.push(`config.yaml requirements.providers.${provider}.${field} must be an http(s) URL.`);
     if (provider === 'tracker-api') errors.push(...trackerSettingErrors(settings));
   }
+  return errors;
+}
+
+// 1.6.0 (PF-0217) Ticket Hub sources, shared with the team (never a credential):
+//   requirements:
+//     sources:
+//       - { id: tasks, provider: tracker-api, baseUrl, name?, scope: { boardId },
+//           readiness: { kind: enforced }, writeBack?, doneState?, tokenVariable? }
+// id is the portable key a project chooses (the same on every machine). The legacy
+// providers["tracker-api"] entry is read as source id "tracker-api", so ids must not repeat.
+// Known source providers are listed here (src/tracker/sources/index.js holds the modules).
+export const TICKET_SOURCE_PROVIDERS = Object.freeze(['tracker-api']);
+const SOURCE_FIELDS = new Set(['id', 'provider', 'baseUrl', 'name', 'scope', 'readiness', 'writeBack', 'doneState', 'tokenVariable']);
+const ENFORCED_READINESS = Object.freeze({ 'tracker-api': true });
+
+function ticketSourceErrors(sources, providers) {
+  if (!Array.isArray(sources)) return ['config.yaml requirements.sources must be a list.'];
+  const errors = [];
+  const ids = new Set(providers && typeof providers === 'object' && providers['tracker-api'] ? ['tracker-api'] : []);
+  sources.forEach((entry, index) => {
+    const at = `config.yaml requirements.sources[${index}]`;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return errors.push(`${at} must be an object.`);
+    const unknown = Object.keys(entry).filter((key) => !SOURCE_FIELDS.has(key));
+    if (unknown.length) errors.push(`${at} has unknown field(s): ${unknown.join(', ')} (credentials never belong in config; each developer connects with their own token).`);
+    if (typeof entry.id !== 'string' || !/^[a-z][a-z0-9-]{0,39}$/.test(entry.id)) errors.push(`${at}.id must be a short lower-case name (letters, digits, dashes), for example "tasks".`);
+    else if (ids.has(entry.id)) errors.push(`${at}.id "${entry.id}" is used twice${entry.id === 'tracker-api' ? ' (the providers["tracker-api"] entry already uses it)' : ''}.`);
+    else ids.add(entry.id);
+    if (!TICKET_SOURCE_PROVIDERS.includes(entry.provider)) {
+      errors.push(`${at}.provider must be one of: ${TICKET_SOURCE_PROVIDERS.join(', ')}.`);
+      return;
+    }
+    const { id: _id, provider: _provider, scope, readiness, ...settings } = entry;
+    if (scope !== undefined && (!scope || typeof scope !== 'object' || Array.isArray(scope) || Object.keys(scope).some((key) => key !== 'boardId'))) errors.push(`${at}.scope must be { "boardId": <number> }.`);
+    if (readiness !== undefined) {
+      const kind = readiness && typeof readiness === 'object' ? readiness.kind : undefined;
+      if (ENFORCED_READINESS[entry.provider] && kind !== 'enforced') errors.push(`${at}.readiness.kind must be "enforced" for ${entry.provider}: the tracker itself enforces approval.`);
+      else if (!['enforced', 'configured'].includes(kind)) errors.push(`${at}.readiness.kind must be "enforced" or "configured".`);
+      // PF-0219: who must confirm configured readiness (never the automation itself).
+      if (readiness?.approval !== undefined && (kind !== 'configured' || !['actor-evidence', 'human-in-yallaflow'].includes(readiness.approval))) errors.push(`${at}.readiness.approval must be "actor-evidence" or "human-in-yallaflow", and only with kind "configured".`);
+      const extraReadiness = readiness && typeof readiness === 'object' ? Object.keys(readiness).filter((key) => !['kind', 'approval', 'rule'].includes(key)) : [];
+      if (extraReadiness.length) errors.push(`${at}.readiness has unknown field(s): ${extraReadiness.join(', ')}.`);
+    }
+    if (entry.provider === 'tracker-api') {
+      if (settings.baseUrl !== undefined && !/^https?:\/\/[^\s]+$/.test(String(settings.baseUrl))) errors.push(`${at}.baseUrl must be an http(s) URL.`);
+      errors.push(...trackerSettingErrors({ ...settings, boardId: scope?.boardId }).map((message) => message.replace('config.yaml requirements.providers.tracker-api', at)));
+    }
+  });
   return errors;
 }
 

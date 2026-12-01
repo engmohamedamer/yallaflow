@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --check research/project-intelligence/prototype/app.js && node -e \"const fs=require('fs');const s=fs.readFileSync('research/project-intelligence/prototype/data.js','utf8');globalThis.window={};eval(s);const d=window.PI;if(d.facts.length<100||d.modules.length<20||d.flows.length!==6)process.exit(1);console.log('data ok',d.facts.length,d.modules.length,d.flows.length)\" && git diff --quiet HEAD -- .yallaflow/context/index.yaml || git status --short .yallaflow/context/index.yaml",
+      "executionMode": "shell",
+      "executable": "node --check research/project-intelligence/prototype/app.js && node -e \"const fs=require('fs');const s=fs.readFileSync('research/project-intelligence/prototype/data.js','utf8');globalThis.window={};eval(s);const d=window.PI;if(d.facts.length<100||d.modules.length<20||d.flows.length!==6)process.exit(1);console.log('data ok',d.facts.length,d.modules.length,d.flows.length)\" && git diff --quiet HEAD -- .yallaflow/context/index.yaml || git status --short .yallaflow/context/index.yaml",
+      "args": [],
+      "displayCommand": "node --check research/project-intelligence/prototype/app.js && node -e \"const fs=require('fs');const s=fs.readFileSync('research/project-intelligence/prototype/data.js','utf8');globalThis.window={};eval(s);const d=window.PI;if(d.facts.length<100||d.modules.length<20||d.flows.length!==6)process.exit(1);console.log('data ok',d.facts.length,d.modules.length,d.flows.length)\" && git diff --quiet HEAD -- .yallaflow/context/index.yaml || git status --short .yallaflow/context/index.yaml",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T12:41:51.400Z",
+      "finishedAt": "2026-12-01T12:41:51.562Z",
+      "verifiedAt": "2026-12-01T12:41:51.562Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}
