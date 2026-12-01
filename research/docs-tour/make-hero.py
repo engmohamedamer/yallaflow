@@ -1,7 +1,7 @@
 """Build docs/images/tour/hero.gif, the README's animated hero (PF-0076).
 
-Four real console screens from the tour (captured by capture.mjs), each with a caption band:
-a request moving, an item at work, an item done and proven, and the project running.
+Four real console screens from the 1.6.0 tour, each with a caption band: the Workspace board,
+a work item done and proven, Project knowledge, and the Agent Control Center.
 
 Usage: python3 research/docs-tour/make-hero.py   (needs Pillow and the Noto Sans fonts)
 """
@@ -23,10 +23,10 @@ BOLD = ImageFont.truetype(os.path.join(FONT_DIR, 'NotoSans-Bold.ttf'), 24)
 REGULAR = ImageFont.truetype(os.path.join(FONT_DIR, 'NotoSans-Regular.ttf'), 18)
 
 FRAMES = [
-    ('03-work-board-en', '1', 'Describe it in your words', 'Your agent picks it up. Every request moves, % from evidence.'),
-    ('04-item-in-progress-en', '2', 'Understand → Decide → Change → Verify', 'Each station hands off what it learned; the next step is always named.'),
-    ('05-item-done-en', '3', 'Done means proven', 'Verified with evidence, then remembered for the next session.'),
-    ('09-setup-running-en', '4', 'Press Start project', 'The agent proposed how it runs; you trusted it once. One page to run it.'),
+    ('10-workspace-en', '1', 'Every request on one board', 'Your agent picks it up. Each item moves station by station, % from evidence.'),
+    ('11-item-done-en', '2', 'Done means proven', 'Verified with evidence, checked against the request, then remembered.'),
+    ('12-knowledge-overview-en', '3', 'Project knowledge you approved', 'What your agents know, from your code and your approvals, never guessed.'),
+    ('16-agent-control-center-en', '4', 'Every agent, every session', 'Which agent works on what, in which worktree. You stay in control.'),
 ]
 
 

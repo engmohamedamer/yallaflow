@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-01T21:57:53.899Z",
+      "completedAt": "2026-12-01T21:57:53.899Z",
+      "summary": "Release readiness: every work item since 1.5.5 is DONE except PF-0112 (execution modes, 1.5.0, untouched by this release). main is at the 1.5.5 record (5b9190c); feature/control-room-plus is 4 commits ahead plus the uncommitted 1.6.0 work (PF-0205..PF-0239). package.json and src/version.js are 1.6.0. release.yml publishes to npm on a GitHub Release whose tag matches the package version and is on main; pages.yml deploys site/ on push to main.",
+      "evidence": [
+        ".github/workflows/release.yml",
+        "docs/releasing.md"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-01T22:19:27.764Z",
+      "completedAt": "2026-12-01T22:19:27.764Z",
+      "summary": "Plan: 1) clean temporary files (scratch copies, browser-tool logs); 2) CHANGELOG [1.6.0] - 2026-12-02 section, README What's new, docs/upgrading-to-v1.6.0.md, roadmap and tours, website pages with new 1.6.0 screenshots (en/ar), sitemap; 3) gates: npm run check, doctor, npm audit (classify), tw.css freshness in a scratch copy, npm pack --dry-run, secret scan, git diff --check; 4) commit the 1.6.0 work and the release commit on feature/control-room-plus, fast-forward main, push main and the annotated tag v1.6.0 as engmohamedamer, create the GitHub Release (release.yml publishes to npm with provenance), confirm npm latest and the Pages deploy; 5) record the release."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-01T22:19:31.513Z",
+      "completedAt": "2026-12-01T22:25:28.348Z",
+      "summary": "Version 1.6.0 (package.json, src/version.js, version-pin tests); CHANGELOG [1.6.0] - 2026-12-02; README What's new in 1.6.0; docs/upgrading-to-v1.6.0.md, roadmap, tours (en/ar) and page-name fixes; website en/ar with new 1.6.0 screenshots and timeline; sitemap; hero GIF rebuilt; old console screenshots removed. Feature work committed as af78025.",
+      "evidence": [
+        "CHANGELOG.md",
+        "site/index.html",
+        "docs/upgrading-to-v1.6.0.md"
+      ]
+    },
+    "verification": {
+      "status": "pending"
+    },
+    "code-review": {
+      "status": "pending"
+    }
+  },
+  "rulings": [
+    {
+      "decision": "CHANGELOG.md, README.md, docs/ and site/ were edited for 1.6.0 while PF-0240 was at INTAKE/PRECHECK, before EXECUTION authorized edits",
+      "reason": "Docs and website preparation ran in parallel with the release checks; recorded so the order is not misread; the changes are reviewed and verified in this item",
+      "costIfWrong": "None for behaviour; the audit trail shows the order",
+      "createdAt": "2026-12-01T22:19:35.822Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-01T22:25:28.348Z"
+}

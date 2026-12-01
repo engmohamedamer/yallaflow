@@ -17,7 +17,7 @@ Press **Start** on a work item (or **Run now** with one item selected). The agen
 
 ## Queue
 
-1. On the **Work** page, press **Select for a queue** and click the work items you want, in order.
+1. In the Workspace's **List**, press **Select for a queue** and click the work items you want, in order.
 2. Press **Queue N**. Reorder with ↑ ↓, choose the agent, and tick the confirmation.
 3. The queue runs one item at a time, each in a **new agent session**.
 
@@ -27,7 +27,7 @@ From the **Agents** tab you can pause after the current item, continue, cancel a
 
 - **Pause after each task** (in the queue sheet) waits for your **Continue** between items.
 - **Codex project settings:** Codex loads a project's `.codex/config.toml` (sandbox, MCP servers, hooks) for trusted folders. If `.codex/` changed since the queue began, for example because an agent edited it, the next task does not start. It waits for you to look and start it yourself.
-- **Usage limit:** when an agent reaches its subscription limit, every queue on that agent pauses and the Agents tab says when it can try again. Resume later, or continue the rest with the other agent.
+- **Usage limit:** when an agent reaches its subscription limit, every queue on that agent pauses and the Agent Control Center says when it can try again. Resume later, or continue the rest with the other agent.
 - **Claude Code is assisted:** the console cannot start Claude Code. A Claude Code item in a queue waits for you to start it in Claude Code and link it. On Claude Team and Enterprise logins, console messages to Claude Code are off unless your organization enables them.
 
 ## Parallel
@@ -43,7 +43,7 @@ Parallel work needs:
 - a verified platform. Automated Git operations run on Linux with a Git version YallaFlow has tested (2.43). Anywhere else, YallaFlow refuses and you can work with Git by hand;
 - no repository-defined Git filters or merge drivers (for example Git LFS), and no submodules. YallaFlow 1.5.0 never runs them; such repositories integrate by hand.
 
-Select items on the **Work** page and press **Parallel**. Each item gets a **lane**: a folder next to your project (`<project>.lanes/<name>`) on its own branch (`yf/<name>`), with its own agent. Two lanes at a time by default; up to four (three and four are experimental). Lanes appear in the Agents tab under their project, named "Project · lane".
+Select items in the Workspace's **List** (the Agent Control Center's **Queue or parallel from the work list** opens it) and press **Parallel**. Each item gets a **lane**: a folder next to your project (`<project>.lanes/<name>`) on its own branch (`yf/<name>`), with its own agent. Two lanes at a time by default; up to four (three and four are experimental). Lanes appear in the Agent Control Center under their project, named "Project · lane".
 
 Your files in the main project are not touched while lanes work.
 
@@ -115,7 +115,7 @@ It shows exactly what will be deleted. Only reproducible dependency folders are 
 
 ## Approval wait
 
-An agent's tool request waits for your answer for **5 minutes** by default, then it is **denied** (never approved on its own). In **Project → Settings → Agents** you can choose 5, 15, 30 or 60 minutes for this project, for example for long queues. The setting lives in `.yallaflow/local/approval.json`, is personal to your checkout and is never committed.
+An agent's tool request waits for your answer for **5 minutes** by default, then it is **denied** (never approved on its own). In **Settings → Agents** you can choose 5, 15, 30 or 60 minutes for this project, for example for long queues. The setting lives in `.yallaflow/local/approval.json`, is personal to your checkout and is never committed.
 
 ## What YallaFlow never does
 

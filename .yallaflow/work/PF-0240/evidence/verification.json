@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm run check:syntax && npm pack --dry-run >/dev/null 2>&1 && git diff --check && node src/cli.js --version | grep -qx 1.6.0",
+      "executionMode": "shell",
+      "executable": "npm run check:syntax && npm pack --dry-run >/dev/null 2>&1 && git diff --check && node src/cli.js --version | grep -qx 1.6.0",
+      "args": [],
+      "displayCommand": "npm run check:syntax && npm pack --dry-run >/dev/null 2>&1 && git diff --check && node src/cli.js --version | grep -qx 1.6.0",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-01T22:24:50.766Z",
+      "finishedAt": "2026-12-01T22:25:11.354Z",
+      "verifiedAt": "2026-12-01T22:25:11.354Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

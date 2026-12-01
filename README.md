@@ -19,7 +19,7 @@ Your coding agent writes code fast. Then the next session forgets your project, 
 **YallaFlow fixes that.** It gives **Claude Code** and **Codex** a reviewed memory of your codebase, a workflow sized to each request, and evidence before anything is called done. A local console, in **English and Arabic**, lets you watch every request move and start your app with one button.
 
 <p align="center">
-  <img src="docs/images/tour/hero.gif" alt="The YallaFlow console: a request described in plain words moves through Understand, Decide, Change and Verify to a proven Done, then the project starts from one Run page" width="900">
+  <img src="docs/images/tour/hero.gif" alt="The YallaFlow 1.6.0 console: the Workspace board with every request on its station, a work item done and proven, Project knowledge, and the Agent Control Center" width="900">
 </p>
 
 <p align="center">
@@ -44,20 +44,20 @@ It runs locally, sends no telemetry, and keeps everything in your repository.
 
 | | |
 | --- | --- |
-| **Create work in your own words.** Write the request the way you'd tell a colleague, and attach a screenshot or a BRD if you have one. Your agent takes it from there.<br><br>![Create work](docs/images/tour/02-create-work-en.webp) | **Watch every request move.** Each item moves through Understand → Decide → Change → Verify → Remember, and its % is computed from evidence.<br><br>![Work board](docs/images/tour/03-work-board-en.webp) |
-| **Get the app running with your agent.** The agent works out how the project really runs, including Docker, vhosts and parent folders, and proposes the services. You approve the exact commands once. Its investigation is read-only and never touches secrets.<br><br>![The agent's proposal](docs/images/tour/07-setup-plan-en.webp) | **Then just press ▶ Start project.** One page shows the state, Start/Stop, the apps to open, and a row per service. Shared infrastructure is never stopped by mistake.<br><br>![Run the project](docs/images/tour/09-setup-running-en.webp) |
+| **Watch every request move.** The Workspace board puts each item on its station, from New to Done, with its next step and what waits for you. Its % is computed from evidence.<br><br>![Workspace board](docs/images/tour/10-workspace-en.webp) | **Done means proven.** The work item page shows the lifecycle, the request, its requirements, verification and memory. Nothing closes because the agent said so.<br><br>![A work item, done and verified](docs/images/tour/11-item-done-en.webp) |
+| **Know your project.** Project knowledge shows what your agents know, in six sections, with an architecture map drawn from your imports. Agents draft; you approve.<br><br>![Project knowledge: architecture](docs/images/tour/13-architecture-en.webp) | **See every agent.** The Agent Control Center links the agents on your machine to their sessions, and the sessions to the work and worktrees they change.<br><br>![Agent Control Center](docs/images/tour/16-agent-control-center-en.webp) |
 
 <details>
-<summary><b>The same console in Arabic, dark theme</b> · نفس الكونسول بالعربي</summary>
+<summary><b>The same console in Arabic</b> · نفس الكونسول بالعربي</summary>
 
 | | |
 | --- | --- |
-| ![شغل جديد](docs/images/tour/02-create-work-ar.webp) | ![شغلانة خلصت](docs/images/tour/05-item-done-ar.webp) |
-| ![خطة الوكيل](docs/images/tour/07-setup-plan-ar.webp) | ![تشغيل المشروع](docs/images/tour/09-setup-running-ar.webp) |
+| ![مساحة العمل](docs/images/tour/10-workspace-ar.webp) | ![مهمة تمت](docs/images/tour/11-item-done-ar.webp) |
+| ![معرفة المشروع](docs/images/tour/12-knowledge-overview-ar.webp) | ![مركز الوكلاء](docs/images/tour/16-agent-control-center-ar.webp) |
 
 </details>
 
-**[Take the full visual tour →](docs/tour.md)** It goes from an empty folder to a running app in 13 screens. **[الجولة كاملة بالعربي ←](docs/tour.ar.md)**
+**[Take the full visual tour →](docs/tour.md)** It covers the Workspace, a work item, Project knowledge, the Agent Control Center, the Ticket Hub and running your app, in 14 steps. **[الجولة كاملة بالعربي ←](docs/tour.ar.md)**
 
 ## Install
 
@@ -117,7 +117,7 @@ flowchart LR
 YallaFlow never updates itself and never checks the network for versions. You decide when to upgrade:
 
 ```bash
-npm install -g yallaflow@latest     # or an exact version: yallaflow@1.5.4
+npm install -g yallaflow@latest     # or an exact version: yallaflow@1.6.0
 yallaflow --version
 
 # in each project
@@ -130,7 +130,7 @@ yallaflow doctor
 - **Restart the console** after upgrading, so the browser loads the new version (`Ctrl-C`, then `yallaflow console`).
 - **Teams:** upgrade every machine and CI job that works on a Shared Project together.
 
-[Updating in detail →](docs/installation.md#updating-yallaflow) · [Upgrading to 1.5.0 →](docs/upgrading-to-v1.5.0.md) · [1.4.0 →](docs/upgrading-to-v1.4.0.md) · [1.2.0 →](docs/upgrading-to-v1.2.0.md) · [from 1.0.x: 1.1.0 →](docs/upgrading-to-v1.1.0.md)
+[Updating in detail →](docs/installation.md#updating-yallaflow) · [Upgrading to 1.6.0 →](docs/upgrading-to-v1.6.0.md) · [1.5.0 →](docs/upgrading-to-v1.5.0.md) · [1.4.0 →](docs/upgrading-to-v1.4.0.md) · [1.2.0 →](docs/upgrading-to-v1.2.0.md) · [from 1.0.x: 1.1.0 →](docs/upgrading-to-v1.1.0.md)
 
 ## How it works
 
@@ -172,6 +172,18 @@ flowchart TB
 ```
 
 The depth adapts to the work. A bounded bug fix goes from root-cause analysis straight to the fix, while architectural work gets a reviewed design, specification, or plan. Nothing is called done without fresh verification evidence, and work that carries acceptance criteria is checked against them before it closes. What was learned becomes reviewed project knowledge. [Workflows in detail →](docs/workflows.md)
+
+## What's new in 1.6.0
+
+**Command Center, Ticket Hub and Project Intelligence.** [Changelog →](CHANGELOG.md#160---2026-12-02--command-center-ticket-hub-and-project-intelligence) · [Upgrading →](docs/upgrading-to-v1.6.0.md)
+
+- **A redesigned console.** A sidebar with three core places: **Workspace** (the station board), **Agent Control Center** (a map from agents to sessions to the work and worktrees they change) and **Runtime & services** (a canvas of your services). A new work item page with a lifecycle rail and a control column, **Pending actions** for every decision only you can make, and search and jump with Ctrl K / ⌘K.
+- **Project knowledge in six sections:** Overview, Architecture, Business flows, Modules, Technology stack and Knowledge management. The architecture map comes from your imports; business flows, modules and the product description are drafted by your agent and become project knowledge only after you approve them.
+- **Review stale facts with their evidence.** Open a fact, read the Git diff of its evidence since it was verified, and mark it still true, correct it, dispute it or retire it. An agent can propose the outcome first; you apply or decline each proposal.
+- **Ticket Hub.** Tickets a person approved in the team's tracker, pulled into YallaFlow when you ask. With write-back on, the ticket is updated when the work is done. [Tracker Inbox →](docs/tracker-inbox.md)
+- **`operation` work type** for approved changes to shared or production data: exact targets, a backup and your approval of the exact plan before anything changes.
+- **Fewer false "may be stale" facts.** Evidence cited as `path#Symbol` or `path:12-40` goes stale only when that symbol or those lines change.
+- Existing projects are not migrated. A project moves to the new memory format only when it retires a fact or approves structured knowledge; YallaFlow 1.5.x then refuses it instead of misreading it.
 
 ## What's new in 1.5.5
 
@@ -254,7 +266,7 @@ The depth adapts to the work. A bounded bug fix goes from root-cause analysis st
 
 ## What's new in 1.4.1
 
-**Set the project up once, then run it from one page.** [See it →](docs/tour.md#part-3--set-the-project-up-once-then-just-press-start)
+**Set the project up once, then run it from one page.** [See it →](docs/tour.md#part-4--a-new-project-and-its-app-captured-for-152)
 
 - **Ask the agent how the project runs.** On **Setup**, the agent analyzes the project and reads its real configuration: Docker Compose, vhosts, and the folders above the project. It then proposes services, start order, ports and `*.localhost` links, with confidence and evidence. The investigation is read-only, never opens `.env`, and marks what it can't verify as unresolved. The proposal arrives preselected. A quick scan without an agent is still there (`yallaflow runtime analyze`).
 - **Run control first.** Once services are saved, Setup becomes the Run page. It shows one state, **▶ Start project** / **■ Stop project**, Open links, and a row per service with Start, Restart, Stop and Logs. Configuration folds away beneath.
@@ -380,7 +392,7 @@ The YallaFlow website, [engmohamedamer.github.io/yallaflow](https://engmohamedam
 
 ## Status
 
-**1.5.4** lets the first hour start from what you want to do (Create, Manage or Monitor), keeps the conversation and explains why a service does not start, after 1.5.3 gave an existing project a clearer start, on the console of 1.5.0, which runs work your way: one task now, or a queue of tasks one after another, with review and manual merge for lanes. Parallel execution and Automated Merge are disabled in this release. 1.0.0 was the first public, stable release. YallaFlow follows Semantic Versioning and keeps existing workspaces readable ([compatibility promise](docs/releasing.md#semantic-versioning-and-the-10-compatibility-promise)).
+**1.6.0** redesigns the console around the Workspace, the Agent Control Center and Runtime & services, turns Project knowledge into six sections built from your code and your approvals, and adds the Ticket Hub for approved tracker tickets. Work still runs your way: one task now, or a queue of tasks one after another, with review and manual merge for lanes. Parallel execution and Automated Merge stay disabled. 1.0.0 was the first public, stable release. YallaFlow follows Semantic Versioning and keeps existing workspaces readable ([compatibility promise](docs/releasing.md#semantic-versioning-and-the-10-compatibility-promise)).
 
 - **Local-first.** There is no YallaFlow server, account, or cloud service.
 - **Agent-agnostic**, with first-party setup for Claude Code and Codex.

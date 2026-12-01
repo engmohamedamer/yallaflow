@@ -155,12 +155,12 @@ yallaflow runtime stop web          # or: yallaflow runtime stop --all
   - A start is refused if a configured port is already in use. That process is reported and never touched.
   - Dependencies (`--depends-on`) start first.
   - The command waits for readiness, and an immediate crash is reported with the last log lines.
-- **Start project** (`runtime start --all`, or **Start project** on the console's Run tab).
+- **Start project** (`runtime start --all`, or **Start project** on the console's **Runtime & services** page).
   - It starts every service whose whole dependency chain is trusted, in dependency order, one at a time, waiting for each to be ready.
   - A service with an untrusted or changed link in its chain is not started. It is listed with what to review.
   - The first failure stops the sequence, and services already running are left as they are.
   - **Stop project** (`runtime stop --all`) stops only services YallaFlow started, in reverse order.
-- **Open.** A running service with a port shows **Open** on the Run tab. It links to `http://127.0.0.1:<port>/`, or to the path set in the service's optional `open` field.
+- **Open.** A running service with a port shows **Open** on the **Runtime & services** page. It links to `http://127.0.0.1:<port>/`, or to the path set in the service's optional `open` field.
   - `open` is a path on the service's own port, starting with a single `/` (for example `"open": "/admin"`), never a URL.
   - Nothing opens by itself, and changing `open` does not require trusting the service again.
 - **Lifetime.** Services keep running after the console or the browser closes. Nothing starts when you open a project or the console.
@@ -181,11 +181,11 @@ yallaflow runtime stop web          # or: yallaflow runtime stop --all
 
 ## Fixing a service that does not start
 
-These fixes are offered where the service fails: on its card in the console's Run tab, and as commands.
+These fixes are offered where the service fails: on its card on the console's **Runtime & services** page, and as commands.
 
 ### What it needs before it starts
 
-`runtime status`, the Run tab and `runtime start` check the files on disk first. Nothing is run for the check.
+`runtime status`, the **Runtime & services** page and `runtime start` check the files on disk first. Nothing is run for the check.
 
 The answer has one of three states (`prerequisites.state` in `runtime status --json`):
 
@@ -196,7 +196,7 @@ The answer has one of three states (`prerequisites.state` in `runtime status --j
 | `UNKNOWN` | The check cannot tell, with a reason. | Never blocked. |
 
 - **NEEDS_SETUP:** a service started by `npm`, `pnpm`, `yarn`, `bun` or `npx` whose `package.json` declares dependencies while none are installed (no `node_modules` in the package folder or above it, inside the repository); or a script whose first word is a tool the package declares (for example `ng` from `@angular/cli`) that is not installed locally. In a monorepo an install hoisted to a folder above the package counts; a tool installed only in a sibling package does not.
-- **UNKNOWN** (reason in `prerequisites.reason`): a command YallaFlow does not recognize as a package manager (`unsupported-command`; the Run tab says nothing for it), a Compose service (`not-checked`), no or an unreadable `package.json` (`no-package-json`), Yarn Plug'n'Play (`yarn-pnp`), a service that passes `NODE_PATH` (`custom-module-path`), a package folder outside the project (`outside-project`) or one that does not exist (`folder-missing`). The Run tab says why it could not tell; nothing is offered or required.
+- **UNKNOWN** (reason in `prerequisites.reason`): a command YallaFlow does not recognize as a package manager (`unsupported-command`; the **Runtime & services** page says nothing for it), a Compose service (`not-checked`), no or an unreadable `package.json` (`no-package-json`), Yarn Plug'n'Play (`yarn-pnp`), a service that passes `NODE_PATH` (`custom-module-path`), a package folder outside the project (`outside-project`) or one that does not exist (`folder-missing`). The **Runtime & services** page says why it could not tell; nothing is offered or required.
 - **A tool the package does not declare is not called missing** (it may be global).
 - **Try anyway.** When the check is wrong for your setup (the dependencies come from another folder, a container or a custom loader), start without it:
 
@@ -205,7 +205,7 @@ yallaflow runtime start <id> --skip-setup-check
 yallaflow runtime restart <id> --skip-setup-check
 ```
 
-  In the Run tab it is **Advanced: start it anyway** under the missing-dependency notice, for a trusted service. It skips only the dependency check, and only for the service you named (a service it depends on is still checked). Monitor Only, trust and its definition hash, the folder and link protections, the Compose check and the port pre-flight all still apply. The service log records that the check was skipped. If the service then fails, the failure line says why.
+  On the **Runtime & services** page it is **Advanced: start it anyway** under the missing-dependency notice, for a trusted service. It skips only the dependency check, and only for the service you named (a service it depends on is still checked). Monitor Only, trust and its definition hash, the folder and link protections, the Compose check and the port pre-flight all still apply. The service log records that the check was skipped. If the service then fails, the failure line says why.
 - **The fix is named, not run.** The install command follows the lockfile beside `package.json`:
 
 | Lockfile | Command |
@@ -265,11 +265,11 @@ yallaflow runtime edit <id> --local|--shared [--name …] [--port N]… [--cwd �
 
 ### Why it failed
 
-A failed start, `runtime status --json` (`failure`) and the Run tab give the line of the log that states the cause, for example the `Cannot find module …` line with the missing file, instead of the last lines of the stack trace. The full log is still `runtime logs <id>`. Log lines are redacted (best effort) before they are shown or prepared for the agent.
+A failed start, `runtime status --json` (`failure`) and the **Runtime & services** page give the line of the log that states the cause, for example the `Cannot find module …` line with the missing file, instead of the last lines of the stack trace. The full log is still `runtime logs <id>`. Log lines are redacted (best effort) before they are shown or prepared for the agent.
 
 ## Console
 
-The **Setup** tab runs the steps above. Asking the agent is offered first (it analyzes and proposes); Analyze is the quick fallback. Once services are saved, the page leads with the run control: the overall state, **Start project** / **Stop project**, Open links, and a compact row per service (state, trust, ports; Review and trust, or Start, Restart and Stop; Logs; the definition on demand). The plan, suggestions, add form, stack and agents fold into a Configuration section beneath. A proposal that arrives while the page waits for it is preselected (new, unblocked services only); selecting saves nothing. [Screens →](tour.md#part-3--set-the-project-up-once-then-just-press-start)
+The **Setup** tab runs the steps above. Asking the agent is offered first (it analyzes and proposes); Analyze is the quick fallback. Once services are saved, the page leads with the run control: the overall state, **Start project** / **Stop project**, Open links, and a compact row per service (state, trust, ports; Review and trust, or Start, Restart and Stop; Logs; the definition on demand). The plan, suggestions, add form, stack and agents fold into a Configuration section beneath. A proposal that arrives while the page waits for it is preselected (new, unblocked services only); selecting saves nothing. [Screens →](tour.md#part-4--a-new-project-and-its-app-captured-for-152)
 - It re-reads state every few seconds while open.
 - The routes are fixed (`POST /api/p/<project>/runtime/<service>/(trust|start|stop|restart)`) with the console's token, Origin, JSON and size checks. The request names a service, and the command always comes from the reviewed profile.
 - PF-0072 routes:

@@ -111,7 +111,7 @@ The console works this out from YallaFlow's own state; nothing extra is stored. 
 
 ### Agent setup (1.5.2)
 
-**Project → Settings → Agents → On this machine** shows Codex: the CLI, the adapter, the sign-in (only a ChatGPT subscription counts) and the connection. It offers one next step at a time:
+**Settings → This machine → On this machine** shows Codex: the CLI, the adapter, the sign-in (only a ChatGPT subscription counts) and the connection. It offers one next step at a time:
 - **Install.** It shows the exact `npm install -g …` command and needs your tick. It never uses sudo, and it is refused, with the command to run yourself, when npm's global folder is not writable.
 - **Sign in with ChatGPT.** This is Codex's own device sign-in: an official link and a one-time code. YallaFlow never sees credentials.
 - **Test the connection.** It starts the adapter in an empty temporary folder, completes only the handshake, and ends it, so no session or work starts.
@@ -126,7 +126,7 @@ Claude Code is detected and shown as experimental. In the chat, **Connect** open
 
 **Run is the one place to set up, diagnose and fix services (1.5.4).** A service card shows what is missing before it can start with the exact install command, a taken port with its owner and a free port, the line of the log that explains a failure, and **Edit** (rarely used fields are under *Advanced options*). Every change says where it is saved: **this machine only**, or **shared with the team** (the repository file, which travels only after you commit and push). **Find more services** under the list holds the analysis, the agent's proposal and the suggestions. **Settings → Define services manually** is only for typing a service YallaFlow does not propose. Details: [`runtime.md`](runtime.md#fixing-a-service-that-does-not-start).
 
-**Project → Run** has two layouts. [Screens →](tour.md#part-3--get-the-app-running-then-just-press-start)
+**Runtime & services** has two layouts. [Screens →](tour.md#part-4--a-new-project-and-its-app-captured-for-152)
 
 **Before any service is saved, it is a guided flow in three steps.**
 1. **Propose the services.** **Ask the agent to set it up** comes first. It prepares a fixed, read-only request in the project chat, and nothing is sent until you press Send. The agent runs `yallaflow runtime analyze` itself, reads the real configuration (Compose files, vhosts, parent folders), and proposes the plan with `yallaflow runtime plan propose`. While you wait, the page says the agent is preparing the proposal and shows it when it arrives, with the services that nothing blocks already selected. **Quick scan** (`yallaflow runtime analyze`) is the fallback, and it is the main button when agents are off. Each proposed service shows its command and port; **Details** has the folder, dependencies, confidence, evidence and notes. Shared infrastructure, port conflicts and anything that blocks a service are marked. What could not be verified is listed apart. **Use the selected services** saves the definitions only; nothing runs.
@@ -148,23 +148,42 @@ The safety rules do not change:
 
 See [`runtime.md`](runtime.md).
 
-## Project Overview (1.4.0)
+## Project knowledge (1.6.0)
 
-The **Overview** tab shows the project itself, read-only:
+**Project knowledge** (`#/overview`) has six sections, as tabs you can link to directly: `#/overview/overview`, `#/overview/architecture`, `#/overview/flows`, `#/overview/modules`, `#/overview/stack` and `#/overview/knowledge`. Above them, one line shows the knowledge health (current facts, fresh, may be stale, stale evidence, disputed, unresolved, need care, last updated and last verified; each count opens the matching facts). While the project is not ready for new work, a one-line summary folds the readiness checklist under it. **Refresh** recomputes the code-derived parts (`yallaflow intelligence`) without an agent. Opening the page never asks an agent anything.
 
-- **Project understanding.** Whether it is needed (an existing codebase without approved understanding), in progress, awaiting your review, established, or, for a new project, growing from your intent. It names the request to give your agent. The Workspace shows the readiness card until understanding is established. Viewing it never starts discovery, writes a draft or approves anything: approval stays your explicit decision through your agent or `yallaflow baseline approve`.
-- **Project brief.** When the approved understanding has a brief, it is shown first: what the project is, who uses it, what it does today, its major parts and what is worth knowing, plus what the project is built with (from the project files) and how much was read. Each line names the project-memory facts it rests on and opens them; a line whose fact may be out of date or is disputed is marked. The same brief is at the top of the draft when you review it, with the full fact list folded beneath and **Not right?** on each line to start a change request.
-- **Start here.** After you approve the understanding, the Workspace shows your own first request (the one you typed when adding the project, or gave your agent) and up to three first tasks your agent suggested with the understanding. Each suggestion says why and names the facts it rests on. A click only fills **Create work**; nothing is created until you press Create. A suggestion that matches existing work is hidden, **Write your own task** is always there, and when the agent recorded no suggestion the panel says so. It leaves the Workspace once other work exists and stays on the understanding's own page.
-- **Purpose, architecture, stack, data and integrations** from approved project memory. Each fact shows its ID, confidence and freshness. "May be stale" means an evidence file changed, not that the fact is wrong.
-- **Stack from repository evidence.** Frameworks, runtimes, package managers, lockfiles, Docker images and source languages. Each row shows the file it came from and its basis: *declared* (a file says so, which is not proof the code uses it), *detected* (a file is present) or *inferred* (counted, not read). `.env` files and compose `environment` values are never read.
-- **Modules** by manifest folder. Several Node.js lockfiles in one module are flagged as a conflict.
-- **Coverage.** How much of the repository the scan read, including whether it stopped at its limit, and which files could not be read.
+Everything shown comes from the Core: approved project memory, the code-derived intelligence document (`GET /api/p/<id>/intelligence`, the same as `yallaflow intelligence --json`), and the open knowledge sessions. A relationship always carries its basis: *detected from code* (imports and manifests), *verified fact* (an approved, confirmed, fresh fact), *approved inference* or *unresolved* (unresolved, disputed or changed evidence). Each basis has its own label and line style.
 
-For a new (Greenfield) project without approved memory, the Overview is a **setup checklist** instead: project created, goal, requirements, stack, development environment, Git, agent, and the first work item with its next step, each with the action that moves it on (open the first work item, configure runtime, initialize Git, enable Codex). Nothing missing there is an error; architecture, modules and memory appear once they are recorded with evidence.
+- **Overview.** The approved product description (purpose, users, capabilities, applications, constraints, risks, open questions) as cards. Without one, the purpose comes from project facts and the approved brief, and the page says what is missing and offers **Generate project intelligence**. Applications from manifests, the most-used modules, business rules and what is not settled yet are listed with their facts. For a new (Greenfield) project without memory or code, the Overview stays the setup checklist.
+- **Architecture.** An SVG map of the code modules, data stores and external services, laid out from importers to what they import (mirrored in Arabic). Nodes are buttons: arrows move between them, Enter selects, Esc clears, + and − zoom, and **Fit** fits the map. Test folders are not drawn, and weak relationships fold automatically on large projects (a filter changes the threshold and the basis). The inspector shows the approved module's responsibility, languages, files, entry points, relationships in and out with their evidence, and the linked facts with their freshness. **Copy as Mermaid** exports the map. Phones get a list instead of the canvas.
+- **Business flows.** Approved flows and drafts waiting for approval. A flow is drawn in lanes per actor, with decisions, alternatives and failures; selecting a step shows its action, basis (code, documented, inferred, open question), evidence and, for an approved flow, whether that evidence changed. The details list preconditions, entry points, rules (with their facts), modules, APIs and entities. **Generate business flows**, **Update this flow** and **Copy as Mermaid** are there too.
+- **Modules.** Approved business modules (and drafts) and, separately, technical modules detected from folders, which are labelled as not being business domains. A module shows its paths, dependencies, entry points, related flows (named by the flow or citing its files) and the facts citing its files, with **Review this module's knowledge** and, for an approved module, **Update**.
+- **Technology stack.** One row per technology, grouped by kind, with declared versions, basis and evidence; dependencies per manifest with whether an import was found; and external services with the modules that use them.
+- **Knowledge management.** The fact browser described below.
 
-Overview cards show three facts initially; **View more** expands the remaining facts returned for that area. Long facts have their own expandable preview. Paragraphs, lists and code are formatted, while confidence and freshness remain visible.
+### Asking your agent (1.6.0)
 
-The same data is available as `yallaflow overview --json`.
+**Generate project intelligence**, **Generate business flows**, **Update** and the agent review below each send one explicit request (`POST /api/p/<id>/knowledge/ask`). YallaFlow opens a tracked knowledge session and sends the request to this project's agent session. When no session can receive it (agents are off, or no session is open), the page says so and shows the request with **Copy**: nothing pretends to run. The agent reads the code, changes no project file, and records drafts or proposals with `yallaflow` commands. The page checks the session every few seconds while a request it delivered is being answered. To stop the agent, use **Stop** in the agent conversation (Codex) or stop it in the Claude Code terminal; that ends its current turn only, and what it recorded stays waiting for you.
+
+Drafts are approved or rejected (with a reason) one by one, or approved together with **Approve selected**. Nothing becomes project knowledge before you approve it. In a Shared Project, a decision that would make 1.6.0 the minimum version asks you to tick **Require YallaFlow 1.6.0 for everyone on this project** and send it again.
+
+### Reviewing facts (1.6.0)
+
+**Knowledge management** lists every fact, searched, filtered (status, area, module or folder) and paged (`yallaflow context list --json`). **Need care** is the default filter. **History** shows superseded and retired facts. Each row shows the statement first, then its area and status, then why it needs attention (which evidence files changed or are missing, disputed, unresolved), then the actions.
+
+**Review it yourself** opens a fact's panel:
+
+- **Evidence.** Each file with its status (changed, unchanged, missing) and the size of the change.
+- **Show the technical change.** The Git change since the fact was verified, folded until you open it, 400 lines at a time. The panel says how many lines you have not seen yet. Secret-looking values are masked; **Reveal** shows them on this screen only, and nothing is stored. `.env` and key files are not shown at all, paths outside the project are refused, and binary files are not shown as text. When the recorded revision is not available, the panel shows the current file and says so.
+- **I reviewed the whole change** appears once every page was shown. Before that, you can tick that you reviewed the rest another way. The review is bound to the file's current content: if the file changes again, review it again.
+- **Still true — confirm it** stays disabled until every changed file was reviewed. The Core checks the same rule again. **Correct the statement**, **Mark as disputed** and **No longer true — retire it** each ask for a statement or reason.
+- **History** lists each event with its work item.
+
+**Agent-assisted review.** Tick facts, or pick a scope: one fact, the selected facts, everything that needs review, the current area, the current folder, or every fact citing a changed file. Before anything is sent, the page shows the plan (`GET /api/p/<id>/knowledge/plan`): how many facts and files, which files several facts share, and an estimate of the input tokens; each file is read once. The agent records one proposal per fact (still valid, correct, dispute, retire) with its reasoning and evidence. Proposals arrive with a progress bar; apply or decline (with a reason) each one, or **Apply selected** and **Apply all still-valid**. Each result is shown next to its proposal. YallaFlow refuses a proposal whose fact or evidence changed after the agent read it.
+
+The first decision starts a **review session**, a `knowledge-review` work item. One session covers every fact you review. A tray shows the open session and its status with **Finish review**. Finishing records a memory check and completes the session. Sessions stay off the Workspace board. The tray, **Pending actions** (which says how many agent proposals or drafts wait for you) and the session's own page show the same status: waiting for your review, agent reviewing (only while a request sent from this page is being answered), proposals or drafts waiting, or finished. An agent working on a session appears in the Agent Control Center. Actions are recorded as *console, identity not verified*. A read-only or monitor console shows everything without the actions.
+
+The project overview data is also available as `yallaflow overview --json`.
 
 ## What you see
 
@@ -226,7 +245,7 @@ It warns when the same file is changed in more than one worktree.
 
 - **A worktree is a checkout, not an agent session.** The console cannot tell who, if anyone, is working in it, and does not claim to.
 - **Git is read without writes.** The worktrees come from Git's own files, and changed files from `git --no-optional-locks status`. Reading them never touches `.git/index`.
-- **Lanes (1.5.0)** created by Parallel work are worktrees too. They appear here and in the Agents tab as "Project · lane"; see [`execution-modes.md`](execution-modes.md).
+- **Lanes (1.5.0)** created by Parallel work are worktrees too. They appear here and in the Agent Control Center as "Project · lane"; see [`execution-modes.md`](execution-modes.md).
 
 To run several agents safely, give each one its own worktree and a different work item. See [Concurrency](#several-agents-and-the-workspace-lock).
 
@@ -238,7 +257,7 @@ To run several agents safely, give each one its own worktree and a different wor
 
 Settings are grouped: **Appearance** (theme, density, sidebar, language), **Agents**, **Project**, **Team mode**, **This machine** (agent install, sign-in and test; subscription only, never API keys) and **Advanced** (services by hand, stack, commands).
 
-### Insights
+### Analytics
 
 Only what YallaFlow records:
 
@@ -249,16 +268,36 @@ Only what YallaFlow records:
 
 YallaFlow does not record time per station or waiting time, so the console does not show them.
 
-## Approved tickets (1.6.0)
+## Ticket Hub (1.6.0)
 
-With a tracker connected (see [Tracker Inbox](tracker-inbox.md)), **Approved tickets** in the sidebar lists the tickets a person approved for development and nobody has picked up yet. Each ticket shows its type, priority, who approved it and when, and a link to the tracker.
+**Ticket Hub** (مركز التذاكر) in the sidebar holds the tickets a person approved for development (see [Tracker Inbox](tracker-inbox.md)). It has two tabs.
 
-- **Pull into YallaFlow** runs `yallaflow inbox pull`: it picks the ticket up, imports it with its attachments, and opens the new work item. Classify it and start work from there as usual.
-- The page is read when you open it or press **Refresh**; it is never polled.
-- A ticket already linked to work in this project shows **Open the work item** instead.
-- Without a configured tracker the page shows the configuration to add.
+**Tickets** (`#/tickets`):
 
-On a work item pulled from a tracker, the **Ticket** tab shows the link, whether the item still holds the ticket, and every update YallaFlow sent. **Update the ticket now** runs `yallaflow tracker sync`, and **Release the ticket to Ready** runs `yallaflow tracker release`. A read-only console shows both pages but cannot pull or update.
+- A strip with each ticket source: its logo, name, board and state (connected, reading, needs your token, board needed, unreachable).
+- A filter by source when there are several, and a switch between **Waiting** and **Linked**.
+- **Waiting to be pulled.** Each ticket shows its type and priority, and how it became ready:
+  - **Approved · Enforced** when the tracker enforces the approval (Tasks Sys).
+  - **Configured** when a status or label marks it ready. That is never shown as an approval.
+- **Pull into YallaFlow** runs `yallaflow inbox pull`, with `--source` when there are several sources. It picks the ticket up, imports it with its attachments, and opens the new work item.
+- **Linked to work.** Pulled tickets with their work item and the last tracker update. This list comes from the project's own records, so it shows even when the tracker cannot be reached.
+  - **Retry** re-sends a failed update.
+  - **Decide readiness…** records a person's ticket-readiness decision for a ticket that waits for one. It needs a note and an explicit confirmation, and is recorded as a console decision.
+- **Other states.**
+  - Without a board, a **Choose this project's board** card.
+  - Without your token, a note pointing to Sources.
+  - With nothing set up, **Connect a ticket source**.
+  - If one source fails, a note for that source; the others still show.
+
+**Sources** (`#/tickets/sources`) keeps setup apart from ticket work:
+
+- Each source shows its address, your account (personal), the project board (`config.yaml`, shared), how approval works, whether pick-up is exclusive, and write-back.
+- **Change board**, **Replace token** and **Disconnect** open the Tasks Sys setup: your token first, then the project board.
+- GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues are shown as **Not available yet**, with no controls.
+
+The page is read when you open it or press **Refresh**; it is never polled.
+
+On a work item pulled from a tracker, the **Ticket** tab shows the link, whether the item still holds the ticket, and every update YallaFlow sent. **Update the ticket now** runs `yallaflow tracker sync`, and **Release the ticket to Ready** runs `yallaflow tracker release`. When the item becomes DONE or is closed, the running console updates the ticket by itself: it runs the same `yallaflow tracker sync` once for that state, under the same rules (write-back on, the item still holds the ticket, the same tracker). If that fails, the error shows in the Ticket tab and the console does not retry by itself; use **Update the ticket now** to try again. A read-only console shows these pages but cannot pull, update, choose a board, connect or decide readiness.
 
 ## Create work
 
@@ -380,11 +419,11 @@ With `yallaflow console --agents`, a work item gets an **Agent** panel for worki
 
 When you add an existing project for the first time, Setup opens as a short guide: scan the stack, choose services, choose agents. The scan and the steps you finished are kept in `.yallaflow/local/setup.json` (git-ignored). You can skip the guide, and it can be run again.
 
-The corner chat button is on every project page (Overview, Flow, Work, Setup, Worktrees, Insights), and the page decides what the chat is about. On a work item page it is that item's chat. On the other pages it is the **project chat** ("Agent · Project"): its session is not tied to a work item, its suggestions are project questions (where the project stands, what is waiting for you, what is stuck), and the agent routes any change you ask for there to a work item first. There is still one agent session per checkout: a session running on a work item shows on project pages as a link to that item, and a project session shows on an item page labelled as the project chat. When an agent stops in the middle of a work item, the item's chat offers to continue with another agent (see [`agents.md`](agents.md#when-an-agent-stops-in-the-middle-of-a-work-item)).
+The corner chat button is on every project page (Workspace, Agent Control Center, Runtime & services, Project knowledge, Analytics and the others), and the page decides what the chat is about. On a work item page it is that item's chat. On the other pages it is the **project chat** ("Agent · Project"): its session is not tied to a work item, its suggestions are project questions (where the project stands, what is waiting for you, what is stuck), and the agent routes any change you ask for there to a work item first. There is still one agent session per checkout: a session running on a work item shows on project pages as a link to that item, and a project session shows on an item page labelled as the project chat. When an agent stops in the middle of a work item, the item's chat offers to continue with another agent (see [`agents.md`](agents.md#when-an-agent-stops-in-the-middle-of-a-work-item)).
 
 **Letting the agent run.** The message the console prepares to start or continue a work item asks for the whole job: classify, understand, plan, implement, verify and finish, without stopping for status updates, and stop only for a decision only you can make. At the bottom of the chat there is one action for what is needed from you now: **Review and decide** when a review gate waits, **Answer the question** for an open question, **Continue** (it sends «Continue … to the end; stop only if you need a decision from me») when the agent stopped with nothing pending, and nothing while it works. Other suggestions are folded under **Other suggestions**, and consecutive agent steps show as one line that opens to the details. The console never sends Continue on its own.
 
-**When the agent needs you on another page.** If the agent waits for your approval or your reply on a work item while you are on the Flow board or the work list, that item's card and line show it, and a call-out above the corner chat button (for example «PF-0004: the agent needs your approval») opens that item's chat. A new work item's card shows **Start**, which opens its chat with the whole-job message.
+**When the agent needs you on another page.** If the agent waits for your approval or your reply on a work item while you are on the Workspace board or list, that item's card and line show it, and a call-out above the corner chat button (for example «PF-0004: the agent needs your approval») opens that item's chat. A new work item's card shows **Start**, which opens its chat with the whole-job message.
 
 **Switching agents (one agent per project folder).** Only one agent session works in a checkout at a time. From the work item that needs the agent:
 - an idle Codex session on another item shows **End the PF-x session and work here**: it ends that session (it stays under earlier sessions, to resume later) and shows the agent picker here; while Codex is working, the page says to wait;
@@ -401,7 +440,7 @@ The corner chat button is on every project page (Overview, Flow, Work, Setup, Wo
 
 ## Running work: Queue, Parallel, Review & Merge (1.5.0)
 
-With agents enabled, the **Work** page can run several work items:
+With agents enabled, the Workspace's **List** can run several work items:
 
 - **Queue:** one agent, one item after another, each in a new session.
 - **Parallel:** each item in its own lane, a Git worktree beside the project with its own agent.

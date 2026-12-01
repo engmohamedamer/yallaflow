@@ -90,8 +90,66 @@ yallaflow knowledge promote PF-0010 --candidate K-001
 | `--reconfirms CTX-####` | current, disputed | same fact and summary; evidence and verification point replaced (prior evidence kept in history); resolves a dispute |
 | `--supersedes CTX-####` | current, disputed | a new `current` fact; the old one becomes `superseded` with two-way lineage and leaves the Markdown |
 | `--disputes CTX-####` | current | the fact becomes `disputed`, conflicting evidence retained; shown as unsettled until reconfirmed or superseded |
+| `--retires CTX-####` | current, disputed | the fact becomes `retired`: no longer true and nothing replaces it. The summary is the reason. It keeps its history and leaves active knowledge (1.6.0) |
+
+A retired fact records `retired: { reason, at, workId, candidateId }` and a `retired` history event. It is excluded from counts, needs care, `brief`, `context status` totals, handoff and resume lines, the overview and the Markdown projection. `context list --all`, `context show` and `context history` still show it, with freshness HISTORICAL. Nothing can reconfirm, supersede or dispute it. The ledger is written as schema v3 only once a fact is retired; older YallaFlow versions then refuse it instead of misreading it, and projects that never retire anything are unaffected.
 
 Evolution needs at least one resolvable evidence reference (an existing path, `runtime:`, `verification:`, or `user:`). A fact can never gain two current successors. Historical work records are never edited when later work learns something new.
+
+### Knowledge review sessions (1.6.0)
+
+When evidence behind facts has changed, review them in a knowledge review session instead of opening a work item per fact. A session is a lightweight `knowledge-review` work item (bounded scope, INTAKE → REVIEW → VERIFICATION → DONE). It never authorizes code edits, never takes the checkout's active work item, and serves one fact or many.
+
+```bash
+yallaflow knowledge session start --title "Billing facts" --fact CTX-0012 --fact CTX-0015
+#   Created PF-0240: knowledge review session (REVIEW).   (or: Using review session PF-0240)
+yallaflow context diff CTX-0012 src/billing.js --json      # read the change; note revision.currentHash
+yallaflow knowledge review-evidence PF-0240 CTX-0012 src/billing.js --revision sha256:… --full
+yallaflow knowledge confirm PF-0240 CTX-0012 --note "still half-up for invoices"
+yallaflow knowledge correct PF-0240 CTX-0015 --summary "Invoices round half-even." --evidence src/billing.js
+yallaflow knowledge dispute PF-0240 CTX-0016 --reason "Docs and code disagree." --evidence src/billing.js
+yallaflow knowledge session finish PF-0240
+```
+
+The confirmation guard lives in the Core, so the console and the CLI follow the same rule:
+
+- Every changed evidence file needs an acknowledgement bound to the file's current content hash (`--revision`). If the file changes again after it was viewed, the acknowledgement no longer counts and a new one for the old revision is refused.
+- `--full` records that every page of the change was viewed; `--attest` records that it was reviewed another way. Without either, the acknowledgement is partial and does not count.
+- Missing evidence cannot be confirmed: correct or retire the fact. Disputed and superseded facts cannot be confirmed.
+- `confirm` reconfirms through the normal knowledge path: repository evidence is re-cited with fresh hashes, the old evidence stays in history, and a `user:` line records which files were reviewed in which session. Staleness clears only through that recorded reconfirmation.
+- `correct` supersedes, `dispute` disputes and `retire <session> <CTX> --reason TEXT` retires, as in the table above.
+
+`work/<id>/review.yaml` (CLI-owned) keeps the facts, acknowledgements (path, revision, base, method, provenance) and actions. It stores hashes and paths, never file content. `session finish` refuses an empty session, records a `context status` memory check as the verification run and moves the session to DONE. In a Shared Project on a feature branch, every change is staged as the session's memory delta.
+
+### Structured knowledge (1.6.0)
+
+Business flows, modules and the product overview are ordinary project facts with a structured `body`. Freshness, history, supersede, dispute, retire and Shared Project staging work as for any fact: a flow's step evidence is the fact's evidence, so it may become stale when a file it cites changes.
+
+Agents draft; people approve. An agent records a draft with `yallaflow knowledge draft <session> --file <body.json>` in an intelligence session (`knowledge session start --purpose intelligence`). The draft is a pending candidate and stays out of project memory until a person runs `knowledge approve-draft` (the console's Approve). `--supersedes CTX-####` drafts an update of an approved flow or module. Every path a draft cites must exist in the project.
+
+| `kind` | Area | Fields |
+|---|---|---|
+| `business-flow` | `business-flow` | `name`, `purpose`, `actors[]` (required), `preconditions[]`, `entryPoints[{label, ref}]`, `steps[{id: "S1", actor, action, evidence[], basis, next[], decision{question, branches[{label, to}]}}]` (required), `alternatives[]`, `failures[]` (`{from, condition, outcome, evidence[]}`), `rules[{text, factId?}]`, `modules[]`, `apis[]`, `entities[]` |
+| `module` | `module` | `name`, `responsibility`, `paths[]` (required), `capabilities[]`, `entryPoints[]`, `apis[]`, `entities[]`, `dependsOn[{module, reason, evidence[]}]`, `flows[]`, `constraints[]`, `questions[]` |
+| `product` | `project` | `purpose` (required), `name`, `users[{name, description}]`, `capabilities[]`, `applications[{name, description, path, technology}]`, `constraints[]`, `risks[]`, `questions[]` |
+
+A step's `basis` is `code` (the default; needs evidence), `documented` (needs evidence), `inferred` or `question`. A flow with an inferred or open step is recorded with confidence `inferred`. Unknown fields, unknown step references, text over 1,000 characters and more than 60 steps are refused. Secret values are redacted before anything is written.
+
+Agents read approved flows and modules as context: `brief` lists them, `context related <path>` names the ones a change touches, and `context show <CTX-id>` prints one in full.
+
+### Agent-assisted review (1.6.0)
+
+`yallaflow knowledge review-plan [--stale] [--fact …] [--area …] [--path …]` groups the facts to review by the changed evidence files they share, so each file is read once, with changed-line counts and an input estimate. An agent then records one proposal per fact: `knowledge propose-review <session> <CTX-id> --verdict valid|correct|dispute|retire --reasoning TEXT [--summary TEXT] [--evidence REF]`. A proposal changes nothing. It is bound to the SHA-256 of every evidence file at the time it was made and to the fact as the agent saw it.
+
+A person applies proposals with `knowledge apply-proposal <session> <P-###>…` (one or a batch) or declines them with `knowledge decline-proposal`. A proposal whose fact or evidence changed since the agent read it is refused and needs a new review; the others in the batch still apply. An applied *valid* proposal counts as the review of the changed files: the developer does not reread the diff, and the reconfirmation names the proposal (`approved agent review P-001 of changes in …`). A session with proposals or drafts awaiting a decision cannot be finished.
+
+### Narrow evidence fingerprints (1.6.0)
+
+Evidence recorded or reconfirmed as `path#Symbol` or `path:12-40` also stores a fingerprint of just that symbol or those lines. An edit elsewhere in the file keeps the evidence fresh; an edit inside it makes the fact may-be-stale; a range whose lines only moved is found again by content; a symbol that can no longer be found is stale evidence. Symbols are found in JavaScript/TypeScript, Python, PHP and Go (functions, classes, methods, constants, Go funcs and types, and `Outer.inner`). Evidence without a fingerprint keeps the file-level rule, and existing evidence is never upgraded silently. Fingerprints are kept only once project memory is schema v3 for another reason (a retired fact or structured knowledge); below v3 they are dropped, so a symbol citation alone never makes older YallaFlow versions refuse the ledger. A symbol defined more than once (two classes with the same method name, say) records no fingerprint; name it as `Class.method`. Commented-out definitions never match.
+
+### Compatibility of 1.6.0 records
+
+The ledger is written as schema v3 only when it holds a retired fact or a structured fact (a fingerprint alone never moves it to v3); YallaFlow before 1.6.0 refuses v3 with "written by a newer YallaFlow". Work knowledge ledgers with drafts or retirements are knowledge schema v3. In a Shared Project, YallaFlow 1.5.x would skip such a staged change when it integrates shared memory, so the first one raises `yallaflow.minimumVersion` to 1.6.0 after you confirm it with `--accept-minimum-version 1.6.0`; older versions then refuse to change the project instead of losing the change.
 
 ## Freshness
 

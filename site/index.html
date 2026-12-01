@@ -43,7 +43,7 @@
       "description": "An engineering governance layer for AI coding agents: durable project memory, adaptive workflows, and evidence-backed delivery for Claude Code and Codex.",
       "url": "https://engmohamedamer.github.io/yallaflow/",
       "applicationCategory": "DeveloperApplication",
-      "softwareVersion": "1.5.4",
+      "softwareVersion": "1.6.0",
       "operatingSystem": "macOS, Linux",
       "softwareRequirements": "Node.js >= 20.16.0",
       "license": "https://opensource.org/licenses/MIT",
@@ -96,7 +96,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <a class="pill" href="#whats-new"><b>1.5.2</b>Connect a project, choose its agent, press Start →</a>
+        <a class="pill" href="#whats-new"><b>1.6.0</b>A new console, and Project knowledge you can see →</a>
         <p class="eyebrow"><svg class="mark" aria-hidden="true"><use href="#yf-mark"/></svg>Open source · for Claude Code and Codex</p>
         <h1><span class="name">YallaFlow</span><span class="tagline">Give AI your <em>project</em>, not just your prompt.</span></h1>
         <p class="lede">YallaFlow gives your coding agent a reviewed memory of your codebase, a workflow sized to each request, and evidence before anything is called done.</p>
@@ -154,23 +154,23 @@
     <div class="wrap">
       <p class="kicker">The console</p>
       <h2 id="console-h">Your projects, requests and running app on one screen</h2>
-      <p class="section-lede"><code>yallaflow console</code> opens a local web app in Arabic or English, light or dark. Write requests in your own words, watch each one move to a proven Done, and start your app with one button. These are real screens.</p>
+      <p class="section-lede"><code>yallaflow console</code> opens a local web app in Arabic or English, light or dark. Write requests in your own words, watch each one move to a proven Done, see which agent works on what, and start your app with one button. These are real screens from 1.6.0.</p>
       <div class="showcase">
         <figure class="shot wide">
-          <img src="/yallaflow/media/tour/05-item-done-en.webp" alt="A work item at 100%: every station done, verified with evidence V-001, and remembered" width="1600" height="1012" loading="lazy" decoding="async">
-          <figcaption><b>Done means proven</b>Every request moves through Understand, Decide, Change, Verify and Remember. YallaFlow computes the % from evidence. It never closes an item because the agent said so.</figcaption>
+          <img src="/yallaflow/media/tour/10-workspace-en.webp" alt="The Workspace board: work items on their stations from New to Done, with their state, completion and latest check" width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>Watch every request move</b>Each request sits on its station, from New to Done, with its next step and what waits for you. YallaFlow computes the % from evidence.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="/yallaflow/media/tour/02-create-work-en.webp" alt="The Create work dialog with a request written in plain words" width="1240" height="1380" loading="lazy" decoding="async">
-          <figcaption><b>Create work in your own words</b>Describe it the way you'd tell a colleague, and attach a screenshot or a BRD. No agent starts on its own.</figcaption>
+          <img src="/yallaflow/media/tour/11-item-done-en.webp" alt="A work item at 100%: every stage done, verified and closed with check V-002" width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>Done means proven</b>The request, its requirements, verification and what was remembered, on one page. It never closes because the agent said so.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="/yallaflow/media/tour/03-work-board-en.webp" alt="The Work board listing items with their stations, next step and completion" width="1600" height="1012" loading="lazy" decoding="async">
-          <figcaption><b>Watch every request move</b>Each item shows its stations, its next step and who owns it, and what is waiting for you.</figcaption>
+          <img src="/yallaflow/media/tour/16-agent-control-center-en.webp" alt="The Agent Control Center: agents on this machine linked to their sessions and to the work and worktrees they change" width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>See every agent</b>Which agent runs which session, on which work item and worktree. Agents use your own Claude Code or Codex subscription.</figcaption>
         </figure>
       </div>
       <div class="console-cta">
-        <a class="btn primary" href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/tour.md">Take the 13-screen tour</a>
+        <a class="btn primary" href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/tour.md">Take the visual tour</a>
         <a class="btn" href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/tour.ar.md" hreflang="ar">الجولة بالعربي</a>
         <code>yallaflow console</code>
       </div>
@@ -229,32 +229,37 @@
   <section id="whats-new" class="new-section" aria-labelledby="new-h">
     <div class="wrap new-grid">
       <div>
-        <p class="kicker">New in 1.5.2</p>
-        <h2 id="new-h">Connect your project. Choose its agent. Press Start.</h2>
-        <p class="section-lede">The first hour is shorter. One Project page holds Overview, Run and Settings, and every step names what comes next.</p>
+        <p class="kicker">New in 1.6.0</p>
+        <h2 id="new-h">A new console. Project knowledge you can see.</h2>
+        <p class="section-lede">The console is rebuilt around three places: the Workspace, the Agent Control Center and Runtime &amp; services. Project knowledge now shows your architecture, business flows, modules and technology, from your own code and your approvals.</p>
         <ol class="new-list">
-          <li><span class="n">1</span><span><h3>Connect an existing project</h3><p>Choose the folder in a picker that works like a file dialog. Before you confirm, you see exactly what <code>yallaflow init</code> would change. Uncommitted work is never touched.</p></span></li>
-          <li><span class="n">2</span><span><h3>Choose the project's agent</h3><p>Codex, or Claude Code as experimental. The console can install Codex, sign you in and test the connection, one approved step at a time.</p></span></li>
-          <li><span class="n">3</span><span><h3>Approve once, then ▶ Start</h3><p>The agent proposes the services. One card shows every exact command, and one approval starts the app. A command that changes later asks you again.</p></span></li>
+          <li><span class="n">1</span><span><h3>Workspace and the work item page</h3><p>Every request on one board, the next decision on top, and a work item page with its lifecycle, requirements, verification and memory. Search and jump with <code>Ctrl K</code>.</p></span></li>
+          <li><span class="n">2</span><span><h3>Project knowledge in six sections</h3><p>Overview, Architecture, Business flows, Modules, Technology stack and Knowledge management. The architecture map comes from your imports. Flows, modules and the product description are drafted by your agent and count only after you approve them.</p></span></li>
+          <li><span class="n">3</span><span><h3>Review stale facts with your agent</h3><p>See each fact's evidence and its Git diff. Ask your agent to propose still valid, correct, dispute or retire; you apply or decline each proposal. A proposal whose evidence changed since is refused.</p></span></li>
+          <li><span class="n">4</span><span><h3>Ticket Hub</h3><p>Tickets a person approved in your team's tracker, pulled into YallaFlow when you ask. Tokens stay personal; the project board is shared.</p></span></li>
         </ol>
         <ul class="safe" aria-label="Safety rules">
-          <li>Nothing runs on its own</li>
-          <li>Shared stacks are never stopped by mistake</li>
-          <li>No secret values in plans or logs</li>
+          <li>Agents propose, you approve</li>
+          <li>Opening a page never asks an agent anything</li>
+          <li>Existing projects are not migrated</li>
         </ul>
       </div>
       <div class="stack-shots">
         <figure class="shot">
-          <img src="/yallaflow/media/tour/01-overview-en.webp" alt="Project Overview: one step left before new work, choosing the project's agent" width="1600" height="1012" loading="lazy" decoding="async">
-          <figcaption><b>One step left, and it is named</b>The Project page shows what is missing before new work, with its next action.</figcaption>
+          <img src="/yallaflow/media/tour/12-knowledge-overview-en.webp" alt="Project knowledge, Overview: the approved product description with its users, capabilities, applications and constraints" width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>What your agents know</b>The approved product description and the health of project memory, on one page.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="/yallaflow/media/tour/08-setup-trust-en.webp" alt="Your approval: two services wait, each with the exact command that will run" width="1600" height="753" loading="lazy" decoding="async">
-          <figcaption><b>One approval, exact commands</b>Nothing runs before you approve. A command that changes later needs your approval again.</figcaption>
+          <img src="/yallaflow/media/tour/13-architecture-en.webp" alt="Project knowledge, Architecture: a map of modules drawn from imports, with the Console module selected in the inspector" width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>Architecture from your code</b>Every relationship says whether it was detected from code, verified, inferred or is still unresolved.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="/yallaflow/media/tour/09-setup-running-en.webp" alt="Run the project: the project is running, with Start project and Stop project buttons, Open links and one row per service" width="1600" height="1012" loading="lazy" decoding="async">
-          <figcaption><b>One page to run it</b>Stop project stops only what YallaFlow started. It never stops a stack other projects share.</figcaption>
+          <img src="/yallaflow/media/tour/15-knowledge-review-en.webp" alt="Knowledge management: an open review session with the agent's proposals, each applied after review" width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>Agent-assisted review</b>The agent proposes, with its reasoning and evidence. You apply or decline each proposal.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/yallaflow/media/tour/17-ticket-hub-en.webp" alt="Ticket Hub, Sources: Tasks Sys ready to connect; GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues not available yet" width="1600" height="700" loading="lazy" decoding="async">
+          <figcaption><b>Ticket Hub</b>Tasks Sys is the first ticket source. Other trackers are listed and marked as not available yet.</figcaption>
         </figure>
       </div>
     </div>
@@ -343,10 +348,10 @@
         <li><h3>Workflow tracking</h3><p>Resumable lifecycles for bugs, features, changes and more. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/workflows.md">Workflows</a></p></li>
         <li><h3>Verification and evidence</h3><p>An append-only ledger of the checks that actually ran.</p></li>
         <li><h3>Shared Projects</h3><p>One understanding for the team, through ordinary Git. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/shared-projects.md">Shared Projects</a></p></li>
-        <li><h3>Console in Arabic and English</h3><p>Create work, the flow, every item's evidence, and Insights, all in your browser. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/console.md">Console</a></p></li>
+        <li><h3>Console in Arabic and English</h3><p>The Workspace, every item's evidence, the Agent Control Center and Project knowledge, all in your browser. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/console.md">Console</a></p></li>
         <li><h3>Run your project</h3><p>Agent-proposed services, trusted once, started and stopped from one page. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/runtime.md">Runtime</a></p></li>
         <li><h3>New project wizard</h3><p>Idea, stack, environment and an exact review before anything is created. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/new-project.md">New project</a></p></li>
-        <li class="opt"><h3>Connected requirements <span class="badge">Optional</span></h3><p>Import a GitHub, Jira or Azure DevOps ticket as a preserved source.</p></li>
+        <li class="opt"><h3>Connected requirements <span class="badge">Optional</span></h3><p>Import a GitHub, Jira or Azure DevOps ticket as a preserved source, or pull approved tickets from the Ticket Hub. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/tracker-inbox.md">Tracker Inbox</a></p></li>
         <li class="opt"><h3>AI QC with Playwright <span class="badge">Optional</span></h3><p>Browser checks planned from acceptance criteria; passed only if actually run.</p></li>
         <li class="opt"><h3>Smart Demo <span class="badge">Optional</span></h3><p>You approve the scenarios before anything is recorded. Not test evidence. <a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/connected-requirements-and-quality.md">Tickets, QC and demos</a></p></li>
       </ul>
@@ -379,7 +384,7 @@
         <div class="full">
           <p class="panel-label"><span class="tag">Upgrade</span>When a new version is out, you decide when to upgrade</p>
           <ol class="pipeline" aria-label="Upgrade steps"><li>npm install -g yallaflow@latest</li><li>yallaflow upgrade status</li><li>yallaflow agent refresh</li><li>yallaflow doctor</li><li>restart the console</li></ol>
-<pre class="code" tabindex="0" aria-label="Upgrade commands"><code><span class="p">$ </span>npm install -g yallaflow@latest   <span class="c"># or an exact version: yallaflow@1.5.4</span>
+<pre class="code" tabindex="0" aria-label="Upgrade commands"><code><span class="p">$ </span>npm install -g yallaflow@latest   <span class="c"># or an exact version: yallaflow@1.6.0</span>
 <span class="p">$ </span>yallaflow upgrade status          <span class="c"># read-only: what, if anything, needs attention</span>
 <span class="p">$ </span>yallaflow agent refresh           <span class="c"># only if the agent contract is reported outdated</span>
 <span class="p">$ </span>yallaflow doctor</code></pre>
@@ -404,11 +409,13 @@
         <p><a class="btn" href="https://github.com/engmohamedamer/yallaflow/tree/main/.yallaflow/work">Browse the work records</a></p>
         <figure class="shot built-shot">
           <img src="/yallaflow/media/real/self-flow-en.webp" alt="YallaFlow's own project in the console on 12 Nov 2026: the Flow with 139 work items done and the 1.5.2 release item at work" width="1600" height="1000" loading="lazy" decoding="async">
-          <figcaption><b>Captured while this release was prepared</b>YallaFlow's own Flow on 12 Nov 2026: 139 work items done, and the 1.5.2 release item still at work.</figcaption>
+          <figcaption><b>Captured while 1.5.2 was prepared</b>YallaFlow's own Flow on 12 Nov 2026: 139 work items done, and the 1.5.2 release item still at work.</figcaption>
         </figure>
       </div>
       <ol class="timeline" aria-label="Public releases">
-        <li class="now"><time datetime="2026-11-18">18 Nov 2026</time><b>1.5.4</b><span>Your first hour, your way: Create, Manage or Monitor, a chat that keeps the conversation, clearer Run and All projects</span></li>
+        <li class="now"><time datetime="2026-12-02">2 Dec 2026</time><b>1.6.0</b><span>Command Center, Ticket Hub and Project Intelligence: a redesigned console, approved tracker tickets, and Project knowledge in six sections</span></li>
+        <li><time datetime="2026-11-18">18 Nov 2026</time><b>1.5.5</b><span>Windows first hour, safe updates with <code>yallaflow refresh</code>, and branch health</span></li>
+        <li><time datetime="2026-11-18">18 Nov 2026</time><b>1.5.4</b><span>Your first hour, your way: Create, Manage or Monitor, a chat that keeps the conversation, clearer Run and All projects</span></li>
         <li><time datetime="2026-11-15">15 Nov 2026</time><b>1.5.3</b><span>A clearer start: a Project Brief, suggested first tasks, approval from the console</span></li>
         <li><time datetime="2026-11-12">12 Nov 2026</time><b>1.5.2</b><span>An easier first hour: connect a project, choose its agent, one guided flow to run the app</span></li>
         <li><time datetime="2026-11-10">10 Nov 2026</time><b>1.5.1</b><span>Steadier console</span></li>
@@ -447,7 +454,7 @@
       <p class="kicker">Resources</p>
       <h2 id="res-h">YallaFlow documentation and links</h2>
       <ul class="links">
-        <li><a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/tour.md">Visual tour<span>13 real screens, English · <span lang="ar">العربية</span></span></a></li>
+        <li><a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/tour.md">Visual tour<span>The 1.6.0 console in real screens, English · <span lang="ar">العربية</span></span></a></li>
         <li><a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/using-yallaflow.md">Using YallaFlow<span>The end-to-end guide</span></a></li>
         <li><a href="https://github.com/engmohamedamer/yallaflow/blob/main/docs/cli.md">CLI reference<span>Every command and flag</span></a></li>
         <li><a href="https://github.com/engmohamedamer/yallaflow">GitHub repository<span>Source, README, releases</span></a></li>

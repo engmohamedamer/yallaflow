@@ -1,2 +1,2 @@
 // The installed package version — one source for `--version` and upgrade assessment.
-export const PACKAGE_VERSION = '1.5.5';
+export const PACKAGE_VERSION = '1.6.0';

@@ -71,7 +71,7 @@ YallaFlow is an AI-agnostic engineering governance layer for coding agents — d
 - ~~**Tracker intake**~~ — delivered in 1.1.0: GitHub Issues, Jira, and Azure DevOps tickets as requirement sources, with attachments and traceability back to the originating ticket (`yallaflow intake ticket`)
 - ~~**Codex adapter** and **Claude adapter**~~ and ~~**agent bootstrap/session guidance**~~ — delivered in v0.3.8 as thin, versioned bootstrap blocks (`yallaflow agent setup codex|claude`) pointing to `.yallaflow/AGENT.md`; deeper provider integration (hooks, plugins) remains future work
 - Git worktree safety and baseline verification for multi-source/multi-agent execution
-- Future semantic deduplication and optional assisted knowledge extraction (still explicitly agent-proposed, not inferred by YallaFlow)
+- Future semantic deduplication and optional assisted knowledge extraction (still explicitly agent-proposed, not inferred by YallaFlow). Assisted extraction partly delivered in 1.6.0: agents draft business flows, modules and a product description, and propose outcomes for stale facts; a person approves or applies each one. Semantic deduplication is still not implemented.
 - OCR/vision understanding of images and scanned PDFs (deliberately not introduced this release — see the parser-decisions notes in `CHANGELOG.md`)
 - `.odg` and `.epub` text extraction (recognized formats, preserved as original-only; no maintained lightweight parser evaluated for them yet)
 - `yallaflow intake-dir` (recursive directory ingestion) — multiple explicit file arguments to `intake`/`intake add` were chosen instead as the simpler, safer public UX
@@ -253,14 +253,31 @@ Seven milestones, each specified, tested and reviewed on its own. All of them sh
 6. **Integration and stabilization** (done for the acceptance candidate; see [`release-1.4-acceptance.md`](release-1.4-acceptance.md)). Carry the published v1.3.0 fixes into 1.4 (done, PF-0044), plus documentation, independent security reviews of the runtime manager and the wizard, full and browser regression, and refreshed stale evidence. The work-ID collision was reconciled with preserved lineage and 1.4 was merged into `main` (PF-0056); see [`release-1.4-integration.md`](release-1.4-integration.md).
 7. **Console agent chat** (done). A floating chat on every project page (item chat on a work item page, project chat elsewhere), continuing a stopped work item with another agent, and Claude Code as an opt-in experimental agent.
 
+## 1.5.x — Queue, review and the first hour (released 2026-11-10 to 2026-11-18)
+
+- **1.5.0:** Run Now and Queue, review and manual merge for lanes. Parallel execution and Automated Merge ship disabled.
+- **1.5.1 to 1.5.4:** a steadier console, connecting an existing project from the console, choosing the project's agent, one guided flow to run the app, a Project Brief, and a first hour that starts from Create, Manage or Monitor.
+- **1.5.5:** Windows first hour, `yallaflow health`, `yallaflow refresh` and `yallaflow branches`.
+
+Details per release are in the [changelog](../CHANGELOG.md).
+
+## 1.6.0 — Command Center, Ticket Hub and Project Intelligence (2026-12-01)
+
+- **Console redesign.** A sidebar with three core places (Workspace, Agent Control Center, Runtime & services) and supporting pages (Pending actions, Ticket Hub, Verification, Project knowledge, Analytics, Settings), a status bar with search and jump, a new work item page, and an Agent Control Center that maps agents to sessions to work and worktrees. No server behaviour, approval, trust, queue or merge rule changed.
+- **Project Intelligence.** `yallaflow intelligence` computes modules and dependencies from imports on every call. Business flows, modules and a product description are structured project facts that agents draft and a person approves. Project knowledge in the console has six sections: Overview, Architecture, Business flows, Modules, Technology stack and Knowledge management.
+- **Knowledge review.** Review sessions with each fact's evidence and its Git diff; still true, correct, dispute or retire; agent-assisted review plans and proposals that a person applies. Retired facts and narrow evidence fingerprints (`path#Symbol`, `path:12-40`).
+- **Tracker Inbox and Ticket Hub.** Tickets approved in the team's tracker (Engineering Tracker Protocol v1; TaskManagment first), pulled on request, with ticket sources in `config.yaml` and a ticket-readiness decision when the tracker's approval cannot be trusted.
+- **`operation` work type** and the `data-operation` skill (Skill Registry v10). Agent Contract v13.
+- **Compatibility.** Context schema v3 and knowledge schema v3 only when a project retires a fact or approves structured knowledge; Shared Projects raise their minimum version to 1.6.0 on the first such staged change. [Upgrading](upgrading-to-v1.6.0.md)
+
 ## Future directions (not committed, not scheduled)
 
 Ideas recorded before 1.0. Each would ship as a backward-compatible MINOR release, or as a MAJOR release only if it cannot keep the 1.0 compatibility promise.
 
 - Execution: execution contracts; reviewed/native/multi-agent policies; model-tier routing; reviewer packages and durable rulings
 - Stable plugin API
+- More ticket sources in the Ticket Hub (GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues are listed as not available yet in 1.6.0)
 - Migration system (explicit, documented migrations beyond today's backward-compatible reads)
-- Console / optional UI
 - Evaluation harness
 
 ## Rename follow-up
