@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--test",
+        "test/tracker-inbox.test.js",
+        "test/team-board.test.js",
+        "test/console-ticket-hub.test.js",
+        "test/console-server.test.js",
+        "test/ticket-intake.test.js",
+        "test/intake.test.js",
+        "test/recursive-help-safety.test.js"
+      ],
+      "displayCommand": "node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T10:48:14.142Z",
+      "finishedAt": "2026-12-29T10:49:30.836Z",
+      "verifiedAt": "2026-12-29T10:49:30.836Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "PF-0247",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Ticket Hub: the linked list shows tickets of open work only; finished ones are behind a switch",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-29T13:22:54.940Z",
+  "updatedAt": "2026-12-29T13:23:49.374Z",
+  "title": "Ticket Hub: the linked list shows tickets of open work only; finished ones are behind a switch",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-29T13:22:55.026Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-29T13:23:49.374Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

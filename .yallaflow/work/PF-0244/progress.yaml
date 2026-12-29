@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:37:05.964Z",
+      "completedAt": "2026-12-29T10:37:05.964Z",
+      "summary": "Found in the team project's own records (read-only): 10 of 10 DONE syncs commented, then failed to move the ticket (no_column_for_state), so lastSync stayed empty. sync() posts the comment before the move and records lastSync only when both succeed; the console auto-sync tries again at every start, so the comment is posted again each time. dueForSync also runs a sync when this computer has no token, which only records a failure.",
+      "evidence": [
+        "src/commands/tracker.js#sync",
+        "src/console/autosync.js#dueForSync"
+      ]
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:37:43.418Z",
+      "completedAt": "2026-12-29T10:37:43.418Z",
+      "summary": "Reproduced with two failing tests: a second tracker sync after a failed move posts the outcome comment again (2 instead of 1), and dueForSync lists a DONE item on a computer with no token. Cause: sync() records lastSync only when comment and move both succeed and has no memory of a posted comment; dueForSync ignores the connection state.",
+      "evidence": [
+        "test/tracker-inbox.test.js",
+        "test/console-tracker-autosync.test.js"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:39:50.633Z",
+      "completedAt": "2026-12-29T10:39:50.633Z",
+      "summary": "sync() remembers a posted outcome comment as pendingSync in tracker.json and retries only the move; links from before the fix are recognized from their events; --force still reposts. dueForSync skips a tracker this computer has no token for. Docs and changelog updated."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:47:54.930Z",
+      "completedAt": "2026-12-29T10:47:54.930Z",
+      "summary": "Reproduction tests now pass; tracker suites V-001 and the full suite V-002 (1675 passed, 0 failed) pass.",
+      "evidence": [
+        "verification:V-001",
+        "verification:V-002"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "test/tracker-inbox.test.js and test/console-tracker-autosync.test.js received the two reproduction tests during the reproduce stage, before guidance authorized modification; kept as the reproduction evidence",
+      "reason": "The failing tests are how the bug was reproduced; no application code was changed before the fix stage",
+      "costIfWrong": "None for the product; the tests would simply have been written one stage later",
+      "createdAt": "2026-12-29T10:37:49.693Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-29T10:47:54.930Z"
+}

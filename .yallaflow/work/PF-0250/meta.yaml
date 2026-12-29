@@ -1,0 +1,45 @@
+{
+  "id": "PF-0250",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Jira setup card: choose the project and the statuses from lists read from the connected Jira site, instead of typing them",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-29T22:10:00.268Z",
+  "updatedAt": "2026-12-29T22:20:43.021Z",
+  "title": "Jira setup card: choose the project and the statuses from lists read from the connected Jira site, instead of typing them",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-29T22:10:00.385Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-29T22:20:43.021Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

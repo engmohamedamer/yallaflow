@@ -512,4 +512,17 @@
   - test/console-knowledge.test.js (repository @ bbecef1)
   - node --test test/console-knowledge.test.js test/console-facts.test.js test/context-evidence-view.test.js test/knowledge-review-session.test.js test/knowledge-retire.test.js test/console-command-center.test.js test/console-control-room.test.js test/console-ia.test.js test/console-presentation.test.js test/console-first-run.test.js test/shared-project.test.js (passed) (runtime, PF-0233 V-001)
 
+<!-- yallaflow-fact:CTX-0230 -->
+### CTX-0230 — Test temp directories: test-support/isolate-user-config.js (preloaded by npm test) gives each test process its own yf-test-run-* root, exports it as TMPDIR/TMP/TEMP, and removes it on process exit. Tests keep using mkdtemp(os.tmpdir()) with no manual cleanup; nothing a test creates there survives the run.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0241
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-06T00:03:51.292Z
+- **Verified:** 2026-12-06T00:03:51.292Z (commit 0deaae9)
+- **Evidence:**
+  - V-005 (reference)
+
 <!-- yallaflow-context:end -->

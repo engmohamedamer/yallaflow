@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T13:23:18.158Z",
+      "completedAt": "2026-12-29T13:23:18.158Z",
+      "summary": "thTicketsTab lists every linked ticket from readLinked, finished work included; each item already carries open (not DONE and not closed). In the team project that is 22 finished items and nothing open.",
+      "evidence": [
+        "resources/console/app.js",
+        "src/console/inbox.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T13:23:18.562Z",
+      "completedAt": "2026-12-29T13:23:18.562Z",
+      "summary": "Owner's choice on 2026-12-29: hide the finished ones, delete no record. The linked list shows tickets of open work; a switch with the count shows the finished ones, and says how many of those still have an unfinished ticket update."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-29T13:23:18.947Z",
+      "completedAt": "2026-12-29T13:23:18.947Z",
+      "summary": "Filter in thTicketsTab with a per-session switch; one console test."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T13:23:20.032Z",
+      "completedAt": "2026-12-29T13:23:37.833Z",
+      "summary": "thLinkedView() keeps open work in the linked list and puts finished work behind a Show finished switch with the count and the number still owed a ticket update; changelog updated."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T13:23:48.974Z",
+      "completedAt": "2026-12-29T13:23:48.974Z",
+      "summary": "Console suites pass (V-001). Not looked at in a browser against the team project.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-29T13:23:48.974Z"
+}

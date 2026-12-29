@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "A waiting ticket in the Ticket Hub is shown as a clear card, and can be read in full before it is pulled.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "The waiting list shows the tickets assigned to the developer by default, with a way to show all; when the task system does not say who a ticket is assigned to, the page says so.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "A finished work item shows its outcome in a form a person can read and understand, and the same outcome reaches the ticket.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "Each waiting ticket card shows number, title, priority and type, who it is assigned to, who approved it and when, with Preview and Pull actions.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "yallaflow inbox show <ticket> --json reads one approved ticket of the project's board without writing (description, people's and automatic comments, attachment names and sizes), and the card's Preview opens it in a dialog with a Pull button.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "With a tracker that reports assignment the list opens on 'Assigned to me' with 'All' beside it; with one that does not, every ticket is listed and a note says the task system needs its update for the filter.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "A DONE item opens on a Result tab: what was asked, what was done step by step from the recorded checkpoints in full, the checks that passed, what was saved to memory, and whether the ticket was updated.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-003",
+      "statement": "The outcome comment sent to the ticket includes what was done, taken from the recorded checkpoints; tickets already updated are not commented again because of this change.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T14:21:47.029Z",
+      "updatedAt": "2026-12-29T14:21:47.029Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-29T14:21:47.029Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-29T14:21:47.029Z"
+}

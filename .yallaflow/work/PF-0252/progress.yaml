@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:25:08.578Z",
+      "completedAt": "2026-12-29T22:25:08.578Z",
+      "summary": "Independent review of the Jira source (read-only, on an isolated copy) found no blocking issue and four things to fix: own-account readiness compared by display name and skipped when the account call fails; the assign-failure rollback message claims a move back it did not check; JIRA_EMAIL + JIRA_API_TOKEN attach to any configured site; the project list reads one page."
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:25:08.927Z",
+      "completedAt": "2026-12-29T22:25:08.927Z",
+      "summary": "Causes read in code: whoami returns displayName and inbox.js swallows its failure, so decideReadiness gets no actor and accepts; claim() swallows the rollback error; resolveSettings sets the environment credential before any origin check; projects() asks one page of 100 while Jira pages project search.",
+      "evidence": [
+        "src/tracker/sources/jira.js"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:27:16.316Z",
+      "completedAt": "2026-12-29T22:27:16.316Z",
+      "summary": "Readiness: the Jira source compares the account that set the ready status with YallaFlow's own by account id and reports own; when the own account cannot be read the marker counts as set by nobody known, so the work waits for a person. Claim: the assign-failure message says whether the move back happened. The environment credential is used only for a Jira Cloud address, this computer, or the site JIRA_SITE names. The project list is read across pages (up to 500). Disconnect without --provider says it removes every sign-in. Tests and docs updated.",
+      "evidence": [
+        "src/tracker/sources/jira.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:33:00.506Z",
+      "completedAt": "2026-12-29T22:33:00.506Z",
+      "summary": "Full suite passes on the release candidate (1692 pass, 2 skipped, 0 fail), including the new tests: own account by id, unknown own account waits, environment credential bound to its site, paged project list.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-29T22:33:00.506Z"
+}

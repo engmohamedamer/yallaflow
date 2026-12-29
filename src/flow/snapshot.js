@@ -32,6 +32,8 @@ import { baselineGaps, baselineNextStep, baselineReviewDigest, loadBaseline } fr
 import { lineageReferenceResolver } from '../history/lineage.js';
 import { loadQcLedger } from '../quality/qc.js';
 import { qualityDirPath } from '../quality/artifacts.js';
+import { workLabels } from '../core/labels.js';
+import { gitActor, readLocalIdentity } from '../shared/identity.js';
 
 export const SNAPSHOT_SCHEMA = 'yallaflow.snapshot/1';
 export const WORK_SCHEMA = 'yallaflow.work/1';
@@ -44,9 +46,10 @@ export async function collectSnapshot(root, { now = new Date().toISOString() } =
   // in progress, or proven. Its records are left exactly as they are.
   const invalid = [...listed.invalid];
   const metas = new Map(listed.metas.map((entry) => [entry.id, entry]));
+  const viewer = shared ? await viewerOf(root) : null;
   for (const meta of listed.metas) {
     try {
-      const item = await collectItem(root, meta, state, metas);
+      const item = { ...(await collectItem(root, meta, state, metas)), ...(await boardFields(root, meta, viewer)) };
       const problems = await integrityErrors(root, meta);
       if (problems.length) invalid.push(invalidEntry(meta.id, item.title, new Error(problems.join(' '))));
       else items.push(item);
@@ -76,6 +79,43 @@ export async function collectSnapshot(root, { now = new Date().toISOString() } =
     items,
     invalid
   };
+}
+
+// PF-0242 (additive): who has the console open, for the "mine" mark. Shared Projects only: a
+// single-user project records no creator. Never throws; unknown simply matches nothing.
+async function viewerOf(root) {
+  const identity = await readLocalIdentity(root).catch(() => null);
+  const email = gitActor(root)?.email ?? null;
+  return { cloneTag: identity && !identity.invalid && identity.belongsHere ? identity.cloneTag : null, email: email ? email.toLowerCase() : null };
+}
+
+// PF-0242 (additive): what the team board needs on every card — the item's groups, who
+// created it (Shared Project memory.yaml createdBy; the email is compared, never emitted)
+// and the tracker ticket it was pulled from (tracker.json; never the network). A missing
+// or unreadable record reads as "none": the board never fails over a label.
+async function boardFields(root, meta, viewer) {
+  const workDir = path.join(workspacePath(root), 'work', meta.id);
+  let owner = null;
+  if (viewer) {
+    const created = await readOptional(path.join(workDir, 'memory.yaml'), readYaml).then((record) => record?.createdBy ?? null);
+    if (created && typeof created === 'object') {
+      const tag = typeof created.cloneTag === 'string' ? created.cloneTag : null;
+      const name = typeof created.actor?.name === 'string' && created.actor.name.trim() ? created.actor.name.trim() : null;
+      const email = typeof created.actor?.email === 'string' ? created.actor.email.toLowerCase() : null;
+      if (tag || name) owner = { name, key: (name ?? tag).toLowerCase(), mine: Boolean((tag && tag === viewer.cloneTag) || (email && email === viewer.email)) };
+    }
+  }
+  let ticket = null;
+  const link = await readOptional(path.join(workDir, 'tracker.json'), readYaml);
+  if (link?.ticket && (typeof link.ticket.id === 'number' || typeof link.ticket.id === 'string')) {
+    ticket = { id: link.ticket.id, key: String(link.ticket.key ?? link.ticket.id), url: typeof link.ticket.url === 'string' ? link.ticket.url : null, tracker: typeof link.tracker?.name === 'string' ? link.tracker.name : null };
+  }
+  return { labels: workLabels(meta), owner, ticket };
+}
+
+async function readOptional(file, read) {
+  if (!await exists(file)) return null;
+  try { return await read(file); } catch { return null; }
 }
 
 // Damaged records, judged by Core's own checks (the ones `yallaflow doctor` runs): delivery

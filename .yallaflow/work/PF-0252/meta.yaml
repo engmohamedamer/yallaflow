@@ -1,0 +1,43 @@
+{
+  "id": "PF-0252",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Jira review fixes: own-account readiness compared by account id and unknown account waits, honest rollback message, environment credential bound to its site, paged project list",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-29T22:24:50.113Z",
+  "updatedAt": "2026-12-29T22:33:01.008Z",
+  "title": "Jira review fixes: own-account readiness compared by account id and unknown account waits, honest rollback message, environment credential bound to its site, paged project list",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow bug --scope bounded`.",
+  "routedAt": "2026-12-29T22:24:50.194Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-29T22:33:01.008Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

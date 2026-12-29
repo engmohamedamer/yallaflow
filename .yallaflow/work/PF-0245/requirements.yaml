@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The Ticket Hub shows a developer the approved tickets assigned to them by default, and can show all of them.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:43:04.111Z",
+      "updatedAt": "2026-12-29T10:43:04.111Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Every attachment of a pulled ticket is imported, and images and audio open in the console.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:43:04.111Z",
+      "updatedAt": "2026-12-29T10:43:04.111Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "inbox list rows carry assignee and assignedToMe from the tracker (null when the tracker does not say); yallaflow inbox list --mine lists only the developer's own tickets.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:43:04.111Z",
+      "updatedAt": "2026-12-29T10:43:04.111Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "When the tracker reports assignment, the Ticket Hub opens on 'Assigned to me', offers 'All', remembers the choice per project, shows each ticket's assignee, and says so when nothing is assigned to the developer; without that information it shows all tickets and no switch.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:43:04.111Z",
+      "updatedAt": "2026-12-29T10:43:04.111Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "Two attachments with the same file name are both imported; an attachment that could not be downloaded is named in the pull result and in the console.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:43:04.111Z",
+      "updatedAt": "2026-12-29T10:43:04.111Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-002",
+      "statement": "The console serves preserved audio originals (ogg, opus, mp3, m4a, aac, wav, webm) and plays them with a player in the file drawer; images keep opening as before.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:43:04.111Z",
+      "updatedAt": "2026-12-29T10:43:04.111Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-29T10:43:04.111Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-29T10:43:04.111Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-29T10:43:04.111Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-29T10:43:04.111Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-29T10:43:04.111Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-29T10:43:04.111Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-29T10:43:04.111Z"
+}

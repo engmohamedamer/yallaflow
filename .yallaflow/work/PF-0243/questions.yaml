@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "Q-001",
+      "category": "business",
+      "question": "Which Jira do you use: Jira Cloud (yoursite.atlassian.net) or a self-hosted Jira Data Center? Proposed: support both, build and test Cloud first.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-12-29T10:26:01.226Z",
+      "updatedAt": "2026-12-29T15:37:31.464Z",
+      "answer": "Jira Cloud. Owner, 2026-12-29. Data Center is out of the first version; the design keeps room for it.",
+      "resolution": "Accepted as answered by the owner.",
+      "resolvedAt": "2026-12-29T15:37:31.464Z"
+    },
+    {
+      "id": "Q-002",
+      "category": "business",
+      "question": "What marks a Jira issue as ready for development: a status (which name?) or a label? Proposed: a status named 'Ready for Dev', configurable per project.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-12-29T10:26:01.498Z",
+      "updatedAt": "2026-12-29T15:37:31.630Z",
+      "answer": "A status. Owner, 2026-12-29. The status name is set per project; default 'Ready for Dev'.",
+      "resolution": "Accepted as answered by the owner.",
+      "resolvedAt": "2026-12-29T15:37:31.630Z"
+    },
+    {
+      "id": "Q-003",
+      "category": "business",
+      "question": "When a developer pulls a Jira issue, should YallaFlow also assign the issue to that developer in Jira? Proposed: yes by default, with a setting to turn it off.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-12-29T10:26:01.795Z",
+      "updatedAt": "2026-12-29T15:37:31.789Z",
+      "answer": "Yes: a pull assigns the issue to the developer, with a project setting to turn it off. Owner, 2026-12-29.",
+      "resolution": "Accepted as answered by the owner.",
+      "resolvedAt": "2026-12-29T15:37:31.789Z"
+    },
+    {
+      "id": "Q-004",
+      "category": "business",
+      "question": "Is there a real Jira site and project for one end-to-end test run? Without it the feature is verified against a local fake Jira only.",
+      "status": "resolved",
+      "material": true,
+      "createdAt": "2026-12-29T10:26:02.066Z",
+      "updatedAt": "2026-12-29T15:37:31.958Z",
+      "answer": "Yes: the owner will prepare a real Jira Cloud test project and connect it with his own token from the console. Owner, 2026-12-29.",
+      "resolution": "Accepted as answered by the owner.",
+      "resolvedAt": "2026-12-29T15:37:31.958Z"
+    }
+  ],
+  "updatedAt": "2026-12-29T15:37:31.958Z"
+}

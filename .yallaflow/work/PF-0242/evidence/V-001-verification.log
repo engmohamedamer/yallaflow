@@ -1,0 +1,850 @@
+TAP version 13
+# Subtest: work-item actions run the canonical commands: same records as the CLI, Core refusals passed through
+ok 1 - work-item actions run the canonical commands: same records as the CLI, Core refusals passed through
+  ---
+  duration_ms: 6412.992371
+  type: 'test'
+  ...
+# Subtest: request edits use full text before work starts and refuse stale or invalid saves
+ok 2 - request edits use full text before work starts and refuse stale or invalid saves
+  ---
+  duration_ms: 3300.196135
+  type: 'test'
+  ...
+# Subtest: action input is validated and values never become options
+ok 3 - action input is validated and values never become options
+  ---
+  duration_ms: 1138.502933
+  type: 'test'
+  ...
+# Subtest: security: token, Origin, content type and read-only consoles guard every action and decision
+ok 4 - security: token, Origin, content type and read-only consoles guard every action and decision
+  ---
+  duration_ms: 975.379932
+  type: 'test'
+  ...
+# Subtest: gate decisions: material shown first, exact confirmation, stale and duplicate protection, console provenance
+ok 5 - gate decisions: material shown first, exact confirmation, stale and duplicate protection, console provenance
+  ---
+  duration_ms: 5881.275064
+  type: 'test'
+  ...
+# Subtest: CLI decisions are recorded exactly as before (no provenance), and a bad provenance channel records nothing
+ok 6 - CLI decisions are recorded exactly as before (no provenance), and a bad provenance channel records nothing
+  ---
+  duration_ms: 3419.234096
+  type: 'test'
+  ...
+# Subtest: the Agent Workspace never reaches gate decisions, and agents never inherit the provenance channel
+ok 7 - the Agent Workspace never reaches gate decisions, and agents never inherit the provenance channel
+  ---
+  duration_ms: 4.120672
+  type: 'test'
+  ...
+# Subtest: review findings: re-deciding after "request changes", request ids per gate, malformed bodies, provenance limits, strict doctor
+ok 8 - review findings: re-deciding after "request changes", request ids per gate, malformed bodies, provenance limits, strict doctor
+  ---
+  duration_ms: 4906.839525
+  type: 'test'
+  ...
+# Subtest: revision attachments preserve bytes, deduplicate retries and respect request-edit and HTTP guards
+ok 9 - revision attachments preserve bytes, deduplicate retries and respect request-edit and HTTP guards
+  ---
+  duration_ms: 3084.406457
+  type: 'test'
+  ...
+# Subtest: revision upload rechecks eligibility in the CLI if work starts after its queued check
+ok 10 - revision upload rechecks eligibility in the CLI if work starts after its queued check
+  ---
+  duration_ms: 1134.392248
+  type: 'test'
+  ...
+# Subtest: gate decisions: a required gate that was never requested can be decided while the item waits on it
+ok 11 - gate decisions: a required gate that was never requested can be decided while the item waits on it
+  ---
+  duration_ms: 3597.706722
+  type: 'test'
+  ...
+# Subtest: AC-009: a working session with no event for 10 minutes reads "Quiet for N min"; a later event clears it
+ok 12 - AC-009: a working session with no event for 10 minutes reads "Quiet for N min"; a later event clears it
+  ---
+  duration_ms: 8.617693
+  type: 'test'
+  ...
+# Subtest: AC-009: a starting session with no event for 2 minutes reads "Not responding yet"; labels take no action
+ok 13 - AC-009: a starting session with no event for 2 minutes reads "Not responding yet"; labels take no action
+  ---
+  duration_ms: 3.318303
+  type: 'test'
+  ...
+# Subtest: AC-008: an item's branch and worktree come from recorded data only, and are absent when unknown
+ok 14 - AC-008: an item's branch and worktree come from recorded data only, and are absent when unknown
+  ---
+  duration_ms: 15.902113
+  type: 'test'
+  ...
+# Subtest: AC-003/AC-010: graph nodes are buttons with accessible names; links are decorative and drawn edge to edge
+ok 15 - AC-003/AC-010: graph nodes are buttons with accessible names; links are decorative and drawn edge to edge
+  ---
+  duration_ms: 4.735565
+  type: 'test'
+  ...
+# Subtest: AC-006/AC-011: the redesigned pages add no API call and show environment names only
+ok 16 - AC-006/AC-011: the redesigned pages add no API call and show environment names only
+  ---
+  duration_ms: 2.220547
+  type: 'test'
+  ...
+# Subtest: AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace
+ok 17 - AC-002: fixed station widths (owner, 2026-12-01), shorter empty stations, the next action and the summary lead the Workspace
+  ---
+  duration_ms: 2.328039
+  type: 'test'
+  ...
+# Subtest: AC-007: a board card opens the quick look; Open full page and focus return are kept
+ok 18 - AC-007: a board card opens the quick look; Open full page and focus return are kept
+  ---
+  duration_ms: 1.978663
+  type: 'test'
+  ...
+# Subtest: PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust and readiness, the quick look is not a fake modal
+ok 19 - PF-0198 review fixes: inspector Run-to-finish redraws, names carry trust and readiness, the quick look is not a fake modal
+  ---
+  duration_ms: 4.383626
+  type: 'test'
+  ...
+# Subtest: PF-0201: app.css has balanced braces (a stray brace once dropped the summary row style)
+ok 20 - PF-0201: app.css has balanced braces (a stray brace once dropped the summary row style)
+  ---
+  duration_ms: 77.607526
+  type: 'test'
+  ...
+# Subtest: PF-0201: the next step and the summary close like notifications; a new next step shows again
+ok 21 - PF-0201: the next step and the summary close like notifications; a new next step shows again
+  ---
+  duration_ms: 1.953954
+  type: 'test'
+  ...
+# Subtest: PF-0204: the chat shows animated dots with a short working line, folds the rules, and the item page gives way to the open chat
+ok 22 - PF-0204: the chat shows animated dots with a short working line, folds the rules, and the item page gives way to the open chat
+  ---
+  duration_ms: 1.145308
+  type: 'test'
+  ...
+# Subtest: PF-0206: an idle agent reads "Ready · idle"; Off, Not connected, Needs setup, Working, Waiting and Error are told apart
+ok 23 - PF-0206: an idle agent reads "Ready · idle"; Off, Not connected, Needs setup, Working, Waiting and Error are told apart
+  ---
+  duration_ms: 25.41567
+  type: 'test'
+  ...
+# Subtest: PF-0206: the Workspace toolbar keeps every filter, drops the page Create button, and survives long names
+ok 24 - PF-0206: the Workspace toolbar keeps every filter, drops the page Create button, and survives long names
+  ---
+  duration_ms: 5.22537
+  type: 'test'
+  ...
+# Subtest: PF-0206: the Workspace next step is one line whose state, full text and reason stay reachable
+ok 25 - PF-0206: the Workspace next step is one line whose state, full text and reason stay reachable
+  ---
+  duration_ms: 2.186809
+  type: 'test'
+  ...
+# Subtest: the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+ok 26 - the next step follows recorded state: oldest decision, then a failed check, then readiness, then the current item
+  ---
+  duration_ms: 64.585278
+  type: 'test'
+  ...
+# Subtest: Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+ok 27 - Needs-you cards say only you decide, show the exact command, and reuse the existing decision paths
+  ---
+  duration_ms: 15.805101
+  type: 'test'
+  ...
+# Subtest: read-only consoles and monitored projects see the decisions without any action
+ok 28 - read-only consoles and monitored projects see the decisions without any action
+  ---
+  duration_ms: 8.501999
+  type: 'test'
+  ...
+# Subtest: the agents timeline draws spans by status only, with a legend and a remembered toggle
+ok 29 - the agents timeline draws spans by status only, with a legend and a remembered toggle
+  ---
+  duration_ms: 38.940423
+  type: 'test'
+  ...
+# Subtest: Getting started lists the readiness steps and stays dismissed once dismissed
+ok 30 - Getting started lists the readiness steps and stays dismissed once dismissed
+  ---
+  duration_ms: 9.786578
+  type: 'test'
+  ...
+# Subtest: the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+ok 31 - the checkpoint trace draws only recorded checkpoints, gates, runs and history, grouped by station, with no actor
+  ---
+  duration_ms: 19.296726
+  type: 'test'
+  ...
+# Subtest: the work list beside the item marks the open item, filters, and says each state in words
+ok 32 - the work list beside the item marks the open item, filters, and says each state in words
+  ---
+  duration_ms: 6.074375
+  type: 'test'
+  ...
+# Subtest: the now banner says whose turn it is and offers the existing action; read-only shows none
+ok 33 - the now banner says whose turn it is and offers the existing action; read-only shows none
+  ---
+  duration_ms: 6.679473
+  type: 'test'
+  ...
+# Subtest: work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+ok 34 - work receipts group consecutive steps of one kind, open to the full titles, and never invent counts
+  ---
+  duration_ms: 10.803789
+  type: 'test'
+  ...
+# Subtest: a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+ok 35 - a permission request in the conversation is an inline decision card on the existing allow/deny hooks
+  ---
+  duration_ms: 8.188948
+  type: 'test'
+  ...
+# Subtest: the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+ok 36 - the event log is in memory, bounded to 200, collapsed by default, remembered, and drawn on the Agents page only
+  ---
+  duration_ms: 31.447616
+  type: 'test'
+  ...
+# Subtest: the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+ok 37 - the sessions roster lists live lanes and earlier sessions with the existing hooks, and no actions when read-only
+  ---
+  duration_ms: 27.524684
+  type: 'test'
+  ...
+# Subtest: Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+ok 38 - Review & merge stays gated by the tick, never pushes, and says why it is disabled in a conflict
+  ---
+  duration_ms: 12.852642
+  type: 'test'
+  ...
+# Subtest: services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+ok 39 - services approval shows the exact command, its folder and env names (never values); trust stays behind its tick
+  ---
+  duration_ms: 8.562938
+  type: 'test'
+  ...
+# Subtest: Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+ok 40 - Settings rows reuse the existing controls: theme with follow-system, density, sidebar, language; machine setup keeps the subscription-only line
+  ---
+  duration_ms: 15.569795
+  type: 'test'
+  ...
+# Subtest: the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+ok 41 - the guided welcome: three paths, each saying what it writes; set up a folder opens the picker; read-only offers none
+  ---
+  duration_ms: 14.81696
+  type: 'test'
+  ...
+# Subtest: Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+ok 42 - Verification lists recorded runs only: id, item, result, command and time; read-only has nothing to act on
+  ---
+  duration_ms: 16.124887
+  type: 'test'
+  ...
+# Subtest: review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+ok 43 - review fixes: no shadowed why in openReview, verify loads on navigation, scroll kept, palette runs drawn entries
+  ---
+  duration_ms: 4.454005
+  type: 'test'
+  ...
+# Subtest: Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+ok 44 - Workspace opens on the board (PF-0198: after the compact next-action bar and summary row), before Needs you and agents
+  ---
+  duration_ms: 1.022086
+  type: 'test'
+  ...
+# Subtest: Arabic UI copy has no heavy colloquial markers (middle register)
+ok 45 - Arabic UI copy has no heavy colloquial markers (middle register)
+  ---
+  duration_ms: 4332.232099
+  type: 'test'
+  ...
+# Subtest: the colloquial check catches the markers it bans and leaves ordinary words alone
+ok 46 - the colloquial check catches the markers it bans and leaves ordinary words alone
+  ---
+  duration_ms: 0.511724
+  type: 'test'
+  ...
+# Subtest: one term per concept: the glossary forms are used and the replaced ones are gone
+ok 47 - one term per concept: the glossary forms are used and the replaced ones are gone
+  ---
+  duration_ms: 4456.41282
+  type: 'test'
+  ...
+# Subtest: Review & merge readiness lines from the server read in Arabic, keeping ids, branches and paths
+ok 48 - Review & merge readiness lines from the server read in Arabic, keeping ids, branches and paths
+  ---
+  duration_ms: 11.209972
+  type: 'test'
+  ...
+# Subtest: the shell has a skip link to <main>, which is focusable without changing the route
+ok 49 - the shell has a skip link to <main>, which is focusable without changing the route
+  ---
+  duration_ms: 2.073185
+  type: 'test'
+  ...
+# Subtest: landmarks: one header, the main navigation, phone navigation and main; icon-only controls are named
+ok 50 - landmarks: one header, the main navigation, phone navigation and main; icon-only controls are named
+  ---
+  duration_ms: 1.882969
+  type: 'test'
+  ...
+# Subtest: the status bar's last check opens Verification, and \#/team has one name everywhere
+ok 51 - the status bar's last check opens Verification, and \#/team has one name everywhere
+  ---
+  duration_ms: 2.63271
+  type: 'test'
+  ...
+# Subtest: the sidebar surface runs the full page height and reduced motion is respected
+ok 52 - the sidebar surface runs the full page height and reduced motion is respected
+  ---
+  duration_ms: 0.703573
+  type: 'test'
+  ...
+# Subtest: console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+ok 53 - console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+  ---
+  duration_ms: 2131.82691
+  type: 'test'
+  ...
+# Subtest: console: a decision is refused for a ticket that does not wait for one
+ok 54 - console: a decision is refused for a ticket that does not wait for one
+  ---
+  duration_ms: 621.506403
+  type: 'test'
+  ...
+# Subtest: the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+ok 55 - the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+  ---
+  duration_ms: 37.273964
+  type: 'test'
+  ...
+# Subtest: `yallaflow start --help` exits successfully, shows usage, and mutates nothing
+ok 56 - `yallaflow start --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 463.918453
+  type: 'test'
+  ...
+# Subtest: `yallaflow start -h` exits successfully, shows usage, and mutates nothing
+ok 57 - `yallaflow start -h` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 335.354227
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline --help` exits successfully, shows usage, and mutates nothing
+ok 58 - `yallaflow baseline --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 326.113268
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline start --help` exits successfully, shows usage, and mutates nothing
+ok 59 - `yallaflow baseline start --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 368.988371
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline draft --help` exits successfully, shows usage, and mutates nothing
+ok 60 - `yallaflow baseline draft --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 413.529941
+  type: 'test'
+  ...
+# Subtest: `yallaflow baseline approve --help` exits successfully, shows usage, and mutates nothing
+ok 61 - `yallaflow baseline approve --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 392.957218
+  type: 'test'
+  ...
+# Subtest: `yallaflow request --help` exits successfully, shows usage, and mutates nothing
+ok 62 - `yallaflow request --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 361.69593
+  type: 'test'
+  ...
+# Subtest: `yallaflow request revise --help` exits successfully, shows usage, and mutates nothing
+ok 63 - `yallaflow request revise --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 381.205969
+  type: 'test'
+  ...
+# Subtest: `yallaflow verify --help` exits successfully, shows usage, and mutates nothing
+ok 64 - `yallaflow verify --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 319.5485
+  type: 'test'
+  ...
+# Subtest: `yallaflow verify list --help` exits successfully, shows usage, and mutates nothing
+ok 65 - `yallaflow verify list --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 386.958622
+  type: 'test'
+  ...
+# Subtest: `yallaflow decompose --help` exits successfully, shows usage, and mutates nothing
+ok 66 - `yallaflow decompose --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 370.367937
+  type: 'test'
+  ...
+# Subtest: `yallaflow decompose propose --help` exits successfully, shows usage, and mutates nothing
+ok 67 - `yallaflow decompose propose --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 357.289585
+  type: 'test'
+  ...
+# Subtest: `yallaflow checkpoint --help` exits successfully, shows usage, and mutates nothing
+ok 68 - `yallaflow checkpoint --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 342.17046
+  type: 'test'
+  ...
+# Subtest: `yallaflow knowledge --help` exits successfully, shows usage, and mutates nothing
+ok 69 - `yallaflow knowledge --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 462.802435
+  type: 'test'
+  ...
+# Subtest: `yallaflow question --help` exits successfully, shows usage, and mutates nothing
+ok 70 - `yallaflow question --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 326.866135
+  type: 'test'
+  ...
+# Subtest: `yallaflow requirement --help` exits successfully, shows usage, and mutates nothing
+ok 71 - `yallaflow requirement --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 392.10043
+  type: 'test'
+  ...
+# Subtest: `yallaflow requirement record PF-0001 --file requirements.json --help` exits successfully, shows usage, and mutates nothing
+ok 72 - `yallaflow requirement record PF-0001 --file requirements.json --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 313.666607
+  type: 'test'
+  ...
+# Subtest: `yallaflow convergence record PF-0001 --file convergence.json -h` exits successfully, shows usage, and mutates nothing
+ok 73 - `yallaflow convergence record PF-0001 --file convergence.json -h` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 371.266078
+  type: 'test'
+  ...
+# Subtest: `yallaflow impact assess PF-0001 --file impact.json --help` exits successfully, shows usage, and mutates nothing
+ok 74 - `yallaflow impact assess PF-0001 --file impact.json --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 322.898225
+  type: 'test'
+  ...
+# Subtest: `yallaflow agent setup claude --help` exits successfully, shows usage, and mutates nothing
+ok 75 - `yallaflow agent setup claude --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 319.078312
+  type: 'test'
+  ...
+# Subtest: `yallaflow intake ticket --help` exits successfully, shows usage, and mutates nothing
+ok 76 - `yallaflow intake ticket --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 348.027585
+  type: 'test'
+  ...
+# Subtest: `yallaflow intake ticket github:acme/shop\#7 --fetch --attachments --help` exits successfully, shows usage, and mutates nothing
+ok 77 - `yallaflow intake ticket github:acme/shop\#7 --fetch --attachments --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 421.063773
+  type: 'test'
+  ...
+# Subtest: `yallaflow qc --help` exits successfully, shows usage, and mutates nothing
+ok 78 - `yallaflow qc --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 329.631003
+  type: 'test'
+  ...
+# Subtest: `yallaflow qc record PF-0001 --file result.json --help` exits successfully, shows usage, and mutates nothing
+ok 79 - `yallaflow qc record PF-0001 --file result.json --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 354.337586
+  type: 'test'
+  ...
+# Subtest: `yallaflow demo --help` exits successfully, shows usage, and mutates nothing
+ok 80 - `yallaflow demo --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 358.849947
+  type: 'test'
+  ...
+# Subtest: `yallaflow demo approve PF-0001 --note Approved --help` exits successfully, shows usage, and mutates nothing
+ok 81 - `yallaflow demo approve PF-0001 --note Approved --help` exits successfully, shows usage, and mutates nothing
+  ---
+  duration_ms: 456.588811
+  type: 'test'
+  ...
+# Subtest: a work-id positioned before --help is also non-mutating (not just rest[0])
+ok 82 - a work-id positioned before --help is also non-mutating (not just rest[0])
+  ---
+  duration_ms: 371.189961
+  type: 'test'
+  ...
+# Subtest: request revise --help with a work-id argument still mutates nothing
+ok 83 - request revise --help with a work-id argument still mutates nothing
+  ---
+  duration_ms: 450.519013
+  type: 'test'
+  ...
+# Subtest: a bare `verify --help` (before any -- separator) shows help and creates no evidence
+ok 84 - a bare `verify --help` (before any -- separator) shows help and creates no evidence
+  ---
+  duration_ms: 379.273638
+  type: 'test'
+  ...
+# Subtest: `--help` after the -- separator is payload for the verified command, not a YallaFlow help request
+ok 85 - `--help` after the -- separator is payload for the verified command, not a YallaFlow help request
+  ---
+  duration_ms: 480.288137
+  type: 'test'
+  ...
+# Subtest: an unrelated flag value that happens to contain "--help" text is not itself a false trigger for a real run
+ok 86 - an unrelated flag value that happens to contain "--help" text is not itself a false trigger for a real run
+  ---
+  duration_ms: 549.92452
+  type: 'test'
+  ...
+# Subtest: snapshot --json validates and places each item in the flow
+ok 87 - snapshot --json validates and places each item in the flow
+  ---
+  duration_ms: 2411.938324
+  type: 'test'
+  ...
+# Subtest: a requested human review gate is reported as waiting for you
+ok 88 - a requested human review gate is reported as waiting for you
+  ---
+  duration_ms: 1559.86343
+  type: 'test'
+  ...
+# Subtest: an open material question is reported as waiting for you
+ok 89 - an open material question is reported as waiting for you
+  ---
+  duration_ms: 1751.462338
+  type: 'test'
+  ...
+# Subtest: work show --json returns every section and validates
+ok 90 - work show --json returns every section and validates
+  ---
+  duration_ms: 2337.496948
+  type: 'test'
+  ...
+# Subtest: errors are one JSON document with a code and exit status 1
+ok 91 - errors are one JSON document with a code and exit status 1
+  ---
+  duration_ms: 386.918088
+  type: 'test'
+  ...
+# Subtest: read commands never modify .yallaflow, the working tree, or .git/index
+ok 92 - read commands never modify .yallaflow, the working tree, or .git/index
+  ---
+  duration_ms: 2908.196724
+  type: 'test'
+  ...
+# Subtest: snapshot reads a legacy v0.3.6 workspace fixture without writing to it
+ok 93 - snapshot reads a legacy v0.3.6 workspace fixture without writing to it
+  ---
+  duration_ms: 1136.41766
+  type: 'test'
+  ...
+# Subtest: work show reports convergence evidence as stable references (run, path)
+ok 94 - work show reports convergence evidence as stable references (run, path)
+  ---
+  duration_ms: 4790.49125
+  type: 'test'
+  ...
+# Subtest: 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+ok 95 - 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+  ---
+  duration_ms: 4023.369142
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+ok 96 - 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+  ---
+  duration_ms: 1510.838515
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing structured state is detected deterministically
+ok 97 - 55. hand-editing structured state is detected deterministically
+  ---
+  duration_ms: 4342.194492
+  type: 'test'
+  ...
+# Subtest: 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+ok 98 - 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+  ---
+  duration_ms: 4113.335516
+  type: 'test'
+  ...
+# Subtest: AC-005: work label adds and removes groups, validates names, and logs the change
+ok 99 - AC-005: work label adds and removes groups, validates names, and logs the change
+  ---
+  duration_ms: 2985.549329
+  type: 'test'
+  ...
+# Subtest: AC-005: a group can be set on DONE and on held work, and never moves the stage
+ok 100 - AC-005: a group can be set on DONE and on held work, and never moves the stage
+  ---
+  duration_ms: 7296.062538
+  type: 'test'
+  ...
+# Subtest: labels: the limit, and untrusted ticket labels are cleaned, never an error
+ok 101 - labels: the limit, and untrusted ticket labels are cleaned, never an error
+  ---
+  duration_ms: 3.62047
+  type: 'test'
+  ...
+# Subtest: AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+ok 102 - AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+  ---
+  duration_ms: 3488.682238
+  type: 'test'
+  ...
+# Subtest: AC-006: the console label action runs work label with one value per name, and refuses junk
+ok 103 - AC-006: the console label action runs work label with one value per name, and refuses junk
+  ---
+  duration_ms: 2.267863
+  type: 'test'
+  ...
+# Subtest: AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+ok 104 - AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+  ---
+  duration_ms: 95.687073
+  type: 'test'
+  ...
+# Subtest: AC-003: finished or closed work idle for 7 days is archived; open work never is
+ok 105 - AC-003: finished or closed work idle for 7 days is archived; open work never is
+  ---
+  duration_ms: 8.314889
+  type: 'test'
+  ...
+# Subtest: AC-004: the ticket number is a link only for a web address, and search finds it
+ok 106 - AC-004: the ticket number is a link only for a web address, and search finds it
+  ---
+  duration_ms: 4.89235
+  type: 'test'
+  ...
+# Subtest: AC-006: groups filter the board, cards show them, and the dialog computes one change
+ok 107 - AC-006: groups filter the board, cards show them, and the dialog computes one change
+  ---
+  duration_ms: 6.612166
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 108 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 587.044705
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 109 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 2.342614
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 110 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 6.825372
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 111 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 5.422187
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 112 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 9392.878794
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 113 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 1354.348312
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 114 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 1024.369298
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 115 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 1332.223314
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 116 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 1129.184796
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 117 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2530.272552
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 118 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 926.028221
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 119 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 703.003391
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 120 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 1094.597882
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 121 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 647.803651
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 122 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 219.329148
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 123 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 2460.495179
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 124 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 1113.340803
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 125 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1534.939632
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 126 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 2406.205678
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 127 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 3885.621712
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 128 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1598.643747
+  type: 'test'
+  ...
+# Subtest: several sources: listed side by side, a failing one never hides the others, pulls name their source
+ok 129 - several sources: listed side by side, a failing one never hides the others, pulls name their source
+  ---
+  duration_ms: 2288.746308
+  type: 'test'
+  ...
+# Subtest: hold refuses without confirmation and changes nothing; with it, raises the minimum version and preserves everything; resume returns the same state
+ok 130 - hold refuses without confirmation and changes nothing; with it, raises the minimum version and preserves everything; resume returns the same state
+  ---
+  duration_ms: 2831.25194
+  type: 'test'
+  ...
+# Subtest: the central guard refuses progress on held and closed work and names the lifting command
+ok 131 - the central guard refuses progress on held and closed work and names the lifting command
+  ---
+  duration_ms: 6593.341097
+  type: 'test'
+  ...
+# Subtest: close: outcomes, --by rules, never on DONE, never counted as done or delivered
+ok 132 - close: outcomes, --by rules, never on DONE, never counted as done or delivered
+  ---
+  duration_ms: 8474.618598
+  type: 'test'
+  ...
+# Subtest: reopen: closed work returns to its preserved stage (audited, no --to); DONE reopen is unchanged
+ok 133 - reopen: closed work returns to its preserved stage (audited, no --to); DONE reopen is unchanged
+  ---
+  duration_ms: 6211.586401
+  type: 'test'
+  ...
+# Subtest: every write is all-or-nothing: an injected failure after each write leaves every file unchanged
+ok 134 - every write is all-or-nothing: an injected failure after each write leaves every file unchanged
+  ---
+  duration_ms: 1437.515645
+  type: 'test'
+  ...
+# Subtest: Shared Project: the shared policy is preserved and its minimum version is only raised, with the team warning
+ok 135 - Shared Project: the shared policy is preserved and its minimum version is only raised, with the team warning
+  ---
+  duration_ms: 1246.822244
+  type: 'test'
+  ...
+# Subtest: old records: an existing workspace reads and progresses exactly as before (no lifecycle block, no minimum version)
+ok 136 - old records: an existing workspace reads and progresses exactly as before (no lifecycle block, no minimum version)
+  ---
+  duration_ms: 3994.642415
+  type: 'test'
+  ...
+# Subtest: older CLIs read a project that requires 1.4.0 but refuse to change it
+ok 137 - older CLIs read a project that requires 1.4.0 but refuse to change it
+  ---
+  duration_ms: 4496.651919
+  type: 'test'
+  ...
+# Subtest: decomposition: held and closed children are never ready, and closed never counts as done
+ok 138 - decomposition: held and closed children are never ready, and closed never counts as done
+  ---
+  duration_ms: 3.44543
+  type: 'test'
+  ...
+# Subtest: the understanding baseline and legacy reconciliation are never held or closed (review finding H2/H3)
+ok 139 - the understanding baseline and legacy reconciliation are never held or closed (review finding H2/H3)
+  ---
+  duration_ms: 603.303771
+  type: 'test'
+  ...
+# Subtest: a closed child can never satisfy or prove its parent's requirements (review finding M1)
+ok 140 - a closed child can never satisfy or prove its parent's requirements (review finding M1)
+  ---
+  duration_ms: 624.097852
+  type: 'test'
+  ...
+1..140
+# tests 140
+# suites 0
+# pass 140
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45881.265249

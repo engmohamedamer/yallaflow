@@ -6,7 +6,7 @@ import { SOURCES, connectionFor, requireCapability, sourceById } from '../src/tr
 import { normalizeTrackerConfig } from '../src/tracker/config.js';
 
 test('the registry names Tasks Sys with enforced approval and an atomic claim', () => {
-  assert.deepEqual(Object.keys(SOURCES), ['tracker-api']);
+  assert.deepEqual(Object.keys(SOURCES), ['tracker-api', 'jira']);
   const source = sourceById('tracker-api');
   assert.equal(source.label, 'Tasks Sys');
   assert.equal(source.capabilities.readiness, 'enforced');

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T14:21:46.649Z",
+      "completedAt": "2026-12-29T14:21:46.649Z",
+      "summary": "Read the owner's three screenshots and the finished vult item they show. The waiting-ticket row (thRow in resources/console/app.js) is one dense line with no way to read the ticket before pulling. The 'assigned to me' switch exists (PF-0245) but is hidden because the deployed Tasks Sys does not send assigned_to_me yet, and nothing tells the user why. A finished item has no outcome view: what was done is only in checkpoint summaries, cut to 220 characters in the History tab. The outcome comment sent to the ticket (src/tracker/compose.js syncComment) says only 'Implemented and verified' with counts, not what was done. The sync digest must keep its current facts so already-synced tickets are not commented again.",
+      "evidence": [
+        "resources/console/app.js",
+        "src/tracker/compose.js",
+        "src/commands/inbox.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T14:21:47.215Z",
+      "completedAt": "2026-12-29T14:21:47.215Z",
+      "summary": "Three requirements from the owner's message and screenshots, five criteria. No business ambiguity: attachments are listed by name in the preview and are downloaded on pull, as today."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T14:29:03.817Z",
+      "completedAt": "2026-12-29T14:29:03.817Z",
+      "summary": "Waiting tickets in the Ticket Hub are cards (number, title, priority, type, groups, assignee, approval) with Preview beside Pull. Preview reads one ticket through the new read-only command yallaflow inbox show and shows its description, attachment names and people's comments. A note explains the missing 'Assigned to me' switch when the task system does not report assignment. A DONE item opens on a new Result tab built from its recorded checkpoint summaries, checks, saved knowledge and ticket ledger. The outcome comment sent to a ticket now lists what was done; the sync digest is unchanged so no ticket is commented again.",
+      "evidence": [
+        "resources/console/app.js",
+        "src/commands/inbox.js",
+        "src/tracker/compose.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T14:38:30.032Z",
+      "completedAt": "2026-12-29T14:38:30.032Z",
+      "summary": "V-002 passes: every console suite, the team board suite and the tracker inbox suite (441 tests). V-001 was the same run with a shell error in my command and one failure in the Queue end to end test, which passes alone and passed in V-002 and in the full run. The full suite before it: 1683 passed, 1 failed (the PF-0209 default-tab test, updated for the new Result tab and passing). Seen in a browser on an isolated fixture console with a stand-in tracker: the cards, the Preview dialog and the Result tab. Not checked against the live Tasks Sys.",
+      "evidence": [
+        "verification:V-002"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-29T14:38:54.625Z",
+      "completedAt": "2026-12-29T14:38:54.625Z",
+      "summary": "All five criteria satisfied; one unrequested addition accepted (groups and translated priority on the card, headings in the preview)."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "A finished (DONE) work item now opens on the new Result tab instead of the Request tab; unfinished work still opens on Request as PF-0209 set",
+      "reason": "The owner asked on 2026-12-29 for a finished task's output to be shown in a readable form; opening on it is how it gets seen. The PF-0209 test of the default tab was updated to the new rule.",
+      "costIfWrong": "One click to the Request tab on finished items; reverting is a one-line change.",
+      "createdAt": "2026-12-29T14:35:01.726Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-29T14:38:54.625Z"
+}

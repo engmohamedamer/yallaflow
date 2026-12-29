@@ -109,7 +109,7 @@ export async function httpSendJson(url, body, { headers = {}, allowedOrigin, max
   if (buffer.length > maxBytes) throw new Error(`Response from ${target.origin}${target.pathname} exceeds the ${maxBytes}-byte limit.`);
   let json = null;
   try { json = buffer.length ? JSON.parse(buffer.toString('utf8')) : null; } catch { json = null; }
-  return { status: response.status, ok: response.ok, json };
+  return { status: response.status, ok: response.ok, json, retryAfter: response.headers.get('retry-after') ?? null };
 }
 
 export function basicAuth(user, secret) {

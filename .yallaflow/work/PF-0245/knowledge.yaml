@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket assignment and attachments (PF-0245): inbox list rows carry assignee and assignedToMe (from the protocol's assignee and assigned_to_me; null when the tracker does not report it) and inbox list --mine filters on it. The Ticket Hub opens on Assigned to me (choice stored per project in the browser) and shows the switch only when some ticket reports assignment. The console serves preserved audio originals (ogg, oga, opus, mp3, m4a, aac, wav, weba, webm) through PREVIEW_TYPES and plays them from a blob URL (page CSP media-src blob:). inbox pull returns attachmentsMissing [{name, reason}] and attachment names are made unique before download.",
+      "evidence": [
+        "src/commands/inbox.js",
+        "src/console/server.js",
+        "src/commands/intake.js#uniqueAttachmentNames",
+        "resources/console/app.js",
+        "verification:V-001"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-12-29T10:53:51.946Z",
+      "factId": "CTX-0233",
+      "promotedAt": "2026-12-29T10:53:52.109Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-29T10:53:52.109Z",
+  "reviewedAt": "2026-12-29T10:53:52.109Z"
+}

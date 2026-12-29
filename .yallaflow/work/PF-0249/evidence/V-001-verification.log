@@ -1,0 +1,328 @@
+TAP version 13
+# Subtest: PF-0209: the request is shown as a document — paragraphs, lists, code and IDs — and nothing in it becomes markup
+ok 1 - PF-0209: the request is shown as a document — paragraphs, lists, code and IDs — and nothing in it becomes markup
+  ---
+  duration_ms: 10.148598
+  type: 'test'
+  ...
+# Subtest: PF-0209: the Request tab opens first, then requirements, decisions, verification, attachments, memory and history
+ok 2 - PF-0209: the Request tab opens first, then requirements, decisions, verification, attachments, memory and history
+  ---
+  duration_ms: 0.836428
+  type: 'test'
+  ...
+# Subtest: PF-0209: the Request tab carries the request, its attachments, how it was understood and the decisions — each once
+ok 3 - PF-0209: the Request tab carries the request, its attachments, how it was understood and the decisions — each once
+  ---
+  duration_ms: 5.121918
+  type: 'test'
+  ...
+# Subtest: PF-0209: criteria are grouped under their requirement, with a satisfied count and a Not satisfied filter
+ok 4 - PF-0209: criteria are grouped under their requirement, with a satisfied count and a Not satisfied filter
+  ---
+  duration_ms: 3.268142
+  type: 'test'
+  ...
+# Subtest: PF-0209: decisions and questions are cards; a waiting gate and an open question keep their existing actions
+ok 5 - PF-0209: decisions and questions are cards; a waiting gate and an open question keep their existing actions
+  ---
+  duration_ms: 4.708399
+  type: 'test'
+  ...
+# Subtest: PF-0209: the gallery shows thumbnails for images only, through the existing original-file endpoint, with a size cap
+ok 6 - PF-0209: the gallery shows thumbnails for images only, through the existing original-file endpoint, with a size cap
+  ---
+  duration_ms: 3.752476
+  type: 'test'
+  ...
+# Subtest: PF-0209: the lightbox steps through images, keeps focus inside, and Esc returns focus to the opener
+ok 7 - PF-0209: the lightbox steps through images, keeps focus inside, and Esc returns focus to the opener
+  ---
+  duration_ms: 0.710489
+  type: 'test'
+  ...
+# Subtest: PF-0209: one column with a collapsible navigator, a one-line title, and the timeline folded under the stepper
+ok 8 - PF-0209: one column with a collapsible navigator, a one-line title, and the timeline folded under the stepper
+  ---
+  duration_ms: 1.878053
+  type: 'test'
+  ...
+# Subtest: console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+ok 9 - console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+  ---
+  duration_ms: 1352.664232
+  type: 'test'
+  ...
+# Subtest: console: a decision is refused for a ticket that does not wait for one
+ok 10 - console: a decision is refused for a ticket that does not wait for one
+  ---
+  duration_ms: 406.694175
+  type: 'test'
+  ...
+# Subtest: the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+ok 11 - the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+  ---
+  duration_ms: 26.576191
+  type: 'test'
+  ...
+# Subtest: AC-005: work label adds and removes groups, validates names, and logs the change
+ok 12 - AC-005: work label adds and removes groups, validates names, and logs the change
+  ---
+  duration_ms: 1983.872645
+  type: 'test'
+  ...
+# Subtest: AC-005: a group can be set on DONE and on held work, and never moves the stage
+ok 13 - AC-005: a group can be set on DONE and on held work, and never moves the stage
+  ---
+  duration_ms: 4509.700098
+  type: 'test'
+  ...
+# Subtest: labels: the limit, and untrusted ticket labels are cleaned, never an error
+ok 14 - labels: the limit, and untrusted ticket labels are cleaned, never an error
+  ---
+  duration_ms: 3.147377
+  type: 'test'
+  ...
+# Subtest: AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+ok 15 - AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+  ---
+  duration_ms: 2214.734776
+  type: 'test'
+  ...
+# Subtest: AC-006: the console label action runs work label with one value per name, and refuses junk
+ok 16 - AC-006: the console label action runs work label with one value per name, and refuses junk
+  ---
+  duration_ms: 1.674514
+  type: 'test'
+  ...
+# Subtest: AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+ok 17 - AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+  ---
+  duration_ms: 23.047083
+  type: 'test'
+  ...
+# Subtest: AC-003: finished or closed work idle for 7 days is archived; open work never is
+ok 18 - AC-003: finished or closed work idle for 7 days is archived; open work never is
+  ---
+  duration_ms: 2.954162
+  type: 'test'
+  ...
+# Subtest: AC-004: the ticket number is a link only for a web address, and search finds it
+ok 19 - AC-004: the ticket number is a link only for a web address, and search finds it
+  ---
+  duration_ms: 3.992851
+  type: 'test'
+  ...
+# Subtest: AC-006: groups filter the board, cards show them, and the dialog computes one change
+ok 20 - AC-006: groups filter the board, cards show them, and the dialog computes one change
+  ---
+  duration_ms: 5.854926
+  type: 'test'
+  ...
+# Subtest: PF-0245 AC-002: the Ticket Hub opens on my tickets only when the tracker says whose they are
+ok 21 - PF-0245 AC-002: the Ticket Hub opens on my tickets only when the tracker says whose they are
+  ---
+  duration_ms: 5.935179
+  type: 'test'
+  ...
+# Subtest: PF-0245 AC-004: the console serves audio originals, the page may play them, and the drawer has a player
+ok 22 - PF-0245 AC-004: the console serves audio originals, the page may play them, and the drawer has a player
+  ---
+  duration_ms: 1332.443636
+  type: 'test'
+  ...
+# Subtest: PF-0246: console tracker actions travel as single values, and junk is refused before the CLI
+ok 23 - PF-0246: console tracker actions travel as single values, and junk is refused before the CLI
+  ---
+  duration_ms: 3.125427
+  type: 'test'
+  ...
+# Subtest: PF-0246: the Ticket tab splits comments, explains a failed update, and offers only allowed columns
+ok 24 - PF-0246: the Ticket tab splits comments, explains a failed update, and offers only allowed columns
+  ---
+  duration_ms: 6.308285
+  type: 'test'
+  ...
+# Subtest: PF-0247: finished work is hidden from the linked list until asked for, and nothing is removed
+ok 25 - PF-0247: finished work is hidden from the linked list until asked for, and nothing is removed
+  ---
+  duration_ms: 3.621446
+  type: 'test'
+  ...
+# Subtest: PF-0248 AC-001/AC-003: a waiting ticket is a card with Preview beside Pull; an older tracker gets a note
+ok 26 - PF-0248 AC-001/AC-003: a waiting ticket is a card with Preview beside Pull; an older tracker gets a note
+  ---
+  duration_ms: 6.398954
+  type: 'test'
+  ...
+# Subtest: PF-0248 AC-004: finished work opens on its outcome, in full and as points
+ok 27 - PF-0248 AC-004: finished work opens on its outcome, in full and as points
+  ---
+  duration_ms: 5.603104
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 28 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 399.662314
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 29 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 2.852098
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 30 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 6.254299
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 31 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 4.669579
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 32 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 6786.035589
+  type: 'test'
+  ...
+# Subtest: the live ticket, a person's comment, a move to a chosen column, and what an older tracker answers
+ok 33 - the live ticket, a person's comment, a move to a chosen column, and what an older tracker answers
+  ---
+  duration_ms: 3047.574316
+  type: 'test'
+  ...
+# Subtest: refresh brings in only what is new; link picks an approved ticket up for existing work
+ok 34 - refresh brings in only what is new; link picks an approved ticket up for existing work
+  ---
+  duration_ms: 4305.203946
+  type: 'test'
+  ...
+# Subtest: assignment reaches the list, --mine narrows it, same-name attachments are both kept, a failed one is named
+ok 35 - assignment reaches the list, --mine narrows it, same-name attachments are both kept, a failed one is named
+  ---
+  duration_ms: 1808.898306
+  type: 'test'
+  ...
+# Subtest: a sync whose move fails does not post its comment again; the move is retried alone
+ok 36 - a sync whose move fails does not post its comment again; the move is retried alone
+  ---
+  duration_ms: 4580.272609
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 37 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 722.469994
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 38 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 564.849891
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 39 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 872.576622
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 40 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 759.748082
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 41 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2044.740905
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 42 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 676.759679
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 43 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 519.609156
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 44 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 779.967607
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 45 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 455.929107
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 46 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 162.215948
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 47 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 1347.519592
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 48 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 823.822172
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 49 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1059.391017
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 50 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 1750.372111
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 51 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 2935.647794
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 52 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1283.350993
+  type: 'test'
+  ...
+# Subtest: several sources: listed side by side, a failing one never hides the others, pulls name their source
+ok 53 - several sources: listed side by side, a failing one never hides the others, pulls name their source
+  ---
+  duration_ms: 1875.179452
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39916.032587

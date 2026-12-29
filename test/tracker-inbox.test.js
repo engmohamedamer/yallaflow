@@ -46,6 +46,7 @@ function ticket(id, extra = {}) {
 async function fakeTracker() {
   const calls = [];
   const tasks = new Map();
+  const state = { old: false };
   let base = '';
   const server = createServer(async (req, res) => {
     let raw = '';
@@ -62,7 +63,10 @@ async function fakeTracker() {
       const limit = Number(url.searchParams.get('limit') ?? 25);
       return send(200, { tasks: [...tasks.values()].filter((task) => task.approval && !task.claim && !task.is_archived && task.column.workflow_role === 'ready' && (!board || task.board.id === Number(board))).slice(0, limit) });
     }
-    const match = /^\/api\/engineering\/tasks\/(\d+)(?:\/(claim|comments|transition|release|attachments\/(\d+)))?$/.exec(url.pathname);
+    // PF-0246: the board's columns (absent on an "old" tracker: tracker.old = true).
+    const COLUMNS = [{ id: 27, name: 'Inbox', position: 1, workflow_role: null }, { id: 28, name: 'Ready', position: 2, workflow_role: 'ready' }, { id: 29, name: 'In Progress', position: 3, workflow_role: 'in_progress' }, { id: 31, name: 'QA', position: 4, workflow_role: null }];
+    if (!state.old && req.method === 'GET' && url.pathname === '/api/engineering/boards/2/columns') return send(200, { columns: COLUMNS });
+    const match = (state.old ? /^\/api\/engineering\/tasks\/(\d+)(?:\/(claim|comments|transition|release|attachments\/(\d+)))?$/ : /^\/api\/engineering\/tasks\/(\d+)(?:\/(claim|comments|transition|release|move|attachments\/(\d+)))?$/).exec(url.pathname);
     const task = match && tasks.get(Number(match[1]));
     if (!task) return send(404, { error: 'Not found.', code: 'not_found' });
     const action = match[2];
@@ -75,15 +79,24 @@ async function fakeTracker() {
       task.column = { id: 29, name: 'In Progress', workflow_role: 'in_progress' };
       return send(200, { task });
     }
-    if (action === 'comments') { task.comments.push({ id: task.comments.length + 1, by: 'YallaFlow', body: body.body }); return send(201, { comment: { id: task.comments.length, task_id: task.id } }); }
+    if (action === 'move') {
+      if (task.claim?.ref !== body.ref) return send(409, { error: 'Not yours.', code: 'not_claimed_by_ref' });
+      const column = COLUMNS.find((entry) => entry.id === body.column_id);
+      if (!column) return send(422, { error: 'Not on this board.', code: 'column_not_on_board' });
+      if (column.workflow_role === 'ready') return send(422, { error: 'Release it.', code: 'use_release' });
+      task.column = { id: column.id, name: column.name, workflow_role: column.workflow_role };
+      return send(200, { task });
+    }
+    if (action === 'comments') { task.comments.push({ id: task.comments.length + 1, by: 'YallaFlow', at: new Date().toISOString(), body: body.ref ? `${body.body}\n\n— ${body.ref}` : body.body, ...(state.old ? {} : { origin: body.person ? null : 'yallaflow' }) }); return send(201, { comment: { id: task.comments.length, task_id: task.id } }); }
     if ((action === 'transition' || action === 'release') && task.claim?.ref !== body.ref) return send(409, { error: 'Not yours.', code: 'not_claimed_by_ref' });
+    if (action === 'transition' && task.noColumnFor === body.state) return send(422, { error: 'No column.', code: 'no_column_for_state' });
     if (action === 'transition') { task.column = { id: 30, name: body.state, workflow_role: body.state }; return send(200, { task }); }
     if (action === 'release') { task.claim = null; task.column = { id: 28, name: 'Ready', workflow_role: 'ready' }; return send(200, { task }); }
     return send(405, { error: 'No.', code: 'http_405' });
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
-  return { base, calls, tasks, close: () => new Promise((resolve) => server.close(resolve)) };
+  return { base, calls, tasks, state, close: () => new Promise((resolve) => server.close(resolve)) };
 }
 
 async function configure(root, settings) {
@@ -145,9 +158,27 @@ test('inbox list, pull, refusal of a second pull, sync on DONE, and finish namin
     assert.deepEqual(inbox.tickets.map((row) => row.id), [420]);
     assert.ok(tracker.calls.some((call) => call.path === '/api/engineering/ready'));
 
+    // PF-0248: the ticket in full before it is pulled; reading it writes nothing anywhere.
+    const before = tracker.calls.length;
+    const show = await runAsync(root, ['inbox', 'show', '420', '--json']);
+    assert.equal(show.status, 0, show.stderr);
+    const shown = JSON.parse(show.stdout);
+    assert.equal(shown.schema, 'yallaflow.inbox.ticket/1');
+    assert.match(shown.ticket.description, /9 activities remain/);
+    assert.deepEqual(shown.attachments, [{ name: 'M3.png', sizeBytes: 7, contentType: 'image/png' }]);
+    assert.deepEqual(shown.comments.map((entry) => entry.origin), ['system']);
+    assert.ok(tracker.calls.slice(before).every((call) => call.method === 'GET'));
+    assert.equal(await workCount(root), 0, 'a preview creates no work');
+    assert.match((await runAsync(root, ['inbox', 'show', '420'])).stdout, /Ticket #420 — Ticket 420[\s\S]*Attachments: M3\.png[\s\S]*inbox pull 420/);
+    const other = await runAsync(root, ['inbox', 'show', '999', '--json']);
+    assert.notEqual(other.status, 0);
+    assert.ok(JSON.parse(other.stdout).error.code);
+
     const pull = await runAsync(root, ['inbox', 'pull', '420', '--json']);
     assert.equal(pull.status, 0, pull.stderr);
     const pulled = JSON.parse(pull.stdout).pulled;
+    // PF-0242: the ticket's tracker labels are the work item's first groups.
+    assert.deepEqual((await readYaml(path.join(workspacePath(root), 'work', pulled.work, 'meta.yaml'))).labels, ['Data/Ops']);
     assert.equal(pulled.claimed, true);
     assert.equal(pulled.commented, true);
     assert.equal(pulled.attachments.length, 1);
@@ -185,6 +216,8 @@ test('inbox list, pull, refusal of a second pull, sync on DONE, and finish namin
     assert.match(sync.stdout, /moved it to in review/);
     assert.equal(tracker.tasks.get(420).column.workflow_role, 'in_review');
     assert.match(tracker.tasks.get(420).comments.at(-1).body, /Implemented and verified/);
+    // PF-0248: the comment says what was done, from the implementation checkpoint's summary.
+    assert.match(tracker.tasks.get(420).comments.at(-1).body, /What was done:\n- done\n/);
     const calls = tracker.calls.length;
     const repeat = await runAsync(root, ['tracker', 'sync', workId]);
     assert.match(repeat.stdout, /already up to date/);
@@ -202,6 +235,184 @@ test('inbox list, pull, refusal of a second pull, sync on DONE, and finish namin
     assert.ok(tracker.calls.every((call) => call.auth === `Bearer ${TOKEN}`));
     assert.doesNotMatch(await readWorkspaceText(root), new RegExp(TOKEN));
     assert.doesNotMatch(pull.stdout + sync.stdout + status.stdout, new RegExp(TOKEN));
+  } finally {
+    await tracker.close();
+  }
+});
+
+// PF-0246: the ticket itself from a work item: read, comment, move, refresh, link.
+test('the live ticket, a person\'s comment, a move to a chosen column, and what an older tracker answers', async () => {
+  const tracker = await fakeTracker();
+  try {
+    const root = await freshProject();
+    await configure(root, { baseUrl: tracker.base, name: 'Tasks', boardId: 2, writeBack: true });
+    tracker.tasks.set(420, ticket(420, { assignee: 'Mona' }));
+    const workId = JSON.parse((await runAsync(root, ['inbox', 'pull', '420', '--json'])).stdout).pulled.work;
+    tracker.tasks.get(420).comments.push({ id: 90, by: 'Omar', at: new Date(Date.now() + 5000).toISOString(), body: 'Please keep the old export.', origin: null });
+
+    const said = await runAsync(root, ['tracker', 'comment', workId, '--body', 'Which export format?']);
+    assert.equal(said.status, 0, said.stderr);
+    assert.deepEqual(tracker.calls.findLast((call) => call.path.endsWith('/comments')).body, { body: 'Which export format?', person: true }, 'a comment a person asked for is not signed as automatic');
+
+    const live = JSON.parse((await runAsync(root, ['tracker', 'ticket', workId, '--json'])).stdout);
+    assert.equal(live.schema, 'yallaflow.tracker.ticket/1');
+    assert.deepEqual([live.ticket.column, live.ticket.assignee, live.ticket.heldHere], ['In Progress', 'Mona', true]);
+    assert.deepEqual(live.comments.map((entry) => entry.origin), ['system', 'yallaflow', 'person', 'person'], 'the approval note, the pull note, then people');
+    const text = (await runAsync(root, ['tracker', 'ticket', workId])).stdout;
+    assert.match(text, /2 from people, 2 automatic/);
+    assert.doesNotMatch(text, /Pulled into YallaFlow/, 'automatic comments are left out unless --all');
+
+    const columns = JSON.parse((await runAsync(root, ['tracker', 'columns', workId, '--json'])).stdout).columns;
+    assert.deepEqual(columns.map((entry) => [entry.name, entry.role]), [['Inbox', null], ['Ready', 'ready'], ['In Progress', 'in_progress'], ['QA', null]]);
+    const before = tracker.calls.length;
+    const ready = await runAsync(root, ['tracker', 'move', workId, '--column', 'ready']);
+    assert.notEqual(ready.status, 0);
+    assert.match(ready.stderr, new RegExp(`tracker release ${workId}`));
+    assert.equal(tracker.calls.filter((call) => call.path.endsWith('/move')).length, 0, 'the Ready column is refused before the tracker is asked to move');
+    assert.match((await runAsync(root, ['tracker', 'move', workId, '--column', 'Nowhere'])).stderr, /no column "Nowhere"[\s\S]*31 QA/);
+    assert.ok(tracker.calls.length > before);
+    const moved = await runAsync(root, ['tracker', 'move', workId, '--column', 'qa']);
+    assert.equal(moved.status, 0, moved.stderr);
+    assert.match(moved.stdout, /moved to QA/);
+    assert.equal(tracker.tasks.get(420).column.name, 'QA');
+    assert.deepEqual((await trackerLink(root, workId)).events.at(-1), { ...(await trackerLink(root, workId)).events.at(-1), type: 'move', state: 'QA', ok: true });
+
+    tracker.state.old = true; // a task system without the update
+    const old = await runAsync(root, ['tracker', 'move', workId, '--column', '29']);
+    assert.notEqual(old.status, 0);
+    assert.match(old.stderr, /cannot list a board's columns yet/);
+    delete tracker.tasks.get(420).comments.at(-1).origin;
+    for (const entry of tracker.tasks.get(420).comments) delete entry.origin;
+    assert.deepEqual(JSON.parse((await runAsync(root, ['tracker', 'ticket', workId, '--json'])).stdout).comments.map((entry) => entry.origin), ['system', 'yallaflow', 'person', 'person'], 'without origin from the tracker, YallaFlow\'s own fixed texts decide');
+  } finally {
+    await tracker.close();
+  }
+});
+
+test('refresh brings in only what is new; link picks an approved ticket up for existing work', async () => {
+  const tracker = await fakeTracker();
+  try {
+    const root = await freshProject();
+    await configure(root, { baseUrl: tracker.base, name: 'Tasks', boardId: 2, writeBack: true });
+    const file = (id, name) => ({ id, name, mime_type: 'image/png', size: 7, download_url: `${tracker.base}/api/engineering/tasks/420/attachments/${id}` });
+    tracker.tasks.set(420, ticket(420, { attachments: [file(7, 'first.png')] }));
+    const workId = JSON.parse((await runAsync(root, ['inbox', 'pull', '420', '--json'])).stdout).pulled.work;
+    const sources = () => JSON.parse(run(root, ['work', 'show', workId, '--json']).stdout).sources.map((source) => source.name);
+    assert.equal(sources().length, 2);
+
+    const nothing = await runAsync(root, ['tracker', 'refresh', workId]);
+    assert.equal(nothing.status, 0, nothing.stderr);
+    assert.match(nothing.stdout, /Nothing new on ticket #420/);
+    assert.equal(sources().length, 2, 'automatic comments alone are not news');
+
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    tracker.tasks.get(420).comments.push({ id: 91, by: 'Omar', at: new Date().toISOString(), body: 'Also cover refunds.', origin: null });
+    tracker.tasks.get(420).attachments.push(file(8, 'second.png'));
+    const downloads = () => tracker.calls.filter((call) => /attachments\/\d+$/.test(call.path)).length;
+    const had = downloads();
+    const fresh = JSON.parse((await runAsync(root, ['tracker', 'refresh', workId, '--json'])).stdout).refreshed;
+    assert.deepEqual([fresh.newComments, fresh.newAttachments, fresh.imported, fresh.attachments.length], [1, 1, true, 1]);
+    assert.equal(downloads() - had, 1, 'the attachment it already has is not downloaded again');
+    assert.equal(sources().length, 4, 'a new ticket revision and the new file');
+    assert.equal((await trackerLink(root, workId)).events.at(-1).type, 'refresh');
+    assert.match((await runAsync(root, ['tracker', 'refresh', workId])).stdout, /Nothing new/);
+
+    // link: existing work, an approved ticket
+    tracker.tasks.set(430, ticket(430));
+    tracker.tasks.set(431, ticket(431, { approval: null }));
+    const existing = createdWork(run(root, ['start', 'Refunds report']).stdout);
+    const count = await workCount(root);
+    const refused = await runAsync(root, ['tracker', 'link', existing, '431']);
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /not approved/);
+    assert.match((await runAsync(root, ['tracker', 'link', workId, '430'])).stderr, /already linked to a tracker ticket/);
+    const linked = await runAsync(root, ['tracker', 'link', existing, '430', '--json']);
+    assert.equal(linked.status, 0, linked.stderr);
+    assert.equal(JSON.parse(linked.stdout).pulled.work, existing);
+    assert.equal(await workCount(root), count, 'no new work item is created');
+    assert.equal((await trackerLink(root, existing)).ticket.id, 430);
+    assert.equal(tracker.tasks.get(430).claim.ref, (await trackerLink(root, existing)).claim.ref);
+    assert.match((await runAsync(root, ['inbox', 'pull', '430'])).stderr, new RegExp(`already linked to ${existing}`));
+  } finally {
+    await tracker.close();
+  }
+});
+
+// PF-0245: the developer's own tickets, every attachment, and the ones that did not arrive.
+test('assignment reaches the list, --mine narrows it, same-name attachments are both kept, a failed one is named', async () => {
+  const tracker = await fakeTracker();
+  try {
+    const root = await freshProject();
+    await configure(root, { baseUrl: tracker.base, name: 'Tasks', boardId: 2, writeBack: true });
+    const file = (id, name) => ({ id, name, mime_type: 'audio/ogg', size: 7, download_url: `${tracker.base}/api/engineering/tasks/420/attachments/${id}` });
+    tracker.tasks.set(420, ticket(420, { assignee: 'Mona', assigned_to_me: true, attachments: [file(7, 'voice.ogg'), file(8, 'voice.ogg'), { id: 9, name: 'gone.png', mime_type: 'image/png', size: 7, download_url: `${tracker.base}/api/engineering/tasks/999/attachments/9` }] }));
+    tracker.tasks.set(421, ticket(421, { assignee: 'Omar', assigned_to_me: false }));
+    tracker.tasks.set(422, ticket(422)); // a tracker that does not say
+
+    const all = JSON.parse((await runAsync(root, ['inbox', 'list', '--json'])).stdout).tickets;
+    assert.deepEqual(all.map((row) => [row.id, row.assignee, row.assignedToMe]), [[420, 'Mona', true], [421, 'Omar', false], [422, null, null]]);
+    assert.deepEqual(JSON.parse((await runAsync(root, ['inbox', 'list', '--mine', '--json'])).stdout).tickets.map((row) => row.id), [420]);
+    assert.match((await runAsync(root, ['inbox', 'list'])).stdout, /assigned to you[\s\S]*assigned to Omar/);
+
+    const pull = await runAsync(root, ['inbox', 'pull', '420', '--json']);
+    assert.equal(pull.status, 0, pull.stderr);
+    const pulled = JSON.parse(pull.stdout).pulled;
+    assert.equal(pulled.attachments.length, 2, 'both voice notes, although they share a name');
+    assert.deepEqual(pulled.attachmentsMissing.map((entry) => entry.name), ['gone.png']);
+    const names = JSON.parse(run(root, ['work', 'show', pulled.work, '--json']).stdout).sources.map((source) => source.name);
+    assert.equal(names.filter((name) => /^voice.*\.ogg$/.test(name)).length, 2, names.join(', '));
+  } finally {
+    await tracker.close();
+  }
+});
+
+// PF-0244: the outcome comment is posted once. When the board has no column for the done state
+// the move fails; trying again (every console start does) retries only the move.
+test('a sync whose move fails does not post its comment again; the move is retried alone', async () => {
+  const tracker = await fakeTracker();
+  try {
+    const root = await freshProject();
+    await configure(root, { baseUrl: tracker.base, name: 'Tasks', boardId: 2, writeBack: true });
+    tracker.tasks.set(420, ticket(420, { noColumnFor: 'in_review' }));
+    const workId = JSON.parse((await runAsync(root, ['inbox', 'pull', '420', '--json'])).stdout).pulled.work;
+    run(root, ['route', workId, '--type', 'change', '--scope', 'bounded', '--confidence', 'high', '--reason', 'Approved ticket.']);
+    driveChangeToDone(root, workId);
+    const outcomes = () => tracker.tasks.get(420).comments.filter((comment) => /Implemented and verified/.test(comment.body)).length;
+
+    const first = await runAsync(root, ['tracker', 'sync', workId]);
+    assert.notEqual(first.status, 0);
+    assert.match(first.stderr, /no column for that state/);
+    assert.equal(outcomes(), 1);
+    assert.equal((await trackerLink(root, workId)).lastSync, null);
+
+    const second = await runAsync(root, ['tracker', 'sync', workId]);
+    assert.notEqual(second.status, 0);
+    assert.equal(outcomes(), 1, 'the comment is not posted a second time');
+    assert.match(run(root, ['finish', workId]).stdout, new RegExp(`tracker sync ${workId}`), 'finish still names the unfinished sync');
+
+    delete tracker.tasks.get(420).noColumnFor; // a board owner gave a column the In review role
+    const third = await runAsync(root, ['tracker', 'sync', workId]);
+    assert.equal(third.status, 0, third.stderr);
+    assert.match(third.stdout, /moved it to in review/);
+    assert.equal(outcomes(), 1);
+    assert.equal(tracker.tasks.get(420).column.workflow_role, 'in_review');
+    const link = await trackerLink(root, workId);
+    assert.equal(link.lastSync.stage, 'DONE');
+    assert.equal('pendingSync' in link, false, 'nothing is left pending');
+    assert.deepEqual(link.events.filter((event) => event.type !== 'claim').map((event) => [event.type, event.ok]), [['comment', true], ['comment', true], ['transition', false], ['transition', false], ['transition', true]]);
+
+    // A link from before this fix has no pendingSync: its events show the comment went out and
+    // the move failed, so the comment is not posted again either.
+    const older = { ...link, lastSync: null };
+    await writeYaml(path.join(workspacePath(root), 'work', workId, 'tracker.json'), { ...older, events: older.events.slice(0, 4) });
+    const legacy = await runAsync(root, ['tracker', 'sync', workId]);
+    assert.equal(legacy.status, 0, legacy.stderr);
+    assert.match(legacy.stdout, /the comment was already there/);
+    assert.equal(outcomes(), 1);
+
+    const forced = await runAsync(root, ['tracker', 'sync', workId, '--force']);
+    assert.equal(forced.status, 0, forced.stderr);
+    assert.equal(outcomes(), 2, '--force posts the outcome again on purpose');
   } finally {
     await tracker.close();
   }
@@ -310,6 +521,12 @@ test('console: the Approved tickets page reads the inbox and pulls through the C
     tracker.tasks.set(470, ticket(470));
     const inbox = await (await fetch(`${server.url}api/p/${id}/inbox`, { headers: auth(server) })).json();
     assert.deepEqual(inbox.tickets.map((row) => row.id), [470]);
+
+    // PF-0248: the Preview reads one ticket in full; a bad number is refused.
+    const preview = await (await fetch(`${server.url}api/p/${id}/inbox/ticket/470`, { headers: auth(server) })).json();
+    assert.equal(preview.ticket.id, 470);
+    assert.match(preview.ticket.description, /Acceptance Criteria/);
+    assert.equal((await fetch(`${server.url}api/p/${id}/inbox/ticket/abc`, { headers: auth(server) })).status, 422);
 
     const origin = new URL(server.url).origin;
     const pulled = await fetch(`${server.url}api/p/${id}/inbox/pull`, { method: 'POST', headers: { ...auth(server), Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket: 470 }) });

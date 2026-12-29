@@ -14,7 +14,7 @@ import { loadWorkMetaOrThrow, workspacePath } from '../core/workspace.js';
 import { isWorkId } from '../core/ids.js';
 import { lifecycleOf } from '../core/lifecycle.js';
 import { TICKET_READINESS_GATE } from '../tracker/readiness.js';
-import { connectTracker, describeConnection } from '../commands/tracker.js';
+import { connectJira, connectTracker, describeConnection, jiraOptions } from '../commands/tracker.js';
 import { removeConnection } from '../tracker/connection.js';
 
 const MAX_REASON = 1000;
@@ -37,9 +37,24 @@ export async function readInbox(root, runner) {
 }
 
 export function ticketArg(value) {
+  // PF-0243: a Jira issue key (never something that could read as an option).
+  if (typeof value === 'string' && /^[A-Za-z][A-Za-z0-9_]{1,19}-\d{1,9}$/.test(value.trim())) return value.trim().toUpperCase();
   const id = typeof value === 'number' ? value : Number(String(value ?? '').trim());
   if (!Number.isInteger(id) || id <= 0 || id > 1e12) throw new HttpError(422, 'INVALID', 'Name the ticket by its number.');
   return String(id);
+}
+
+// PF-0248: one waiting ticket in full, for the Preview dialog. Read-only (`inbox show`).
+export async function previewTicket(root, ticket, source, runner) {
+  const args = ['inbox', 'show', ticketArg(ticket), '--json'];
+  if (source) {
+    if (!/^[a-z][a-z0-9-]{0,39}$/.test(source)) throw new HttpError(422, 'INVALID', 'Name the ticket source by its id.');
+    args.push(`--source=${source}`);
+  }
+  const result = await runner.runAside(root, args, { timeoutMs: 45_000 });
+  const parsed = parseJson(result.stdout);
+  if (result.status === 0 && parsed?.ticket) return parsed;
+  return { schema: 'yallaflow.inbox.ticket/1', error: parsed?.error ?? { code: 'INBOX_FAILED', message: cliText(result) } };
 }
 
 export async function pullTicket(root, body, runner) {
@@ -94,10 +109,44 @@ export async function readLinked(root) {
   return { schema: 'yallaflow.tracker-linked/1', items };
 }
 
+// PF-0246: the linked ticket as it is in the tracker now (column, comments by origin,
+// attachments) and its board's columns, read when the Ticket tab asks. Never polled; a
+// tracker that cannot be reached, or has no column list yet, is reported, not thrown.
+export async function readTicket(root, workId, runner) {
+  const run = async (args) => {
+    const result = await runner.runAside(root, args, { timeoutMs: 45_000 });
+    const parsed = parseJson(result.stdout);
+    return result.status === 0 && parsed ? { data: parsed } : { error: cliText(result) };
+  };
+  const ticket = await run(['tracker', 'ticket', workId, '--json']);
+  if (ticket.error) return { error: { code: 'TICKET_UNREADABLE', message: ticket.error } };
+  const columns = await run(['tracker', 'columns', workId, '--json']);
+  return { ...ticket.data, columns: columns.data?.columns ?? null, columnsNote: columns.error ?? null };
+}
+
 export async function trackerAction(root, workId, action, body, runner) {
   let args;
   if (action === 'readiness') return decideReadinessFromConsole(root, workId, body, runner);
   if (action === 'sync') args = ['tracker', 'sync', workId];
+  // PF-0246: a comment the developer typed, a move to a chosen column, the ticket's new
+  // content, and linking this work item to a ticket. Each is the CLI command, value by value.
+  else if (action === 'comment') {
+    const text = typeof body?.body === 'string' ? body.body.trim() : '';
+    if (!text) throw new HttpError(422, 'MISSING', 'Write the comment.');
+    if (text.length > 5000 || text.includes('\0')) throw new HttpError(422, 'INVALID', 'A comment is limited to 5000 characters.');
+    args = ['tracker', 'comment', workId, `--body=${text}`];
+  } else if (action === 'move') {
+    const column = Number(body?.column);
+    if (!Number.isInteger(column) || column <= 0 || column > 1e12) throw new HttpError(422, 'INVALID', 'Choose the column.');
+    args = ['tracker', 'move', workId, `--column=${column}`];
+  } else if (action === 'refresh') args = ['tracker', 'refresh', workId];
+  else if (action === 'link') {
+    args = ['tracker', 'link', workId, ticketArg(body?.ticket)];
+    if (body?.source !== undefined && body.source !== null && body.source !== '') {
+      if (typeof body.source !== 'string' || !/^[a-z][a-z0-9-]{0,39}$/.test(body.source)) throw new HttpError(422, 'INVALID', 'Name the ticket source by its id.');
+      args.push(`--source=${body.source}`);
+    }
+  }
   else if (action === 'release') {
     const reason = typeof body?.reason === 'string' ? body.reason.trim() : '';
     if (!reason) throw new HttpError(422, 'MISSING', 'A reason is required.');
@@ -143,6 +192,13 @@ export async function connectTrackerFromConsole(root, body, options = {}) {
   const token = typeof body?.token === 'string' ? body.token : '';
   if (url.length > 500 || token.length > 400) throw new HttpError(422, 'INVALID', 'The link or token is too long.');
   try {
+    // PF-0243: Jira Cloud signs in with the account email and an API token.
+    if (body?.provider === 'jira') {
+      const email = typeof body?.email === 'string' ? body.email : '';
+      if (email.length > 200) throw new HttpError(422, 'INVALID', 'The email is too long.');
+      const done = await connectJira({ url, email, token, name: body?.name, ...options });
+      return { ...done, connection: await describeConnection(root) };
+    }
     const result = await connectTracker({ url, token, name: body?.name, ...options });
     return { ...result, connection: await describeConnection(root) };
   } catch (error) {
@@ -154,7 +210,47 @@ export async function connectTrackerFromConsole(root, body, options = {}) {
 // the runner like every other write; the CLI checks the board with the developer's token and
 // writes only the tracker block of config.yaml. The input is a board link or number, never
 // something that could read as an option.
+// PF-0243: this project's Jira project and the status that means ready (`tracker map --provider jira`).
+// Every value is one argument written as --name=value, so none can read as an option.
+async function mapJiraFromConsole(root, body, runner) {
+  const project = typeof body?.project === 'string' ? body.project.trim() : '';
+  if (!/^(?:[A-Za-z][A-Za-z0-9_]{1,19}|https:\/\/[^\s]{1,480})$/.test(project)) throw new HttpError(422, 'INVALID', 'Enter the Jira project key (for example VULT) or the project link from the browser.');
+  const args = ['tracker', 'map', project, '--provider=jira', '--json'];
+  const status = (value, what) => {
+    if (value === undefined || value === null || value === '') return null;
+    if (typeof value !== 'string' || value.trim().length > 120 || /[\0\n\r]/.test(value)) throw new HttpError(422, 'INVALID', `The ${what} status name is not valid.`);
+    return value.trim() || null;
+  };
+  for (const [key, flag, what] of [['readyStatus', 'ready-status', 'ready'], ['inProgressStatus', 'in-progress-status', 'in-progress'], ['inReviewStatus', 'in-review-status', 'in-review'], ['doneStatus', 'done-status', 'done']]) {
+    const name = status(body?.[key], what);
+    if (name) args.push(`--${flag}=${name}`);
+  }
+  if (typeof body?.assignOnPull === 'boolean') args.push(`--assign-on-pull=${body.assignOnPull}`);
+  if (body?.source !== undefined && body.source !== null && body.source !== '') {
+    if (typeof body.source !== 'string' || !/^[a-z][a-z0-9-]{0,39}$/.test(body.source)) throw new HttpError(422, 'INVALID', 'Name the ticket source by its id.');
+    args.push(`--source=${body.source}`);
+  }
+  const result = await runner.write(root, args);
+  const parsed = parseJson(result.stdout);
+  if (result.status === 0 && parsed?.mapped) return { ok: true, mapped: parsed, connection: await describeConnection(root) };
+  throw new HttpError(409, 'REFUSED', cliText(result));
+}
+
+// PF-0250: the lists the Jira setup card chooses from (projects, and one project's statuses),
+// read with the developer's saved sign-in. Read-only and never the token.
+export async function jiraSetupOptions(query, options = {}) {
+  const site = query.get('site') ?? '';
+  const project = query.get('project') ?? '';
+  if (site.length > 500 || (project && !/^[A-Za-z][A-Za-z0-9_]{1,19}$/.test(project))) throw new HttpError(422, 'INVALID', 'Name the Jira project by its key.');
+  try {
+    return await jiraOptions({ site: site || null, project: project || null, ...options });
+  } catch (error) {
+    throw new HttpError(422, error.code ?? 'TRACKER_FAILED', error.message);
+  }
+}
+
 export async function mapTrackerBoardFromConsole(root, body, runner) {
+  if (body?.provider === 'jira') return mapJiraFromConsole(root, body, runner);
   const board = typeof body?.board === 'string' ? body.board.trim() : typeof body?.board === 'number' ? String(body.board) : '';
   if (!board || board.length > 500 || !/^(?:https?:\/\/[^\s]+|\d{1,12})$/.test(board)) throw new HttpError(422, 'INVALID', 'Paste the board link from the browser (the task system address ending in /boards/<number>) or the board number.');
   // PF-0220: the source whose board this is, when the project has several.
@@ -169,7 +265,8 @@ export async function mapTrackerBoardFromConsole(root, body, runner) {
   throw new HttpError(409, 'REFUSED', cliText(result));
 }
 
-export async function disconnectTracker(root) {
-  await removeConnection();
+// Only the named provider's saved credential is removed; the other stays connected.
+export async function disconnectTracker(root, body = null) {
+  await removeConnection(process.env, body?.provider === 'jira' ? 'jira' : 'tracker-api');
   return { ok: true, connection: await describeConnection(root) };
 }

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "limitations": [
+    {
+      "id": "DL-001",
+      "type": "not-inspected",
+      "area": "integration",
+      "summary": "The Ticket tab's live features were not run against a live Tasks Sys",
+      "reason": "The Tasks Sys update (comment origin, columns, move) is pushed on a branch but not deployed; verified with the fake tracker in tests and a fixture in the browser.",
+      "recordedAt": "2026-12-29T13:00:01.839Z"
+    }
+  ],
+  "updatedAt": "2026-12-29T13:00:01.839Z"
+}

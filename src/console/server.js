@@ -29,7 +29,7 @@ import { createAutoSync } from './autosync.js';
 import { readEvidenceDiff, readFactDetail, readFacts } from './facts.js';
 import { dropIntelligence, readIntelligence, readKnowledgeSession, readReviewPlan, runKnowledgeAction } from './knowledge.js';
 import { deliverToAgent, prepareAgentRequest } from './intelligence.js';
-import { connectTrackerFromConsole, disconnectTracker, mapTrackerBoardFromConsole, pullTicket, readInbox, readLinked, trackerAction, trackerConnection } from './inbox.js';
+import { connectTrackerFromConsole, disconnectTracker, jiraSetupOptions, mapTrackerBoardFromConsole, previewTicket, pullTicket, readInbox, readLinked, readTicket, trackerAction, trackerConnection } from './inbox.js';
 import { changeRuntimePort, editRuntimeService, installRuntimePrerequisites, resetRuntimeOverride, isServiceId, runRuntimeAction, runRuntimePlanAction, runRuntimeProjectAction } from './runtime.js';
 import { wizardCatalog, wizardCreate, wizardPlan, wizardProgress, wizardTools } from './newproject.js';
 import { AgentBridge } from '../agents/bridge.js';
@@ -93,7 +93,7 @@ const EXEC_ROUTE = /^\/api\/p\/[0-9a-f]{10}\/execution\/(run|pause|next|resume|r
 const BRIDGE_ROUTE = /^\/api\/agent-bridge\/claude\/(stream|event|hook|hello)$/;
 
 const PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
-  "frame-src blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+  "frame-src blob:; media-src blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const BASE_HEADERS = Object.freeze({
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
@@ -105,6 +105,8 @@ const BASE_HEADERS = Object.freeze({
 const PREVIEW_TYPES = Object.freeze({
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
   pdf: 'application/pdf',
+  // PF-0245: voice notes and other audio attached to a ticket play in the console.
+  ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', weba: 'audio/webm', webm: 'audio/webm',
   md: 'text/plain; charset=utf-8', txt: 'text/plain; charset=utf-8', csv: 'text/plain; charset=utf-8',
   log: 'text/plain; charset=utf-8', json: 'text/plain; charset=utf-8', yaml: 'text/plain; charset=utf-8', yml: 'text/plain; charset=utf-8'
 });
@@ -527,10 +529,16 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
     // 1.6.0 Tracker Inbox (PF-0199): approved tickets, read through `inbox list --json` when the
     // page is opened or refreshed (never polled). Not configured or unreachable → {error}.
     if (rest.length === 1 && rest[0] === 'inbox') return send(response, 200, await readInbox(project.root, runner));
+    // PF-0248: one waiting ticket in full, read when its Preview is opened.
+    if (rest.length === 3 && rest[0] === 'inbox' && rest[1] === 'ticket') return send(response, 200, await previewTicket(project.root, rest[2], url.searchParams.get('source') ?? '', runner));
     // PF-0200: which task system this developer is connected to (never the token).
     if (rest.length === 2 && rest[0] === 'tracker' && rest[1] === 'connection') return send(response, 200, await trackerConnection(project.root));
+    // PF-0250: the projects and statuses the Jira setup card lists (read-only, own sign-in).
+    if (rest.length === 3 && rest[0] === 'tracker' && rest[1] === 'jira' && rest[2] === 'options') return send(response, 200, await jiraSetupOptions(url.searchParams));
     // PF-0220: pulled tickets and their work items, from local records (works offline).
     if (rest.length === 2 && rest[0] === 'tracker' && rest[1] === 'linked') return send(response, 200, await readLinked(project.root));
+    // PF-0246: the linked ticket as it is now, read when the Ticket tab is opened.
+    if (rest.length === 4 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'tracker' && rest[3] === 'ticket') return send(response, 200, await readTicket(project.root, rest[1], runner));
     // 1.4.0: what a review-gate decision is about, with the digest the decision must match.
     if (rest.length === 4 && rest[0] === 'work' && isWorkId(rest[1]) && rest[2] === 'gates') {
       return send(response, 200, await gateReview(project.root, rest[1], rest[3], runner));
@@ -712,7 +720,7 @@ export async function startConsoleServer({ roots, port = 0, host = '127.0.0.1', 
     if (rest.length === 2 && rest[0] === 'tracker' && (rest[1] === 'connect' || rest[1] === 'disconnect')) {
       if (type !== 'application/json') return send(response, 415, { error: { code: 'CONTENT_TYPE', message: 'Send application/json.' } });
       const body = await readJsonBody(request);
-      return send(response, 200, rest[1] === 'connect' ? await connectTrackerFromConsole(project.root, body) : await disconnectTracker(project.root));
+      return send(response, 200, rest[1] === 'connect' ? await connectTrackerFromConsole(project.root, body) : await disconnectTracker(project.root, body));
     }
     // PF-0211: link this project to one tracker board (`yallaflow tracker map`, config.yaml).
     if (rest.length === 2 && rest[0] === 'tracker' && rest[1] === 'map') {

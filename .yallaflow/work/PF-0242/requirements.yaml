@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The Workspace can show only one person's work items: the person who has the console open, or a named teammate.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Old finished work leaves the Workspace board into an archive that can be shown again.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "A work item pulled from a tracker ticket shows the ticket number on its card.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Work items can be put in named groups (labels) and the Workspace can show one group at a time.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "In a Shared Project every snapshot item reports who created it (name) and whether it is mine (same checkout tag or same Git email); a single-user project reports no owner.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "The Workspace toolbar and the Work index offer Everyone, Mine and each teammate by name; the choice filters board, list and counts, is remembered per project, and the control is absent when no item has an owner.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "Finished or closed items with no activity for 7 days are left out of the Workspace board and list; an Archive switch with their count shows them again; the Work index still lists them.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "A snapshot item linked to a ticket carries the ticket id, key, link and tracker name; its card and list row show #<number> as a link to the ticket, and search finds the item by that number.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-004",
+      "statement": "yallaflow work label <work-id> --add NAME / --remove NAME stores groups on the work item (validated, no duplicates, at most 10), at any stage including DONE, and records the change in the item's progress log.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-004",
+      "statement": "Cards show their groups; the Workspace filters by one group or by 'no group'; a card's menu edits its groups through the console (refused in read-only mode).",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-004",
+      "statement": "A ticket pulled from the Tracker Inbox starts with its tracker labels as groups.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T10:12:02.838Z",
+      "updatedAt": "2026-12-29T10:12:02.838Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-12-29T10:12:02.838Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-29T10:12:02.838Z"
+}

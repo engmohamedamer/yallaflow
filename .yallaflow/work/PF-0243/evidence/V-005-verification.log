@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 1 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 352.585804
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 2 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 3.189895
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 3 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 10.882946
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 4 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 6.123808
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 5 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 5895.188737
+  type: 'test'
+  ...
+# Subtest: the live ticket, a person's comment, a move to a chosen column, and what an older tracker answers
+ok 6 - the live ticket, a person's comment, a move to a chosen column, and what an older tracker answers
+  ---
+  duration_ms: 2576.21104
+  type: 'test'
+  ...
+# Subtest: refresh brings in only what is new; link picks an approved ticket up for existing work
+ok 7 - refresh brings in only what is new; link picks an approved ticket up for existing work
+  ---
+  duration_ms: 3110.94846
+  type: 'test'
+  ...
+# Subtest: assignment reaches the list, --mine narrows it, same-name attachments are both kept, a failed one is named
+ok 8 - assignment reaches the list, --mine narrows it, same-name attachments are both kept, a failed one is named
+  ---
+  duration_ms: 1379.854117
+  type: 'test'
+  ...
+# Subtest: a sync whose move fails does not post its comment again; the move is retried alone
+ok 9 - a sync whose move fails does not post its comment again; the move is retried alone
+  ---
+  duration_ms: 4410.220652
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 10 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 711.438626
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 11 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 538.564782
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 12 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 870.222583
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 13 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 767.105031
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 14 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 1970.480831
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 15 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 696.904034
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 16 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 509.060164
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 17 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 716.238087
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 18 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 469.59902
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 19 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 157.467103
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 20 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 1362.727642
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 21 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 915.137581
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 22 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1091.517266
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 23 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 1685.746297
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 24 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 3030.002101
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 25 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1198.023944
+  type: 'test'
+  ...
+# Subtest: several sources: listed side by side, a failing one never hides the others, pulls name their source
+ok 26 - several sources: listed side by side, a failing one never hides the others, pulls name their source
+  ---
+  duration_ms: 1802.609189
+  type: 'test'
+  ...
+# Subtest: AC-001: config.yaml accepts a jira source and refuses a credential, a non-https site or a missing project key
+ok 27 - AC-001: config.yaml accepts a jira source and refuses a credential, a non-https site or a missing project key
+  ---
+  duration_ms: 4.831011
+  type: 'test'
+  ...
+# Subtest: the jira source says what it can do, reads its own ticket references, and writes plain-text comments
+ok 28 - the jira source says what it can do, reads its own ticket references, and writes plain-text comments
+  ---
+  duration_ms: 3.97197
+  type: 'test'
+  ...
+# Subtest: AC-002: inbox list shows only ready issues of the mapped project; inbox show reads one without writing
+ok 29 - AC-002: inbox list shows only ready issues of the mapped project; inbox show reads one without writing
+  ---
+  duration_ms: 1685.967913
+  type: 'test'
+  ...
+# Subtest: AC-003, AC-004: a pull imports the issue, moves it to In Progress, assigns it and comments; readiness names who set the status
+ok 30 - AC-003, AC-004: a pull imports the issue, moves it to In Progress, assigns it and comments; readiness names who set the status
+  ---
+  duration_ms: 1476.77185
+  type: 'test'
+  ...
+# Subtest: AC-003, AC-004: assignOnPull off leaves the assignee; a status YallaFlow's own account or nobody set waits for a person; a failed pick-up moves the issue back
+ok 31 - AC-003, AC-004: assignOnPull off leaves the assignee; a status YallaFlow's own account or nobody set waits for a person; a failed pick-up moves the issue back
+  ---
+  duration_ms: 2891.335289
+  type: 'test'
+  ...
+# Subtest: AC-005: sync on DONE comments the outcome and moves the issue; a missing transition is refused and recorded; release puts it back
+ok 32 - AC-005: sync on DONE comments the outcome and moves the issue; a missing transition is refused and recorded; release puts it back
+  ---
+  duration_ms: 4894.658599
+  type: 'test'
+  ...
+# Subtest: AC-006: tracker connect saves site, email and token for the developer only; tracker map chooses the project and ready status
+ok 33 - AC-006: tracker connect saves site, email and token for the developer only; tracker map chooses the project and ready status
+  ---
+  duration_ms: 2215.775941
+  type: 'test'
+  ...
+# Subtest: PF-0252: the environment credential is used only for the site it belongs to
+ok 34 - PF-0252: the environment credential is used only for the site it belongs to
+  ---
+  duration_ms: 2.48688
+  type: 'test'
+  ...
+# Subtest: AC-007: a Tasks Sys credential saved by 1.6.0 still loads, and a Jira one is kept beside it
+ok 35 - AC-007: a Tasks Sys credential saved by 1.6.0 still loads, and a Jira one is kept beside it
+  ---
+  duration_ms: 139.48395
+  type: 'test'
+  ...
+# Subtest: AC-006: the console connects Jira with site, email and token, never returns the token, and maps the project through the CLI
+ok 36 - AC-006: the console connects Jira with site, email and token, never returns the token, and maps the project through the CLI
+  ---
+  duration_ms: 221.068013
+  type: 'test'
+  ...
+# Subtest: the registry names Tasks Sys with enforced approval and an atomic claim
+ok 37 - the registry names Tasks Sys with enforced approval and an atomic claim
+  ---
+  duration_ms: 3.238589
+  type: 'test'
+  ...
+# Subtest: readiness, identity and scope come from the tracker payload
+ok 38 - readiness, identity and scope come from the tracker payload
+  ---
+  duration_ms: 1.071911
+  type: 'test'
+  ...
+# Subtest: a missing capability is refused with a plain reason
+ok 39 - a missing capability is refused with a plain reason
+  ---
+  duration_ms: 0.666563
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36483.765411

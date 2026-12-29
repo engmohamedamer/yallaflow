@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "limitations": [
+    {
+      "id": "DL-001",
+      "type": "not-inspected",
+      "area": "integration",
+      "summary": "The Assigned to me switch was not run against a live Tasks Sys",
+      "reason": "This computer has no tracker token, and the Tasks Sys change that sends assigned_to_me (tasks PF-0007) is not deployed yet; checked with the fake tracker and unit tests only.",
+      "recordedAt": "2026-12-29T10:53:51.777Z"
+    }
+  ],
+  "updatedAt": "2026-12-29T10:53:51.777Z"
+}

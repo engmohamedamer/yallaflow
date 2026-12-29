@@ -32,7 +32,9 @@ function credential(entry, provider = DEFAULT_PROVIDER) {
   if (!entry || typeof entry.baseUrl !== 'string' || typeof entry.token !== 'string' || !entry.token) return null;
   const origin = originOf(entry.baseUrl);
   if (!origin) return null;
-  return { provider: typeof entry.provider === 'string' ? entry.provider : provider, baseUrl: entry.baseUrl, origin, name: typeof entry.name === 'string' ? entry.name : null, token: entry.token, savedAt: entry.savedAt ?? null };
+  return { provider: typeof entry.provider === 'string' ? entry.provider : provider, baseUrl: entry.baseUrl, origin, name: typeof entry.name === 'string' ? entry.name : null, token: entry.token, savedAt: entry.savedAt ?? null,
+    // PF-0243: Jira Cloud signs in with the account email plus the API token.
+    ...(typeof entry.email === 'string' && entry.email ? { email: entry.email } : {}) };
 }
 
 // Every saved credential: [{provider, baseUrl, origin, name, token, savedAt}]. Schema 1 is
@@ -57,13 +59,13 @@ export async function loadConnection(env = process.env) {
 
 // Saves (or replaces) the credential for this provider and origin. One credential is
 // written as schema 1; more than one as schema 2.
-export async function saveConnection({ baseUrl, name = null, token, provider = DEFAULT_PROVIDER }, env = process.env) {
+export async function saveConnection({ baseUrl, name = null, token, provider = DEFAULT_PROVIDER, email = null }, env = process.env) {
   const file = connectionPath(env);
   await mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
   const savedAt = new Date().toISOString();
   const origin = originOf(baseUrl);
   const others = (await loadCredentials(env)).filter((entry) => !(entry.provider === provider && entry.origin === origin));
-  const all = [...others, { provider, baseUrl, origin, name, token, savedAt }];
+  const all = [...others, { provider, baseUrl, origin, name, token, savedAt, ...(email ? { email } : {}) }];
   const body = all.length === 1 && provider === DEFAULT_PROVIDER
     ? { schemaVersion: CONNECTION_SCHEMA, baseUrl, name, token, savedAt }
     : { schemaVersion: CREDENTIALS_SCHEMA, credentials: all.map(({ origin: _origin, ...entry }) => entry) };
@@ -74,8 +76,20 @@ export async function saveConnection({ baseUrl, name = null, token, provider = D
   return { baseUrl, name, savedAt };
 }
 
-export async function removeConnection(env = process.env) {
-  await rm(connectionPath(env), { force: true });
+// Removes the saved credentials of one provider (every provider when none is named). The
+// others stay; the file is removed when nothing is left.
+export async function removeConnection(env = process.env, provider = null) {
+  const file = connectionPath(env);
+  const rest = provider ? (await loadCredentials(env)).filter((entry) => entry.provider !== provider) : [];
+  if (!rest.length) return rm(file, { force: true });
+  const only = rest.length === 1 && rest[0].provider === DEFAULT_PROVIDER ? rest[0] : null;
+  const body = only
+    ? { schemaVersion: CONNECTION_SCHEMA, baseUrl: only.baseUrl, name: only.name, token: only.token, savedAt: only.savedAt }
+    : { schemaVersion: CREDENTIALS_SCHEMA, credentials: rest.map(({ origin: _origin, ...entry }) => entry) };
+  const temp = `${file}.${randomBytes(6).toString('hex')}.tmp`;
+  await writeFile(temp, `${JSON.stringify(body, null, 2)}\n`, { mode: 0o600 });
+  await chmod(temp, 0o600).catch(() => {});
+  await rename(temp, file);
 }
 
 // A token typed or pasted by a person: one line, no spaces, sane length.

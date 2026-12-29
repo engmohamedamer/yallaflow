@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:43:03.466Z",
+      "completedAt": "2026-12-29T10:43:03.466Z",
+      "summary": "Ticket rows carry no assignee; the protocol now sends assigned_to_me (tasks PF-0007). Audio attachments are preserved but the console answers 415 for them, so they cannot be played. Attachments are saved to a temporary folder by name, so two with the same name overwrite each other. Download failures are printed by the CLI but not returned by inbox pull.",
+      "evidence": [
+        "src/commands/inbox.js",
+        "src/console/server.js",
+        "src/commands/intake.js#downloadAttachments"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:43:04.429Z",
+      "completedAt": "2026-12-29T10:43:04.429Z",
+      "summary": "Two requirements, four criteria from the owner's follow-up message."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:43:06.569Z",
+      "completedAt": "2026-12-29T10:48:13.393Z",
+      "summary": "inbox list rows carry assignee and assignedToMe, with --mine; the Ticket Hub opens on Assigned to me with an All switch when the tracker reports assignment; audio originals are served and played in the file drawer (media-src blob:); inbox pull returns attachmentsMissing and attachment names are made unique. Docs and changelog updated."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:53:42.809Z",
+      "completedAt": "2026-12-29T10:53:42.809Z",
+      "summary": "Focused suites pass (V-001); full suite on the final state: 1675 passed, 0 failed, 2 skipped (npm test). Browser check: a real WAV attachment loaded in the player. The Ticket Hub switch was not checked against a live Tasks Sys.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:53:51.621Z",
+      "completedAt": "2026-12-29T10:53:51.621Z",
+      "summary": "All four criteria satisfied with evidence; one small addition accepted."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-29T10:53:51.621Z"
+}

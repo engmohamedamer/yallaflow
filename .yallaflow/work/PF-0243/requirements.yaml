@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "A project lists a Jira Cloud project as a ticket source in .yallaflow/config.yaml (site, project key, ready status, status mapping, assign on pull). No credential is ever in that file.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "question",
+          "question": "Q-001"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "inbox list, inbox show and the Ticket Hub show the Jira issues of that project that are in the ready status and not linked to open work here.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "question",
+          "question": "Q-002"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Pulling a Jira issue imports it with its comments and attachments, creates a linked pending work item, and with write-back moves the issue to in progress, assigns it to the developer unless that is turned off, and comments on it.",
+      "provenance": [
+        {
+          "type": "request"
+        },
+        {
+          "type": "question",
+          "question": "Q-003"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Jira readiness is a configured marker, never an approval: who set it comes from the issue changelog and the existing ticket-readiness gate applies.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "tracker sync, comment, transition and release work on a Jira-linked item; a state with no matching Jira transition is refused with the reason.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "Each developer connects to Jira once per computer from the CLI or the console, and the project is mapped to its Jira project once.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "REQ-007",
+      "statement": "Everything Tasks Sys does today keeps working unchanged, including links and credentials saved by 1.6.0.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "config.yaml accepts a jira source (https site, project key, ready status, state mapping, assignOnPull) and refuses a credential, a non-https site or a missing project key; a 1.6.0 config with only Tasks Sys loads unchanged.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-002",
+      "statement": "Against a stand-in Jira, inbox list returns only issues of the mapped project in the ready status, with key, title, assignee and assigned-to-me; inbox show KEY-1 reads one without writing.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-003",
+      "statement": "inbox pull KEY-1 creates one linked pending work item with the issue, comments and attachments as sources; with write-back it transitions the issue to in progress, assigns it unless assignOnPull is off, and comments; an issue that left the ready status is refused; a failed import moves it back.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-004",
+      "statement": "The pull records who moved the issue to the ready status from the changelog; when that was YallaFlow's own account or nobody can be named, the work waits for the ticket-readiness decision.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-005",
+      "statement": "Sync on DONE comments the outcome and moves the issue to the mapped in-review status; a state with no available transition is refused with the transitions that exist and recorded in tracker.json; release moves it back to the ready status.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-006",
+      "statement": "tracker connect and the console's Jira card save site, email and token in the user-level file (0600), verify them with Jira's myself call and never print the token; tracker map and the console choose the Jira project and ready status.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "AC-007",
+      "requirement": "REQ-007",
+      "statement": "The existing tracker test suite passes unchanged, and a tracker.json and saved credential written by 1.6.0 still load.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    },
+    {
+      "id": "AC-008",
+      "requirement": "REQ-003",
+      "statement": "One real run on the owner's Jira Cloud test project: list, preview, pull, comment, sync on DONE, release.",
+      "provenance": [
+        {
+          "type": "question",
+          "question": "Q-004"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T15:37:32.174Z",
+      "updatedAt": "2026-12-29T15:37:32.174Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-006",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-007",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-007",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-008",
+      "at": "2026-12-29T15:37:32.174Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-29T15:37:32.174Z"
+}

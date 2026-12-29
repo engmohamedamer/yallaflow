@@ -28,6 +28,7 @@ export function decideReadiness({ readiness, policy = DEFAULT_READINESS_POLICY, 
   if (kind === 'enforced') return { ...base, status: 'enforced', reason: null };
   if (policy === 'human-in-yallaflow') return { ...base, status: 'needs-human', reason: 'this project asks a person to confirm every ticket in YallaFlow' };
   if (!base.by) return { ...base, status: 'needs-human', reason: 'the tracker does not say who set the readiness marker' };
+  if (readiness.own === true) return { ...base, status: 'needs-human', reason: `the readiness marker was set by YallaFlow's own account (${base.by ?? automationActor ?? 'this account'})` };
   if (automationActor && same(base.by, automationActor)) return { ...base, status: 'needs-human', reason: `the readiness marker was set by YallaFlow's own account (${automationActor})` };
   return { ...base, status: 'accepted', reason: null };
 }

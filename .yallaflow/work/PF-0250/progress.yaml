@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:10:14.744Z",
+      "completedAt": "2026-12-29T22:10:14.744Z",
+      "summary": "The Jira setup card in resources/console/app.js (thJiraConfigure) uses text inputs with a datalist that only fills after a refused save. The Jira client has project() and projectStatuses() but no project list; the console server has no route that reads them before mapping.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:10:15.180Z",
+      "completedAt": "2026-12-29T22:10:15.180Z",
+      "summary": "Owner request (2026-12-30): turn the project field into a list. Scope: project list and the four status fields become selects filled from the connected Jira site; typing stays possible only when the lists cannot be read (not connected or Jira unreachable)."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:10:15.641Z",
+      "completedAt": "2026-12-29T22:10:15.641Z",
+      "summary": "1) jira-client: projects() via project search. 2) jira source: listProjects. 3) console server: GET tracker/jira/options?project=KEY returning projects and that project's statuses, read-only, own credential. 4) console card: selects for project and statuses, loaded when the card opens and when the project changes; text fallback on failure. 5) tests in test/tracker-jira.test.js; docs/console.md."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:14:09.561Z",
+      "completedAt": "2026-12-29T22:14:09.561Z",
+      "summary": "The Jira setup card now lists the projects the connected account can see and, for the chosen project, its statuses (ready, in progress, in review, done) as selects; choosing another project reloads its statuses and clears the old choices; a ready status is required before saving. New read-only console route tracker/jira/options backed by jiraOptions (commands/tracker.js), listProjects/listStatuses (jira source) and projects() (jira client). Text inputs remain the fallback when the lists cannot be read. Checkbox and select styling fixed in app.css; docs/console.md updated; console test extended.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:20:42.480Z",
+      "completedAt": "2026-12-29T22:20:42.480Z",
+      "summary": "Full suite passes (1691 pass, 2 skipped, 0 fail). Browser check on an isolated console with a stand-in Jira: project and status lists load on opening the card, switching project reloads its statuses and clears old choices, saving without a ready status is refused, saving VULT writes config.yaml; light and dark checked.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-29T22:20:42.480Z"
+}

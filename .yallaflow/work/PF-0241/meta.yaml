@@ -1,0 +1,47 @@
+{
+  "id": "PF-0241",
+  "type": "bug",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Tests leave temp folders in /tmp forever (~100k dirs, 33GB). Make the test preload give each test process its own TMPDIR and delete it when the process exits.",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-05T23:41:23.069Z",
+  "updatedAt": "2026-12-06T00:03:51.831Z",
+  "title": "Clean up test temp folders on exit",
+  "routingConfidence": "high",
+  "routingReason": "One preload file change; tests create temp dirs via os.tmpdir() and never remove them",
+  "routedAt": "2026-12-05T23:41:27.231Z",
+  "workflow": "bug",
+  "requiredCapabilities": [
+    "discover",
+    "systematic-debugging",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "systematic-debugging",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-06T00:03:51.831Z",
+      "verificationRunIds": [
+        "V-001",
+        "V-002",
+        "V-003",
+        "V-004",
+        "V-005"
+      ]
+    }
+  ]
+}

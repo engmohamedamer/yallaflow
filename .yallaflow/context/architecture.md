@@ -1363,4 +1363,85 @@ print('by command:', dict(collections.Counter(r['cmd'] for r in rows).most_commo
   - src/intelligence/collect.js#collectIntelligence (repository @ bbecef1)
   - src/console/intelligence.js#prepareAgentRequest (repository @ bbecef1)
 
+<!-- yallaflow-fact:CTX-0231 -->
+### CTX-0231 — Team board (PF-0242): work groups are labels in work/<id>/meta.yaml (src/core/labels.js; at most 10, 40 characters, matched without case), changed only by yallaflow work label at any stage, and seeded from ticket labels by inbox pull. Snapshot items carry additive labels, owner {name, key, mine} (Shared Project memory.yaml createdBy; mine = same clone tag or same Git email; the email is never emitted) and ticket {id, key, url, tracker} from tracker.json. The console filters by person and group (remembered per project in the browser) and leaves done or closed items idle for 7 days out of the Workspace board (a view rule, not a work state; the Work index lists everything).
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0242
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-29T10:35:41.424Z
+- **Verified:** 2026-12-29T10:35:41.424Z (commit 0deaae9)
+- **Evidence:**
+  - src/core/labels.js (repository @ 0deaae9)
+  - src/flow/snapshot.js#boardFields (repository @ 0deaae9)
+  - resources/console/app.js (repository @ 0deaae9)
+  - node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed) (runtime, PF-0242 V-001)
+
+<!-- yallaflow-fact:CTX-0232 -->
+### CTX-0232 — Tracker sync retries (PF-0244): yallaflow tracker sync posts its outcome comment once per outcome. When the comment went out and the move or release after it failed, tracker.json keeps pendingSync {digest, commentedAt} (optional field, schemaVersion 1) and the next sync retries only the move; links written before the field are recognized from their events (an ok sync comment followed only by failed moves, lastSync empty). --force reposts. The console auto-sync (dueForSync) skips a link whose connection state is needs-token, so a computer without a token writes no failure into shared records.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0244
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-29T10:47:55.766Z
+- **Verified:** 2026-12-29T10:47:55.766Z (commit 0deaae9)
+- **Evidence:**
+  - src/commands/tracker.js#sync (repository @ 0deaae9)
+  - src/console/autosync.js#dueForSync (repository @ 0deaae9)
+  - src/tracker/ledger.js (repository @ 0deaae9)
+  - node --test test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/tracker-readiness.test.js test/console-ticket-hub.test.js test/ticket-intake.test.js test/team-board.test.js test/state-ownership.test.js (passed) (runtime, PF-0244 V-001)
+
+<!-- yallaflow-fact:CTX-0233 -->
+### CTX-0233 — Ticket assignment and attachments (PF-0245): inbox list rows carry assignee and assignedToMe (from the protocol's assignee and assigned_to_me; null when the tracker does not report it) and inbox list --mine filters on it. The Ticket Hub opens on Assigned to me (choice stored per project in the browser) and shows the switch only when some ticket reports assignment. The console serves preserved audio originals (ogg, oga, opus, mp3, m4a, aac, wav, weba, webm) through PREVIEW_TYPES and plays them from a blob URL (page CSP media-src blob:). inbox pull returns attachmentsMissing [{name, reason}] and attachment names are made unique before download.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0245
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-29T10:53:52.109Z
+- **Verified:** 2026-12-29T10:53:52.109Z (commit 0deaae9)
+- **Evidence:**
+  - src/commands/inbox.js (repository @ 0deaae9)
+  - src/console/server.js (repository @ 0deaae9)
+  - src/commands/intake.js#uniqueAttachmentNames (repository @ 0deaae9)
+  - resources/console/app.js (repository @ 0deaae9)
+  - node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js (passed) (runtime, PF-0245 V-001)
+
+<!-- yallaflow-fact:CTX-0234 -->
+### CTX-0234 — Ticket operations after the pull (PF-0246): yallaflow tracker ticket (read-only live ticket: column, assignee, comments with origin person|yallaflow|system, attachments marked imported), tracker columns, tracker move --column <id|name> (held ticket, Ready refused before the call, event type 'move'), tracker refresh (new source revision plus only missing attachments, event type 'refresh', 'Nothing new' unless a person commented or a file was added since the pull or last refresh) and tracker link <work-id> <ticket> (inboxPull into existing work). tracker comment sends person: true. The source module declares capabilities columns and move, and commentOrigin() falls back to fixed comment texts when the tracker sends no origin; a tracker answering 404/405 for the newer endpoints is refused as TRACKER_NOT_SUPPORTED. The console reads the live ticket only on request (GET /work/:id/tracker/ticket) and runs comment, move, refresh and link through trackerAction.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0246
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-29T13:00:02.152Z
+- **Verified:** 2026-12-29T13:00:02.152Z (commit 0deaae9)
+- **Evidence:**
+  - src/commands/tracker.js (repository @ 0deaae9)
+  - src/commands/inbox.js (repository @ 0deaae9)
+  - src/tracker/sources/tracker-api.js (repository @ 0deaae9)
+  - src/console/inbox.js (repository @ 0deaae9)
+  - node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed) (runtime, PF-0246 V-001)
+
+<!-- yallaflow-fact:CTX-0235 -->
+### CTX-0235 — Ticket sources are modules under src/tracker/sources/ registered in sources/index.js: tracker-api (Tasks Sys, Engineering Tracker Protocol, enforced approval, exclusive claim) and jira (Jira Cloud REST v3 through src/tracker/jira-client.js, readiness by a configured status name that is never an approval, best-effort pick-up by status move and assignment). Jira signs in with the developer's Atlassian email and API token, saved per provider in the user-level credentials file or taken from JIRA_EMAIL + JIRA_API_TOKEN (used only for a Jira Cloud address or the site JIRA_SITE names). The credential goes to the configured site origin only; attachment redirects are fetched without it. Outbound HTTP stays inside src/intake/providers/ and src/tracker/.
+
+- **State:** current
+- **Confidence:** confirmed
+- **Provenance:** repository
+- **Source work:** PF-0243
+- **Knowledge ID:** K-001
+- **Promoted at:** 2026-12-29T22:34:01.159Z
+- **Verified:** 2026-12-29T22:34:01.159Z (commit 0deaae9)
+- **Evidence:**
+  - src/tracker/sources/jira.js (repository @ 0deaae9)
+  - src/tracker/jira-client.js (repository @ 0deaae9)
+  - src/tracker/sources/index.js (repository @ 0deaae9)
+
 <!-- yallaflow-context:end -->

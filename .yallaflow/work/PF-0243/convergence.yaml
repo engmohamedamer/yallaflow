@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-29T20:23:05.316Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+        "verificationRunIds": [
+          "V-003"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "validateRequirementsConfig accepts a jira source and refuses a credential field, a non-https site and a missing project key; a Tasks-only config is unchanged. http is accepted on loopback only (ruling).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/shared/config.js",
+              "contentHash": "sha256:ae2029905b1e1ffcb0415358635be7dfeb7cb156999dcac4abeb4c69e861ea49",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:a97ec44ccd405d422ece222fd13c3e07e20e11ae64a63ecd7015359aaa77e8e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-003"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Against the stand-in, inbox list returns only ready issues of the mapped project with key, title, assignee and assigned-to-me; inbox show reads one and writes nothing.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:ebcc6abe49d1aec2041c056ef8a1c17a7237bbbd87beb2552290d737ae587e76",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:1f88134d7bb19d5d938a5afbd3d72c5a43d353c1ae9279123a85682f501bb2e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:a97ec44ccd405d422ece222fd13c3e07e20e11ae64a63ecd7015359aaa77e8e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-003"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "The pull creates one linked pending item with issue, comments and attachment as sources, moves the issue to In Progress, assigns unless assignOnPull is off, and comments; an issue that left the ready status is refused; a failed import or failed assignment moves it back.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:ebcc6abe49d1aec2041c056ef8a1c17a7237bbbd87beb2552290d737ae587e76",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:1f88134d7bb19d5d938a5afbd3d72c5a43d353c1ae9279123a85682f501bb2e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:a97ec44ccd405d422ece222fd13c3e07e20e11ae64a63ecd7015359aaa77e8e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-003"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Who set the ready status is read from the changelog and recorded; the developer's own account or an unknown actor makes the work wait for the ticket-readiness decision and routing is refused.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/jira-client.js",
+              "contentHash": "sha256:d00f0dcebab0a2ee4f142c5148c8d5bf5a7d35529461baf3bcf001e59683dd47",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:ebcc6abe49d1aec2041c056ef8a1c17a7237bbbd87beb2552290d737ae587e76",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:a97ec44ccd405d422ece222fd13c3e07e20e11ae64a63ecd7015359aaa77e8e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-003"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Sync on DONE comments once and moves to In Review; a missing transition is refused with the reachable statuses and recorded in tracker.json; release moves the issue back to the ready status.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:ebcc6abe49d1aec2041c056ef8a1c17a7237bbbd87beb2552290d737ae587e76",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:1d8632c44acd5407fc8a3be3897ce0af7f75eecc1e2dcd8ef64a259d6bbed1b0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:a97ec44ccd405d422ece222fd13c3e07e20e11ae64a63ecd7015359aaa77e8e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-003"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "tracker connect --provider jira and the console save site, email and token in the user-level file (0600) after Jira's myself call and never print or return the token; tracker map and the console choose the project and ready status and check them first.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:1d8632c44acd5407fc8a3be3897ce0af7f75eecc1e2dcd8ef64a259d6bbed1b0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "contentHash": "sha256:9f1bf96793841909bcc128f98ed21df3ced827adf11370e8c90d800dd5039bde",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:c0cd027a1efa1e6f03e08611d1212e1d5f0ab572f00119bfb1b2452f139d4064",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:a97ec44ccd405d422ece222fd13c3e07e20e11ae64a63ecd7015359aaa77e8e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-003"
+            },
+            {
+              "type": "runtime",
+              "description": "console on an isolated fixture with a stand-in Jira: connect, wrong token refused, unknown status refused with the status list, map saved, card shows the setup"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "The existing tracker suites pass; a schema-1 credential and tracker.json still load. Two existing test lines changed for the second provider and the keyed id (ruling).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:a97ec44ccd405d422ece222fd13c3e07e20e11ae64a63ecd7015359aaa77e8e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:bc2be9f88b4db19b6c3b4e9975f6fe3410a0cad1fde2d01f5a36a111565e523b",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-003"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "missing",
+          "reason": "No run on a real Jira Cloud project yet: the owner has not provided the test project. Everything above was checked against a local stand-in only.",
+          "evidence": [
+            {
+              "type": "runtime",
+              "description": "only a local stand-in Jira was used"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    },
+    {
+      "id": "CV-002",
+      "recordedAt": "2026-12-29T22:22:03.103Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+        "verificationRunIds": [
+          "V-004"
+        ]
+      },
+      "summary": "Re-assessed after V-004 and the run on the owner's real Jira Cloud test project.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "validateRequirementsConfig accepts a jira source and refuses a credential field, a non-https site and a missing project key; a Tasks-only config is unchanged. http is accepted on loopback only (ruling).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/shared/config.js",
+              "contentHash": "sha256:ae2029905b1e1ffcb0415358635be7dfeb7cb156999dcac4abeb4c69e861ea49",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:1df5c610f9b25caac8e68bfbaa3ef19a400e57b527a2f606e89c4cf8eb8f5245",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Against the stand-in, inbox list returns only ready issues of the mapped project with key, title, assignee and assigned-to-me; inbox show reads one and writes nothing.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:9f1b2841fda2cea398501bddd2f68da6377cd86004f553c49a88d404b63441e0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:1f88134d7bb19d5d938a5afbd3d72c5a43d353c1ae9279123a85682f501bb2e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:1df5c610f9b25caac8e68bfbaa3ef19a400e57b527a2f606e89c4cf8eb8f5245",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "The pull creates one linked pending item with issue, comments and attachment as sources, moves the issue to In Progress, assigns unless assignOnPull is off, and comments; an issue that left the ready status is refused; a failed import or failed assignment moves it back.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:9f1b2841fda2cea398501bddd2f68da6377cd86004f553c49a88d404b63441e0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:1f88134d7bb19d5d938a5afbd3d72c5a43d353c1ae9279123a85682f501bb2e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:1df5c610f9b25caac8e68bfbaa3ef19a400e57b527a2f606e89c4cf8eb8f5245",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Who set the ready status is read from the changelog and recorded; the developer's own account or an unknown actor makes the work wait for the ticket-readiness decision and routing is refused.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/jira-client.js",
+              "contentHash": "sha256:cc35577b4bd4468e77f0ef7f48ab11fa56dd53942cb570a44677c5ede100b4ba",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:9f1b2841fda2cea398501bddd2f68da6377cd86004f553c49a88d404b63441e0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:1df5c610f9b25caac8e68bfbaa3ef19a400e57b527a2f606e89c4cf8eb8f5245",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Sync on DONE comments once and moves to In Review; a missing transition is refused with the reachable statuses and recorded in tracker.json; release moves the issue back to the ready status.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:9f1b2841fda2cea398501bddd2f68da6377cd86004f553c49a88d404b63441e0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:51ac44aa3846f34d30d7c804ff11e1164d955b395c425fc133841b24fe79ae68",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:1df5c610f9b25caac8e68bfbaa3ef19a400e57b527a2f606e89c4cf8eb8f5245",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "tracker connect --provider jira and the console save site, email and token in the user-level file (0600) after Jira's myself call and never print or return the token; tracker map and the console choose the project and ready status and check them first.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:51ac44aa3846f34d30d7c804ff11e1164d955b395c425fc133841b24fe79ae68",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "contentHash": "sha256:2f114d65a3926d9d317b422766b860ea666ab73be57c10b3f8a80e635213b196",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:6119d7c2cee19f6132b64e1fec8db1616742c8b6c1bf9492807153b3132f4985",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:1df5c610f9b25caac8e68bfbaa3ef19a400e57b527a2f606e89c4cf8eb8f5245",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            },
+            {
+              "type": "runtime",
+              "description": "console on an isolated fixture with a stand-in Jira: connect, wrong token refused, unknown status refused with the status list, map saved, card shows the setup"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "The existing tracker suites pass; a schema-1 credential and tracker.json still load. Two existing test lines changed for the second provider and the keyed id (ruling).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:1df5c610f9b25caac8e68bfbaa3ef19a400e57b527a2f606e89c4cf8eb8f5245",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:bc2be9f88b4db19b6c3b4e9975f6fe3410a0cad1fde2d01f5a36a111565e523b",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "Run on the owner's Jira Cloud test project (project KAN, ready status To Do). The owner connected in the console with his own token, mapped the project, listed, pulled KAN-1 into his own project and synced it on DONE: the issue carries the pull note and the outcome comment, is assigned to him and sits in In Review. From an isolated scratch project with the same sign-in passed through the environment variables: list, preview of KAN-2, pull (moved to In Progress, attachment imported, readiness waits for a person because the same account set the status), then release (back to To Do with the release note). The standalone tracker comment command was not run against the real site; comments were written by the pull, the sync and the release.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:9f1b2841fda2cea398501bddd2f68da6377cd86004f553c49a88d404b63441e0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-004"
+            },
+            {
+              "type": "user-confirmed",
+              "description": "the owner reported on 2026-12-30 that he tried it and it works"
+            },
+            {
+              "type": "runtime",
+              "description": "KAN-1 on the real site is In Review with the pull note and the outcome comment; KAN-2 was pulled to In Progress and released back to To Do on 2026-12-30"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    },
+    {
+      "id": "CV-003",
+      "recordedAt": "2026-12-29T22:33:48.992Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+        "verificationRunIds": [
+          "V-005"
+        ]
+      },
+      "summary": "Re-assessed after V-004 and the run on the owner's real Jira Cloud test project.",
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "validateRequirementsConfig accepts a jira source and refuses a credential field, a non-https site and a missing project key; a Tasks-only config is unchanged. http is accepted on loopback only (ruling).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/shared/config.js",
+              "contentHash": "sha256:ae2029905b1e1ffcb0415358635be7dfeb7cb156999dcac4abeb4c69e861ea49",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:66802872914e552b20fc3bf0fb532cc08b786a9588b0542e0a9aa42b32221177",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "Against the stand-in, inbox list returns only ready issues of the mapped project with key, title, assignee and assigned-to-me; inbox show reads one and writes nothing.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:62855753f23d2e27e5e98f423b4572ddf9eba8ac46fd8bd9c6ead0f7b0e50bb3",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:1f88134d7bb19d5d938a5afbd3d72c5a43d353c1ae9279123a85682f501bb2e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:66802872914e552b20fc3bf0fb532cc08b786a9588b0542e0a9aa42b32221177",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "The pull creates one linked pending item with issue, comments and attachment as sources, moves the issue to In Progress, assigns unless assignOnPull is off, and comments; an issue that left the ready status is refused; a failed import or failed assignment moves it back.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:62855753f23d2e27e5e98f423b4572ddf9eba8ac46fd8bd9c6ead0f7b0e50bb3",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:1f88134d7bb19d5d938a5afbd3d72c5a43d353c1ae9279123a85682f501bb2e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:66802872914e552b20fc3bf0fb532cc08b786a9588b0542e0a9aa42b32221177",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Who set the ready status is read from the changelog and recorded; the developer's own account or an unknown actor makes the work wait for the ticket-readiness decision and routing is refused.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/jira-client.js",
+              "contentHash": "sha256:7b5169bbcfe1b33ca1a4b6f23caa8710de63f36a60138edf72f41d65ad711c05",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:62855753f23d2e27e5e98f423b4572ddf9eba8ac46fd8bd9c6ead0f7b0e50bb3",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:66802872914e552b20fc3bf0fb532cc08b786a9588b0542e0a9aa42b32221177",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "Sync on DONE comments once and moves to In Review; a missing transition is refused with the reachable statuses and recorded in tracker.json; release moves the issue back to the ready status.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:62855753f23d2e27e5e98f423b4572ddf9eba8ac46fd8bd9c6ead0f7b0e50bb3",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:ae46c140fe9e59c7b86e38226a1dd3834dabe0c7407d19254c88021bf0e2d786",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:66802872914e552b20fc3bf0fb532cc08b786a9588b0542e0a9aa42b32221177",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "tracker connect --provider jira and the console save site, email and token in the user-level file (0600) after Jira's myself call and never print or return the token; tracker map and the console choose the project and ready status and check them first.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:ae46c140fe9e59c7b86e38226a1dd3834dabe0c7407d19254c88021bf0e2d786",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "contentHash": "sha256:2f114d65a3926d9d317b422766b860ea666ab73be57c10b3f8a80e635213b196",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:6119d7c2cee19f6132b64e1fec8db1616742c8b6c1bf9492807153b3132f4985",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:66802872914e552b20fc3bf0fb532cc08b786a9588b0542e0a9aa42b32221177",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            },
+            {
+              "type": "runtime",
+              "description": "console on an isolated fixture with a stand-in Jira: connect, wrong token refused, unknown status refused with the status list, map saved, card shows the setup"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "The existing tracker suites pass; a schema-1 credential and tracker.json still load. Two existing test lines changed for the second provider and the keyed id (ruling).",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "test/tracker-jira.test.js",
+              "contentHash": "sha256:66802872914e552b20fc3bf0fb532cc08b786a9588b0542e0a9aa42b32221177",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:bc2be9f88b4db19b6c3b4e9975f6fe3410a0cad1fde2d01f5a36a111565e523b",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-008",
+          "status": "satisfied",
+          "reason": "Run on the owner's Jira Cloud test project (project KAN, ready status To Do). The owner connected in the console with his own token, mapped the project, listed, pulled KAN-1 into his own project and synced it on DONE: the issue carries the pull note and the outcome comment, is assigned to him and sits in In Review. From an isolated scratch project with the same sign-in passed through the environment variables: list, preview of KAN-2, pull (moved to In Progress, attachment imported, readiness waits for a person because the same account set the status), then release (back to To Do with the release note). The standalone tracker comment command was not run against the real site; comments were written by the pull, the sync and the release.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/jira.js",
+              "contentHash": "sha256:62855753f23d2e27e5e98f423b4572ddf9eba8ac46fd8bd9c6ead0f7b0e50bb3",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js (passed)",
+              "workId": "PF-0243",
+              "verificationRunId": "V-005"
+            },
+            {
+              "type": "user-confirmed",
+              "description": "the owner reported on 2026-12-30 that he tried it and it works"
+            },
+            {
+              "type": "runtime",
+              "description": "KAN-1 on the real site is In Review with the pull note and the outcome comment; KAN-2 was pulled to In Progress and released back to To Do on 2026-12-30"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-29T22:33:48.992Z"
+}

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "A work item pulled from a ticket shows the ticket's comments, with people's comments apart from automatic ones, and the developer can add a comment from YallaFlow.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "New comments and attachments added to the ticket after the pull can be brought into the work item.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "An existing work item can be linked to an approved ticket.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "From YallaFlow a held ticket can be moved to a chosen column of its board, within the tracker's rules.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "A failed ticket update is shown with its reason and what to do, and can be retried.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "requirement": "REQ-001",
+      "statement": "yallaflow tracker ticket <work-id> --json reads the live ticket (column, comments with origin person|yallaflow|system, attachments) without writing; comments from a tracker that sends no origin are classified by YallaFlow's own fixed comment texts.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "AC-002",
+      "requirement": "REQ-001",
+      "statement": "The item's Ticket tab lists the comments with All, People and Automatic, and has a comment box; yallaflow tracker comment sends the comment as a person's.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "AC-003",
+      "requirement": "REQ-002",
+      "statement": "yallaflow tracker refresh <work-id> (and a button on the Ticket tab) imports the ticket again as a new source revision and only the attachments not imported before.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "AC-004",
+      "requirement": "REQ-003",
+      "statement": "yallaflow tracker link <work-id> <ticket> (and a console action) applies the pull's checks (approved, on the project's board, not picked up, not linked to open work), picks the ticket up, links it and imports it into that work item; a failure after pick-up releases the ticket.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "AC-005",
+      "requirement": "REQ-004",
+      "statement": "yallaflow tracker columns <work-id> lists the board's columns and yallaflow tracker move <work-id> --column <id|name> moves the held ticket there; the Ready column is refused with the release command named; a tracker without the feature is refused plainly; the Ticket tab offers the same.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    },
+    {
+      "id": "AC-006",
+      "requirement": "REQ-005",
+      "statement": "When the last ticket update failed, the Ticket tab shows the reason, what fixes it (for a missing column role: who assigns it and where) and a retry button.",
+      "provenance": [
+        {
+          "type": "request"
+        }
+      ],
+      "status": "active",
+      "recordedAt": "2026-12-29T12:43:59.934Z",
+      "updatedAt": "2026-12-29T12:43:59.934Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "added",
+      "id": "REQ-001",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-002",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-003",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-004",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "REQ-005",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-001",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-002",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-003",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-004",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-005",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    },
+    {
+      "action": "added",
+      "id": "AC-006",
+      "at": "2026-12-29T12:43:59.934Z",
+      "revision": 1
+    }
+  ],
+  "updatedAt": "2026-12-29T12:43:59.934Z"
+}

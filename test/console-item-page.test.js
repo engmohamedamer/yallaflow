@@ -43,7 +43,7 @@ test('PF-0209: the request is shown as a document — paragraphs, lists, code an
 test('PF-0209: the Request tab opens first, then requirements, decisions, verification, attachments, memory and history', () => {
   const block = cut('  function detailsSection(it, d) {', '\n  }\n');
   assert.match(block, /const tabs = \[\['req', A\('الطلب', 'Request'\)\], \['delivery', `\$\{A\('المتطلبات والمعايير', 'Requirements & criteria'\)\}[\s\S]*?\['q', [\s\S]*?\['ver', [\s\S]*?\['files', [\s\S]*?\['mem', [\s\S]*?\['hist', /);
-  assert.match(block, /const tab = dtab \?\? 'req';/);
+  assert.match(block, /const tab = dtab \?\? \(finished \? 'res' : 'req'\);/);
   assert.match(block, /role="tab" id="dt-\$\{k\}"/, 'the existing tab ids and keyboard handling stay');
 });
 

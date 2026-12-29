@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Tracker sync retries (PF-0244): yallaflow tracker sync posts its outcome comment once per outcome. When the comment went out and the move or release after it failed, tracker.json keeps pendingSync {digest, commentedAt} (optional field, schemaVersion 1) and the next sync retries only the move; links written before the field are recognized from their events (an ok sync comment followed only by failed moves, lastSync empty). --force reposts. The console auto-sync (dueForSync) skips a link whose connection state is needs-token, so a computer without a token writes no failure into shared records.",
+      "evidence": [
+        "src/commands/tracker.js#sync",
+        "src/console/autosync.js#dueForSync",
+        "src/tracker/ledger.js",
+        "verification:V-001"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-12-29T10:47:55.324Z",
+      "factId": "CTX-0232",
+      "promotedAt": "2026-12-29T10:47:55.766Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-29T10:47:55.766Z",
+  "reviewedAt": "2026-12-29T10:47:55.766Z"
+}

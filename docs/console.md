@@ -293,7 +293,8 @@ YallaFlow does not record time per station or waiting time, so the console does 
 
 - Each source shows its address, your account (personal), the project board (`config.yaml`, shared), how approval works, whether pick-up is exclusive, and write-back.
 - **Change board**, **Replace token** and **Disconnect** open the Tasks Sys setup: your token first, then the project board.
-- GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues are shown as **Not available yet**, with no controls.
+- **Jira** has its own card: connect with your site address, Atlassian email and API token, then choose the Jira project and the status that means ready from lists read from your Jira site (other status names and assign-on-pull are under the same step; choosing another project reloads its statuses). If the lists cannot be read, the fields accept typed values. The card shows the address, your account, the project, the ready status and how a pull behaves. Jira issues are listed with their key and read **Ready (status)**, never **Approved**; a note under the list says that a Jira pull is not exclusive.
+- GitHub Issues, Azure DevOps Boards and GitLab Issues are shown as **Not available yet**, with no controls.
 
 The page is read when you open it or press **Refresh**; it is never polled.
 
@@ -342,6 +343,17 @@ Each checkout has one **active work item**: the one `guide`, `status` and `brief
 - **Deferred items never take focus on their own.** Routing, advancing or checkpointing such an item leaves the active item unchanged.
 - **Switching is explicit.** `yallaflow activate <id>` makes an item the active one and prints which item it replaced.
 
+## A board for a team
+
+A shared board fills up quickly. Four things keep it readable:
+
+- **Whose work.** In a Shared Project the toolbar has a person filter: **Everyone**, **Mine**, or one teammate. "Mine" is work created from your checkout or with your Git email. A single-user project records no creator, so the filter is not shown there.
+- **Groups.** A group is a label on a work item, such as "Attendance". Set it from a card's **⋯** menu (**Groups…**) or with `yallaflow work label`. The toolbar then filters by one group, or by "No group". A ticket pulled from the Tracker Inbox brings its tracker labels as its first groups.
+- **Archive.** Finished or closed work with no activity for 7 days is left out of the board. The **Archive** switch, which appears with the number of archived items, shows it again. The Work index always lists everything.
+- **Ticket number.** A card for a pulled ticket shows `#<number>` under the work id. It opens the ticket in the tracker, and the search box finds the card by that number.
+
+The person and the group you chose are remembered per project in your browser.
+
 ## Managing work (1.4.0)
 
 Unless the console was started with `--read-only`, a work item's page has an action bar, and every card on the board has a **⋯** menu. Each action runs YallaFlow's own command, so every rule Core applies to the CLI applies here.
@@ -351,6 +363,7 @@ Unless the console was started with `--read-only`, a work item's page has an act
 | Make it active | `yallaflow activate <id>` |
 | Advance | `yallaflow advance <id>` |
 | Put on hold… / Resume | `yallaflow work hold <id> --reason …` / `yallaflow work resume <id>` |
+| Groups… (card menu) | `yallaflow work label <id> --add … --remove …` |
 | Close without delivery… | `yallaflow work close <id> --outcome … --reason … [--by …]` |
 | Reopen… | `yallaflow reopen <id> [--to …] --reason …` (DONE work to a stage; closed work at its preserved stage) |
 | Edit request… | `yallaflow request revise <id> --text … --reason …` (before work starts: unclassified or still in INTAKE with no checkpoint activity) |

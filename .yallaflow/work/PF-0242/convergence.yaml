@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-29T10:35:29.396Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "boardFields() adds owner {name,key,mine} from memory.yaml createdBy, comparing the clone tag and the Git email; a single-user project yields null; the email never reaches the output.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/flow/snapshot.js",
+              "symbol": "boardFields",
+              "contentHash": "sha256:b630325d2972da77454d559b786ccab48b959d84f247b2382871340354aed3b5",
+              "fingerprint": "sha256:e1d917502e102f8892c735a076475dc8f96cadf04614dbd6ed5d9ce18996e4ba",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:53f4d27943a2ca82b3c863ded44dc7458d384bc587d810a497a2cb4afd5d0121",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+              "workId": "PF-0242",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "teamFilters() renders Everyone, Mine and each teammate in the Workspace toolbar and the Work index, only when an item has an owner; vis() applies it to board, list and counts; the choice is stored per project.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3d47b4b319292b58fbb0f052bb943232b01eb075e62855475510366e480254a1",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:53f4d27943a2ca82b3c863ded44dc7458d384bc587d810a497a2cb4afd5d0121",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+              "workId": "PF-0242",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "browser check on a Shared Project fixture: Mine showed 3 of 6 cards"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "isArchived() marks done or closed items idle for 7 days; the board and the Workspace list filter through onBoard(); the Archive switch appears with the count; the Work index is unchanged.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3d47b4b319292b58fbb0f052bb943232b01eb075e62855475510366e480254a1",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:53f4d27943a2ca82b3c863ded44dc7458d384bc587d810a497a2cb4afd5d0121",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+              "workId": "PF-0242",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "browser check: Done column went from 0 to 1 when the Archive switch was turned on"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "Snapshot items carry ticket {id,key,url,tracker} from tracker.json; ticketTag() shows #number as a link outside the card link for http(s) addresses only; searchText() includes the number and key; list rows show it.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/flow/snapshot.js",
+              "symbol": "boardFields",
+              "contentHash": "sha256:b630325d2972da77454d559b786ccab48b959d84f247b2382871340354aed3b5",
+              "fingerprint": "sha256:e1d917502e102f8892c735a076475dc8f96cadf04614dbd6ed5d9ce18996e4ba",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3d47b4b319292b58fbb0f052bb943232b01eb075e62855475510366e480254a1",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:c637997fdc7f97cd3a0047b63648f983cd9faad13ff37d5cfd332efce7496489",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:53f4d27943a2ca82b3c863ded44dc7458d384bc587d810a497a2cb4afd5d0121",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+              "workId": "PF-0242",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "yallaflow work label adds and removes validated groups in meta.yaml at any stage (DONE and held tested), refuses bad names and unknown removals without writing, and logs each change in progress.md.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/core/labels.js",
+              "contentHash": "sha256:f111f528a00a67b503e938f72ee480c518326c3dc6a4461a096af07ef06ff6b9",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/lifecycle.js",
+              "symbol": "workLabelCommand",
+              "contentHash": "sha256:d526a5dbd556f56e3b0a9a91591565ba1a1e763a1f0eb280b0d1f5f066303764",
+              "fingerprint": "sha256:5681516a75269f84335a5b52e439639c4db65a7fe5a734abfe3122a0e85c7103",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/cli.js",
+              "contentHash": "sha256:23da498f6ab1dab937b1becb8e3743f847b2ee4da3cd8c942e4567d0477d4818",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:53f4d27943a2ca82b3c863ded44dc7458d384bc587d810a497a2cb4afd5d0121",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+              "workId": "PF-0242",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "Cards and rows show groupTags(); the toolbar group select filters by one group or none; the card menu opens a Groups dialog that posts one add/remove change to the label action; the control is absent in read-only mode, where the server also refuses writes.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3d47b4b319292b58fbb0f052bb943232b01eb075e62855475510366e480254a1",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/actions.js",
+              "symbol": "actionArgs",
+              "contentHash": "sha256:cebba2c9358b5b0c7e7ef748b3a9fe4180e872c3318411be84440021dace44e2",
+              "fingerprint": "sha256:332756cfbedd812aaa1a4d5b5798cff40708d3804ed6570b18dfcf516069c97c",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:53f4d27943a2ca82b3c863ded44dc7458d384bc587d810a497a2cb4afd5d0121",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+              "workId": "PF-0242",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "browser check: the Groups dialog saved a change and work label listed it"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-007",
+          "status": "satisfied",
+          "reason": "inbox pull adds the ticket's cleaned labels as groups in the same lock as the tracker link.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:0e2e2da5130358bdb6c1aea9d36134ecc012a91f43e0fc46b7e3854ec6ac699d",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:4e31867a1e9f188bcba6cc932ca75ca016f25bb1124dbbae0a5338512104c492",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+              "workId": "PF-0242",
+              "verificationRunId": "V-001"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "A card created by a teammate shows that teammate's name as a small badge.",
+          "reason": "On a shared board the person filter is easier to use when a card says whose it is; it shows only names already recorded in the shared work records.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3d47b4b319292b58fbb0f052bb943232b01eb075e62855475510366e480254a1",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-29T10:35:29.396Z"
+}

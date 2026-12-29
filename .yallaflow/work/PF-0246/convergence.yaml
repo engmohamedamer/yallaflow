@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-29T13:00:00.789Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "trackerTicketCommand reads the linked ticket through the source without writing and returns column, assignee, comments with origin and attachments marked imported or not; commentOrigin() uses the tracker's origin and falls back to YallaFlow's and Tasks Sys's fixed texts.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "symbol": "trackerTicketCommand",
+              "contentHash": "sha256:badb8d483a475aadf32dfe9a1bda011e86fb8c1426214da92f5e822efaeeeb2b",
+              "fingerprint": "sha256:c6ded1c5306d773555dea2a6928da7bdae15e9b171d193371917eda563e0fa29",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/sources/tracker-api.js",
+              "symbol": "commentOrigin",
+              "contentHash": "sha256:0dd8a552c580ef79ec5f53782757620edb2e1436d2ac83c05c97b910e0b6d570",
+              "fingerprint": "sha256:33bf668299c879f5c1c6c9afb4589e132a00a666d532d66d754fa0bb5a3b0584",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:ca57a1c68a400d09092f5bf754f04d64befc72d1a0ffa9c11ef2ba60db9dc294",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed)",
+              "workId": "PF-0246",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "tkLivePanel lists comments under All, People and Automatic with counts and badges; the comment dialog posts through the console action; tracker comment sends person: true without a work reference.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:09b5a6ae5856a4458662ff46e24af80f7dd8466ff40756064a78b5b5b7500c07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "symbol": "trackerAction",
+              "contentHash": "sha256:1d97b6596b9b8351bbc0e5ed846da3db9704d3a34e9a0093c174d30a556e73e8",
+              "fingerprint": "sha256:077a5e76727f45af4b16d80f8b5ca510dbfbc7223d930eab951a8d7c915c2a95",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "symbol": "trackerCommentCommand",
+              "contentHash": "sha256:badb8d483a475aadf32dfe9a1bda011e86fb8c1426214da92f5e822efaeeeb2b",
+              "fingerprint": "sha256:7cc1e6dacdecb6a3469d22d710ce3c3887c2c0d6ec6ddaec2a9db6076d6d9141",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:3c6cc3b3182d7351bea39510dc86852d04189706e936146d355d9eb3b61c9d07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:ca57a1c68a400d09092f5bf754f04d64befc72d1a0ffa9c11ef2ba60db9dc294",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed)",
+              "workId": "PF-0246",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "refresh() counts people's comments since the pull or the last refresh and attachments the work item lacks, says 'Nothing new' otherwise, and imports the ticket as a new source with skipAttachments so files it has are not downloaded again; the Ticket tab has the button.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:58d154959d90cd614c7500f797c2f4e9260c219e0c70158d0e1bea86247f94b5",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/intake.js",
+              "contentHash": "sha256:a64075bd6ffcb33612121555005091b2f65cb247470b6d11880125c5f1b8f015",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:09b5a6ae5856a4458662ff46e24af80f7dd8466ff40756064a78b5b5b7500c07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:ca57a1c68a400d09092f5bf754f04d64befc72d1a0ffa9c11ef2ba60db9dc294",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed)",
+              "workId": "PF-0246",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "tracker link runs inboxPull with the existing work item: the same approval, board, claim and duplicate checks, a refusal when the work item already has a ticket, pick-up, link and import into that item; the pull's release-on-failure path is unchanged. The card menu offers it for work without a ticket.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "symbol": "trackerLinkCommand",
+              "contentHash": "sha256:58d154959d90cd614c7500f797c2f4e9260c219e0c70158d0e1bea86247f94b5",
+              "fingerprint": "sha256:a04fd8f741766062268412b3c0e818b4bb12a86a188512348d4324b1a8bae535",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:09b5a6ae5856a4458662ff46e24af80f7dd8466ff40756064a78b5b5b7500c07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:ca57a1c68a400d09092f5bf754f04d64befc72d1a0ffa9c11ef2ba60db9dc294",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed)",
+              "workId": "PF-0246",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "tracker columns lists the board's columns; tracker move resolves an id or name, refuses the Ready column before any move call with the release command named, records a move event, and a tracker without the endpoints is refused as not supported; the Ticket tab offers the allowed columns.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "symbol": "trackerMoveCommand",
+              "contentHash": "sha256:badb8d483a475aadf32dfe9a1bda011e86fb8c1426214da92f5e822efaeeeb2b",
+              "fingerprint": "sha256:352f5ed127662221c755016556f5ba0f7658a1ef456ebeb78627e9794b998b3c",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/client.js",
+              "contentHash": "sha256:7683e6cdd9fb0b033d2e4f7ab38fd430f85f8dc005fbb5ff10f0c4ebb5d221e4",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:09b5a6ae5856a4458662ff46e24af80f7dd8466ff40756064a78b5b5b7500c07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:ca57a1c68a400d09092f5bf754f04d64befc72d1a0ffa9c11ef2ba60db9dc294",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:3c6cc3b3182d7351bea39510dc86852d04189706e936146d355d9eb3b61c9d07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed)",
+              "workId": "PF-0246",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-006",
+          "status": "satisfied",
+          "reason": "tkFailure shows the failed step, the tracker's reason, the fix for known codes (missing column role, missing token, ticket no longer held) and Try again when this console can write.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:09b5a6ae5856a4458662ff46e24af80f7dd8466ff40756064a78b5b5b7500c07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:3c6cc3b3182d7351bea39510dc86852d04189706e936146d355d9eb3b61c9d07",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed)",
+              "workId": "PF-0246",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "browser check on a fixture with a failed move: the notice, the fix text and Try again were shown"
+            }
+          ]
+        }
+      ],
+      "unrequested": []
+    }
+  ],
+  "updatedAt": "2026-12-29T13:00:00.789Z"
+}

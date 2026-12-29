@@ -1,0 +1,496 @@
+TAP version 13
+# Subtest: 8/9/11. shared enable is explicit, records policy and version, never commits or pushes
+ok 1 - 8/9/11. shared enable is explicit, records policy and version, never commits or pushes
+  ---
+  duration_ms: 2076.637066
+  type: 'test'
+  ...
+# Subtest: 10. an unhealthy or non-Git workspace cannot enable sharing, and nothing changes
+ok 2 - 10. an unhealthy or non-Git workspace cannot enable sharing, and nothing changes
+  ---
+  duration_ms: 860.353878
+  type: 'test'
+  ...
+# Subtest: 11. an incompatible YallaFlow stops before any project-state mutation; read-only orientation still explains why
+ok 3 - 11. an incompatible YallaFlow stops before any project-state mutation; read-only orientation still explains why
+  ---
+  duration_ms: 2813.861558
+  type: 'test'
+  ...
+# Subtest: 12/52. a single-user workspace is unchanged until sharing is enabled: same IDs, no memory records, reads write nothing
+ok 4 - 12/52. a single-user workspace is unchanged until sharing is enabled: same IDs, no memory records, reads write nothing
+  ---
+  duration_ms: 3666.530348
+  type: 'test'
+  ...
+# Subtest: 13/14/16. two branches from the same base create work and sources without ID or path collision, and merge cleanly
+ok 5 - 13/14/16. two branches from the same base create work and sources without ID or path collision, and merge cleanly
+  ---
+  duration_ms: 3141.737127
+  type: 'test'
+  ...
+# Subtest: 15. legacy PF-\#\#\#\# and SRC-\#\#\#\# stay readable and keep allocating in single-user mode; both forms coexist
+ok 6 - 15. legacy PF-\#\#\#\# and SRC-\#\#\#\# stay readable and keep allocating in single-user mode; both forms coexist
+  ---
+  duration_ms: 1205.443149
+  type: 'test'
+  ...
+# Subtest: checkout tags: 10 Crockford-base32 characters, an unbiased byte mapping, drawn from crypto.randomBytes
+ok 7 - checkout tags: 10 Crockford-base32 characters, an unbiased byte mapping, drawn from crypto.randomBytes
+  ---
+  duration_ms: 7.167635
+  type: 'test'
+  ...
+# Subtest: high-volume deterministic non-reuse: one checkout allocating thousands of IDs across branch switches never repeats a number
+ok 8 - high-volume deterministic non-reuse: one checkout allocating thousands of IDs across branch switches never repeats a number
+  ---
+  duration_ms: 4015.58096
+  type: 'test'
+  ...
+# Subtest: a copied checkout gets a fresh clone tag; the identity is local, gitignored, and needs no join command
+ok 9 - a copied checkout gets a fresh clone tag; the identity is local, gitignored, and needs no join command
+  ---
+  duration_ms: 2275.212885
+  type: 'test'
+  ...
+# Subtest: one checkout never reuses an ID across branch switches or stashes
+ok 10 - one checkout never reuses an ID across branch switches or stashes
+  ---
+  duration_ms: 1542.612747
+  type: 'test'
+  ...
+# Subtest: 17. every global namespace is branch-safe after a multi-branch merge; work-scoped IDs are safe by scope
+ok 11 - 17. every global namespace is branch-safe after a multi-branch merge; work-scoped IDs are safe by scope
+  ---
+  duration_ms: 2769.974741
+  type: 'test'
+  ...
+# Subtest: 18/19/20/21. work captures its memory base; unchanged, unrelated, and referenced changes are told apart
+ok 12 - 18/19/20/21. work captures its memory base; unchanged, unrelated, and referenced changes are told apart
+  ---
+  duration_ms: 1365.76857
+  type: 'test'
+  ...
+# Subtest: 22. without Git the memory base is still a deterministic content fingerprint
+ok 13 - 22. without Git the memory base is still a deterministic content fingerprint
+  ---
+  duration_ms: 83.566534
+  type: 'test'
+  ...
+# Subtest: 23/24/25/26. on a feature branch knowledge is staged work-locally; canonical memory is untouched; DONE and handoff stay coherent
+ok 14 - 23/24/25/26. on a feature branch knowledge is staged work-locally; canonical memory is untouched; DONE and handoff stay coherent
+  ---
+  duration_ms: 2668.163217
+  type: 'test'
+  ...
+# Subtest: a relation proposed against a fact that changes before promotion is refused at staging (revalidate first)
+ok 15 - a relation proposed against a fact that changes before promotion is refused at staging (revalidate first)
+  ---
+  duration_ms: 1279.924375
+  type: 'test'
+  ...
+# Subtest: 27/28/29/30/35. safe new facts, reconfirmations, supersessions, and exact duplicates integrate with full provenance
+ok 16 - 27/28/29/30/35. safe new facts, reconfirmations, supersessions, and exact duplicates integrate with full provenance
+  ---
+  duration_ms: 4973.956234
+  type: 'test'
+  ...
+# Subtest: 31/40. conflicting parallel supersessions block, never overwrite, and memory stays healthy until reconciled
+ok 17 - 31/40. conflicting parallel supersessions block, never overwrite, and memory stays healthy until reconciled
+  ---
+  duration_ms: 4961.730267
+  type: 'test'
+  ...
+# Subtest: 32. a stale base on a feature branch is detected before push, with developer-facing guidance
+ok 18 - 32. a stale base on a feature branch is detected before push, with developer-facing guidance
+  ---
+  duration_ms: 3378.038928
+  type: 'test'
+  ...
+# Subtest: 33/34. integration retry is idempotent and an interrupted or failed integration is never half-applied
+ok 19 - 33/34. integration retry is idempotent and an interrupted or failed integration is never half-applied
+  ---
+  duration_ms: 3321.850271
+  type: 'test'
+  ...
+# Subtest: integration is deterministic: two maintainers integrating the same merge produce identical files
+ok 20 - integration is deterministic: two maintainers integrating the same merge produce identical files
+  ---
+  duration_ms: 2056.550503
+  type: 'test'
+  ...
+# Subtest: doctor detects unsafe shared state: legacy IDs after sharing, local state committed or misplaced, bad metadata, missing CTX, missing provenance
+ok 21 - doctor detects unsafe shared state: legacy IDs after sharing, local state committed or misplaced, bad metadata, missing CTX, missing provenance
+  ---
+  duration_ms: 2688.951609
+  type: 'test'
+  ...
+# Subtest: 47/48/49/50/51. shared check is read-only, provider-neutral, passes a safe branch, and fails a stale one with actionable output
+ok 22 - 47/48/49/50/51. shared check is read-only, provider-neutral, passes a safe branch, and fails a stale one with actionable output
+  ---
+  duration_ms: 2474.832668
+  type: 'test'
+  ...
+# Subtest: 51b/git-scan: the Git scan catches every invocation form, every forbidden subcommand, and git-ops shapes outside the approved set
+ok 23 - 51b/git-scan: the Git scan catches every invocation form, every forbidden subcommand, and git-ops shapes outside the approved set
+  ---
+  duration_ms: 10.149657
+  type: 'test'
+  ...
+# Subtest: 51/no-network: YallaFlow source never invokes mutating or network Git subcommands and calls no LLM provider
+ok 24 - 51/no-network: YallaFlow source never invokes mutating or network Git subcommands and calls no LLM provider
+  ---
+  duration_ms: 289.260978
+  type: 'test'
+  ...
+# Subtest: 42/43/44/45. the adapter orients automatically; finish speaks outcome language and keeps the audit in --verbose
+ok 25 - 42/43/44/45. the adapter orients automatically; finish speaks outcome language and keeps the audit in --verbose
+  ---
+  duration_ms: 2271.714711
+  type: 'test'
+  ...
+# Subtest: 53/54. single-user baseline, freshness, reconciliation helpers and durable sources behave as before
+ok 26 - 53/54. single-user baseline, freshness, reconciliation helpers and durable sources behave as before
+  ---
+  duration_ms: 989.388191
+  type: 'test'
+  ...
+# Subtest: read commands never write in a Shared Project — not even a fresh clone's local identity
+ok 27 - read commands never write in a Shared Project — not even a fresh clone's local identity
+  ---
+  duration_ms: 7924.981588
+  type: 'test'
+  ...
+# Subtest: AC-005: work label adds and removes groups, validates names, and logs the change
+ok 28 - AC-005: work label adds and removes groups, validates names, and logs the change
+  ---
+  duration_ms: 1891.393097
+  type: 'test'
+  ...
+# Subtest: AC-005: a group can be set on DONE and on held work, and never moves the stage
+ok 29 - AC-005: a group can be set on DONE and on held work, and never moves the stage
+  ---
+  duration_ms: 4670.372619
+  type: 'test'
+  ...
+# Subtest: labels: the limit, and untrusted ticket labels are cleaned, never an error
+ok 30 - labels: the limit, and untrusted ticket labels are cleaned, never an error
+  ---
+  duration_ms: 3.021685
+  type: 'test'
+  ...
+# Subtest: AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+ok 31 - AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+  ---
+  duration_ms: 2321.808759
+  type: 'test'
+  ...
+# Subtest: AC-006: the console label action runs work label with one value per name, and refuses junk
+ok 32 - AC-006: the console label action runs work label with one value per name, and refuses junk
+  ---
+  duration_ms: 1.638236
+  type: 'test'
+  ...
+# Subtest: AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+ok 33 - AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+  ---
+  duration_ms: 22.697815
+  type: 'test'
+  ...
+# Subtest: AC-003: finished or closed work idle for 7 days is archived; open work never is
+ok 34 - AC-003: finished or closed work idle for 7 days is archived; open work never is
+  ---
+  duration_ms: 2.464426
+  type: 'test'
+  ...
+# Subtest: AC-004: the ticket number is a link only for a web address, and search finds it
+ok 35 - AC-004: the ticket number is a link only for a web address, and search finds it
+  ---
+  duration_ms: 3.096036
+  type: 'test'
+  ...
+# Subtest: AC-006: groups filter the board, cards show them, and the dialog computes one change
+ok 36 - AC-006: groups filter the board, cards show them, and the dialog computes one change
+  ---
+  duration_ms: 4.456358
+  type: 'test'
+  ...
+# Subtest: PF-0245 AC-002: the Ticket Hub opens on my tickets only when the tracker says whose they are
+ok 37 - PF-0245 AC-002: the Ticket Hub opens on my tickets only when the tracker says whose they are
+  ---
+  duration_ms: 5.714538
+  type: 'test'
+  ...
+# Subtest: PF-0245 AC-004: the console serves audio originals, the page may play them, and the drawer has a player
+ok 38 - PF-0245 AC-004: the console serves audio originals, the page may play them, and the drawer has a player
+  ---
+  duration_ms: 1248.159142
+  type: 'test'
+  ...
+# Subtest: PF-0246: console tracker actions travel as single values, and junk is refused before the CLI
+ok 39 - PF-0246: console tracker actions travel as single values, and junk is refused before the CLI
+  ---
+  duration_ms: 2.797741
+  type: 'test'
+  ...
+# Subtest: PF-0246: the Ticket tab splits comments, explains a failed update, and offers only allowed columns
+ok 40 - PF-0246: the Ticket tab splits comments, explains a failed update, and offers only allowed columns
+  ---
+  duration_ms: 7.743443
+  type: 'test'
+  ...
+# Subtest: PF-0247: finished work is hidden from the linked list until asked for, and nothing is removed
+ok 41 - PF-0247: finished work is hidden from the linked list until asked for, and nothing is removed
+  ---
+  duration_ms: 4.234596
+  type: 'test'
+  ...
+# Subtest: PF-0248 AC-001/AC-003: a waiting ticket is a card with Preview beside Pull; an older tracker gets a note
+ok 42 - PF-0248 AC-001/AC-003: a waiting ticket is a card with Preview beside Pull; an older tracker gets a note
+  ---
+  duration_ms: 7.459743
+  type: 'test'
+  ...
+# Subtest: PF-0248 AC-004: finished work opens on its outcome, in full and as points
+ok 43 - PF-0248 AC-004: finished work opens on its outcome, in full and as points
+  ---
+  duration_ms: 4.75315
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 44 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 417.814066
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 45 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 2.220031
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 46 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 6.643556
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 47 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 4.397273
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 48 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 7100.88967
+  type: 'test'
+  ...
+# Subtest: the live ticket, a person's comment, a move to a chosen column, and what an older tracker answers
+ok 49 - the live ticket, a person's comment, a move to a chosen column, and what an older tracker answers
+  ---
+  duration_ms: 3314.719716
+  type: 'test'
+  ...
+# Subtest: refresh brings in only what is new; link picks an approved ticket up for existing work
+ok 50 - refresh brings in only what is new; link picks an approved ticket up for existing work
+  ---
+  duration_ms: 3471.238689
+  type: 'test'
+  ...
+# Subtest: assignment reaches the list, --mine narrows it, same-name attachments are both kept, a failed one is named
+ok 51 - assignment reaches the list, --mine narrows it, same-name attachments are both kept, a failed one is named
+  ---
+  duration_ms: 1625.231848
+  type: 'test'
+  ...
+# Subtest: a sync whose move fails does not post its comment again; the move is retried alone
+ok 52 - a sync whose move fails does not post its comment again; the move is retried alone
+  ---
+  duration_ms: 4892.490847
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 53 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 852.84077
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 54 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 619.224499
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 55 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 1029.836815
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 56 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 856.422169
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 57 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2232.904781
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 58 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 713.891064
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 59 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 539.985317
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 60 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 817.197097
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 61 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 506.112193
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 62 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 188.720613
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 63 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 1526.39686
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 64 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 980.756726
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 65 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1235.887425
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 66 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 2118.426718
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 67 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 3331.476692
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 68 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1354.14703
+  type: 'test'
+  ...
+# Subtest: several sources: listed side by side, a failing one never hides the others, pulls name their source
+ok 69 - several sources: listed side by side, a failing one never hides the others, pulls name their source
+  ---
+  duration_ms: 2008.54324
+  type: 'test'
+  ...
+# Subtest: AC-001: config.yaml accepts a jira source and refuses a credential, a non-https site or a missing project key
+ok 70 - AC-001: config.yaml accepts a jira source and refuses a credential, a non-https site or a missing project key
+  ---
+  duration_ms: 5.1801
+  type: 'test'
+  ...
+# Subtest: the jira source says what it can do, reads its own ticket references, and writes plain-text comments
+ok 71 - the jira source says what it can do, reads its own ticket references, and writes plain-text comments
+  ---
+  duration_ms: 4.162812
+  type: 'test'
+  ...
+# Subtest: AC-002: inbox list shows only ready issues of the mapped project; inbox show reads one without writing
+ok 72 - AC-002: inbox list shows only ready issues of the mapped project; inbox show reads one without writing
+  ---
+  duration_ms: 1949.454374
+  type: 'test'
+  ...
+# Subtest: AC-003, AC-004: a pull imports the issue, moves it to In Progress, assigns it and comments; readiness names who set the status
+ok 73 - AC-003, AC-004: a pull imports the issue, moves it to In Progress, assigns it and comments; readiness names who set the status
+  ---
+  duration_ms: 1701.818694
+  type: 'test'
+  ...
+# Subtest: AC-003, AC-004: assignOnPull off leaves the assignee; a status YallaFlow's own account or nobody set waits for a person; a failed pick-up moves the issue back
+ok 74 - AC-003, AC-004: assignOnPull off leaves the assignee; a status YallaFlow's own account or nobody set waits for a person; a failed pick-up moves the issue back
+  ---
+  duration_ms: 2490.272734
+  type: 'test'
+  ...
+# Subtest: AC-005: sync on DONE comments the outcome and moves the issue; a missing transition is refused and recorded; release puts it back
+ok 75 - AC-005: sync on DONE comments the outcome and moves the issue; a missing transition is refused and recorded; release puts it back
+  ---
+  duration_ms: 6088.312546
+  type: 'test'
+  ...
+# Subtest: AC-006: tracker connect saves site, email and token for the developer only; tracker map chooses the project and ready status
+ok 76 - AC-006: tracker connect saves site, email and token for the developer only; tracker map chooses the project and ready status
+  ---
+  duration_ms: 2540.54363
+  type: 'test'
+  ...
+# Subtest: AC-007: a Tasks Sys credential saved by 1.6.0 still loads, and a Jira one is kept beside it
+ok 77 - AC-007: a Tasks Sys credential saved by 1.6.0 still loads, and a Jira one is kept beside it
+  ---
+  duration_ms: 151.398844
+  type: 'test'
+  ...
+# Subtest: AC-006: the console connects Jira with site, email and token, never returns the token, and maps the project through the CLI
+ok 78 - AC-006: the console connects Jira with site, email and token, never returns the token, and maps the project through the CLI
+  ---
+  duration_ms: 259.420365
+  type: 'test'
+  ...
+# Subtest: the registry names Tasks Sys with enforced approval and an atomic claim
+ok 79 - the registry names Tasks Sys with enforced approval and an atomic claim
+  ---
+  duration_ms: 5.19064
+  type: 'test'
+  ...
+# Subtest: readiness, identity and scope come from the tracker payload
+ok 80 - readiness, identity and scope come from the tracker payload
+  ---
+  duration_ms: 1.598292
+  type: 'test'
+  ...
+# Subtest: a missing capability is refused with a plain reason
+ok 81 - a missing capability is refused with a plain reason
+  ---
+  duration_ms: 0.981098
+  type: 'test'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 81
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66137.820396

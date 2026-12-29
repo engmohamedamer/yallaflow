@@ -25,11 +25,17 @@ import { withWorkspaceLock } from './utils/lock.js';
 const consoleCommand = lazy('./commands/console.js', 'consoleCommand');
 const inboxListCommand = lazy('./commands/inbox.js', 'inboxListCommand');
 const inboxPullCommand = lazy('./commands/inbox.js', 'inboxPullCommand');
+const inboxShowCommand = lazy('./commands/inbox.js', 'inboxShowCommand');
 const trackerStatusCommand = lazy('./commands/tracker.js', 'trackerStatusCommand');
 const trackerSyncCommand = lazy('./commands/tracker.js', 'trackerSyncCommand');
 const trackerCommentCommand = lazy('./commands/tracker.js', 'trackerCommentCommand');
 const trackerTransitionCommand = lazy('./commands/tracker.js', 'trackerTransitionCommand');
 const trackerReleaseCommand = lazy('./commands/tracker.js', 'trackerReleaseCommand');
+const trackerTicketCommand = lazy('./commands/tracker.js', 'trackerTicketCommand');
+const trackerColumnsCommand = lazy('./commands/tracker.js', 'trackerColumnsCommand');
+const trackerMoveCommand = lazy('./commands/tracker.js', 'trackerMoveCommand');
+const trackerRefreshCommand = lazy('./commands/inbox.js', 'trackerRefreshCommand');
+const trackerLinkCommand = lazy('./commands/inbox.js', 'trackerLinkCommand');
 const trackerConnectCommand = lazy('./commands/tracker.js', 'trackerConnectCommand');
 const trackerDisconnectCommand = lazy('./commands/tracker.js', 'trackerDisconnectCommand');
 const trackerConnectionCommand = lazy('./commands/tracker.js', 'trackerConnectionCommand');
@@ -134,16 +140,17 @@ import { findProjectRoot, getCurrentState, loadWorkMetaOrThrow } from './core/wo
 import { assertWorkProgressAllowed, lifecycleOf } from './core/lifecycle.js';
 const reopenClosedCommand = lazy('./commands/lifecycle.js', 'reopenClosedCommand');
 const workLifecycleCommand = lazy('./commands/lifecycle.js', 'workLifecycleCommand');
+const workLabelCommand = lazy('./commands/lifecycle.js', 'workLabelCommand');
 import { checkProjectCompatibility, incompatibleMessage } from './shared/config.js';
 import { SCOPES } from './behavior/constants.js';
 import { INTERACTION_MODES, GATE_NAMES } from './behavior/interaction.js';
 
-const WORK_LIFECYCLE_USAGE = 'yallaflow work show <work-id> [--json]\n  yallaflow work hold <work-id> --reason TEXT [--accept-minimum-version 1.4.0]\n  yallaflow work resume <work-id> [--note TEXT]\n  yallaflow work close <work-id> --outcome cancelled|superseded|duplicate --reason TEXT [--by <work-id>] [--accept-minimum-version 1.4.0]';
+const WORK_LIFECYCLE_USAGE = 'yallaflow work show <work-id> [--json]\n  yallaflow work hold <work-id> --reason TEXT [--accept-minimum-version 1.4.0]\n  yallaflow work resume <work-id> [--note TEXT]\n  yallaflow work close <work-id> --outcome cancelled|superseded|duplicate --reason TEXT [--by <work-id>] [--accept-minimum-version 1.4.0]\n  yallaflow work label <work-id> [--add NAME]... [--remove NAME]...   (groups: labels that organize work; no flags lists them)';
 
 const VALID_PROJECT_TYPES = new Set(['greenfield', 'brownfield']);
 
 function help() {
-  console.log(`YallaFlow foundation CLI\n\nGive AI your project, not just your prompt.\n\nUsage:\n  yallaflow init [--name NAME] [--type greenfield|brownfield] [--mode autonomous|adaptive|gated]\n  yallaflow start [request]\n  yallaflow start --keep-active -- <request>\n  yallaflow activate <work-id>\n  yallaflow request --help\n  yallaflow intake <file> [<file> ...] [--title TITLE]\n  yallaflow intake add <work-id> <file> [<file> ...] [--reason TEXT] [--before-start]\n  yallaflow intake ticket <payload-file|ticket-ref> [--provider github|jira|azure-devops|tracker-api] [--work <work-id>] [--reason TEXT] [--fetch [--attachments]] [--attachment <file>]... [--title TITLE] [--max-comments N]\n  yallaflow source --help\n  yallaflow route <work-id> --type TYPE --scope SCOPE --confidence LEVEL --reason REASON [--title TITLE]\n  yallaflow baseline --help\n  yallaflow guide [work-id]\n  yallaflow ready [work-id]\n  yallaflow skill <skill-id> [--work <work-id>]\n  yallaflow checkpoint --help\n  yallaflow question --help\n  yallaflow knowledge --help\n  yallaflow requirement --help\n  yallaflow convergence --help\n  yallaflow impact --help\n  yallaflow context --help\n  yallaflow upgrade status|plan\n  yallaflow health [--json]\n  yallaflow branches [--json]\n  yallaflow refresh check|preview|apply|restore|backups\n  yallaflow brief\n  yallaflow inspect\n  yallaflow limitation --help\n  yallaflow agent --help\n  yallaflow decompose --help\n  yallaflow progress <parent-id>\n  yallaflow next <parent-id>\n  yallaflow approve <work-id> --stage GATE [--note TEXT]\n  yallaflow feedback <work-id> --stage GATE --changes-requested [--note TEXT]\n  yallaflow handoff [work-id]\n  yallaflow feature <title> --scope SCOPE\n  yallaflow bug <title> --scope SCOPE\n  yallaflow investigate <title> --scope SCOPE\n  yallaflow change <title> --scope SCOPE\n  yallaflow refactor <title> --scope SCOPE\n  yallaflow release <title> --scope SCOPE\n  yallaflow operation <title> --scope SCOPE\n  yallaflow purpose --help\n  yallaflow finish [work-id] [--verbose]\n  yallaflow inbox list|pull ...  (Tracker Inbox: approved tickets)\n  yallaflow tracker status|sync|comment|transition|release <work-id>\n  yallaflow tracker connect|disconnect|connection  (your task-system link and token)\n  yallaflow tracker map <board link>  (this project's board, shared in config.yaml)\n  yallaflow qc --help\n  yallaflow demo --help\n  yallaflow shared --help\n  yallaflow status\n  yallaflow snapshot [--json]\n  yallaflow overview [--json]\n  yallaflow intelligence [--json]\n  yallaflow runtime --help\n  yallaflow new --help\n  yallaflow history --help\n  yallaflow console [--port N] [--no-open] [--project DIR]... [--read-only] [--agents]\n  yallaflow agents detect\n  yallaflow work show <work-id> [--json]\n  yallaflow work hold|resume|close <work-id> ...  (lifecycle: on hold, closed without delivery)\n  yallaflow resume [work-id]\n  yallaflow doctor [--clear-lock]\n  yallaflow advance [work-id]\n  yallaflow verify [work-id] -- <executable> [args...]\n  yallaflow verify [work-id] --shell "<command>"\n  yallaflow verify [work-id] --script <path>\n  yallaflow verify list [work-id]\n  yallaflow reopen <work-id> --to implementation|verification|review --reason REASON\n  yallaflow reopen <work-id> --reason REASON   (closed work)\n  yallaflow --version\n`);
+  console.log(`YallaFlow foundation CLI\n\nGive AI your project, not just your prompt.\n\nUsage:\n  yallaflow init [--name NAME] [--type greenfield|brownfield] [--mode autonomous|adaptive|gated]\n  yallaflow start [request]\n  yallaflow start --keep-active -- <request>\n  yallaflow activate <work-id>\n  yallaflow request --help\n  yallaflow intake <file> [<file> ...] [--title TITLE]\n  yallaflow intake add <work-id> <file> [<file> ...] [--reason TEXT] [--before-start]\n  yallaflow intake ticket <payload-file|ticket-ref> [--provider github|jira|azure-devops|tracker-api] [--work <work-id>] [--reason TEXT] [--fetch [--attachments]] [--attachment <file>]... [--title TITLE] [--max-comments N]\n  yallaflow source --help\n  yallaflow route <work-id> --type TYPE --scope SCOPE --confidence LEVEL --reason REASON [--title TITLE]\n  yallaflow baseline --help\n  yallaflow guide [work-id]\n  yallaflow ready [work-id]\n  yallaflow skill <skill-id> [--work <work-id>]\n  yallaflow checkpoint --help\n  yallaflow question --help\n  yallaflow knowledge --help\n  yallaflow requirement --help\n  yallaflow convergence --help\n  yallaflow impact --help\n  yallaflow context --help\n  yallaflow upgrade status|plan\n  yallaflow health [--json]\n  yallaflow branches [--json]\n  yallaflow refresh check|preview|apply|restore|backups\n  yallaflow brief\n  yallaflow inspect\n  yallaflow limitation --help\n  yallaflow agent --help\n  yallaflow decompose --help\n  yallaflow progress <parent-id>\n  yallaflow next <parent-id>\n  yallaflow approve <work-id> --stage GATE [--note TEXT]\n  yallaflow feedback <work-id> --stage GATE --changes-requested [--note TEXT]\n  yallaflow handoff [work-id]\n  yallaflow feature <title> --scope SCOPE\n  yallaflow bug <title> --scope SCOPE\n  yallaflow investigate <title> --scope SCOPE\n  yallaflow change <title> --scope SCOPE\n  yallaflow refactor <title> --scope SCOPE\n  yallaflow release <title> --scope SCOPE\n  yallaflow operation <title> --scope SCOPE\n  yallaflow purpose --help\n  yallaflow finish [work-id] [--verbose]\n  yallaflow inbox list|pull ...  (Tracker Inbox: approved tickets)\n  yallaflow tracker status|sync|comment|transition|release <work-id>\n  yallaflow tracker ticket|refresh|columns|move <work-id> ...  (the live ticket, its new content, a chosen column)\n  yallaflow tracker link <work-id> <ticket>  (link existing work to an approved ticket)\n  yallaflow tracker connect|disconnect|connection  (your task-system link and token)\n  yallaflow tracker map <board link>  (this project's board, shared in config.yaml)\n  yallaflow qc --help\n  yallaflow demo --help\n  yallaflow shared --help\n  yallaflow status\n  yallaflow snapshot [--json]\n  yallaflow overview [--json]\n  yallaflow intelligence [--json]\n  yallaflow runtime --help\n  yallaflow new --help\n  yallaflow history --help\n  yallaflow console [--port N] [--no-open] [--project DIR]... [--read-only] [--agents]\n  yallaflow agents detect\n  yallaflow work show <work-id> [--json]\n  yallaflow work hold|resume|close <work-id> ...  (lifecycle: on hold, closed without delivery)\n  yallaflow work label <work-id> [--add NAME] [--remove NAME]  (groups)\n  yallaflow resume [work-id]\n  yallaflow doctor [--clear-lock]\n  yallaflow advance [work-id]\n  yallaflow verify [work-id] -- <executable> [args...]\n  yallaflow verify [work-id] --shell "<command>"\n  yallaflow verify [work-id] --script <path>\n  yallaflow verify list [work-id]\n  yallaflow reopen <work-id> --to implementation|verification|review --reason REASON\n  yallaflow reopen <work-id> --reason REASON   (closed work)\n  yallaflow --version\n`);
 }
 
 function decomposeHelp() {
@@ -382,7 +389,8 @@ const NAMESPACE_ACTIONS = {
     assess: 'yallaflow impact assess <work-id> --file <impact.json>'
   },
   inbox: {
-    list: 'yallaflow inbox list [--source ID] [--json] [--limit N]',
+    list: 'yallaflow inbox list [--source ID] [--mine] [--json] [--limit N]',
+    show: 'yallaflow inbox show <ticket> [--source ID] [--json]',
     pull: 'yallaflow inbox pull <ticket> [--source ID] [--title TITLE] [--json]'
   },
   tracker: {
@@ -391,10 +399,15 @@ const NAMESPACE_ACTIONS = {
     comment: 'yallaflow tracker comment <work-id> --body TEXT',
     transition: 'yallaflow tracker transition <work-id> --state in_progress|in_review|done',
     release: 'yallaflow tracker release <work-id> --reason TEXT',
-    connect: 'yallaflow tracker connect <tracker link> [--name NAME]   (paste the token when asked, or pipe it on stdin)',
-    disconnect: 'yallaflow tracker disconnect',
+    ticket: 'yallaflow tracker ticket <work-id> [--all] [--json]   (the ticket as it is now: column, comments, attachments; read-only)',
+    refresh: 'yallaflow tracker refresh <work-id> [--force] [--json]   (bring the ticket\'s new comments and attachments into the work item)',
+    link: 'yallaflow tracker link <work-id> <ticket> [--source ID] [--json]   (link existing work to an approved ticket and pick it up)',
+    columns: 'yallaflow tracker columns <work-id> [--json]',
+    move: 'yallaflow tracker move <work-id> --column <id|name>   (the held ticket, to a column of its board; not Ready)',
+    connect: 'yallaflow tracker connect <tracker link> [--name NAME]   (paste the token when asked, or pipe it on stdin)\n  yallaflow tracker connect <Jira site> --provider jira --email EMAIL [--name NAME]   (the Jira API token is read from stdin)',
+    disconnect: 'yallaflow tracker disconnect [--provider tracker-api|jira]',
     connection: 'yallaflow tracker connection [--json]',
-    map: 'yallaflow tracker map <board link | board id> [--source ID] [--json]   (this project\'s board, saved in config.yaml; no token)',
+    map: 'yallaflow tracker map <board link | board id> [--source ID] [--json]   (this project\'s board, saved in config.yaml; no token)\n  yallaflow tracker map <Jira project key | link> --provider jira [--source ID] [--ready-status NAME] [--in-progress-status NAME] [--in-review-status NAME] [--done-status NAME] [--assign-on-pull true|false] [--json]',
     sources: 'yallaflow tracker sources [--json]   (this project\'s ticket sources and their state; never a token)'
   },
   qc: {
@@ -513,7 +526,7 @@ const READ_ONLY_COMMANDS = new Set(['agents', 'snapshot', 'overview', 'intellige
 const READ_ONLY_ACTIONS = {
   shared: ['status', 'check'], context: ['status', 'list', 'show', 'history', 'affected', 'diff', 'related'], knowledge: ['list', 'review-plan'], question: ['list'],
   verify: ['list'], baseline: ['status', 'show'], decompose: ['status'], requirement: ['list', 'show'], convergence: ['status', 'show'],
-  work: ['show'], impact: ['status'], limitation: ['list'], qc: ['status'], inbox: ['list'], tracker: ['status', 'connection', 'sources'], demo: ['status'], purpose: ['show'], agent: ['status'],
+  work: ['show'], impact: ['status'], limitation: ['list'], qc: ['status'], inbox: ['list', 'show'], tracker: ['status', 'connection', 'sources', 'ticket', 'columns'], demo: ['status'], purpose: ['show'], agent: ['status'],
   refresh: ['check', 'preview', 'backups']
 };
 
@@ -718,12 +731,16 @@ async function dispatch(command, rest) {
     const usage = NAMESPACE_ACTIONS.inbox[action];
     if (!usage) throw new Error(`Unknown inbox action: ${action}. Use ${Object.keys(NAMESPACE_ACTIONS.inbox).join(', ')}.`);
     if (action === 'list') {
-      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, limit: { type: 'string' }, source: { type: 'string' } });
+      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, limit: { type: 'string' }, source: { type: 'string' }, mine: { type: 'boolean' } });
       if (positionals.length) throw new Error(`Usage: ${usage}`);
       return inboxListCommand(values);
     }
     const { values, positionals } = parseOptions(actionArgs, { title: { type: 'string' }, json: { type: 'boolean' }, source: { type: 'string' } });
     if (positionals.length !== 1) throw new Error(`Usage: ${usage}`);
+    if (action === 'show') {
+      if (values.title !== undefined) throw new Error(`Usage: ${usage}`);
+      return inboxShowCommand(positionals[0], values);
+    }
     return inboxPullCommand(positionals[0], values);
   }
   if (command === 'tracker') {
@@ -732,10 +749,10 @@ async function dispatch(command, rest) {
     const usage = NAMESPACE_ACTIONS.tracker[action];
     if (!usage) throw new Error(`Unknown tracker action: ${action}. Use ${Object.keys(NAMESPACE_ACTIONS.tracker).join(', ')}.`);
     if (action === 'connect' || action === 'disconnect' || action === 'connection') {
-      const { values, positionals } = parseOptions(actionArgs, action === 'connect' ? { name: { type: 'string' } } : action === 'connection' ? { json: { type: 'boolean' } } : {});
+      const { values, positionals } = parseOptions(actionArgs, action === 'connect' ? { name: { type: 'string' }, provider: { type: 'string' }, email: { type: 'string' } } : action === 'connection' ? { json: { type: 'boolean' } } : { provider: { type: 'string' } });
       if (positionals.length !== (action === 'connect' ? 1 : 0)) throw new Error(`Usage: ${usage}`);
       if (action === 'connect') return trackerConnectCommand(positionals[0], values);
-      return action === 'disconnect' ? trackerDisconnectCommand() : trackerConnectionCommand(values);
+      return action === 'disconnect' ? trackerDisconnectCommand(values) : trackerConnectionCommand(values);
     }
     if (action === 'sources') {
       const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' } });
@@ -743,15 +760,21 @@ async function dispatch(command, rest) {
       return trackerSourcesCommand(values);
     }
     if (action === 'map') {
-      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, source: { type: 'string' } });
+      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, source: { type: 'string' }, provider: { type: 'string' }, 'ready-status': { type: 'string' }, 'in-progress-status': { type: 'string' }, 'in-review-status': { type: 'string' }, 'done-status': { type: 'string' }, 'assign-on-pull': { type: 'string' } });
       if (positionals.length !== 1) throw new Error(`Usage: ${usage}`);
       return trackerMapCommand(positionals[0], values);
     }
-    const options = { status: { json: { type: 'boolean' } }, sync: { force: { type: 'boolean' } }, comment: { body: { type: 'string' } }, transition: { state: { type: 'string' } }, release: { reason: { type: 'string' } } }[action];
+    if (action === 'link') {
+      const { values, positionals } = parseOptions(actionArgs, { json: { type: 'boolean' }, source: { type: 'string' } });
+      if (positionals.length !== 2) throw new Error(`Usage: ${usage}`);
+      return trackerLinkCommand(positionals[0], positionals[1], values);
+    }
+    const json = { json: { type: 'boolean' } };
+    const options = { status: json, sync: { force: { type: 'boolean' } }, comment: { body: { type: 'string' } }, transition: { state: { type: 'string' } }, release: { reason: { type: 'string' } }, ticket: { ...json, all: { type: 'boolean' } }, refresh: { ...json, force: { type: 'boolean' } }, columns: json, move: { column: { type: 'string' } } }[action];
     const { values, positionals } = parseOptions(actionArgs, options);
     if (positionals.length !== 1) throw new Error(`Usage: ${usage}`);
-    if ((action === 'comment' && !values.body) || (action === 'transition' && !values.state) || (action === 'release' && !values.reason)) throw new Error(`Usage: ${usage}`);
-    const handler = { status: trackerStatusCommand, sync: trackerSyncCommand, comment: trackerCommentCommand, transition: trackerTransitionCommand, release: trackerReleaseCommand }[action];
+    if ((action === 'comment' && !values.body) || (action === 'transition' && !values.state) || (action === 'release' && !values.reason) || (action === 'move' && !values.column)) throw new Error(`Usage: ${usage}`);
+    const handler = { status: trackerStatusCommand, sync: trackerSyncCommand, comment: trackerCommentCommand, transition: trackerTransitionCommand, release: trackerReleaseCommand, ticket: trackerTicketCommand, refresh: trackerRefreshCommand, columns: trackerColumnsCommand, move: trackerMoveCommand }[action];
     return handler(positionals[0], values);
   }
   if (command === 'qc') {
@@ -1044,6 +1067,11 @@ async function dispatch(command, rest) {
       const { values, positionals } = parseOptions(rest.slice(1), { reason: { type: 'string' }, note: { type: 'string' }, outcome: { type: 'string' }, by: { type: 'string' }, 'accept-minimum-version': { type: 'string' } });
       if (positionals.length !== 1) throw new Error(`Usage: ${WORK_LIFECYCLE_USAGE}`);
       return workLifecycleCommand(rest[0], positionals[0], values);
+    }
+    if (rest[0] === 'label') {
+      const { values, positionals } = parseOptions(rest.slice(1), { add: { type: 'string', multiple: true }, remove: { type: 'string', multiple: true }, json: { type: 'boolean' } });
+      if (positionals.length !== 1) throw new Error(`Usage: ${WORK_LIFECYCLE_USAGE}`);
+      return workLabelCommand(positionals[0], values);
     }
     const { values, positionals } = parseOptions(rest, { json: { type: 'boolean' } });
     if (positionals[0] !== 'show' || positionals.length !== 2) throw new Error(`Usage: ${WORK_LIFECYCLE_USAGE}`);

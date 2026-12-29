@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket sources are modules under src/tracker/sources/ registered in sources/index.js: tracker-api (Tasks Sys, Engineering Tracker Protocol, enforced approval, exclusive claim) and jira (Jira Cloud REST v3 through src/tracker/jira-client.js, readiness by a configured status name that is never an approval, best-effort pick-up by status move and assignment). Jira signs in with the developer's Atlassian email and API token, saved per provider in the user-level credentials file or taken from JIRA_EMAIL + JIRA_API_TOKEN (used only for a Jira Cloud address or the site JIRA_SITE names). The credential goes to the configured site origin only; attachment redirects are fetched without it. Outbound HTTP stays inside src/intake/providers/ and src/tracker/.",
+      "evidence": [
+        "src/tracker/sources/jira.js",
+        "src/tracker/jira-client.js",
+        "src/tracker/sources/index.js"
+      ],
+      "status": "promoted",
+      "createdAt": "2026-12-29T22:33:55.261Z",
+      "factId": "CTX-0235",
+      "promotedAt": "2026-12-29T22:34:01.159Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-29T22:34:01.159Z",
+  "reviewedAt": "2026-12-29T22:34:01.159Z"
+}

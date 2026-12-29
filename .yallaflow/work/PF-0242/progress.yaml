@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:12:02.482Z",
+      "completedAt": "2026-12-29T10:12:02.482Z",
+      "summary": "Board, snapshot, shared memory createdBy, tracker link and console action path read; no creator, ticket or label reaches the snapshot today.",
+      "evidence": [
+        "resources/console/app.js",
+        "src/flow/snapshot.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:12:03.204Z",
+      "completedAt": "2026-12-29T10:12:03.204Z",
+      "summary": "Four requirements, seven criteria recorded from the request; three design choices recorded as a ruling."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:12:08.332Z",
+      "completedAt": "2026-12-29T10:32:13.811Z",
+      "summary": "Groups: src/core/labels.js and yallaflow work label; snapshot items carry labels, owner and ticket; inbox pull seeds groups from ticket labels; console: person and group filters, the 7-day archive switch, the ticket number on cards and rows, and a Groups dialog through the label action. Docs and changelog updated."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:35:11.492Z",
+      "completedAt": "2026-12-29T10:35:11.492Z",
+      "summary": "Full suite: 1670 passed, 0 failed, 2 skipped (npm test). Focused run V-001 passed. Browser check on a Shared Project fixture: person filter 3 of 6, group filter, archive switch, ticket number on its own line, Groups dialog saved a change.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:35:30.123Z",
+      "completedAt": "2026-12-29T10:35:30.123Z",
+      "summary": "All seven criteria satisfied with evidence; one unrequested addition accepted."
+    }
+  },
+  "rulings": [
+    {
+      "decision": "Mine = same checkout tag or same Git email; archive = a 7-day view rule, not a new work state; groups = labels in meta.yaml, seeded from ticket labels on pull",
+      "reason": "The request names the outcomes, not the mechanics; these are the smallest designs that need no new lifecycle state and no minimum-version raise",
+      "costIfWrong": "A different archive period or ownership rule is a small console change; labels in meta.yaml would need a migration if moved",
+      "createdAt": "2026-12-29T10:12:03.034Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-29T10:35:30.123Z"
+}

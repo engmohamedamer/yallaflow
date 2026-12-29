@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:20:16.531Z",
+      "completedAt": "2026-12-29T15:20:16.531Z",
+      "summary": "The owner's screenshot of the Ticket Hub shows five stacked rows before the first ticket (heading, tabs, source tile, filters, section title) and full-width cards with a third near-empty line, while the linked list sits below the fold. viewTickets, thStrip and thTicketsTab in resources/console/app.js build it; styles are the .th-* rules in app.css.",
+      "evidence": [
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:20:17.746Z",
+      "completedAt": "2026-12-29T15:20:17.746Z",
+      "summary": "Owner: the page shape is good, improve it and use the space. Tabs move beside the heading, sources and filters share one toolbar row, waiting and linked tickets sit side by side on wide screens, and a waiting card is two lines."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:20:18.265Z",
+      "completedAt": "2026-12-29T15:20:18.265Z",
+      "summary": "Markup changes in viewTickets and thTicketsTab plus CSS; no data or behaviour change. Check in the trial console at two widths and run the console suites."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:20:50.768Z",
+      "completedAt": "2026-12-29T15:20:50.768Z",
+      "summary": "viewTickets puts the Tickets/Sources tabs beside the heading; thTicketsTab wraps sources and filters in one toolbar and the waiting and linked sections in a two-column grid from 1180px up; a waiting card is two lines. CSS only otherwise.",
+      "evidence": [
+        "resources/console/app.js",
+        "resources/console/app.css"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:21:34.838Z",
+      "completedAt": "2026-12-29T15:21:34.838Z",
+      "summary": "V-001 passes: the Ticket Hub, team board, item page and tracker inbox suites. Seen in a browser on the trial console at 1640px (two columns) and 1000px (one column).",
+      "evidence": [
+        "verification:V-001"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-29T15:21:34.838Z"
+}

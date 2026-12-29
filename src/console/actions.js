@@ -74,6 +74,18 @@ export function actionArgs(action, workId, input = {}) {
       if (by !== null && !isWorkId(by)) throw new HttpError(422, 'INVALID', 'The replacing work item is not a valid id.');
       return ['work', 'close', workId, opt('outcome', outcome), opt('reason', text(body.reason, 'A reason')), ...(by ? [opt('by', by)] : []), ...(body.confirmMinimumVersion === true ? [opt('accept-minimum-version', '1.4.0')] : [])];
     }
+    // PF-0242: groups. Each name travels as its own --add=/--remove= value; Core validates them.
+    case 'label': {
+      const names = (value, name) => {
+        if (value === undefined || value === null) return [];
+        if (!Array.isArray(value) || value.length > 20) throw new HttpError(422, 'INVALID', `${name} must be a short list of group names.`);
+        return value.map((entry) => text(entry, 'A group name', { maxLength: 80 }));
+      };
+      const add = names(body.add, 'add');
+      const remove = names(body.remove, 'remove');
+      if (!add.length && !remove.length) throw new HttpError(422, 'MISSING', 'Name a group to add or remove.');
+      return ['work', 'label', workId, ...add.map((entry) => opt('add', entry)), ...remove.map((entry) => opt('remove', entry))];
+    }
     default:
       throw new HttpError(404, 'NOT_FOUND', 'Unknown action.');
   }

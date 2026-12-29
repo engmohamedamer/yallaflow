@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-29T10:53:43.159Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+        "verificationRunIds": [
+          "V-001"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "ticketRow() adds assignee and assignedToMe (null when the tracker does not say); inbox list --mine keeps only rows with assignedToMe true and the terminal list marks them.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:a202e9b1860abcddeb426ad56db78601008eff121805e51e3ac17150db9846e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/cli.js",
+              "contentHash": "sha256:ebddf0ce13cb3b4b8e4e16f800f9ccfbb8b4b0039cf9099c3751e207ee5f2886",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:fc48297e590e626fcbb9d04513891bbe0e5f3a752d55fe8d240cda5d4d5ff7b4",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js (passed)",
+              "workId": "PF-0245",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "thWho() returns mine by default, all when chosen, and null when no ticket reports assignment; the tab renders the Assigned to me / All switch, stores the choice per project, shows the assignee on each row and a notice with Show all when nothing is assigned to the developer.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3655ab0d2e69094048af916307478da6e768a3487fb782991fbc2c64a3c86fd0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:a8439edb81bb415c6f4d293a5a92f79f9b9bc07c326fc91c5d7a3bd270f1450c",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js (passed)",
+              "workId": "PF-0245",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "uniqueAttachmentNames() renames a repeated attachment name before download, both files are imported, and inbox pull returns attachmentsMissing, prints the names and the console shows them after a pull.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/intake.js",
+              "symbol": "uniqueAttachmentNames",
+              "contentHash": "sha256:46b58615201693af06cecd220f9d9734ebd09a581f42fa3db39fff6970f9eb76",
+              "fingerprint": "sha256:20c022704c251f7ce8149968e49055773138e9657ad3f4df75f2140be99b6a47",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:a202e9b1860abcddeb426ad56db78601008eff121805e51e3ac17150db9846e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3655ab0d2e69094048af916307478da6e768a3487fb782991fbc2c64a3c86fd0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:fc48297e590e626fcbb9d04513891bbe0e5f3a752d55fe8d240cda5d4d5ff7b4",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js (passed)",
+              "workId": "PF-0245",
+              "verificationRunId": "V-001"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "PREVIEW_TYPES serves ogg, oga, opus, mp3, m4a, aac, wav and webm originals with audio content types, the page policy allows media from blob URLs, and openFile() renders an audio player; images are unchanged.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/console/server.js",
+              "contentHash": "sha256:5d3bee8db8e2b16bdbb4596bdad89f4b1e82682546e7e6019e14ae28be0ca63a",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:3655ab0d2e69094048af916307478da6e768a3487fb782991fbc2c64a3c86fd0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:a8439edb81bb415c6f4d293a5a92f79f9b9bc07c326fc91c5d7a3bd270f1450c",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js (passed)",
+              "workId": "PF-0245",
+              "verificationRunId": "V-001"
+            },
+            {
+              "type": "runtime",
+              "description": "browser check with a real WAV file: the player reached readyState 4 with duration 1 second"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "The terminal list marks tickets 'assigned to you' or 'assigned to <name>'.",
+          "reason": "The same information the Ticket Hub shows, for developers and agents who use the CLI.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "contentHash": "sha256:a202e9b1860abcddeb426ad56db78601008eff121805e51e3ac17150db9846e6",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-29T10:53:43.159Z"
+}

@@ -1,6 +1,8 @@
 // `yallaflow work hold|resume|close` and `yallaflow reopen` of closed work (v1.4.0, PF-0041).
 import { findProjectRoot, isSharedWorkspace } from '../core/workspace.js';
 import { closeWork, holdWork, reopenClosedWork, resumeWork } from '../core/lifecycle.js';
+import { setWorkLabels, workLabels } from '../core/labels.js';
+import { loadWorkMetaOrThrow } from '../core/workspace.js';
 
 async function rootOrThrow() {
   const root = await findProjectRoot();
@@ -39,4 +41,21 @@ export async function reopenClosedCommand(workId, reason) {
   const result = await reopenClosedWork(root, workId, { reason });
   report(result, 'reopened from closure');
   console.log(`Continue from its stage; activate it with \`yallaflow activate ${result.id}\` when you work on it.`);
+}
+
+// PF-0242: `yallaflow work label <work-id> [--add NAME]... [--remove NAME]...`. Groups only
+// organize work, so they can change at any stage, on held, closed and DONE items too.
+export async function workLabelCommand(workId, values = {}) {
+  const root = await rootOrThrow();
+  const add = values.add ?? [];
+  const remove = values.remove ?? [];
+  if (!add.length && !remove.length) {
+    const labels = workLabels(await loadWorkMetaOrThrow(root, workId));
+    if (values.json) return console.log(JSON.stringify({ id: workId, labels }));
+    return console.log(labels.length ? `${workId} groups: ${labels.join(', ')}` : `${workId} is in no group. Add one: yallaflow work label ${workId} --add "<name>"`);
+  }
+  const result = await setWorkLabels(root, workId, { add, remove });
+  if (values.json) return console.log(JSON.stringify(result));
+  if (!result.changed) return console.log(`${workId}: nothing changed. Groups: ${result.labels.join(', ') || 'none'}`);
+  console.log(`${workId} groups: ${result.labels.join(', ') || 'none'}${result.added.length ? ` (added ${result.added.join(', ')})` : ''}${result.removed.length ? ` (removed ${result.removed.join(', ')})` : ''}`);
 }

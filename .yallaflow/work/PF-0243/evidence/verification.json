@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm test",
+      "executionMode": "argv",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "displayCommand": "npm test",
+      "success": false,
+      "status": "failed",
+      "exitCode": 1,
+      "startedAt": "2026-12-29T20:15:13.884Z",
+      "finishedAt": "2026-12-29T20:20:34.344Z",
+      "verifiedAt": "2026-12-29T20:20:34.344Z",
+      "log": "V-001-verification.log"
+    },
+    {
+      "id": "V-002",
+      "command": "node --import ./test-support/isolate-user-config.js --test test/console-execution.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--import",
+        "./test-support/isolate-user-config.js",
+        "--test",
+        "test/console-execution.test.js"
+      ],
+      "displayCommand": "node --import ./test-support/isolate-user-config.js --test test/console-execution.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T20:20:42.713Z",
+      "finishedAt": "2026-12-29T20:21:26.732Z",
+      "verifiedAt": "2026-12-29T20:21:26.732Z",
+      "log": "V-002-verification.log"
+    },
+    {
+      "id": "V-003",
+      "command": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--import",
+        "./test-support/isolate-user-config.js",
+        "--test",
+        "test/tracker-jira.test.js",
+        "test/tracker-inbox.test.js",
+        "test/tracker-readiness.test.js",
+        "test/tracker-sources.test.js",
+        "test/tracker-connections.test.js",
+        "test/ticket-intake.test.js",
+        "test/console-ticket-hub.test.js",
+        "test/console-tracker-autosync.test.js",
+        "test/team-board.test.js",
+        "test/shared-project.test.js"
+      ],
+      "displayCommand": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-readiness.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/team-board.test.js test/shared-project.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T20:21:31.380Z",
+      "finishedAt": "2026-12-29T20:22:40.750Z",
+      "verifiedAt": "2026-12-29T20:22:40.750Z",
+      "log": "V-003-verification.log"
+    },
+    {
+      "id": "V-004",
+      "command": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--import",
+        "./test-support/isolate-user-config.js",
+        "--test",
+        "test/tracker-jira.test.js",
+        "test/tracker-inbox.test.js",
+        "test/tracker-sources.test.js",
+        "test/team-board.test.js",
+        "test/shared-project.test.js"
+      ],
+      "displayCommand": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js test/team-board.test.js test/shared-project.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T22:20:47.087Z",
+      "finishedAt": "2026-12-29T22:21:53.301Z",
+      "verifiedAt": "2026-12-29T22:21:53.301Z",
+      "log": "V-004-verification.log"
+    },
+    {
+      "id": "V-005",
+      "command": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--import",
+        "./test-support/isolate-user-config.js",
+        "--test",
+        "test/tracker-jira.test.js",
+        "test/tracker-inbox.test.js",
+        "test/tracker-sources.test.js"
+      ],
+      "displayCommand": "node --import ./test-support/isolate-user-config.js --test test/tracker-jira.test.js test/tracker-inbox.test.js test/tracker-sources.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T22:33:12.251Z",
+      "finishedAt": "2026-12-29T22:33:48.808Z",
+      "verifiedAt": "2026-12-29T22:33:48.808Z",
+      "log": "V-005-verification.log"
+    }
+  ]
+}

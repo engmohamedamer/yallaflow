@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Ticket operations after the pull (PF-0246): yallaflow tracker ticket (read-only live ticket: column, assignee, comments with origin person|yallaflow|system, attachments marked imported), tracker columns, tracker move --column <id|name> (held ticket, Ready refused before the call, event type 'move'), tracker refresh (new source revision plus only missing attachments, event type 'refresh', 'Nothing new' unless a person commented or a file was added since the pull or last refresh) and tracker link <work-id> <ticket> (inboxPull into existing work). tracker comment sends person: true. The source module declares capabilities columns and move, and commentOrigin() falls back to fixed comment texts when the tracker sends no origin; a tracker answering 404/405 for the newer endpoints is refused as TRACKER_NOT_SUPPORTED. The console reads the live ticket only on request (GET /work/:id/tracker/ticket) and runs comment, move, refresh and link through trackerAction.",
+      "evidence": [
+        "src/commands/tracker.js",
+        "src/commands/inbox.js",
+        "src/tracker/sources/tracker-api.js",
+        "src/console/inbox.js",
+        "verification:V-001"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-12-29T13:00:01.992Z",
+      "factId": "CTX-0234",
+      "promotedAt": "2026-12-29T13:00:02.152Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-29T13:00:02.152Z",
+  "reviewedAt": "2026-12-29T13:00:02.152Z"
+}

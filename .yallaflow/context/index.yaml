@@ -18264,7 +18264,326 @@
       ],
       "createdAt": "2026-12-01T21:42:13.446Z",
       "updatedAt": "2026-12-01T21:42:13.446Z"
+    },
+    {
+      "id": "CTX-0230",
+      "area": "convention",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Test temp directories: test-support/isolate-user-config.js (preloaded by npm test) gives each test process its own yf-test-run-* root, exports it as TMPDIR/TMP/TEMP, and removes it on process exit. Tests keep using mkdtemp(os.tmpdir()) with no manual cleanup; nothing a test creates there survives the run.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0241",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "reference",
+          "ref": "V-005"
+        }
+      ],
+      "verifiedAt": "2026-12-06T00:03:51.292Z",
+      "verifiedAtCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-06T00:03:51.292Z",
+          "workId": "PF-0241",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-06T00:03:51.292Z",
+      "updatedAt": "2026-12-06T00:03:51.292Z"
+    },
+    {
+      "id": "CTX-0231",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Team board (PF-0242): work groups are labels in work/<id>/meta.yaml (src/core/labels.js; at most 10, 40 characters, matched without case), changed only by yallaflow work label at any stage, and seeded from ticket labels by inbox pull. Snapshot items carry additive labels, owner {name, key, mine} (Shared Project memory.yaml createdBy; mine = same clone tag or same Git email; the email is never emitted) and ticket {id, key, url, tracker} from tracker.json. The console filters by person and group (remembered per project in the browser) and leaves done or closed items idle for 7 days out of the Workspace board (a view rule, not a work state; the Work index lists everything).",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0242",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/core/labels.js",
+          "contentHash": "sha256:f111f528a00a67b503e938f72ee480c518326c3dc6a4461a096af07ef06ff6b9",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/flow/snapshot.js",
+          "symbol": "boardFields",
+          "contentHash": "sha256:b630325d2972da77454d559b786ccab48b959d84f247b2382871340354aed3b5",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:3d47b4b319292b58fbb0f052bb943232b01eb075e62855475510366e480254a1",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/team-board.test.js test/tracker-inbox.test.js test/snapshot-contract.test.js test/console-actions.test.js test/state-ownership.test.js test/recursive-help-safety.test.js test/console-control-room.test.js test/console-command-center.test.js test/work-lifecycle.test.js test/console-ticket-hub.test.js test/console-copy-a11y.test.js (passed)",
+          "workId": "PF-0242",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-29T10:35:41.424Z",
+      "verifiedAtCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-29T10:35:41.424Z",
+          "workId": "PF-0242",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-29T10:35:41.424Z",
+      "updatedAt": "2026-12-29T10:35:41.424Z"
+    },
+    {
+      "id": "CTX-0232",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Tracker sync retries (PF-0244): yallaflow tracker sync posts its outcome comment once per outcome. When the comment went out and the move or release after it failed, tracker.json keeps pendingSync {digest, commentedAt} (optional field, schemaVersion 1) and the next sync retries only the move; links written before the field are recognized from their events (an ok sync comment followed only by failed moves, lastSync empty). --force reposts. The console auto-sync (dueForSync) skips a link whose connection state is needs-token, so a computer without a token writes no failure into shared records.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0244",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/commands/tracker.js",
+          "symbol": "sync",
+          "contentHash": "sha256:90989ff72935c16436ae9d1f10ff547750a6f57faebe0196b64be7bf91bef05b",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/autosync.js",
+          "symbol": "dueForSync",
+          "contentHash": "sha256:7e7ac3435363e06e716df70977749b22f25a30d748422a73f054cf46755c1cce",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/ledger.js",
+          "contentHash": "sha256:e414c0d1a4af3e6043b2c04a6c3bd288773b0a9393d5dbc93bffec9607d8ed75",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-inbox.test.js test/console-tracker-autosync.test.js test/tracker-connections.test.js test/tracker-sources.test.js test/tracker-readiness.test.js test/console-ticket-hub.test.js test/ticket-intake.test.js test/team-board.test.js test/state-ownership.test.js (passed)",
+          "workId": "PF-0244",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-29T10:47:55.766Z",
+      "verifiedAtCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-29T10:47:55.766Z",
+          "workId": "PF-0244",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-29T10:47:55.766Z",
+      "updatedAt": "2026-12-29T10:47:55.766Z"
+    },
+    {
+      "id": "CTX-0233",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Ticket assignment and attachments (PF-0245): inbox list rows carry assignee and assignedToMe (from the protocol's assignee and assigned_to_me; null when the tracker does not report it) and inbox list --mine filters on it. The Ticket Hub opens on Assigned to me (choice stored per project in the browser) and shows the switch only when some ticket reports assignment. The console serves preserved audio originals (ogg, oga, opus, mp3, m4a, aac, wav, weba, webm) through PREVIEW_TYPES and plays them from a blob URL (page CSP media-src blob:). inbox pull returns attachmentsMissing [{name, reason}] and attachment names are made unique before download.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0245",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/commands/inbox.js",
+          "contentHash": "sha256:a202e9b1860abcddeb426ad56db78601008eff121805e51e3ac17150db9846e6",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/server.js",
+          "contentHash": "sha256:5d3bee8db8e2b16bdbb4596bdad89f4b1e82682546e7e6019e14ae28be0ca63a",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/commands/intake.js",
+          "symbol": "uniqueAttachmentNames",
+          "contentHash": "sha256:46b58615201693af06cecd220f9d9734ebd09a581f42fa3db39fff6970f9eb76",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "resources/console/app.js",
+          "contentHash": "sha256:3655ab0d2e69094048af916307478da6e768a3487fb782991fbc2c64a3c86fd0",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-server.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js (passed)",
+          "workId": "PF-0245",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-29T10:53:52.109Z",
+      "verifiedAtCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-29T10:53:52.109Z",
+          "workId": "PF-0245",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-29T10:53:52.109Z",
+      "updatedAt": "2026-12-29T10:53:52.109Z"
+    },
+    {
+      "id": "CTX-0234",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Ticket operations after the pull (PF-0246): yallaflow tracker ticket (read-only live ticket: column, assignee, comments with origin person|yallaflow|system, attachments marked imported), tracker columns, tracker move --column <id|name> (held ticket, Ready refused before the call, event type 'move'), tracker refresh (new source revision plus only missing attachments, event type 'refresh', 'Nothing new' unless a person commented or a file was added since the pull or last refresh) and tracker link <work-id> <ticket> (inboxPull into existing work). tracker comment sends person: true. The source module declares capabilities columns and move, and commentOrigin() falls back to fixed comment texts when the tracker sends no origin; a tracker answering 404/405 for the newer endpoints is refused as TRACKER_NOT_SUPPORTED. The console reads the live ticket only on request (GET /work/:id/tracker/ticket) and runs comment, move, refresh and link through trackerAction.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0246",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/commands/tracker.js",
+          "contentHash": "sha256:badb8d483a475aadf32dfe9a1bda011e86fb8c1426214da92f5e822efaeeeb2b",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/commands/inbox.js",
+          "contentHash": "sha256:58d154959d90cd614c7500f797c2f4e9260c219e0c70158d0e1bea86247f94b5",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/sources/tracker-api.js",
+          "contentHash": "sha256:0dd8a552c580ef79ec5f53782757620edb2e1436d2ac83c05c97b910e0b6d570",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "repository",
+          "path": "src/console/inbox.js",
+          "contentHash": "sha256:1d97b6596b9b8351bbc0e5ed846da3db9704d3a34e9a0093c174d30a556e73e8",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        },
+        {
+          "type": "runtime",
+          "description": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js (passed)",
+          "workId": "PF-0246",
+          "verificationRunId": "V-001"
+        }
+      ],
+      "verifiedAt": "2026-12-29T13:00:02.152Z",
+      "verifiedAtCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-29T13:00:02.152Z",
+          "workId": "PF-0246",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-29T13:00:02.152Z",
+      "updatedAt": "2026-12-29T13:00:02.152Z"
+    },
+    {
+      "id": "CTX-0235",
+      "area": "architecture",
+      "state": "current",
+      "confidence": "confirmed",
+      "summary": "Ticket sources are modules under src/tracker/sources/ registered in sources/index.js: tracker-api (Tasks Sys, Engineering Tracker Protocol, enforced approval, exclusive claim) and jira (Jira Cloud REST v3 through src/tracker/jira-client.js, readiness by a configured status name that is never an approval, best-effort pick-up by status move and assignment). Jira signs in with the developer's Atlassian email and API token, saved per provider in the user-level credentials file or taken from JIRA_EMAIL + JIRA_API_TOKEN (used only for a Jira Cloud address or the site JIRA_SITE names). The credential goes to the configured site origin only; attachment redirects are fetched without it. Outbound HTTP stays inside src/intake/providers/ and src/tracker/.",
+      "provenance": "repository",
+      "origin": {
+        "workId": "PF-0243",
+        "candidateId": "K-001"
+      },
+      "evidence": [
+        {
+          "type": "repository",
+          "path": "src/tracker/sources/jira.js",
+          "contentHash": "sha256:62855753f23d2e27e5e98f423b4572ddf9eba8ac46fd8bd9c6ead0f7b0e50bb3",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/jira-client.js",
+          "contentHash": "sha256:7b5169bbcfe1b33ca1a4b6f23caa8710de63f36a60138edf72f41d65ad711c05",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "untracked"
+        },
+        {
+          "type": "repository",
+          "path": "src/tracker/sources/index.js",
+          "contentHash": "sha256:7b2dd7f8b92b00d3ea43e35ae6c99eb4590857e18082a0ae91657c6b995a3491",
+          "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+          "workingTree": "modified"
+        }
+      ],
+      "verifiedAt": "2026-12-29T22:34:01.159Z",
+      "verifiedAtCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+      "supersedes": [],
+      "supersededBy": null,
+      "history": [
+        {
+          "action": "introduced",
+          "at": "2026-12-29T22:34:01.159Z",
+          "workId": "PF-0243",
+          "candidateId": "K-001"
+        }
+      ],
+      "createdAt": "2026-12-29T22:34:01.159Z",
+      "updatedAt": "2026-12-29T22:34:01.159Z"
     }
   ],
-  "updatedAt": "2026-12-01T21:42:13.446Z"
+  "updatedAt": "2026-12-29T22:34:01.159Z"
 }

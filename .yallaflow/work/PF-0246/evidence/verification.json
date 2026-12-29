@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js",
+      "executionMode": "argv",
+      "executable": "node",
+      "args": [
+        "--import",
+        "./test-support/isolate-user-config.js",
+        "--test",
+        "test/tracker-inbox.test.js",
+        "test/team-board.test.js",
+        "test/console-ticket-hub.test.js",
+        "test/console-tracker-autosync.test.js",
+        "test/tracker-sources.test.js",
+        "test/tracker-connections.test.js",
+        "test/ticket-intake.test.js",
+        "test/intake.test.js",
+        "test/recursive-help-safety.test.js",
+        "test/console-server.test.js"
+      ],
+      "displayCommand": "node --import ./test-support/isolate-user-config.js --test test/tracker-inbox.test.js test/team-board.test.js test/console-ticket-hub.test.js test/console-tracker-autosync.test.js test/tracker-sources.test.js test/tracker-connections.test.js test/ticket-intake.test.js test/intake.test.js test/recursive-help-safety.test.js test/console-server.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T12:55:01.739Z",
+      "finishedAt": "2026-12-29T12:56:23.175Z",
+      "verifiedAt": "2026-12-29T12:56:23.175Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

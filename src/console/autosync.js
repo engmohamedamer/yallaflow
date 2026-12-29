@@ -6,7 +6,8 @@
 //
 // One attempt per item and state per console run: a failure stays in tracker.json and on
 // the ticket tab and is not retried by itself (the button still works); a new state, or a
-// new console run, tries again. Intermediate stages are never posted.
+// new console run, tries again. A retry never posts the outcome comment a second time
+// (PF-0244): `tracker sync` retries only the step that failed. Intermediate stages are never posted.
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { workspacePath, loadWorkMetaOrThrow } from '../core/workspace.js';
@@ -40,8 +41,12 @@ export async function dueForSync(root, env = process.env) {
     if (!link?.claim) continue;
     // PF-0218: each link is synced through its own source.
     if (connections === undefined) connections = await resolveConnections(root, env).catch(() => []);
-    const settings = connectionForLink(connections, link)?.settings ?? null;
+    const connection = connectionForLink(connections, link);
+    const settings = connection?.settings ?? null;
     if (!settings) continue;
+    // PF-0244: no token for this tracker on this computer: a sync could only fail, and would
+    // write that failure into the shared work record. Another teammate's console updates it.
+    if (connection.state === 'needs-token') continue;
     const meta = await loadWorkMetaOrThrow(root, id).catch(() => null);
     const state = meta && syncState(meta, link, settings);
     if (state) due.push({ id, state });

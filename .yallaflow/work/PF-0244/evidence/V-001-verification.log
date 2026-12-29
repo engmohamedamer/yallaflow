@@ -1,0 +1,478 @@
+TAP version 13
+# Subtest: console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+ok 1 - console: linked tickets from local records, and a ticket-readiness decision with a note and confirmation
+  ---
+  duration_ms: 2001.180201
+  type: 'test'
+  ...
+# Subtest: console: a decision is refused for a ticket that does not wait for one
+ok 2 - console: a decision is refused for a ticket that does not wait for one
+  ---
+  duration_ms: 635.908324
+  type: 'test'
+  ...
+# Subtest: the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+ok 3 - the page is the Ticket Hub, with Tickets and Sources tabs and future providers that cannot be used
+  ---
+  duration_ms: 32.245751
+  type: 'test'
+  ...
+# Subtest: a DONE or closed item is due once; other stages, released tickets and write-back off are not
+ok 4 - a DONE or closed item is due once; other stages, released tickets and write-back off are not
+  ---
+  duration_ms: 3.447636
+  type: 'test'
+  ...
+# Subtest: the console runs tracker sync once for a DONE item and does not retry a failure by itself
+ok 5 - the console runs tracker sync once for a DONE item and does not retry a failure by itself
+  ---
+  duration_ms: 325.631888
+  type: 'test'
+  ...
+# Subtest: a work item that is not DONE is left alone
+ok 6 - a work item that is not DONE is left alone
+  ---
+  duration_ms: 156.018272
+  type: 'test'
+  ...
+# Subtest: the server wires it for managed projects only, and the page shows the outcome
+ok 7 - the server wires it for managed projects only, and the page shows the outcome
+  ---
+  duration_ms: 33.980527
+  type: 'test'
+  ...
+# Subtest: a DONE item is not due on a computer that has no token for its tracker
+ok 8 - a DONE item is not due on a computer that has no token for its tracker
+  ---
+  duration_ms: 14.349514
+  type: 'test'
+  ...
+# Subtest: 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+ok 9 - 54. every file a full lifecycle writes has a declared owner, and the agent contract names all CLI-owned state
+  ---
+  duration_ms: 3834.012978
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+ok 10 - 55. hand-editing a CLI-recorded work.md lifecycle record is detected; narrative edits are not
+  ---
+  duration_ms: 1021.39728
+  type: 'test'
+  ...
+# Subtest: 55. hand-editing structured state is detected deterministically
+ok 11 - 55. hand-editing structured state is detected deterministically
+  ---
+  duration_ms: 3258.93135
+  type: 'test'
+  ...
+# Subtest: 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+ok 12 - 56. supported CLI transitions leave the workspace doctor-clean with no ownership warnings
+  ---
+  duration_ms: 3061.214887
+  type: 'test'
+  ...
+# Subtest: AC-005: work label adds and removes groups, validates names, and logs the change
+ok 13 - AC-005: work label adds and removes groups, validates names, and logs the change
+  ---
+  duration_ms: 2998.673858
+  type: 'test'
+  ...
+# Subtest: AC-005: a group can be set on DONE and on held work, and never moves the stage
+ok 14 - AC-005: a group can be set on DONE and on held work, and never moves the stage
+  ---
+  duration_ms: 5460.281884
+  type: 'test'
+  ...
+# Subtest: labels: the limit, and untrusted ticket labels are cleaned, never an error
+ok 15 - labels: the limit, and untrusted ticket labels are cleaned, never an error
+  ---
+  duration_ms: 3.137341
+  type: 'test'
+  ...
+# Subtest: AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+ok 16 - AC-001, AC-004: the snapshot reports groups, the creator in a Shared Project, and the linked ticket
+  ---
+  duration_ms: 2563.268347
+  type: 'test'
+  ...
+# Subtest: AC-006: the console label action runs work label with one value per name, and refuses junk
+ok 17 - AC-006: the console label action runs work label with one value per name, and refuses junk
+  ---
+  duration_ms: 2.087414
+  type: 'test'
+  ...
+# Subtest: AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+ok 18 - AC-002: Everyone, Mine or one teammate; a stored choice that no longer exists reads as everyone
+  ---
+  duration_ms: 32.705171
+  type: 'test'
+  ...
+# Subtest: AC-003: finished or closed work idle for 7 days is archived; open work never is
+ok 19 - AC-003: finished or closed work idle for 7 days is archived; open work never is
+  ---
+  duration_ms: 4.376097
+  type: 'test'
+  ...
+# Subtest: AC-004: the ticket number is a link only for a web address, and search finds it
+ok 20 - AC-004: the ticket number is a link only for a web address, and search finds it
+  ---
+  duration_ms: 3.722707
+  type: 'test'
+  ...
+# Subtest: AC-006: groups filter the board, cards show them, and the dialog computes one change
+ok 21 - AC-006: groups filter the board, cards show them, and the dialog computes one change
+  ---
+  duration_ms: 5.294513
+  type: 'test'
+  ...
+# Subtest: github adapter normalizes gh CLI JSON: criteria from the heading, bot comments flagged, uploaded files as attachments
+ok 22 - github adapter normalizes gh CLI JSON: criteria from the heading, bot comments flagged, uploaded files as attachments
+  ---
+  duration_ms: 33.012702
+  type: 'test'
+  ...
+# Subtest: github adapter normalizes the REST issue + comments wrapper
+ok 23 - github adapter normalizes the REST issue + comments wrapper
+  ---
+  duration_ms: 2.96772
+  type: 'test'
+  ...
+# Subtest: jira adapter reads ADF, finds the custom Acceptance Criteria field by name, and flags app comments
+ok 24 - jira adapter reads ADF, finds the custom Acceptance Criteria field by name, and flags app comments
+  ---
+  duration_ms: 5.014645
+  type: 'test'
+  ...
+# Subtest: azure devops adapter converts rich text, reads the acceptance-criteria field, and keeps only attached files
+ok 25 - azure devops adapter converts rich text, reads the acceptance-criteria field, and keeps only attached files
+  ---
+  duration_ms: 4.935689
+  type: 'test'
+  ...
+# Subtest: references resolve to exactly one provider; unrelated input does not
+ok 26 - references resolve to exactly one provider; unrelated input does not
+  ---
+  duration_ms: 2.388712
+  type: 'test'
+  ...
+# Subtest: markup helpers are mechanical: headings, lists, entities, scripts dropped
+ok 27 - markup helpers are mechanical: headings, lists, entities, scripts dropped
+  ---
+  duration_ms: 0.699273
+  type: 'test'
+  ...
+# Subtest: acceptance criteria are found in the formats real trackers use (found in live acceptance)
+ok 28 - acceptance criteria are found in the formats real trackers use (found in live acceptance)
+  ---
+  duration_ms: 1.524145
+  type: 'test'
+  ...
+# Subtest: a credentialed request never follows a redirect to another origin
+ok 29 - a credentialed request never follows a redirect to another origin
+  ---
+  duration_ms: 4.251255
+  type: 'test'
+  ...
+# Subtest: intake ticket imports an agent-supplied payload offline into a pending intake with a preserved original
+ok 30 - intake ticket imports an agent-supplied payload offline into a pending intake with a preserved original
+  ---
+  duration_ms: 1437.045151
+  type: 'test'
+  ...
+# Subtest: a normalized ticket needs no --provider; a raw payload without one is refused without writing
+ok 31 - a normalized ticket needs no --provider; a raw payload without one is refused without writing
+  ---
+  duration_ms: 1634.203471
+  type: 'test'
+  ...
+# Subtest: a ticket reference without --fetch stays offline and explains both paths
+ok 32 - a ticket reference without --fetch stays offline and explains both paths
+  ---
+  duration_ms: 632.197084
+  type: 'test'
+  ...
+# Subtest: re-importing a ticket creates a new source that names the previous one; the earlier source never changes
+ok 33 - re-importing a ticket creates a new source that names the previous one; the earlier source never changes
+  ---
+  duration_ms: 928.983171
+  type: 'test'
+  ...
+# Subtest: --work attaches like intake add: impact after intent is fixed, and DONE work needs --reason
+ok 34 - --work attaches like intake add: impact after intent is fixed, and DONE work needs --reason
+  ---
+  duration_ms: 6616.431013
+  type: 'test'
+  ...
+# Subtest: --attachment preserves agent-saved attachment files as their own linked sources
+ok 35 - --attachment preserves agent-saved attachment files as their own linked sources
+  ---
+  duration_ms: 462.074873
+  type: 'test'
+  ...
+# Subtest: the Brownfield understanding gate refuses a new ticket intake before any write
+ok 36 - the Brownfield understanding gate refuses a new ticket intake before any write
+  ---
+  duration_ms: 434.454821
+  type: 'test'
+  ...
+# Subtest: --fetch (GitHub) issues only GET requests with the env token, which never reaches state or output
+ok 37 - --fetch (GitHub) issues only GET requests with the env token, which never reaches state or output
+  ---
+  duration_ms: 817.906012
+  type: 'test'
+  ...
+# Subtest: --fetch --attachments (Jira) downloads attachments from the same site as their own sources
+ok 38 - --fetch --attachments (Jira) downloads attachments from the same site as their own sources
+  ---
+  duration_ms: 534.413961
+  type: 'test'
+  ...
+# Subtest: --fetch without credentials names the variable and writes nothing
+ok 39 - --fetch without credentials names the variable and writes nothing
+  ---
+  duration_ms: 421.712777
+  type: 'test'
+  ...
+# Subtest: --fetch (Azure DevOps) reads the work item and its comments with the PAT
+ok 40 - --fetch (Azure DevOps) reads the work item and its comments with the PAT
+  ---
+  duration_ms: 510.27671
+  type: 'test'
+  ...
+# Subtest: credentials only go to the hosted tracker or an explicitly configured host — never to a host named by a ticket URL
+ok 41 - credentials only go to the hosted tracker or an explicitly configured host — never to a host named by a ticket URL
+  ---
+  duration_ms: 1638.357905
+  type: 'test'
+  ...
+# Subtest: GitHub attachments download only from GitHub attachment hosts, never from look-alikes
+ok 42 - GitHub attachments download only from GitHub attachment hosts, never from look-alikes
+  ---
+  duration_ms: 1.895925
+  type: 'test'
+  ...
+# Subtest: no other command touches the network: init, start, route, intake, ticket import, verify, brief, status, doctor, finish
+ok 43 - no other command touches the network: init, start, route, intake, ticket import, verify, brief, status, doctor, finish
+  ---
+  duration_ms: 6279.18391
+  type: 'test'
+  ...
+# Subtest: config: requirements.providers is validated, and credentials are refused in config
+ok 44 - config: requirements.providers is validated, and credentials are refused in config
+  ---
+  duration_ms: 714.686371
+  type: 'test'
+  ...
+# Subtest: --fetch does not hold the workspace lock during the network request (v1.2.0)
+ok 45 - --fetch does not hold the workspace lock during the network request (v1.2.0)
+  ---
+  duration_ms: 1100.528576
+  type: 'test'
+  ...
+# Subtest: the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+ok 46 - the credential file stays schema 1 for one tracker and becomes schema 2 for a second origin
+  ---
+  duration_ms: 32.031985
+  type: 'test'
+  ...
+# Subtest: config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+ok 47 - config validation: sources need a portable id, a known provider, enforced readiness for Tasks Sys and no credential
+  ---
+  duration_ms: 3.883869
+  type: 'test'
+  ...
+# Subtest: resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+ok 48 - resolveConnections: implicit, ready, needs-token, needs-scope and invalid, in config order, never exposing a token
+  ---
+  duration_ms: 297.14378
+  type: 'test'
+  ...
+# Subtest: tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+ok 49 - tracker sources and map --source work on requirements.sources[]; the Inbox lists that source; no token is written or printed
+  ---
+  duration_ms: 2568.008765
+  type: 'test'
+  ...
+# Subtest: without a configured tracker the inbox refuses before any network access
+ok 50 - without a configured tracker the inbox refuses before any network access
+  ---
+  duration_ms: 493.755143
+  type: 'test'
+  ...
+# Subtest: config validation: baseUrl required, no credentials in it, known done states
+ok 51 - config validation: baseUrl required, no credentials in it, known done states
+  ---
+  duration_ms: 2.048529
+  type: 'test'
+  ...
+# Subtest: the tracker-api provider normalizes a protocol ticket with its approval and request type
+ok 52 - the tracker-api provider normalizes a protocol ticket with its approval and request type
+  ---
+  duration_ms: 7.596896
+  type: 'test'
+  ...
+# Subtest: a POST never follows a redirect and never leaves the configured origin
+ok 53 - a POST never follows a redirect and never leaves the configured origin
+  ---
+  duration_ms: 5.417935
+  type: 'test'
+  ...
+# Subtest: inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+ok 54 - inbox list, pull, refusal of a second pull, sync on DONE, and finish naming the sync
+  ---
+  duration_ms: 7770.598173
+  type: 'test'
+  ...
+# Subtest: a sync whose move fails does not post its comment again; the move is retried alone
+ok 55 - a sync whose move fails does not post its comment again; the move is retried alone
+  ---
+  duration_ms: 5723.30333
+  type: 'test'
+  ...
+# Subtest: a lost claim race creates nothing; a failure after the claim releases it
+ok 56 - a lost claim race creates nothing; a failure after the claim releases it
+  ---
+  duration_ms: 894.751749
+  type: 'test'
+  ...
+# Subtest: write-back off: pull does not claim, and tracker writes are refused with the fix
+ok 57 - write-back off: pull does not claim, and tracker writes are refused with the fix
+  ---
+  duration_ms: 693.226933
+  type: 'test'
+  ...
+# Subtest: release hands the ticket back and records the event; later writes are refused
+ok 58 - release hands the ticket back and records the event; later writes are refused
+  ---
+  duration_ms: 1080.38003
+  type: 'test'
+  ...
+# Subtest: a failed tracker call is recorded and leaves the work item unchanged
+ok 59 - a failed tracker call is recorded and leaves the work item unchanged
+  ---
+  duration_ms: 928.531683
+  type: 'test'
+  ...
+# Subtest: console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+ok 60 - console: the Approved tickets page reads the inbox and pulls through the CLI; read-only refuses
+  ---
+  duration_ms: 2209.181255
+  type: 'test'
+  ...
+# Subtest: review fixes: a pull link on another host is refused before any network call
+ok 61 - review fixes: a pull link on another host is refused before any network call
+  ---
+  duration_ms: 902.100484
+  type: 'test'
+  ...
+# Subtest: review fixes: the release after a failed pull sends a fixed text, never local error details
+ok 62 - review fixes: the release after a failed pull sends a fixed text, never local error details
+  ---
+  duration_ms: 631.267211
+  type: 'test'
+  ...
+# Subtest: review fixes: ticket links that are not http(s) on the tracker origin are dropped
+ok 63 - review fixes: ticket links that are not http(s) on the tracker origin are dropped
+  ---
+  duration_ms: 933.490335
+  type: 'test'
+  ...
+# Subtest: review fixes: two pulls of one ticket at once create one work item even without write-back
+ok 64 - review fixes: two pulls of one ticket at once create one work item even without write-back
+  ---
+  duration_ms: 586.140792
+  type: 'test'
+  ...
+# Subtest: review fixes: tracker.json updates merge into the current file; one tracker command per work item
+ok 65 - review fixes: tracker.json updates merge into the current file; one tracker command per work item
+  ---
+  duration_ms: 228.090537
+  type: 'test'
+  ...
+# Subtest: connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+ok 66 - connect: a wrong token is refused and nothing is saved; a right one is saved 0600 and used without config or env
+  ---
+  duration_ms: 1553.757842
+  type: 'test'
+  ...
+# Subtest: connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+ok 67 - connect from the CLI reads the token from stdin; connection shows no token; disconnect removes it
+  ---
+  duration_ms: 964.853256
+  type: 'test'
+  ...
+# Subtest: console: Configure saves the link and token, never returns the token, and read-only refuses it
+ok 68 - console: Configure saves the link and token, never returns the token, and read-only refuses it
+  ---
+  duration_ms: 1217.811767
+  type: 'test'
+  ...
+# Subtest: attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+ok 69 - attachments download with the saved connection token, with and without a config.yaml entry, and intake --fetch uses it
+  ---
+  duration_ms: 1938.521532
+  type: 'test'
+  ...
+# Subtest: board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+ok 70 - board isolation: no mapping refuses before any network call; each project sees only its board; another board is never pulled
+  ---
+  duration_ms: 3379.061625
+  type: 'test'
+  ...
+# Subtest: inbox list reports more waiting tickets and still names linked work
+ok 71 - inbox list reports more waiting tickets and still names linked work
+  ---
+  duration_ms: 1506.478703
+  type: 'test'
+  ...
+# Subtest: several sources: listed side by side, a failing one never hides the others, pulls name their source
+ok 72 - several sources: listed side by side, a failing one never hides the others, pulls name their source
+  ---
+  duration_ms: 2102.82366
+  type: 'test'
+  ...
+# Subtest: decideReadiness: enforced, accepted, needs-human and not-ready
+ok 73 - decideReadiness: enforced, accepted, needs-human and not-ready
+  ---
+  duration_ms: 4.431555
+  type: 'test'
+  ...
+# Subtest: configured readiness: a human-set label is accepted without being called approved; an automation-set or unknown marker waits for a person
+ok 74 - configured readiness: a human-set label is accepted without being called approved; an automation-set or unknown marker waits for a person
+  ---
+  duration_ms: 3179.106238
+  type: 'test'
+  ...
+# Subtest: human-in-yallaflow policy: every configured ticket waits for a person, even with a human actor
+ok 75 - human-in-yallaflow policy: every configured ticket waits for a person, even with a human actor
+  ---
+  duration_ms: 423.697738
+  type: 'test'
+  ...
+# Subtest: the registry names Tasks Sys with enforced approval and an atomic claim
+ok 76 - the registry names Tasks Sys with enforced approval and an atomic claim
+  ---
+  duration_ms: 10.147052
+  type: 'test'
+  ...
+# Subtest: readiness, identity and scope come from the tracker payload
+ok 77 - readiness, identity and scope come from the tracker payload
+  ---
+  duration_ms: 1.600135
+  type: 'test'
+  ...
+# Subtest: a missing capability is refused with a plain reason
+ok 78 - a missing capability is refused with a plain reason
+  ---
+  duration_ms: 2.849676
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36083.332933

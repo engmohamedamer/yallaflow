@@ -60,6 +60,19 @@
         "requestEditable": { "type": "boolean", "description": "Whether Core permits request revision before work starts." },
         "stage": { "type": ["string", "null"] },
         "parent": { "type": ["string", "null"] },
+        "labels": { "type": "array", "items": { "type": "string" }, "description": "Groups (PF-0242): the labels set with `yallaflow work label`; empty when none." },
+        "owner": {
+          "type": ["object", "null"],
+          "description": "Who created the item (PF-0242, Shared Projects only; null otherwise). `mine` is true when it was created from this checkout or with the same Git email. The email itself is never emitted.",
+          "required": ["name", "key", "mine"],
+          "properties": { "name": { "type": ["string", "null"] }, "key": { "type": "string" }, "mine": { "type": "boolean" } }
+        },
+        "ticket": {
+          "type": ["object", "null"],
+          "description": "The tracker ticket the item was pulled from (PF-0242), read from its local link; null when it has none.",
+          "required": ["id", "key", "url", "tracker"],
+          "properties": { "id": { "type": ["string", "integer"] }, "key": { "type": "string" }, "url": { "type": ["string", "null"] }, "tracker": { "type": ["string", "null"] } }
+        },
         "state": { "enum": ["new", "active", "you", "fail", "paused", "done", "held", "closed"], "description": "held and closed (lifecycle status, separate from the stage) were added in 1.4.0." },
         "lifecycle": {
           "type": ["object", "null"],

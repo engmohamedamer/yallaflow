@@ -154,7 +154,7 @@ export async function intakeTicketCommand(input, options = {}) {
     ({ adapter } = options.prefetched);
     raw = options.prefetched.raw;
     rawBuffer = Buffer.from(`${JSON.stringify(raw, null, 2)}\n`, 'utf8');
-    fetched = { ref: options.prefetched.ref, config: options.prefetched.config, credential: options.prefetched.credential, at: new Date().toISOString() };
+    fetched = { ref: options.prefetched.ref, config: options.prefetched.config, credential: options.prefetched.credential, skipAttachments: options.prefetched.skipAttachments ?? null, download: options.prefetched.download ?? null, at: new Date().toISOString() };
   } else if (options.fetch) {
     const resolved = resolveTicketRef(input);
     if (!resolved) throw new Error(`Not a ticket reference: ${input}. Use github:owner/repo#N, jira:KEY-N, ado:org/project#N, tracker:N, or the ticket's web URL.`);
@@ -196,6 +196,9 @@ export async function intakeTicketCommand(input, options = {}) {
   const ticket = validateTicket(decided ? { ...normalized, approval: { by: decided.by ?? null, at: decided.at ?? new Date().toISOString(), kind: decided.kind, ...(evidence ? { evidence } : {}) } } : normalized, PROVIDER_IDS);
 
   const notDownloaded = [];
+  // PF-0245: two attachments with the same file name (two voice notes named alike) are both
+  // kept: the second is saved as "name (2).ext", so neither overwrites the other.
+  uniqueAttachmentNames(ticket.attachments);
   if (options.attachments) {
     const downloaded = await downloadAttachments(adapter, fetched, ticket, notDownloaded);
     attachmentIntakes.push(...downloaded);
@@ -288,8 +291,22 @@ export async function intakeTicketCommand(input, options = {}) {
   console.log(`\nNext:\n  yallaflow source show ${ticketSource.id} --content`);
   console.log(`  Record requirements citing the ticket: {"type":"source","source":"${ticketSource.id}","locator":"ac:1"} (or "comment:<id>", "description").`);
   if (!work) console.log(`  Classify the work: yallaflow route ${target.id} --type TYPE --scope SCOPE --confidence LEVEL --reason "REASON"`);
-  return { work: target, ticketSource, attachments, ticket };
+  return { work: target, ticketSource, attachments, ticket, notDownloaded };
   }
+}
+
+export function uniqueAttachmentNames(attachments) {
+  const seen = new Map();
+  for (const entry of Array.isArray(attachments) ? attachments : []) {
+    const key = String(entry.name).toLowerCase();
+    const count = (seen.get(key) ?? 0) + 1;
+    seen.set(key, count);
+    if (count === 1) continue;
+    const dot = entry.name.lastIndexOf('.');
+    entry.name = dot > 0 ? `${entry.name.slice(0, dot)} (${count})${entry.name.slice(dot)}` : `${entry.name} (${count})`;
+    seen.set(entry.name.toLowerCase(), 1);
+  }
+  return attachments;
 }
 
 // --fetch --attachments: each listed attachment is downloaded (credentials only to the
@@ -302,12 +319,24 @@ async function downloadAttachments(adapter, fetched, ticket, notDownloaded) {
   const { httpGet } = await import('../intake/providers/http.js');
   const { MAX_SOURCE_BYTES } = await import('../intake/constants.js');
   const intakes = [];
-  const candidates = ticket.attachments.filter((entry) => entry.url);
+  // PF-0246 (refresh): attachments this work item already has are not downloaded again.
+  const skip = fetched.skipAttachments ?? null;
+  const candidates = ticket.attachments.filter((entry) => entry.url && !(skip && skip(entry.name)));
   if (!candidates.length) return intakes;
   const dir = await mkdtemp(path.join(os.tmpdir(), 'yallaflow-attachments-'));
   try {
     for (const entry of candidates) {
       try {
+        // PF-0243: a ticket source that downloads its own attachments (Jira: the site redirects
+        // to its media host, and the credential must stay on the site).
+        if (fetched.download) {
+          const bytes = await fetched.download(entry, MAX_SOURCE_BYTES);
+          if (!bytes?.length) throw new Error('empty file');
+          const target = path.join(dir, entry.name);
+          await writeFile(target, bytes);
+          intakes.push(await prepareFileIntake(target));
+          continue;
+        }
         const request = await adapter.attachmentRequest(fetched.ref, { env: process.env, config: fetched.config });
         const url = new URL(entry.url);
         // Only the tracker's own origin (with credentials) or the provider's own public

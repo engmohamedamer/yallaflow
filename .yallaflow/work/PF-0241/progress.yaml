@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-05T23:42:01.085Z",
+      "completedAt": "2026-12-05T23:42:01.085Z",
+      "summary": "npm test preloads test-support/isolate-user-config.js into every test process. 324 test call sites create dirs with mkdtemp(path.join(os.tmpdir(), ...)) and the preload itself makes yf-test-config-*; none are removed. os.tmpdir() reads TMPDIR on each call, so the preload can redirect all of them."
+    },
+    "systematic-debugging": {
+      "status": "completed",
+      "startedAt": "2026-12-05T23:42:12.395Z",
+      "completedAt": "2026-12-05T23:42:12.395Z",
+      "summary": "Reproduced (V-001): running test/routing.test.js with TMPDIR set to an empty dir left 4 dirs (3 yallaflow-routing-*, 1 yf-test-config-*). Root cause: nothing removes mkdtemp dirs; a full run leaves thousands (~104k dirs / ~33GB on this machine). Fix: preload makes one per-process root, sets TMPDIR/TMP/TEMP to it, and removes it on process exit.",
+      "evidence": [
+        "V-001"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-06T00:02:40.389Z",
+      "completedAt": "2026-12-06T00:02:40.389Z",
+      "summary": "test-support/isolate-user-config.js: per-process yf-test-run-* root exported as TMPDIR/TMP/TEMP, removed on process exit. Full suite (V-003) left 0 new dirs in /tmp. Its single failure (tracker-inbox TRACKER_BUSY race) passes 5/5 alone with and without the change; V-002's session-rules failure is depth-dependent on a deep TMPDIR and also fails without the change."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-06T00:03:24.768Z",
+      "completedAt": "2026-12-06T00:03:24.768Z",
+      "summary": "V-005: tracker-inbox, session-rules and routing tests 49/49 pass and leave no new dirs in /tmp. V-003: full suite 1660/1663 pass, left no new yf-/yallaflow- dirs; the one failure is a load-dependent TRACKER_BUSY race that passes 5/5 alone with and without the change.",
+      "evidence": [
+        "V-005",
+        "V-003"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-06T00:03:24.768Z"
+}

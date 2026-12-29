@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "assessments": [
+    {
+      "id": "CV-001",
+      "recordedAt": "2026-12-29T14:38:53.841Z",
+      "stage": "VERIFICATION",
+      "basis": {
+        "requirementsRevision": 1,
+        "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+        "verificationRunIds": [
+          "V-002"
+        ]
+      },
+      "findings": [
+        {
+          "criterion": "AC-001",
+          "status": "satisfied",
+          "reason": "thRow renders each waiting ticket as a card: number, title, priority, type and groups on the first line, the assignee (or 'Assigned to you' / 'Unassigned') with the approval on the second, who filed it below, and Preview before Pull. Seen in a browser on a fixture project with a stand-in tracker.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:0593fe735f52e8cbadd97db47f0655c1095963e7ab7cae1b1ebebae1027c3dd2",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "resources/console/app.css",
+              "contentHash": "sha256:4e0bdf2a71795800a478cb64b675d8267361a8ea7c131b97e0e05b6fe0430655",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:110eb57c4cad236e4fed6158389ec1db2666d2229cd616af02952a2541bad28d",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/team-board.test.js test/tracker-inbox.test.js (passed)",
+              "workId": "PF-0248",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "runtime",
+              "description": "Ticket Hub of an isolated fixture console showed the cards with Preview and Pull, opening on Assigned to me"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-002",
+          "status": "satisfied",
+          "reason": "inboxShowCommand reads one ticket of the project's board with GET calls only and returns description, comments with origin and attachment names and sizes; the console route /inbox/ticket/<n> runs it and the Preview dialog shows it with a Pull button, hidden for a taken ticket and in the read-only console.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/commands/inbox.js",
+              "symbol": "inboxShowCommand",
+              "contentHash": "sha256:74af084bd3eaf0c14e5873f3c76e8313adf19f0c0737bd2fd86c51aa17c0f1b0",
+              "fingerprint": "sha256:577bdc9a4ce6ba6e1cdc371b181c7755e6c00fc613fcbcf3b1edaaab23c65282",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/inbox.js",
+              "symbol": "previewTicket",
+              "contentHash": "sha256:3162988c5b070a7f7cacb5153135bafc77750a9c15f8fbb5c639039b575dfe19",
+              "fingerprint": "sha256:d3300925c8cec397b408cad751a720da02689d80dc6a549e98ff9177aea887c0",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/console/server.js",
+              "contentHash": "sha256:08a26acc051de73d69ece9012a6dad185b439b215973f104a85b204c963d83bd",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:bc2be9f88b4db19b6c3b4e9975f6fe3410a0cad1fde2d01f5a36a111565e523b",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/team-board.test.js test/tracker-inbox.test.js (passed)",
+              "workId": "PF-0248",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "runtime",
+              "description": "the Preview dialog showed the description with its heading and list, two attachments and the person's comment"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-003",
+          "status": "satisfied",
+          "reason": "thWho opens the list on 'mine' when any ticket reports assignment and shows the Assigned to me / All switch; when none does, every ticket is listed and whoNote explains that the task system needs its update.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:0593fe735f52e8cbadd97db47f0655c1095963e7ab7cae1b1ebebae1027c3dd2",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:110eb57c4cad236e4fed6158389ec1db2666d2229cd616af02952a2541bad28d",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/team-board.test.js test/tracker-inbox.test.js (passed)",
+              "workId": "PF-0248",
+              "verificationRunId": "V-002"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-004",
+          "status": "satisfied",
+          "reason": "detailsSection adds a Result tab first for DONE items and opens on it; resultPanel shows what was asked, the summaries of the checkpoints that did the work in full and as points, the count of passing checks and failed attempts, criteria when present, saved knowledge, the ticket update state with its failure reason, and the other steps folded below.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:0593fe735f52e8cbadd97db47f0655c1095963e7ab7cae1b1ebebae1027c3dd2",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:110eb57c4cad236e4fed6158389ec1db2666d2229cd616af02952a2541bad28d",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/team-board.test.js test/tracker-inbox.test.js (passed)",
+              "workId": "PF-0248",
+              "verificationRunId": "V-002"
+            },
+            {
+              "type": "runtime",
+              "description": "the Result tab of a finished fixture item showed the analysis and implementation points, 1 check passed, and the ticket note about the missing column"
+            }
+          ]
+        },
+        {
+          "criterion": "AC-005",
+          "status": "satisfied",
+          "reason": "collectSyncFacts returns the done notes beside the facts and computes the digest from the same facts as before, so lastSync and pendingSync digests still match; syncComment adds a 'What was done' list. The fixture tracker received the comment with both summaries.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "src/tracker/compose.js",
+              "symbol": "collectSyncFacts",
+              "contentHash": "sha256:4f47355ca780a0d4e43019d33a1d95f9452d87a601adeb88af85918f99ee6ed2",
+              "fingerprint": "sha256:1bf7120191f4112ca6e66ee07bb42c6094aeb566116f822788d9023659f1f549",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/tracker/compose.js",
+              "symbol": "syncComment",
+              "contentHash": "sha256:4f47355ca780a0d4e43019d33a1d95f9452d87a601adeb88af85918f99ee6ed2",
+              "fingerprint": "sha256:dc615897ad946bd7191401c0c5086efd6a921fc6f48632eb8c0d9952b59df4df",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "src/commands/tracker.js",
+              "contentHash": "sha256:ea2994c514f0783c6a514b3e2f8a5d4fc12476f013986aeb27ada82a0b362ce5",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/tracker-inbox.test.js",
+              "contentHash": "sha256:bc2be9f88b4db19b6c3b4e9975f6fe3410a0cad1fde2d01f5a36a111565e523b",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "runtime",
+              "description": "node --import ./test-support/isolate-user-config.js --test test/console-*.test.js test/team-board.test.js test/tracker-inbox.test.js (passed)",
+              "workId": "PF-0248",
+              "verificationRunId": "V-002"
+            }
+          ]
+        }
+      ],
+      "unrequested": [
+        {
+          "id": "UR-001",
+          "disposition": "accepted",
+          "summary": "The waiting-ticket card also shows the ticket's groups (labels) and translates the priority; the preview renders '## heading' lines of a description as headings.",
+          "reason": "Part of making the card and preview readable; no new data is read.",
+          "evidence": [
+            {
+              "type": "repository",
+              "path": "resources/console/app.js",
+              "contentHash": "sha256:0593fe735f52e8cbadd97db47f0655c1095963e7ab7cae1b1ebebae1027c3dd2",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "modified"
+            },
+            {
+              "type": "repository",
+              "path": "test/team-board.test.js",
+              "contentHash": "sha256:110eb57c4cad236e4fed6158389ec1db2666d2229cd616af02952a2541bad28d",
+              "gitCommit": "0deaae93bebc8047dea6e6f1816454b899716886",
+              "workingTree": "untracked"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-29T14:38:53.841Z"
+}

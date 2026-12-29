@@ -1,0 +1,45 @@
+{
+  "id": "PF-0249",
+  "type": "change",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Ticket Hub: tighter page layout that uses the width (one toolbar row, waiting and linked side by side, compact cards)",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-29T15:19:52.558Z",
+  "updatedAt": "2026-12-29T15:21:35.180Z",
+  "title": "Ticket Hub: tighter page layout that uses the width (one toolbar row, waiting and linked side by side, compact cards)",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow change --scope bounded`.",
+  "routedAt": "2026-12-29T15:19:52.646Z",
+  "workflow": "change",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "plan",
+    "implement",
+    "verify"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation-planning",
+      "implementation",
+      "verification"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-29T15:21:35.180Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

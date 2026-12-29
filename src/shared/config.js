@@ -154,8 +154,13 @@ export function validateRequirementsConfig(block) {
 // id is the portable key a project chooses (the same on every machine). The legacy
 // providers["tracker-api"] entry is read as source id "tracker-api", so ids must not repeat.
 // Known source providers are listed here (src/tracker/sources/index.js holds the modules).
-export const TICKET_SOURCE_PROVIDERS = Object.freeze(['tracker-api']);
-const SOURCE_FIELDS = new Set(['id', 'provider', 'baseUrl', 'name', 'scope', 'readiness', 'writeBack', 'doneState', 'tokenVariable']);
+//       - { id: jira, provider: jira, baseUrl (the https address of <site>.atlassian.net), name?,
+//           scope: { project: "KEY", jql? }, readiness: { kind: configured, rule: { status } },
+//           states?: { in_progress, in_review, done }, assignOnPull?, writeBack?, doneState? }
+export const TICKET_SOURCE_PROVIDERS = Object.freeze(['tracker-api', 'jira']);
+const SOURCE_FIELDS = new Set(['id', 'provider', 'baseUrl', 'name', 'scope', 'readiness', 'writeBack', 'doneState', 'tokenVariable', 'states', 'assignOnPull']);
+const JIRA_ONLY_FIELDS = Object.freeze(['states', 'assignOnPull']);
+const JIRA_STATES = Object.freeze(['in_progress', 'in_review', 'done']);
 const ENFORCED_READINESS = Object.freeze({ 'tracker-api': true });
 
 function ticketSourceErrors(sources, providers) {
@@ -175,6 +180,9 @@ function ticketSourceErrors(sources, providers) {
       return;
     }
     const { id: _id, provider: _provider, scope, readiness, ...settings } = entry;
+    if (entry.provider === 'jira') return errors.push(...jiraSourceErrors(at, { scope, readiness, settings }));
+    const jiraOnly = JIRA_ONLY_FIELDS.filter((key) => entry[key] !== undefined);
+    if (jiraOnly.length) errors.push(`${at} has field(s) only a jira source takes: ${jiraOnly.join(', ')}.`);
     if (scope !== undefined && (!scope || typeof scope !== 'object' || Array.isArray(scope) || Object.keys(scope).some((key) => key !== 'boardId'))) errors.push(`${at}.scope must be { "boardId": <number> }.`);
     if (readiness !== undefined) {
       const kind = readiness && typeof readiness === 'object' ? readiness.kind : undefined;
@@ -190,6 +198,45 @@ function ticketSourceErrors(sources, providers) {
       errors.push(...trackerSettingErrors({ ...settings, boardId: scope?.boardId }).map((message) => message.replace('config.yaml requirements.providers.tracker-api', at)));
     }
   });
+  return errors;
+}
+
+// PF-0243: a Jira Cloud project as a ticket source. Readiness is a status the team chose
+// (configured, never an approval); the credential is each developer's own and never here.
+function jiraSourceErrors(at, { scope, readiness, settings }) {
+  const errors = [];
+  const text = (value) => typeof value === 'string' && value.trim().length > 0 && value.length <= 120;
+  if (settings.baseUrl === undefined) errors.push(`${at}.baseUrl is required: the Jira site address (https), for example your-team.atlassian.net.`);
+  else if (/^https?:\/\/[^/@\s]*@/.test(String(settings.baseUrl))) errors.push(`${at}.baseUrl must not contain credentials; each developer connects with their own token.`);
+  // http is accepted for this computer only (a local stand-in in tests), never for a real site.
+  else if (!/^https:\/\/[^\s]+$/.test(String(settings.baseUrl)) && !/^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?(?:\/[^\s]*)?$/.test(String(settings.baseUrl))) errors.push(`${at}.baseUrl must be an https URL (the Jira site address).`);
+  if (settings.tokenVariable !== undefined) errors.push(`${at}.tokenVariable is not used by a jira source (the environment variables are JIRA_EMAIL and JIRA_API_TOKEN).`);
+  if (!scope || typeof scope !== 'object' || Array.isArray(scope) || Object.keys(scope).some((key) => !['project', 'jql'].includes(key))) errors.push(`${at}.scope must be { "project": "<Jira project key>" } (optionally with "jql").`);
+  else {
+    if (typeof scope.project !== 'string' || !/^[A-Z][A-Z0-9_]{1,19}$/.test(scope.project)) errors.push(`${at}.scope.project must be the Jira project key, for example "VULT".`);
+    if (scope.jql !== undefined && !(typeof scope.jql === 'string' && scope.jql.trim() && scope.jql.length <= 500)) errors.push(`${at}.scope.jql must be a JQL condition of at most 500 characters.`);
+  }
+  if (readiness !== undefined) {
+    if (!readiness || typeof readiness !== 'object' || Array.isArray(readiness)) errors.push(`${at}.readiness must be an object.`);
+    else {
+      if (readiness.kind !== 'configured') errors.push(`${at}.readiness.kind must be "configured" for jira: a status marks an issue as ready; it is not an approval.`);
+      if (readiness.approval !== undefined && !['actor-evidence', 'human-in-yallaflow'].includes(readiness.approval)) errors.push(`${at}.readiness.approval must be "actor-evidence" or "human-in-yallaflow".`);
+      const extra = Object.keys(readiness).filter((key) => !['kind', 'approval', 'rule'].includes(key));
+      if (extra.length) errors.push(`${at}.readiness has unknown field(s): ${extra.join(', ')}.`);
+      if (readiness.rule !== undefined && (!readiness.rule || typeof readiness.rule !== 'object' || Array.isArray(readiness.rule) || Object.keys(readiness.rule).some((key) => key !== 'status') || !text(readiness.rule.status))) errors.push(`${at}.readiness.rule must be { "status": "<the Jira status that means ready>" }.`);
+    }
+  }
+  if (settings.states !== undefined) {
+    if (!settings.states || typeof settings.states !== 'object' || Array.isArray(settings.states)) errors.push(`${at}.states must be an object.`);
+    else for (const [key, value] of Object.entries(settings.states)) {
+      if (!JIRA_STATES.includes(key)) errors.push(`${at}.states has unknown state ${JSON.stringify(key)} (known: ${JIRA_STATES.join(', ')}).`);
+      else if (!text(value)) errors.push(`${at}.states.${key} must be a Jira status name.`);
+    }
+  }
+  if (settings.assignOnPull !== undefined && typeof settings.assignOnPull !== 'boolean') errors.push(`${at}.assignOnPull must be true or false.`);
+  if (settings.writeBack !== undefined && typeof settings.writeBack !== 'boolean') errors.push(`${at}.writeBack must be true or false.`);
+  if (settings.doneState !== undefined && !['in_review', 'done'].includes(settings.doneState)) errors.push(`${at}.doneState must be in_review or done.`);
+  if (settings.name !== undefined && typeof settings.name !== 'string') errors.push(`${at}.name must be text.`);
   return errors;
 }
 

@@ -27,15 +27,20 @@ function sharedEntries(config) {
   for (const source of Array.isArray(block.sources) ? block.sources : []) {
     if (!source || typeof source !== 'object') continue;
     const { id, provider, scope, readiness, ...rest } = source;
-    entries.push({ id, provider, readiness: readiness && typeof readiness === 'object' ? readiness : null, entry: { ...rest, ...(scope?.boardId !== undefined ? { boardId: scope.boardId } : {}) }, legacy: false });
+    // Tasks Sys settings are flat (boardId); another provider reads its own scope and readiness rule.
+    const flat = { ...rest, ...(scope?.boardId !== undefined ? { boardId: scope.boardId } : {}) };
+    const entry = provider === TRACKER_PROVIDER ? flat : { ...flat, scope, readiness };
+    entries.push({ id, provider, readiness: readiness && typeof readiness === 'object' ? readiness : null, entry, legacy: false });
   }
   return entries;
 }
 
 async function resolveOne({ id, provider, entry, legacy, implicit = false, readiness = null }, env) {
-  const base = { id, provider, legacy, implicit, entry: entry ?? null, code: null, name: null, origin: null, baseUrl: null, boardId: null, writeBack: false, doneState: null, readiness: readiness?.kind ?? 'enforced', readinessApproval: readiness?.kind === 'configured' ? (readiness.approval ?? DEFAULT_READINESS_POLICY) : null };
   let module = null;
   try { module = sourceById(provider); } catch { module = null; }
+  // A source whose readiness is always a configured marker (Jira) is one without saying so.
+  const kind = readiness?.kind ?? (module?.capabilities?.readiness === 'configured' ? 'configured' : 'enforced');
+  const base = { id, provider, legacy, implicit, entry: entry ?? null, code: null, name: null, origin: null, baseUrl: null, boardId: null, writeBack: false, doneState: null, readiness: kind, readinessApproval: kind === 'configured' ? (readiness?.approval ?? DEFAULT_READINESS_POLICY) : null };
   if (!module || (provider !== TRACKER_PROVIDER && typeof module.resolveSettings !== 'function')) return { ...base, state: 'invalid', reason: `Unknown ticket source provider ${JSON.stringify(provider)}.`, code: 'TRACKER_PROVIDER_UNKNOWN', settings: null };
   let settings;
   try {
@@ -43,8 +48,10 @@ async function resolveOne({ id, provider, entry, legacy, implicit = false, readi
   } catch (error) {
     return { ...base, state: 'invalid', reason: error.message, code: error.code ?? 'TRACKER_CONFIG_INVALID', settings: null };
   }
-  const described = { ...base, name: settings.name, origin: settings.origin, baseUrl: settings.baseUrl, boardId: settings.boardId, writeBack: settings.writeBack, doneState: settings.doneState };
-  if (!settings.boardId) return { ...described, state: 'needs-scope', reason: 'No board yet: yallaflow tracker map <board link>.', settings };
+  const described = { ...base, name: settings.name, origin: settings.origin, baseUrl: settings.baseUrl, boardId: settings.boardId, writeBack: settings.writeBack, doneState: settings.doneState,
+    // PF-0243: what a status-based source is set to (shown in Sources; never a credential).
+    ...(settings.readyStatus ? { readyStatus: settings.readyStatus, states: settings.states, assignOnPull: settings.assignOnPull, claim: module.capabilities?.claim ?? null } : {}) };
+  if (!settings.boardId) return { ...described, state: 'needs-scope', reason: provider === TRACKER_PROVIDER ? 'No board yet: yallaflow tracker map <board link>.' : `No ${module.label} project yet: yallaflow tracker map <project key> --source ${id}.`, settings };
   try {
     if (provider === TRACKER_PROVIDER) trackerToken(settings, env);
     else if (typeof module.hasCredential === 'function' && !module.hasCredential(settings, env)) throw new Error(`No token for ${settings.name ?? provider} on this computer.`);

@@ -1,0 +1,45 @@
+{
+  "id": "PF-0246",
+  "type": "feature",
+  "scope": "bounded",
+  "routingStatus": "routed",
+  "rawRequest": "Tasks Sys integration: ticket comments (people and automatic) on the work item, comment from the console, refresh from the ticket, link existing work to a ticket, move to a chosen column, and clear sync failures",
+  "status": "DONE",
+  "readOnly": false,
+  "knowledgePolicy": {
+    "version": 1,
+    "reviewRequired": true
+  },
+  "createdAt": "2026-12-29T12:43:25.593Z",
+  "updatedAt": "2026-12-29T13:00:02.658Z",
+  "title": "Tasks Sys integration: ticket comments (people and automatic) on the work item, comment from the console, refresh from the ticket, link existing work to a ticket, move to a chosen column, and clear sync failures",
+  "routingConfidence": "high",
+  "routingReason": "Explicitly classified by the user: `yallaflow feature --scope bounded`.",
+  "routedAt": "2026-12-29T12:43:25.678Z",
+  "workflow": "feature",
+  "requiredCapabilities": [
+    "discover",
+    "clarify",
+    "implement",
+    "verify",
+    "converge"
+  ],
+  "behaviorContract": {
+    "registryVersion": 10,
+    "skills": [
+      "context-discovery",
+      "requirement-clarification",
+      "implementation",
+      "verification",
+      "delivery-convergence"
+    ]
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-29T13:00:02.658Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
+}

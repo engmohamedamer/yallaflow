@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { syncState, createAutoSync } from '../src/console/autosync.js';
+import { syncState, createAutoSync, dueForSync } from '../src/console/autosync.js';
 
 const settings = { writeBack: true, origin: 'https://tasks.example.com' };
 const link = (over = {}) => ({ claim: { ref: 'C-1' }, tracker: { origin: 'https://tasks.example.com' }, lastSync: null, ...over });
@@ -65,4 +65,14 @@ test('the server wires it for managed projects only, and the page shows the outc
   assert.match(server, /const autoSync = readOnly \|\| !trackerAutoSync \? null : createAutoSync\(runner/);
   assert.match(server, /if \(autoSync && !monitored\(project\) && project\.kind !== 'lane'\) autoSync\.check\(project\.root\)/);
   assert.match(app, /event\.type === 'tracker' && event\.project === pid\) toast\(esc\(/);
+});
+
+// PF-0244: a computer without a token for the project's tracker cannot update a ticket, so the
+// console does not try: nothing is run and no failure is written into the work item's records.
+test('a DONE item is not due on a computer that has no token for its tracker', async () => {
+  const root = await project('DONE');
+  await writeFile(path.join(root, '.yallaflow', 'config.yaml'), JSON.stringify({ requirements: { providers: { 'tracker-api': { baseUrl: 'https://tasks.example.com', boardId: 2, writeBack: true } } } }));
+  const none = { YALLAFLOW_TRACKER_CONNECTION: path.join(root, 'no-connection.json') };
+  assert.deepEqual(await dueForSync(root, none), []);
+  assert.deepEqual(await dueForSync(root, { ...none, YALLAFLOW_TRACKER_TOKEN: 'a-token' }), [{ id: 'PF-0001', state: 'DONE' }]);
 });

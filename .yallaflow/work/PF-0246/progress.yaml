@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T12:43:59.560Z",
+      "completedAt": "2026-12-29T12:43:59.560Z",
+      "summary": "tracker.js has status, sync, comment, transition, release; the source module has no column list, move or live comment read for the console; the Ticket tab shows the link and the event log only; failures show as a bare 'failed' row. Tasks Sys now offers columns, move, comment origin and a person flag (tasks PF-0008, not deployed yet).",
+      "evidence": [
+        "src/commands/tracker.js",
+        "src/tracker/sources/tracker-api.js",
+        "resources/console/app.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T12:44:00.118Z",
+      "completedAt": "2026-12-29T12:44:00.118Z",
+      "summary": "Five requirements, six criteria from the owner's message of 2026-12-29."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T12:44:01.075Z",
+      "completedAt": "2026-12-29T12:55:00.822Z",
+      "summary": "CLI: tracker ticket, columns, move, refresh, link; tracker comment sends a person's comment. Source and client: columns, move, comment origin with a fallback by fixed texts, plain refusal for a tracker without the update. Console: live ticket on the Ticket tab with People/Automatic, comment dialog, move select, bring-new-content, link from the card menu, and a failure notice with the fix and Try again. Docs and changelog updated."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T13:00:00.445Z",
+      "completedAt": "2026-12-29T13:00:00.445Z",
+      "summary": "Focused suites pass (V-001); full suite: 1679 passed, 0 failed, 2 skipped (npm test). Browser check of the Ticket tab's failure notice on a fixture. The live panel with real comments, the comment dialog, move and refresh were not run against a live Tasks Sys: its update is pushed but not deployed.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-29T13:00:01.674Z",
+      "completedAt": "2026-12-29T13:00:01.674Z",
+      "summary": "All six criteria satisfied with evidence."
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-29T13:00:01.674Z"
+}

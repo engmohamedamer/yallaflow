@@ -22,7 +22,9 @@ const MESSAGES = Object.freeze({
   not_found: 'The tracker has no such ticket, or YallaFlow\'s tracker account is not a member of its board.',
   unauthenticated: 'The tracker refused the token. Copy the whole token from the task system (Settings → YallaFlow connection) and check that it was not revoked.',
   forbidden: 'The tracker token is not allowed to do this. Use a token made for YallaFlow (engineering access).',
-  rate_limited: 'The tracker is rate-limiting requests. Wait a minute and try again.'
+  rate_limited: 'The tracker is rate-limiting requests. Wait a minute and try again.',
+  column_not_on_board: 'That column is not on this ticket\'s board.',
+  use_release: 'A picked-up ticket goes back to the Ready column by releasing it: yallaflow tracker release <work-id> --reason "..."'
 });
 
 export function explainTrackerFailure(status, json) {
@@ -41,6 +43,16 @@ function taskPath(id) {
 export async function trackerAdapter() {
   const { providerById } = await import('../intake/providers/index.js');
   return providerById('tracker-api');
+}
+
+// A call only newer trackers answer: "not found" from an older one means the feature is missing.
+async function newer(call, what) {
+  try {
+    return await call();
+  } catch (error) {
+    if (error.status === 404 || error.status === 405) throw new TrackerError('TRACKER_NOT_SUPPORTED', `This task system cannot ${what} yet. It needs the update that adds it (ask whoever runs the task system), or the ticket or board is not visible to your account.`, { status: error.status });
+    throw error;
+  }
 }
 
 export function createTrackerClient(settings, { env = process.env, fetchImpl } = {}) {
@@ -76,8 +88,19 @@ export function createTrackerClient(settings, { env = process.env, fetchImpl } =
     async claim(id, ref, actor) {
       return (await request('POST', `${taskPath(id)}/claim`, { ref, ...(actor ? { actor } : {}) })).task;
     },
-    async comment(id, body, ref) {
-      return (await request('POST', `${taskPath(id)}/comments`, { body, ...(ref ? { ref } : {}) })).comment;
+    // person: the developer typed it (PF-0246), so the tracker files it with people's comments.
+    async comment(id, body, ref, { person = false } = {}) {
+      return (await request('POST', `${taskPath(id)}/comments`, { body, ...(ref ? { ref } : {}), ...(person ? { person: true } : {}) })).comment;
+    },
+    // PF-0246: the board's columns, and a move of the held ticket to one of them. A tracker
+    // that predates these answers 404 or 405; that is said plainly, never as "no such ticket".
+    async columns(boardId) {
+      const json = await newer(() => request('GET', `/api/engineering/boards/${Number(boardId)}/columns`), 'list a board\'s columns');
+      if (!Array.isArray(json.columns)) throw new TrackerError('TRACKER_BAD_RESPONSE', 'The tracker\'s column list has no columns array.');
+      return json.columns;
+    },
+    async move(id, ref, columnId) {
+      return (await newer(() => request('POST', `${taskPath(id)}/move`, { ref, column_id: Number(columnId) }), 'move a ticket to a chosen column')).task;
     },
     async transition(id, ref, state) {
       if (!TRANSITION_STATES.includes(state)) throw new TrackerError('TRACKER_STATE_INVALID', `--state must be one of: ${TRANSITION_STATES.join(', ')}.`);

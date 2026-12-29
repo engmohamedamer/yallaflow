@@ -1,4 +1,5 @@
 import * as trackerApi from './tracker-api.js';
+import * as jira from './jira.js';
 import { TrackerError } from '../config.js';
 
 // Ticket source registry (PF-0216). A source is one plain module per provider:
@@ -13,11 +14,13 @@ import { TrackerError } from '../config.js';
 // Optional (PF-0219), for providers other than tracker-api:
 //   resolveSettings(entry, env) -> settings {provider, name, origin, baseUrl, boardId, writeBack,
 //                                  doneState} used by connection resolution
+//   parseTicket(input, settings) -> the source's own ticket reference (default: a number)
+//   intake(conn, raw)           -> { adapter, input, ref, raw, credential, download } for the pull
 //   whoami(conn)                -> the account YallaFlow uses on that tracker (automation
 //                                  identity), so a readiness marker it set is never accepted
 // conn is a resolved connection: { id, provider, settings }. Adding a provider means adding
 // one module here; the Inbox commands and Core rules do not change.
-export const SOURCES = Object.freeze({ [trackerApi.id]: trackerApi });
+export const SOURCES = Object.freeze({ [trackerApi.id]: trackerApi, [jira.id]: jira });
 
 // Test seam (PF-0219): tests register a stand-in source to exercise configured readiness.
 // No provider ships through it; shipped sources are the SOURCES above.

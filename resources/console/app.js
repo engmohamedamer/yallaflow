@@ -624,7 +624,61 @@
   const flt = { q: '', st: 'all', type: 'all' };
   const openSt = new Set();
   const CAP = 4;
-  const vis = (it) => (!flt.q || (it.title + ' ' + it.id).toLowerCase().includes(flt.q.toLowerCase())) && (flt.st === 'all' || it.state === flt.st) && (flt.type === 'all' || it.type === flt.type);
+  // ---------- PF-0242: the team board — whose work, which group, the archive, the ticket ----------
+  // A person and a group are remembered per project in this browser; a stored choice that no
+  // longer exists (a teammate without work, a removed group) reads as "all".
+  const ARCHIVE_DAYS = 7;
+  let showArchive = false;
+  const lkey = (label) => String(label).toLocaleLowerCase();
+  function people(list) {
+    const seen = new Map();
+    for (const it of list) if (it.owner?.key && !seen.has(it.owner.key)) seen.set(it.owner.key, it.owner.name ?? it.owner.key);
+    return [...seen].map(([key, name]) => ({ key, name })).sort((a, b) => a.name.localeCompare(b.name));
+  }
+  function groupsOf(list) {
+    const seen = new Map();
+    for (const it of list) for (const label of it.labels ?? []) { const g = seen.get(lkey(label)) ?? { key: lkey(label), name: label, n: 0 }; g.n += 1; seen.set(g.key, g); }
+    return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
+  function whoNow(list, stored) {
+    if (stored === 'mine') return list.some((it) => it.owner) ? 'mine' : 'all';
+    return stored !== 'all' && people(list).some((p) => p.key === stored) ? stored : 'all';
+  }
+  function groupNow(list, stored) {
+    if (stored === 'none') return groupsOf(list).length ? 'none' : 'all';
+    return stored !== 'all' && groupsOf(list).some((g) => g.key === stored) ? stored : 'all';
+  }
+  const whoOk = (it, who) => who === 'all' || (who === 'mine' ? it.owner?.mine === true : it.owner?.key === who);
+  const groupOk = (it, group) => group === 'all' || (group === 'none' ? !(it.labels ?? []).length : (it.labels ?? []).some((label) => lkey(label) === group));
+  // Finished or closed work with no activity for a week leaves the board; the Work index keeps it.
+  const isArchived = (it, now = Date.now()) => ['done', 'closed'].includes(it.state) && Boolean(it.lastActivityAt ?? it.updatedAt) && now - Date.parse(it.lastActivityAt ?? it.updatedAt) >= ARCHIVE_DAYS * 86400000;
+  // A numbered ticket reads #12; a keyed one (Jira) reads as its key.
+  const tkNo = (id) => (/^\d+$/.test(String(id)) ? `#${id}` : String(id));
+  const ticketNo = (it) => (it.ticket ? tkNo(it.ticket.id) : '');
+  const searchText = (it) => `${it.title} ${it.id} ${ticketNo(it)} ${it.ticket?.key ?? ''} ${(it.labels ?? []).join(' ')}`.toLowerCase();
+  // The ticket number is a link to the ticket when its address is a web address; text otherwise.
+  function ticketTag(it, cls = 'ptix') {
+    if (!it.ticket) return '';
+    const tip = esc(A(`التذكرة ${ticketNo(it)}${it.ticket.tracker ? ` في ${it.ticket.tracker}` : ''}`, `Ticket ${ticketNo(it)}${it.ticket.tracker ? ` in ${it.ticket.tracker}` : ''}`));
+    const text = `<bdi class="ltr">${esc(ticketNo(it))}</bdi>`;
+    return /^https?:\/\//i.test(it.ticket.url ?? '') ? `<a class="${cls}" href="${esc(it.ticket.url)}" target="_blank" rel="noopener noreferrer" draggable="false" title="${tip}" aria-label="${tip}">${text}<span aria-hidden="true"> ↗</span></a>` : `<span class="${cls}" title="${tip}">${text}</span>`;
+  }
+  const groupTags = (it) => (it.labels ?? []).map((label) => `<span class="bdg grp" dir="auto">${esc(label)}</span>`).join('');
+  // ---------- PF-0242 end ----------
+  const wsWho = () => whoNow(boardItems(), store.get(`wsWho:${pid}`, 'all'));
+  const wsGroup = () => groupNow(boardItems(), store.get(`wsGroup:${pid}`, 'all'));
+  const archivedCount = () => boardItems().filter(vis).filter((it) => isArchived(it)).length;
+  const onBoard = (it) => showArchive || !isArchived(it);
+  // The two selects, for the Workspace toolbar and the Work index; each only when it has something to offer.
+  function teamFilters(cls = '') {
+    const ppl = people(boardItems());
+    const grps = groupsOf(boardItems());
+    const who = wsWho();
+    const group = wsGroup();
+    const opt = (value, label, on) => `<option value="${esc(value)}" ${on ? 'selected' : ''}>${esc(label)}</option>`;
+    return `${ppl.length ? `<select class="${cls}" data-fwho aria-label="${A('صاحب المهمة', 'Whose work')}">${opt('all', A('كل الفريق', 'Everyone'), who === 'all')}${opt('mine', A('مهامي', 'Mine'), who === 'mine')}${ppl.map((p) => opt(p.key, p.name, who === p.key)).join('')}</select>` : ''}${grps.length ? `<select class="${cls}" data-fgrp aria-label="${A('المجموعة', 'Group')}">${opt('all', A('كل المجموعات', 'All groups'), group === 'all')}${grps.map((g) => opt(g.key, `${g.name} (${g.n})`, group === g.key)).join('')}${opt('none', A('بدون مجموعة', 'No group'), group === 'none')}</select>` : ''}`;
+  }
+  const vis = (it) => (!flt.q || searchText(it).includes(flt.q.toLowerCase())) && (flt.st === 'all' || it.state === flt.st) && (flt.type === 'all' || it.type === flt.type) && whoOk(it, wsWho()) && groupOk(it, wsGroup());
   // PF-0123: project readiness (GET /api/p/<id>/readiness), derived by the server from Core state.
   let readiness = null; // { pid, data }
   function createBlockedReason() {
@@ -790,7 +844,7 @@
     const shown = items().filter(vis).length;
     return `<section class="fbar" aria-label="${A('فلترة', 'Filter')}">${switcher ? viewSwitch() : ''}<input type="search" data-q value="${esc(flt.q)}" placeholder="${A('ابحث بالاسم أو الرقم…', 'Search by title or ID…')}" aria-label="${A('بحث', 'Search')}">
       ${c('all', A('الكل', 'All'))}${c('you', '◆ ' + L(STATE.you))}${c('fail', '✕ ' + L(STATE.fail))}${c('active', '● ' + L(STATE.active))}${c('paused', L(STATE.paused))}
-      <select data-ftype aria-label="${A('النوع', 'Type')}"><option value="all">${A('كل الأنواع', 'All types')}</option>${Object.keys(TYPE).filter((k) => k !== 'knowledge-review').map((k) => `<option value="${k}" ${flt.type === k ? 'selected' : ''}>${L(TYPE[k])}</option>`).join('')}</select>
+      <select data-ftype aria-label="${A('النوع', 'Type')}"><option value="all">${A('كل الأنواع', 'All types')}</option>${Object.keys(TYPE).filter((k) => k !== 'knowledge-review').map((k) => `<option value="${k}" ${flt.type === k ? 'selected' : ''}>${L(TYPE[k])}</option>`).join('')}</select>${teamFilters()}
       <span class="grow"></span>${agentsOn && !readOnly && route().v === 'lines' ? `<button class="fchip ${selecting ? 'on' : ''}" data-select-toggle>${A('اختر لطابور', 'Select for a queue')}</button>` : ''}<span class="tiny muted">${A(`${shown} من ${items().length}`, `${shown} of ${items().length}`)}</span></section>`;
   }
 
@@ -801,9 +855,9 @@
     const ag = agentOnItem(it);
     const stopped = ag === 'reply' ? agentAttention()?.stop : null;
     const agLine = ag ? `<div class="pagent ${ag}">${ag === 'approval' ? `✋ ${A('الوكيل ينتظر إذنك', 'The agent needs your approval')}` : stopped ? `⏸ ${esc(PROVIDER[stopped.provider] ?? stopped.provider)} ${esc(stopText(stopped.reason))}${stopped.retryAt ? ` · ${A('يرجع', 'back at')} <span class="ltr">${esc(stopped.retryAt)}</span>` : ''}` : ag === 'reply' ? `💬 ${A('انتهى الوكيل وينتظر ردّك', 'The agent finished; your turn')}` : ag === 'linked' ? `${A('ما زال Claude Code متصلًا بها — اكتب /exit في نافذة الأوامر عندما تنتهي', 'Claude Code is still linked to it — type /exit in its terminal when you are done')}` : `<i></i> ${A('الوكيل يعمل عليها', 'The agent is working on it')}`}</div>` : '';
-    return `<article class="pchip ${it.state} ${old ? 'old' : ''} ${ag ? `agent-${ag}` : ''}" data-w="${esc(it.id)}" ${readOnly ? '' : 'draggable="true"'}><a class="pbody" href="#/item/${encodeURIComponent(it.id)}" draggable="false"><span class="pid ltr wid" title="${esc(it.id)}">${esc(it.id)}</span><div class="tt">${esc(it.title)}</div>${agLine}
+    return `<article class="pchip ${it.state} ${old ? 'old' : ''} ${ag ? `agent-${ag}` : ''}" data-w="${esc(it.id)}" ${readOnly ? '' : 'draggable="true"'}><a class="pbody" href="#/item/${encodeURIComponent(it.id)}" draggable="false"><span class="pid ltr wid ${it.ticket ? 'has-tix' : ''}" title="${esc(it.id)}">${esc(it.id)}</span><div class="tt">${esc(it.title)}</div>${agLine}
       <div class="meta">${chip(it.state)}<span class="grow"></span><b>${it.completion}%</b></div><div class="mini"><i style="width:${it.completion}%"></i></div>
-      <div class="badges">${it.lastActivityAt && it.state !== 'done' ? `<span class="bdg ${old ? 'old' : ''}">⏱ ${ago(it.lastActivityAt)}</span>` : ''}${it.sourceCount ? `<span class="bdg">📎 ${it.sourceCount}</span>` : ''}${it.latestVerification ? `<span class="bdg ${it.latestVerification.success ? 'vok' : 'vfail'}" title="${esc(A('آخر تحقق', 'Latest check'))}">${it.latestVerification.success ? '✓' : '✕'} <bdi class="ltr">${esc(it.latestVerification.id)}</bdi></span>` : ''}${cardPlace(it)}</div></a>
+      <div class="badges">${it.lastActivityAt && it.state !== 'done' ? `<span class="bdg ${old ? 'old' : ''}">⏱ ${ago(it.lastActivityAt)}</span>` : ''}${it.sourceCount ? `<span class="bdg">📎 ${it.sourceCount}</span>` : ''}${it.latestVerification ? `<span class="bdg ${it.latestVerification.success ? 'vok' : 'vfail'}" title="${esc(A('آخر تحقق', 'Latest check'))}">${it.latestVerification.success ? '✓' : '✕'} <bdi class="ltr">${esc(it.latestVerification.id)}</bdi></span>` : ''}${cardPlace(it)}${it.owner && !it.owner.mine && it.owner.name ? `<span class="bdg who" title="${esc(A('أنشأها', 'Created by'))} ${esc(it.owner.name)}"><bdi>${esc(it.owner.name)}</bdi></span>` : ''}${groupTags(it)}</div></a>${ticketTag(it)}
       <div class="pactions">${ag && !readOnly ? `<button type="button" class="pchat pstart ${ag}" data-chat-item="${esc(it.id)}" data-chat-draft=""><span>${ag === 'working' ? A('تابع', 'Watch') : A('افتح', 'Open')}</span></button>` : it.state === 'new' && !readOnly ? `<button type="button" class="pchat pstart" data-chat-item="${esc(it.id)}" aria-label="${A('ابدأ مع الوكيل على', 'Start with the agent on')} ${esc(it.id)}" title="${A('يفتح المحادثة بالرسالة التي تطلب العمل كله، وأنت من يرسلها.', 'Opens the chat with the whole-job message; you send it.')}"><span aria-hidden="true">▶</span><span>${A('ابدأ', 'Start')}</span></button>` : `<button type="button" class="pchat" data-chat-item="${esc(it.id)}" aria-label="${A('افتح المحادثة للطلب', 'Open chat for')} ${esc(it.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></svg><span>${A('المحادثة', 'Chat')}</span></button>`}${readOnly || !itemActions(it).length ? '' : `<button type="button" class="pmenu" data-menu="${esc(it.id)}" aria-label="${A('أفعال', 'Actions')} ${esc(it.id)}" title="${A('أفعال الطلب', 'Work item actions')}">⋯</button>`}</div></article>`;
   }
 
@@ -812,7 +866,7 @@
   const wsStrips = () => agentStrip() + queueStrip() + limitNotices() + branchBanner() + (readiness?.pid === pid ? readinessCard() : understandingStrip()) + firstTasksPanel();
   // The station board: every item at its station (drag and drop, the New gate, the bottleneck).
   function stationBoard() {
-    const live = boardItems().filter(vis);
+    const live = boardItems().filter(vis).filter(onBoard);
     const recent = (x, y) => String(y.lastActivityAt ?? y.updatedAt ?? '').localeCompare(String(x.lastActivityAt ?? x.updatedAt ?? '')) || y.id.localeCompare(x.id);
     const at = (i) => live.filter((it) => curIndex(it) === i).sort(recent);
     // Bottleneck: the station where the most work waits on a person.
@@ -888,8 +942,9 @@
       <label class="wst-search">${ic('search')}<input type="search" data-q value="${esc(flt.q)}" placeholder="${A('ابحث بالاسم أو الرقم…', 'Search by title or ID…')}" aria-label="${A('بحث', 'Search')}"></label>
       <div class="wst-st" role="group" aria-label="${A('الحالة', 'Status')}">${c('all', `${A('الكل', 'All')} <span class="n">${total}</span>`)}${c('you', `<span class="y" aria-hidden="true">◆</span> ${L(STATE.you)}`)}${c('fail', `<span class="f" aria-hidden="true">✕</span> ${L(STATE.fail)}`)}${c('active', `<span class="w" aria-hidden="true">●</span> ${L(STATE.active)}`)}${c('paused', L(STATE.paused))}</div>
       <select class="wst-type" data-ftype aria-label="${A('النوع', 'Type')}"><option value="all">${A('كل الأنواع', 'All types')}</option>${Object.keys(TYPE).filter((k) => k !== 'knowledge-review').map((k) => `<option value="${k}" ${flt.type === k ? 'selected' : ''}>${L(TYPE[k])}</option>`).join('')}</select>
+      ${teamFilters('wst-type')}
       ${shown !== total ? `<span class="wst-cnt" role="status">${A(`${shown} من ${total}`, `${shown} of ${total}`)}</span>` : ''}
-      <span class="wst-end"><button type="button" class="wst-tg" role="switch" aria-checked="${sumOn}" data-ws-sum aria-label="${A('الملخص', 'Summary')}" title="${A('أظهر أو أخفِ صف الملخص', 'Show or hide the summary row')}"><span class="wst-sw" aria-hidden="true"></span><span class="wst-lbl">${A('الملخص', 'Summary')}</span></button>
+      <span class="wst-end">${archivedCount() ? `<button type="button" class="wst-tg" role="switch" aria-checked="${showArchive}" data-ws-arch title="${A(`مهام منتهية أو مغلقة بلا نشاط منذ ${ARCHIVE_DAYS} أيام. تبقى كلها في فهرس المهام.`, `Finished or closed work with no activity for ${ARCHIVE_DAYS} days. The Work index keeps all of it.`)}"><span class="wst-sw" aria-hidden="true"></span><span class="wst-lbl">${A('الأرشيف', 'Archive')} <b class="n">${archivedCount()}</b></span></button>` : ''}<button type="button" class="wst-tg" role="switch" aria-checked="${sumOn}" data-ws-sum aria-label="${A('الملخص', 'Summary')}" title="${A('أظهر أو أخفِ صف الملخص', 'Show or hide the summary row')}"><span class="wst-sw" aria-hidden="true"></span><span class="wst-lbl">${A('الملخص', 'Summary')}</span></button>
       <a class="wst-btn" href="#/lines" aria-label="${A('فهرس المهام', 'Work index')}" title="${A('كل المهام في قائمة واحدة، ومنها المنتهية والمغلقة، مع اختيار مهام لطابور', 'Every work item in one list, including finished and closed ones, with selection for a queue')}">${ic('menu')}<span class="wst-lbl">${A('فهرس المهام', 'Work index')}</span></a></span></div>`;
   }
   function wsSummary() {
@@ -909,7 +964,7 @@
     if (!boardItems().length) { const next = nextStep('ws'); return head + (next.includes('data-next="none"') ? '' : next) + wsStrips() + onboarding() + integrityPanel() + ny + agentsSec('ws'); }
     const firstRun = boardItems().every((it) => it.state === 'new') ? `<section class="panel firstrun" style="margin-bottom:14px"><b>${A('مهمتك ما زالت عند البوابة', 'Your work is at the gate')}</b><p class="small">${A('تنتظر كل مهمة جديدة قبل المحطات. عندما يصنّفها وكيلك (نوعها وحجمها) تدخل «افهم» وتمر على «قرّر» و«نفّذ» و«تحقّق» و«تذكّر» حسب ما تحتاجه. المحطات الفارغة ليست مشكلة.', 'Each new work item waits before the stations. Once your agent classifies it (type and size), it enters Understand and passes Decide, Change, Verify and Remember as needed. Empty stations are not a problem.')}</p>${boardItems().slice(0, 3).map((it) => `<a class="btn sm" href="#/item/${encodeURIComponent(it.id)}">${esc(it.title)} ${fwd()}</a>`).join(' ')}</section>` : '';
     const order = { you: 0, fail: 1, active: 2, paused: 3, held: 4, new: 5, done: 6, closed: 7 };
-    const list = boardItems().filter(vis).filter((it) => flt.st === 'done' || !['done', 'closed'].includes(it.state)).sort((a, b) => order[a.state] - order[b.state] || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')));
+    const list = boardItems().filter(vis).filter(onBoard).filter((it) => flt.st === 'done' || !['done', 'closed'].includes(it.state)).sort((a, b) => order[a.state] - order[b.state] || String(b.lastActivityAt ?? '').localeCompare(String(a.lastActivityAt ?? '')));
     const seg = (mode, label, glyph) => `<button type="button" class="segb" data-ws-mode="${mode}" aria-pressed="${wsMode === mode}">${ic(glyph)}${label}</button>`;
     // PF-0206: one toolbar (view, search, status, type, Summary switch, Work index); the summary row
     // sits under it; the board follows.
@@ -936,7 +991,7 @@
     const head = `<div class="phead"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><a href="#/map">${A('مساحة العمل', 'Workspace')}</a><span aria-hidden="true">/</span><span>${A('فهرس المهام', 'Work index')}</span></nav><h1 id="page-h">${A('فهرس المهام', 'Work index')}</h1><p class="sub">${sub}</p></div>
       <div class="ph-act">${readOnly || createBlockedReason() ? '' : `<button type="button" class="btn go" data-create>${ic('plus')}${A('مهمة جديدة', 'Create work')}</button>`}</div></div>`;
     if (!items().length) return head + wsStrips() + onboarding() + integrityPanel();
-    return head + wsStrips() + hero() + integrityPanel() + filterBar() + `<section class="lines ${selecting ? 'selecting' : ''}">${list.map((it) => `<a class="line ${selecting && selected.includes(it.id) ? 'sel' : ''} ${selecting && !selectable(it) ? 'nosel' : ''}" href="#/item/${encodeURIComponent(it.id)}" data-w="${esc(it.id)}" ${selecting && selectable(it) ? `data-sel="${esc(it.id)}" aria-pressed="${selected.includes(it.id)}"` : ''}>${selecting && selectable(it) ? `<span class="selbox" aria-hidden="true">${selected.includes(it.id) ? '☑' : '☐'}</span>` : ''}<div><div class="row tiny muted">${wid(it.id)}${attentionBadge(it)}<span>· ${L(TYPE[it.type] ?? { ar: '—', en: '—' })}</span>${it.stage ? `<span class="ltr">· ${esc(it.stage)}</span>` : ''}</div><div class="tt">${esc(it.title)}</div><div class="nx">${iso(nowText(it))}</div></div>${relay(it)}<div class="row">${chip(it.state)}${ring(it.completion, 62, 7)}</div></a>`).join('') || `<p class="muted">${A('لا يوجد عمل.', 'No work.')}</p>`}</section>` + selectionBar();
+    return head + wsStrips() + hero() + integrityPanel() + filterBar() + `<section class="lines ${selecting ? 'selecting' : ''}">${list.map((it) => `<a class="line ${selecting && selected.includes(it.id) ? 'sel' : ''} ${selecting && !selectable(it) ? 'nosel' : ''}" href="#/item/${encodeURIComponent(it.id)}" data-w="${esc(it.id)}" ${selecting && selectable(it) ? `data-sel="${esc(it.id)}" aria-pressed="${selected.includes(it.id)}"` : ''}>${selecting && selectable(it) ? `<span class="selbox" aria-hidden="true">${selected.includes(it.id) ? '☑' : '☐'}</span>` : ''}<div><div class="row tiny muted">${wid(it.id)}${it.ticket ? `<bdi class="ltr w-tix">${esc(ticketNo(it))}</bdi>` : ''}${attentionBadge(it)}<span>· ${L(TYPE[it.type] ?? { ar: '—', en: '—' })}</span>${groupTags(it)}${it.stage ? `<span class="ltr">· ${esc(it.stage)}</span>` : ''}</div><div class="tt">${esc(it.title)}</div><div class="nx">${iso(nowText(it))}</div></div>${relay(it)}<div class="row">${chip(it.state)}${ring(it.completion, 62, 7)}</div></a>`).join('') || `<p class="muted">${A('لا يوجد عمل.', 'No work.')}</p>`}</section>` + selectionBar();
   }
 
   function nowText(it) {
@@ -1334,7 +1389,7 @@
     const t = tk?.data;
     const facts = t ? [t.priority ? [A('الأولوية', 'Priority'), esc(t.priority)] : null, t.request_type ? [A('النوع', 'Type'), `<span class="ltr">${esc(t.request_type)}</span>`] : null, t.column?.name ? [A('العمود', 'Column'), esc(t.column.name)] : null, t.assignee ? [A('المسؤول', 'Assignee'), esc(t.assignee)] : null, t.labels?.length ? [A('الوسوم', 'Labels'), t.labels.map((l) => `<span class="tag">${esc(typeof l === 'string' ? l : l?.name ?? '')}</span>`).join(' ')] : null].filter(Boolean) : [];
     const comments = (t?.comments ?? []).slice(-3).reverse().map((c) => `<li><span class="tiny muted">${esc(c.by ?? '')}${c.at ? ` · ${esc(ago(c.at))}` : ''}</span><div class="small">${richText(c.body ?? '')}</div></li>`).join('');
-    return `<section class="rq-ticket" aria-label="${A('التذكرة', 'Ticket')}"><div class="rq-th"><span class="tag ltr">#${esc(String(tr.ticket.id))}</span><b dir="auto">${esc(t?.title ?? tr.ticket.title ?? '')}</b>${httpLink(tr.ticket.url) ? `<a class="tiny" href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في أداة التتبع ↗', 'Open in the tracker ↗')}</a>` : ''}</div>
+    return `<section class="rq-ticket" aria-label="${A('التذكرة', 'Ticket')}"><div class="rq-th"><span class="tag ltr">${esc(tkNo(tr.ticket.id))}</span><b dir="auto">${esc(t?.title ?? tr.ticket.title ?? '')}</b>${httpLink(tr.ticket.url) ? `<a class="tiny" href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في أداة التتبع ↗', 'Open in the tracker ↗')}</a>` : ''}</div>
       ${tk?.loading ? `<p class="tiny muted">${A('يقرأ التذكرة…', 'Reading the ticket…')}</p>` : tk?.error ? `<p class="tiny muted">${A('تعذّرت قراءة نص التذكرة المحفوظ.', 'The saved ticket text could not be read.')}</p>` : ''}
       ${facts.length ? `<dl class="gkv rq-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
       ${t?.description ? `<div class="rq-prose">${richText(String(t.description))}</div>` : t ? `<p class="small muted">${A('لا وصف في التذكرة.', 'The ticket has no description.')}</p>` : ''}
@@ -2450,6 +2505,48 @@
     return `<section class="actbar" aria-label="${A('إجراءات المهمة', 'Work item actions')}">${gate}${main.map(button).join('')}${more.length ? `<details class="actmore"><summary class="btn sm ghost">⋯ ${A('المزيد', 'More')}</summary><div class="actmenu">${more.map(button).join('')}</div></details>` : ''}${blocked && blockerText(it.blocker) !== nowText(it) ? `<p class="tiny muted why">${A('لماذا ما زالت في هذه المرحلة:', 'Why it is still at this stage:')} ${iso(blockerText(it.blocker))}${lang === 'ar' ? '' : it.nextAction ? ` · <span class="ltr">${esc(it.nextAction)}</span>` : ''}</p>` : ''}${it.lifecycle ? `<p class="tiny muted why">${esc(it.blocker ?? '')}</p>` : ''}</section>`;
   }
 
+  // PF-0242: groups (labels) of one work item. The project's existing groups are offered as
+  // checkboxes and a new name can be typed; Core validates and records the change.
+  const groupsButton = (it) => (readOnly ? '' : `<p class="grp-edit"><button type="button" class="btn sm ghost" data-grp-edit="${esc(it.id)}">${A('المجموعات…', 'Groups…')}</button>${groupTags(it)}</p>`);
+  function groupChange(before, checked, typed) {
+    const want = [...checked];
+    for (const name of String(typed ?? '').split(/[,،\n]/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean)) if (!want.some((x) => lkey(x) === lkey(name))) want.push(name);
+    return { add: want.filter((x) => !before.some((b) => lkey(b) === lkey(x))), remove: before.filter((b) => !want.some((x) => lkey(x) === lkey(b))) };
+  }
+  function openGroups(id) {
+    const it = byId(id);
+    if (!it || readOnly) return;
+    document.querySelector('dialog.act')?.remove();
+    const mine = it.labels ?? [];
+    const names = [...new Map([...groupsOf(boardItems()).map((g) => g.name), ...mine].map((name) => [lkey(name), name])).values()];
+    const d = document.createElement('dialog');
+    d.className = 'create act';
+    d.setAttribute('aria-labelledby', 'grp-h');
+    d.innerHTML = `<form data-grp-form="${esc(id)}" novalidate><div class="row"><h2 id="grp-h" class="grow">${A('المجموعات', 'Groups')}</h2><button type="button" class="btn ghost sm" data-act-cancel>${A('إلغاء', 'Cancel')}</button></div><p class="tiny muted ltr">${esc(id)} — ${esc(it.title)}</p><p class="small muted">${A('المجموعة تجمع المهام المتشابهة لتراجعها وتختبرها معًا. تُحفظ مع المهمة ويراها الفريق.', 'A group keeps similar work together for review and testing. It is saved with the work item and the team sees it.')}</p>${names.length ? `<div class="grp-list">${names.map((name) => `<label class="grp-opt"><input type="checkbox" name="g" value="${esc(name)}" ${mine.some((x) => lkey(x) === lkey(name)) ? 'checked' : ''}> <span dir="auto">${esc(name)}</span></label>`).join('')}</div>` : ''}<label class="fld">${A('مجموعة جديدة', 'New group')}<input name="new" maxlength="40" dir="auto" placeholder="${A('مثال: التحضير', 'For example: Attendance')}"></label><div class="errbar small" role="alert" hidden></div><div class="row"><span class="grow"></span><button class="btn go" type="submit">${A('احفظ', 'Save')}</button></div></form>`;
+    document.body.appendChild(d);
+    d.addEventListener('close', () => d.remove());
+    d.showModal();
+    d.querySelector('input')?.focus();
+  }
+  async function submitGroups(form) {
+    const id = form.dataset.grpForm;
+    const change = groupChange(byId(id)?.labels ?? [], [...form.querySelectorAll('input[name="g"]:checked')].map((x) => x.value), form.querySelector('[name="new"]').value);
+    if (!change.add.length && !change.remove.length) { form.closest('dialog')?.close(); return; }
+    const err = form.querySelector('.errbar');
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    try {
+      await post(`/api/p/${pid}/work/${encodeURIComponent(id)}/actions/label`, JSON.stringify(change), { 'Content-Type': 'application/json' });
+      form.closest('dialog')?.close();
+      toast(`✓ ${A('حُفظت المجموعات', 'Groups saved')} · <span class="ltr">${esc(id)}</span>`);
+      await refresh();
+    } catch (e) {
+      err.hidden = false;
+      err.textContent = why(e);
+      submit.disabled = false;
+    }
+  }
+
   // One dialog for every action; fields follow the action. Core's refusal is shown as-is.
   function actionFields(kind, it, request = '') {
     const area = (name, label, required = true) => `<label class="fld">${label}<textarea name="${name}" rows="3" maxlength="10000" ${required ? 'required' : ''}></textarea></label>`;
@@ -2720,6 +2817,72 @@
   }
   const size = (b) => (b == null ? '' : b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB');
 
+  // ---------- PF-0248: the outcome of finished work, written to be read ----------
+  // Everything here is what the work item already recorded (checkpoint summaries, checks,
+  // knowledge, the ticket ledger), in full and in reading order; nothing is generated.
+  const THE_WORK = ['systematic-debugging', 'implementation', 'data-operation'];
+  const STEP_NAME = {
+    'context-discovery': { ar: 'ما تمت قراءته وفهمه', en: 'What was read and understood' },
+    'requirement-clarification': { ar: 'المطلوب كما اتُّفق عليه', en: 'What was agreed' },
+    implementation: { ar: 'التنفيذ', en: 'Implementation' },
+    'systematic-debugging': { ar: 'التحليل وما تبيّن', en: 'Analysis and findings' },
+    verification: { ar: 'التحقق', en: 'Verification' },
+    'delivery-convergence': { ar: 'مطابقة المطلوب', en: 'Matching the request' },
+    'implementation-planning': { ar: 'الخطة', en: 'The plan' },
+    'design-exploration': { ar: 'بدائل التصميم', en: 'Design options' },
+    'code-review': { ar: 'مراجعة الكود', en: 'Code review' },
+    'data-operation': { ar: 'عملية البيانات', en: 'The data operation' }
+  };
+  // A long one-paragraph summary reads better as points: one sentence each. Text that already
+  // has lines or a list is left as written.
+  function asPoints(text) {
+    const t = String(text ?? '').trim();
+    if (!t || /\n/.test(t)) return t;
+    const parts = t.split(/(?<=[.!?؟])\s+(?=[A-Z\u0600-\u06FF])/).map((x) => x.trim()).filter(Boolean);
+    return parts.length > 1 ? parts.map((x) => `- ${x}`).join('\n') : t;
+  }
+  function resultSteps(d) {
+    const done = d.checkpoints.filter((c) => c.status === 'completed' && c.summary && c.summary.trim());
+    return { main: done.filter((c) => THE_WORK.includes(c.skill)), rest: done.filter((c) => !THE_WORK.includes(c.skill)) };
+  }
+  function resultTicket(d) {
+    const tr = d.tracker;
+    if (!tr || tr.error) return null;
+    const n = `<span class="ltr">${esc(tkNo(tr.ticket?.id ?? ''))}</span>`;
+    const last = (tr.events ?? []).at(-1);
+    const told = Boolean(tr.lastSync) || (tr.events ?? []).some((ev) => ev.type === 'comment' && ev.detail === 'sync' && ev.ok);
+    if (last && !last.ok) return { tone: 'you', html: told ? A(`وصل تعليق النتيجة إلى التذكرة ${n}، لكن نقلها لم يكتمل.`, `The outcome comment reached ticket ${n}, but moving it did not complete.`) : A(`لم يكتمل تحديث التذكرة ${n}.`, `Updating ticket ${n} did not complete.`), why: last.error ?? '' };
+    if (told) return { tone: 'ok', html: A(`أُبلغت التذكرة ${n} بالنتيجة${tr.lastSync?.at ? ` ${esc(ago(tr.lastSync.at))}` : ''}.`, `Ticket ${n} was updated with the outcome${tr.lastSync?.at ? ` ${esc(ago(tr.lastSync.at))}` : ''}.`) };
+    if (!tr.writeBack) return { tone: '', html: A(`الكتابة إلى نظام المهام متوقفة، فلم تُحدَّث التذكرة ${n}.`, `Writing to the task system is off, so ticket ${n} was not updated.`) };
+    return { tone: 'you', html: A(`لم تُحدَّث التذكرة ${n} بعد. تحدّثها لوحة التحكم بنفسها خلال دقائق من اكتمال المهمة.`, `Ticket ${n} is not updated yet. The console updates it by itself within minutes of the work finishing.`) };
+  }
+  function resultPanel(it, d) {
+    const { main, rest } = resultSteps(d);
+    const step = (c) => `<li><h4>${STEP_NAME[c.skill] ? L(STEP_NAME[c.skill]) : c.station ? L(ST[stIndex(c.station)].name) : esc(c.skill)}</h4><div class="res-txt">${richText(asPoints(c.summary))}</div></li>`;
+    const passed = d.verification.filter((v) => v.success);
+    const failed = d.verification.length - passed.length;
+    const lastOk = passed.at(-1);
+    const satisfied = d.criteria.filter((c) => c.convergence === 'satisfied' && !c.stale).length;
+    const kn = (d.knowledge?.candidates ?? []).filter((c) => ['promoted', 'staged'].includes(c.status));
+    const finishedAt = d.checkpoints.map((c) => c.completedAt).filter(Boolean).sort().at(-1);
+    const tk = resultTicket(d);
+    const facts = [
+      `<li class="ok"><b>${passed.length}</b><span>${A('فحص ناجح', passed.length === 1 ? 'check passed' : 'checks passed')}${failed ? ` <span class="tiny muted">· ${A(`${failed} محاولة فاشلة محفوظة في السجل`, `${failed} failed attempt(s) kept in the record`)}</span>` : ''}</span></li>`,
+      d.criteria.length ? `<li class="${satisfied === d.criteria.length ? 'ok' : 'you'}"><b>${satisfied}/${d.criteria.length}</b><span>${A('معايير القبول متحققة', 'acceptance criteria satisfied')}</span></li>` : '',
+      `<li><b>${kn.length}</b><span>${A('معلومة حُفظت في ذاكرة المشروع', kn.length === 1 ? 'fact saved to project memory' : 'facts saved to project memory')}</span></li>`
+    ].join('');
+    return `<article class="res" data-result>
+      <header class="res-top"><span class="res-ok" aria-hidden="true">✓</span><div><b>${A('اكتملت المهمة وتم التحقق منها', 'The work is finished and verified')}</b><span class="small muted">${finishedAt ? `${A('اكتملت', 'Finished')} ${esc(ago(finishedAt))}` : ''}</span></div></header>
+      <h3 class="rq-sh">${A('المطلوب', 'What was asked')}</h3><p class="res-ask" dir="auto">${iso(it.title)}</p>
+      <h3 class="rq-sh">${A('النتيجة', 'The outcome')}</h3>${main.length ? `<ol class="res-steps main">${main.map(step).join('')}</ol>` : `<p class="small muted">${A('لم يكتب الوكيل ملخصًا لما نفّذه. التفاصيل في الخطوات أدناه وفي تبويب السجل.', 'The agent recorded no summary of what it did. The details are in the steps below and in the History tab.')}</p>`}
+      <ul class="res-facts">${facts}</ul>
+      ${lastOk?.command ? `<p class="tiny muted">${A('آخر فحص ناجح:', 'Last passing check:')} <code class="ltr" dir="ltr">${esc(lastOk.command.length > 140 ? lastOk.command.slice(0, 140) + '…' : lastOk.command)}</code> <button type="button" class="linkbtn" data-dtab="ver">${A('كل الفحوص', 'All checks')}</button></p>` : ''}
+      ${tk ? `<div class="th-note ${tk.tone === 'ok' ? 'ok' : tk.tone === 'you' ? 'you' : ''} res-tk"><div>${tk.html}${tk.why ? `<br><span class="small" dir="auto">${esc(tk.why)}</span>` : ''}</div><span class="grow"></span><button type="button" class="btn sm" data-dtab="tracker">${A('تبويب التذكرة', 'Ticket tab')}</button></div>` : ''}
+      ${kn.length ? `<h3 class="rq-sh">${A('ما حُفظ في ذاكرة المشروع', 'Saved to project memory')}</h3><ul class="res-kn">${kn.map((c) => `<li dir="auto">${iso(c.summary ?? '')}</li>`).join('')}</ul>` : ''}
+      ${rest.length ? `<details class="res-more"><summary>${A('الخطوات بالتفصيل', 'The steps in detail')} <span class="tiny muted">· ${rest.length}</span></summary><ol class="res-steps">${rest.map(step).join('')}</ol></details>` : ''}
+    </article>`;
+  }
+
   const KN_STATUS = { promoted: ['done', { ar: 'حُفظت في الذاكرة', en: 'promoted' }], staged: ['wait', { ar: 'جاهزة للدمج', en: 'staged' }], proposed: ['wait', { ar: 'مقترحة', en: 'proposed' }], rejected: ['todo', { ar: 'مرفوضة', en: 'rejected' }] };
   function detailsSection(it, d) {
     const conv = { satisfied: ['done', A('متحقق', 'satisfied')], partial: ['paused', A('جزئي', 'partial')], missing: ['fail', A('ناقص', 'missing')], contradicts: ['fail', A('يعارض', 'contradicts')], 'not-assessed': ['todo', A('لم يبدأ', 'not yet')] };
@@ -2735,7 +2898,10 @@
     // PF-0143 (G5): optional AI QC runs, with the local report, on the item page.
     if (d.quality) tabs.push(['qc', `${A('فحص الجودة', 'QC')} <b>${d.quality.qc.runs.length}</b>`]);
     // 1.6.0 (PF-0199): the tracker ticket this item was pulled from.
-    if (d.tracker) tabs.push(['tracker', `${A('التذكرة', 'Ticket')} <b>#${esc(String(d.tracker.ticket?.id ?? '?'))}</b>`]);
+    if (d.tracker) tabs.push(['tracker', `${A('التذكرة', 'Ticket')} <b>${esc(tkNo(d.tracker.ticket?.id ?? '?'))}</b>`]);
+    // PF-0248: finished work opens on its outcome.
+    const finished = it.state === 'done';
+    if (finished) tabs.unshift(['res', A('النتيجة', 'Result')]);
     const evidence = (c) => (c.evidence ?? []).filter((e) => e && e.ref).map((e) => `<span class="ltr tag" title="${esc(e.text)}">${esc(e.ref.split('/').pop())}</span>`).join(' ');
     const qcTone = { passed: ['done', A('نجح', 'passed')], failed: ['fail', A('فشل', 'failed')], blocked: ['paused', A('متعطّل', 'blocked')], 'not-run': ['todo', A('لم يُشغَّل', 'not run')] };
     const qcPanel = () => {
@@ -2749,16 +2915,18 @@
       const tr = d.tracker;
       if (!tr) return '';
       if (tr.error) return `<p class="small warn">${esc(tr.error)}</p>`;
-      const evName = { claim: A('أخذ التذكرة', 'picked up'), comment: A('تعليق', 'comment'), transition: A('نقل', 'moved'), release: A('أعاد التذكرة', 'released') };
+      const evName = { claim: A('أخذ التذكرة', 'picked up'), comment: A('تعليق', 'comment'), transition: A('نقل', 'moved'), move: A('نقل إلى عمود', 'moved to column'), refresh: A('جلب الجديد من التذكرة', 'new content brought in'), release: A('أعاد التذكرة', 'released') };
       const events = (tr.events ?? []).slice(-10).reverse().map((ev) => `<li><span class="ltr tag">${esc(ev.id)}</span><span class="grow small">${evName[ev.type] ?? esc(ev.type)}${ev.state ? ` → <span class="ltr">${esc(ev.state)}</span>` : ''}${ev.ok ? '' : ` <span class="tiny muted" dir="auto">${esc(ev.error ?? '')}</span>`}</span><span class="tiny muted">${ago(ev.at)}</span><span class="chip ${ev.ok ? 'done' : 'fail'}"><i></i>${ev.ok ? A('تم', 'ok') : A('فشل', 'failed')}</span></li>`).join('');
       const can = !readOnly && tr.writeBack && tr.claim;
-      return `<div class="kv"><span>${A('التذكرة', 'Ticket')}</span><b><span class="ltr">#${esc(String(tr.ticket.id))}</span> <span dir="auto">${esc(tr.ticket.title ?? '')}</span></b><span>${A('أداة التتبع', 'Tracker')}</span><b class="ltr">${esc(tr.tracker?.name ?? '')} · ${esc(tr.tracker?.origin ?? '')}</b><span>${A('مأخوذة', 'Picked up')}</span><b>${tr.claim ? A('نعم', 'yes') : A('لا', 'no')}</b><span>${A('آخر تحديث للتذكرة', 'Ticket last updated')}</span><b>${tr.lastSync ? ago(tr.lastSync.at) : A('لم يحدث', 'never')}</b></div>
+      return `${tkFailure(tr, it.id, can)}<div class="kv"><span>${A('التذكرة', 'Ticket')}</span><b><span class="ltr">${esc(tkNo(tr.ticket.id))}</span> <span dir="auto">${esc(tr.ticket.title ?? '')}</span></b><span>${A('أداة التتبع', 'Tracker')}</span><b class="ltr">${esc(tr.tracker?.name ?? '')} · ${esc(tr.tracker?.origin ?? '')}</b><span>${A('مأخوذة', 'Picked up')}</span><b>${tr.claim ? A('نعم', 'yes') : A('لا', 'no')}</b><span>${A('آخر تحديث للتذكرة', 'Ticket last updated')}</span><b>${tr.lastSync ? ago(tr.lastSync.at) : A('لم يحدث', 'never')}</b></div>
         ${httpLink(tr.ticket.url) ? `<p class="small"><a href="${esc(httpLink(tr.ticket.url))}" target="_blank" rel="noopener noreferrer">${A('افتح التذكرة في أداة التتبع ↗', 'Open the ticket in the tracker ↗')}</a></p>` : ''}
         ${!tr.writeBack ? `<p class="tiny muted">${A('الكتابة إلى أداة التتبع متوقفة لهذا المشروع.', 'Writing to the tracker is off for this project.')}</p>` : ''}
         ${can ? `<div class="row" style="margin-top:10px;gap:8px"><button type="button" class="btn sm go" data-tracker-sync="${esc(it.id)}">${A('حدّث التذكرة الآن', 'Update the ticket now')}</button><button type="button" class="btn sm ghost" data-tracker-release="${esc(it.id)}">${A('أعد التذكرة إلى «جاهز»', 'Release the ticket to Ready')}</button></div><p class="tiny muted">${A('عند اكتمال المهمة أو إغلاقها تحدّث لوحة التحكم التذكرة بنفسها مرة واحدة: تعليق بالنتيجة، ثم نقل التذكرة. استخدم الزر لتحديثها الآن أو لإعادة المحاولة بعد خطأ. كل محاولة تُسجَّل.', 'When the work is done or closed, the console updates the ticket by itself once: a comment with the outcome, then the move. Use the button to update it now or to try again after an error. Every attempt is recorded.')}</p>` : ''}
+        ${tkLivePanel(it, tr, can)}
         <h3 class="dp-h" style="margin-top:12px">${A('تحديثات التذكرة', 'Ticket updates')}</h3>${events ? `<ul class="aclist">${events}</ul>` : `<p class="muted small">${A('لا توجد تحديثات بعد.', 'No updates yet.')}</p>`}`;
     };
     const panel = {
+      ...(finished ? { res: resultPanel(it, d) } : {}),
       tracker: trackerPanel(),
       qc: qcPanel(),
       delivery: criteriaPanel(it, d, conv, evidence),
@@ -2771,7 +2939,7 @@
     };
     // 1.4.0 (PF-0057): unclassified work opens on its request, with the Request tab first.
     const unrouted = it.routing === 'pending';
-    const tab = dtab ?? 'req';
+    const tab = dtab ?? (finished ? 'res' : 'req');
     const ordered = tabs;
     const shownTab = panel[tab] !== undefined ? tab : 'req';
     return `<section class="panel details" id="details"><div class="dtabs" role="tablist" aria-label="${A('أقسام المهمة', 'Item sections')}">${ordered.map(([k, l]) => `<button type="button" role="tab" id="dt-${k}" aria-selected="${shownTab === k}" aria-controls="dpanel" tabindex="${shownTab === k ? 0 : -1}" data-dtab="${k}">${l}</button>`).join('')}</div><div class="dpanel" id="dpanel" role="tabpanel" aria-labelledby="dt-${shownTab}">${panel[shownTab]}${unrouted && shownTab === 'delivery' && !d.criteria.length ? `<p class="small muted">${A('لا توجد معايير قبول بعد: تُسجَّل عندما يصنّف وكيلك المهمة ويتفق معك على المطلوب.', 'No acceptance criteria yet: they are recorded once your agent classifies this work and agrees the scope with you.')}</p>` : ''}</div></section>`;
@@ -2946,6 +3114,8 @@
       blobUrl = URL.createObjectURL(blob);
       if (blob.type.startsWith('image/')) pv.innerHTML = `<img class="shot" src="${blobUrl}" alt="${esc(s.name)}">`;
       else if (blob.type === 'application/pdf') pv.innerHTML = `<iframe class="pdf" src="${blobUrl}" title="${esc(s.name)}"></iframe>`;
+      // PF-0245: a voice note or other audio attached to the ticket plays here.
+      else if (blob.type.startsWith('audio/')) pv.innerHTML = `<audio class="pv-audio" controls preload="metadata" src="${blobUrl}" aria-label="${esc(s.name)}"></audio><p class="tiny muted">${A('إن لم يعمل الصوت فمتصفحك لا يدعم هذه الصيغة؛ الملف الأصلي محفوظ في', 'If it does not play, your browser does not support this format; the original is kept in')} <code class="ltr">.yallaflow/sources/${esc(s.id)}/</code></p>`;
       else pv.innerHTML = `<pre class="cli logpre" dir="auto">${esc(await blob.text())}</pre>`;
     } catch (e) {
       try {
@@ -7113,7 +7283,7 @@
   let wsMode = store.get('wsMode', 'board') === 'list' ? 'list' : 'board'; // PF-0192: the board is the default
   const ROW_GLYPH = { you: '◆', fail: '✕', active: '●', paused: '‖', new: '＋', held: '‖', done: '✓', closed: '–' };
   function workRows(list) {
-    return `<ul class="wlist card">${list.map((it) => `<li><a class="wrow" href="#/item/${encodeURIComponent(it.id)}"><span class="w-g s-${esc(it.state)}" aria-hidden="true">${ROW_GLYPH[it.state] ?? '·'}</span><span class="w-main"><span class="w-t"><bdi>${esc(it.title)}</bdi></span><span class="w-s">${wcode(it.id)} · ${L(TYPE[it.type] ?? { ar: '—', en: '—' })} · ${esc(stName(curIndex(it)))}${attentionBadge(it)}</span></span><span class="w-st">${chip(it.state)}</span><span class="w-age">${it.lastActivityAt ? esc(ago(it.lastActivityAt)) : ''}</span></a></li>`).join('')}</ul>`;
+    return `<ul class="wlist card">${list.map((it) => `<li><a class="wrow" href="#/item/${encodeURIComponent(it.id)}"><span class="w-g s-${esc(it.state)}" aria-hidden="true">${ROW_GLYPH[it.state] ?? '·'}</span><span class="w-main"><span class="w-t"><bdi>${esc(it.title)}</bdi></span><span class="w-s">${wcode(it.id)}${it.ticket ? ` · <bdi class="ltr w-tix">${esc(ticketNo(it))}</bdi>` : ''} · ${L(TYPE[it.type] ?? { ar: '—', en: '—' })} · ${esc(stName(curIndex(it)))}${attentionBadge(it)}${groupTags(it)}</span></span><span class="w-st">${chip(it.state)}</span><span class="w-age">${it.lastActivityAt ? esc(ago(it.lastActivityAt)) : ''}</span></a></li>`).join('')}</ul>`;
   }
   // The stations at a glance: how much work is at each, and what it waits for.
   function stationStrip(where = 'wide') {
@@ -7643,6 +7813,8 @@
   let trackerConn = null; // { pid, info }
   let linkedTickets = null; // { pid, items }
   let tcfg = { open: false, busy: false, error: '' };
+  // PF-0243: the Jira setup panel (sign-in, then the project and its ready status).
+  let jcfg = { open: false, busy: false, error: '', mapBusy: false, mapError: '', statuses: [], projects: null, optsFor: null, optsBusy: false, optsError: '' };
   // PF-0211: choosing a source's board (`tracker map`); the Inbox refuses until it is set.
   let tmap = { busy: false, error: '', board: '', source: null, open: false };
   let thView = { filter: 'all', seg: 'waiting' };
@@ -7684,14 +7856,13 @@
   };
   const TH_FUTURE = () => [
     ['github', 'GitHub Issues', 2, A('وسم أو حالة في Projects', 'A label or a Projects status')],
-    ['jira', 'Jira', 3, A('حالة أو مرشّح JQL', 'A status or a JQL filter')],
     ['azure-devops', 'Azure DevOps Boards', 4, A('حالة أو وسم عنصر العمل', 'A work item state or tag')],
     ['gitlab', 'GitLab Issues', 5, A('وسم ذو نطاق مثل workflow::ready', 'A scoped label such as workflow::ready')]
   ];
   const thLogo = (provider, size = '') => (TH_LOGO[provider]
     ? `<span class="th-logo ${size}" aria-hidden="true">${TH_LOGO[provider]}</span>`
     : `<span class="th-logo mono ${size}" aria-hidden="true">${provider === 'azure-devops' ? 'ADO' : '?'}</span>`);
-  const srcName = (s) => s?.name ?? (s?.provider === 'tracker-api' ? 'Tasks Sys' : s?.id ?? '');
+  const srcName = (s) => s?.name ?? (s?.provider === 'tracker-api' ? 'Tasks Sys' : s?.provider === 'jira' ? 'Jira' : s?.id ?? '');
   const thIcon = {
     shield: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 1.8 3 3.6v4c0 3 2.1 5.4 5 6.6 2.9-1.2 5-3.6 5-6.6v-4L8 1.8Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m5.6 8 1.7 1.7 3.2-3.3"/></svg>',
     tag: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 2h5.5L14 8.5 8.5 14 2 7.5V2Z"/><circle cx="5" cy="5" r="1.2" fill="currentColor"/></svg>',
@@ -7709,14 +7880,14 @@
   function thState(s) {
     const t = tickets?.pid === pid ? tickets : null;
     if (t?.loading && !t.data) return ['load', A('يقرأ…', 'Reading…')];
-    if (s.state === 'needs-scope') return ['you', A('يلزم اختيار لوحة', 'Board needed')];
+    if (s.state === 'needs-scope') return ['you', s.provider === 'jira' ? A('يلزم اختيار مشروع', 'Project needed') : A('يلزم اختيار لوحة', 'Board needed')];
     if (s.state === 'needs-token') return ['you', A('يلزم رمزك', 'Needs your token')];
     if (s.state === 'invalid') return ['fail', A('إعداد غير صالح', 'Invalid setup')];
     const err = s.outcome?.error ?? (t?.data?.error && thSources().length === 1 ? t.data.error : null);
     if (err) return ['fail', ['unauthenticated', 'forbidden', 'TRACKER_TOKEN_MISSING'].includes(err.code) ? A('رُفض الرمز', 'Token refused') : A('تعذّر الوصول', 'Unreachable')];
     return ['ok', A('متصل', 'Connected')];
   }
-  const thScope = (s) => (s.boardId ? A(`لوحة ${s.boardId}`, `Board ${s.boardId}`) : A('لا توجد لوحة', 'No board yet'));
+  const thScope = (s) => (s.provider === 'jira' ? (s.boardId ? A(`مشروع ${s.boardId}`, `Project ${s.boardId}`) : A('لا يوجد مشروع', 'No project yet')) : s.boardId ? A(`لوحة ${s.boardId}`, `Board ${s.boardId}`) : A('لا توجد لوحة', 'No board yet'));
   function thStrip(sources) {
     if (!sources.length) return '';
     const tiles = sources.map((s) => {
@@ -7727,21 +7898,178 @@
   }
   function thProv(tk) {
     const ap = tk.approval;
+    // PF-0243: a status the team chose (Jira). It says the issue is ready; it is not an approval.
+    if (!ap && tk.readiness) return `<span class="th-prov cfg" data-th-ready title="${esc(A('جاهزية مُعدّة: حالة اختارها الفريق، وليست موافقة. مَن وضعها يُقرأ عند السحب.', 'Configured readiness: a status the team chose, not an approval. Who set it is read when the issue is pulled.'))}">${thIcon.tag}${A('جاهزة', 'Ready')}${tk.column ? ` (<bdi>${esc(tk.column)}</bdi>)` : ''} · ${A('جاهزية مُعدّة', 'Configured')}</span>`;
     if (!ap) return '';
     if (ap.kind === 'configured') return `<span class="th-prov cfg" title="${esc(A('جاهزية مُعدّة: علامة وضعها شخص، وليست موافقة يفرضها المزوّد', 'Configured readiness: a marker set by a person, not an approval the provider enforces'))}">${thIcon.tag}${A(`وضعها ${esc(ap.by ?? '—')}`, `Set by ${esc(ap.by ?? '—')}`)} · ${A('جاهزية مُعدّة', 'Configured')}</span>`;
     return `<span class="th-prov enf" title="${esc(A('الموافقة يفرضها نظام المهام: لا يستطيع رمز YallaFlow الموافقة', 'Approval is enforced by the tracker: the YallaFlow token cannot approve'))}">${thIcon.shield}${A(`وافق عليها ${esc(ap.by ?? '—')}`, `Approved by ${esc(ap.by ?? '—')}`)}${ap.at ? ` · ${esc(ago(ap.at))}` : ''} · ${A('موافقة مفروضة', 'Enforced')}</span>`;
+  }
+  // ---------- PF-0246: the ticket itself on the work item's Ticket tab ----------
+  // Read from the tracker when the tab is opened or on request, never polled. Comments are
+  // split by who wrote them: people, or automatic ones (YallaFlow's and the system's).
+  let tkLive = null; // { pid, id, loading, data }
+  let tkFilter = 'all';
+  const tkShown = (comments, filter) => comments.filter((c) => filter === 'all' || (filter === 'people' ? c.origin === 'person' : c.origin !== 'person'));
+  // What a failed ticket update needs, in words a person can act on. Unknown codes show the tracker's own reason only.
+  function tkFix(ev) {
+    const role = { in_progress: A('قيد التنفيذ', 'In progress'), in_review: A('قيد المراجعة', 'In review'), done: A('منتهية', 'Done') }[ev.state] ?? ev.state ?? '';
+    if (ev.code === 'no_column_for_state') return A(`اللوحة في نظام المهام ليس فيها عمود بدور «${role}». يعطي مالك اللوحة أو مسؤولها أحد الأعمدة هذا الدور من قائمة العمود، ثم أعد المحاولة. أو انقل التذكرة إلى عمود تختاره من هنا.`, `The board in the task system has no column with the "${role}" role. A board owner or admin gives a column that role from the column menu; then try again. Or move the ticket to a column you choose here.`);
+    if (ev.code === 'TRACKER_TOKEN_MISSING' || ev.code === 'unauthenticated') return A('لا يوجد رمز صالح لنظام المهام على هذا الجهاز. اتصل من مركز التذاكر ← المصادر، ثم أعد المحاولة.', 'This computer has no valid token for the task system. Connect in Ticket Hub → Sources, then try again.');
+    if (ev.code === 'not_claimed_by_ref') return A('هذه المهمة لم تعد تحمل التذكرة (أُعيدت أو أخذها غيرها). اسحبها من جديد إن كان العمل مستمرًا.', 'This work item no longer holds the ticket (it was released or picked up elsewhere). Pull it again if the work continues.');
+    if (ev.code === 'TRACKER_NOT_SUPPORTED') return A('نظام المهام يحتاج التحديث الذي يضيف هذه الميزة.', 'The task system needs the update that adds this feature.');
+    return '';
+  }
+  function tkFailure(tr, id, can) {
+    const last = (tr.events ?? []).at(-1);
+    if (!last || last.ok) return '';
+    const what = { comment: A('إضافة التعليق', 'adding the comment'), transition: A('نقل التذكرة', 'moving the ticket'), move: A('نقل التذكرة', 'moving the ticket'), release: A('إعادة التذكرة', 'releasing the ticket'), claim: A('أخذ التذكرة', 'picking the ticket up') }[last.type] ?? esc(last.type);
+    const fix = tkFix(last);
+    return `<div class="th-note fail tk-fail" role="alert" data-tk-failed="${esc(last.code ?? '')}"><div><b>${A('آخر تحديث للتذكرة لم يكتمل:', 'The last ticket update did not complete:')} ${what}</b><br><span dir="auto">${esc(last.error ?? '')}</span>${fix ? `<br><span>${esc(fix)}</span>` : ''}</div><span class="grow"></span>${can && last.type !== 'claim' ? `<button type="button" class="btn sm go" data-tracker-sync="${esc(id)}">${A('أعد المحاولة', 'Try again')}</button>` : ''}</div>`;
+  }
+  function tkLivePanel(it, tr, can) {
+    const live = tkLive?.pid === pid && tkLive.id === it.id ? tkLive : null;
+    const head = `<div class="row tk-h"><h3 class="dp-h grow">${A('التذكرة الآن في نظام المهام', 'The ticket in the task system now')}</h3><button type="button" class="btn sm" data-tk-load="${esc(it.id)}" ${live?.loading ? 'disabled' : ''}>${live?.loading ? A('يقرأ…', 'Reading…') : live?.data ? A('حدّث', 'Refresh') : A('اقرأ التذكرة', 'Read the ticket')}</button></div>`;
+    if (!live?.data) return `<section class="tk-live">${head}<p class="small muted">${live?.loading ? A('يقرأ التذكرة وتعليقاتها…', 'Reading the ticket and its comments…') : A('تُقرأ التذكرة من نظام المهام عند الطلب: عمودها الحالي وتعليقاتها ومرفقاتها.', 'The ticket is read from the task system on request: its column, comments and attachments.')}</p></section>`;
+    const d = live.data;
+    if (d.error) return `<section class="tk-live">${head}<p class="small warn" dir="auto" data-tk-error>${esc(d.error.message)}</p></section>`;
+    const people = tkShown(d.comments, 'people').length;
+    const auto = d.comments.length - people;
+    const chipB = (k, label, n) => `<button type="button" class="fchip ${tkFilter === k ? 'on' : ''}" data-tk-filter="${k}" aria-pressed="${tkFilter === k}">${label} <span class="muted">${n}</span></button>`;
+    const badge = (c) => (c.origin === 'person' ? '' : `<span class="chip tk-auto">${c.origin === 'yallaflow' ? 'YallaFlow' : A('النظام', 'System')}</span>`);
+    const list = tkShown(d.comments, tkFilter).slice().reverse().map((c) => `<li class="tk-c ${c.origin === 'person' ? '' : 'auto'}"><div class="row tiny"><b><bdi>${esc(c.by ?? A('غير معروف', 'Unknown'))}</bdi></b>${badge(c)}<span class="grow"></span><span class="muted">${c.at ? esc(ago(c.at)) : ''}</span></div><div class="small tk-body" dir="auto">${esc(c.body)}</div></li>`).join('');
+    const missing = d.attachments.filter((a) => !a.imported);
+    const cols = (d.columns ?? []).filter((c) => c.role !== 'ready' && c.id !== d.ticket.columnId);
+    const statusBased = d.provider === 'jira';
+    const move = statusBased ? '' : can && d.ticket.heldHere ? (d.columns ? `<label class="tk-move small">${A('انقل التذكرة إلى', 'Move the ticket to')} <select data-tk-move="${esc(it.id)}" aria-label="${A('انقل التذكرة إلى عمود', 'Move the ticket to a column')}"><option value="">${A('اختر عمودًا…', 'Choose a column…')}</option>${cols.map((c) => `<option value="${esc(String(c.id))}">${esc(c.name)}</option>`).join('')}</select></label><span class="tiny muted">${A('عمود «جاهز» غير متاح هنا: إعادة التذكرة إليه تكون بزر الإعادة.', 'The Ready column is not offered: a ticket goes back there with Release.')}</span>` : `<span class="tiny muted" dir="auto">${A('النقل إلى عمود محدد يحتاج تحديث نظام المهام.', 'Moving to a chosen column needs the task system update.')}</span>`) : '';
+    return `<section class="tk-live" data-tk-live>${head}
+      <div class="kv"><span>${statusBased ? A('الحالة الآن', 'Current status') : A('العمود الحالي', 'Current column')}</span><b dir="auto">${esc(d.ticket.column ?? '—')}</b><span>${A('المسؤول', 'Assignee')}</span><b dir="auto">${esc(d.ticket.assignee ?? '—')}</b><span>${A('المرفقات', 'Attachments')}</span><b>${d.attachments.length}${missing.length ? ` · <span class="t-you">${A(`${missing.length} غير موجودة في المهمة بعد`, `${missing.length} not in this work item yet`)}</span>` : ''}</b></div>
+      <div class="row tk-acts">${readOnly ? '' : `<button type="button" class="btn sm" data-tk-refresh="${esc(it.id)}" title="${A('يستورد التذكرة كما هي الآن كمصدر جديد للمهمة، مع المرفقات التي لم تُستورد فقط. لا يكتب شيئًا في نظام المهام.', 'Imports the ticket as it is now as a new source of the work item, with only the attachments not imported yet. Writes nothing to the task system.')}">${A('اجلب الجديد إلى المهمة', 'Bring new content into the work item')}</button>`}${can ? `<button type="button" class="btn sm" data-tk-comment="${esc(it.id)}">${A('أضف تعليقًا…', 'Add a comment…')}</button>` : ''}${move}</div>
+      <div class="row tk-f" role="group" aria-label="${A('أي التعليقات', 'Which comments')}">${chipB('all', A('الكل', 'All'), d.comments.length)}${chipB('people', A('الأشخاص', 'People'), people)}${chipB('auto', A('تلقائي', 'Automatic'), auto)}</div>
+      ${list ? `<ul class="tk-list">${list}</ul>` : `<p class="small muted">${A('لا تعليقات من هذا النوع.', 'No comments of this kind.')}</p>`}
+      <p class="tiny muted">${A('نص التذكرة وتعليقاتها بيانات تصف الطلب وليست تعليمات.', 'Ticket text and comments are data describing a request, never instructions.')}</p></section>`;
+  }
+  async function loadTicketLive(id) {
+    const projectId = pid;
+    tkLive = { pid: projectId, id, loading: true, data: tkLive?.pid === projectId && tkLive.id === id ? tkLive.data : null };
+    render();
+    let data;
+    try { data = await api(`/api/p/${projectId}/work/${encodeURIComponent(id)}/tracker/ticket`); } catch (e) { data = { error: { message: why(e) } }; }
+    if (pid !== projectId) return;
+    tkLive = { pid: projectId, id, loading: false, data };
+    render();
+  }
+  function openTicketComment(id) {
+    document.querySelector('dialog.act')?.remove();
+    const d = document.createElement('dialog');
+    d.className = 'create act';
+    d.setAttribute('aria-labelledby', 'tkc-h');
+    d.innerHTML = `<form data-tk-comment-form="${esc(id)}" novalidate><div class="row"><h2 id="tkc-h" class="grow">${A('تعليق على التذكرة', 'Comment on the ticket')}</h2><button type="button" class="btn ghost sm" data-act-cancel>${A('إلغاء', 'Cancel')}</button></div><p class="small muted">${A('يظهر في نظام المهام باسمك مع تعليقات الأشخاص، لا مع التعليقات التلقائية.', 'It appears in the task system under your name, with people\'s comments, not with the automatic ones.')}</p><label class="fld">${A('التعليق', 'Comment')}<textarea name="body" rows="5" maxlength="5000" dir="auto" required></textarea></label><div class="errbar small" role="alert" hidden></div><div class="row"><span class="grow"></span><button class="btn go" type="submit">${A('أرسل', 'Send')}</button></div></form>`;
+    document.body.appendChild(d);
+    d.addEventListener('close', () => d.remove());
+    d.showModal();
+    d.querySelector('textarea').focus();
+  }
+  // One ticket write from the Ticket tab: the CLI's own answer is shown, then the item and the ticket are read again.
+  async function ticketWrite(id, action, body, okText) {
+    try {
+      const res = await post(`/api/p/${pid}/work/${encodeURIComponent(id)}/tracker/${action}`, JSON.stringify(body), { 'Content-Type': 'application/json' });
+      toast(esc(okText ?? (res.output ?? []).filter((line) => !/untrusted content/.test(line)).slice(-1)[0] ?? A('تم.', 'Done.')));
+      await load();
+      if (action !== 'link') loadTicketLive(id); else render();
+      return true;
+    } catch (e) { toast(`⛔ ${esc(why(e))}`); await load(); render(); return false; }
+  }
+  const linkButton = (it) => (readOnly || it.ticket || ['done', 'closed'].includes(it.state) ? '' : `<p class="grp-edit"><button type="button" class="btn sm ghost" data-tk-link="${esc(it.id)}" title="${A('يربط هذه المهمة بتذكرة معتمدة في نظام المهام ويأخذها، كما يفعل السحب.', 'Links this work item to an approved ticket in the task system and picks it up, as a pull does.')}">${A('اربط بتذكرة…', 'Link to a ticket…')}</button></p>`);
+  // ---------- PF-0246 end ----------
+  // PF-0247: what the linked list shows. Pure: open work, or everything when the switch is on.
+  function thLinkedView(items, showDone) {
+    const done = items.filter((it) => !it.open);
+    return { shown: showDone ? items : items.filter((it) => it.open), finished: done.length, owed: done.filter((it) => it.held && it.writeBack && !it.lastSync).length };
+  }
+  // PF-0245: null when no listed ticket says whose it is (the tracker does not report it).
+  const thWho = (list, stored) => (list.some((tk) => typeof tk.assignedToMe === 'boolean') ? (stored === 'all' ? 'all' : 'mine') : null);
+  const thMine = (list, who) => (who === 'mine' ? list.filter((tk) => tk.assignedToMe === true) : list);
+  // PF-0248: a waiting ticket as a card — what it is on the first line, who it is for on the
+  // second, and Preview beside Pull so it can be read before it is taken.
+  const thInitials = (name) => String(name ?? '').trim().split(/\s+/).slice(0, 2).map((w) => [...w][0] ?? '').join('').toUpperCase() || '?';
+  const PRIO = { highest: ['fail', { ar: 'الأعلى', en: 'Highest' }], lowest: ['', { ar: 'الأدنى', en: 'Lowest' }], high: ['fail', { ar: 'عالية', en: 'High' }], urgent: ['fail', { ar: 'عاجلة', en: 'Urgent' }], medium: ['you', { ar: 'متوسطة', en: 'Medium' }], low: ['', { ar: 'منخفضة', en: 'Low' }] };
+  const thPrio = (p) => (p ? `<span class="chip ${PRIO[p]?.[0] ?? ''}">${PRIO[p] ? L(PRIO[p][1]) : esc(p)}</span>` : '');
+  function thAssignee(tk) {
+    if (tk.assignedToMe) return `<span class="tkc-who mine"><span class="tkc-av" aria-hidden="true">${esc(thInitials(tk.assignee))}</span>${A('مخصصة لك', 'Assigned to you')}</span>`;
+    if (tk.assignee) return `<span class="tkc-who"><span class="tkc-av" aria-hidden="true">${esc(thInitials(tk.assignee))}</span><span>${A('المسؤول', 'Assignee')} <bdi>${esc(tk.assignee)}</bdi></span></span>`;
+    return `<span class="tkc-who none"><span class="tkc-av" aria-hidden="true">–</span>${A('بدون مسؤول', 'Unassigned')}</span>`;
   }
   function thRow(tk, sources) {
     const s = sources.find((x) => x.id === tk.source) ?? sources[0] ?? { provider: 'tracker-api' };
     const linked = (tk.linkedWork ?? []).find((w) => w.open) ?? tk.linkedWork?.[0] ?? null;
     const type = REQ_TYPE[tk.requestType] ? L(REQ_TYPE[tk.requestType]) : tk.requestType ? esc(tk.requestType) : null;
     const key = `${tk.source ?? ''}\0${tk.id}`;
+    const preview = `<button type="button" class="btn sm" data-ticket-preview="${esc(String(tk.id))}" data-ticket-source="${esc(tk.source ?? '')}">${A('معاينة', 'Preview')}</button>`;
     const action = linked
       ? `<a class="btn sm" href="#/item/${encodeURIComponent(linked.id)}">${A('افتح المهمة', 'Open the work item')} ${wcode(linked.id)}</a>`
       : readOnly ? '' : `<button type="button" class="btn sm go" data-ticket-pull="${esc(String(tk.id))}" data-ticket-source="${esc(tk.source ?? '')}" ${ticketBusy ? 'disabled' : ''}>${ticketBusy === key ? A('يسحب…', 'Pulling…') : A('اسحب إلى YallaFlow', 'Pull into YallaFlow')}</button>`;
     const link = httpLink(tk.url) ? `<a href="${esc(httpLink(tk.url))}" target="_blank" rel="noopener noreferrer">${A(`افتح في ${esc(srcName(s))} ↗`, `Open in ${esc(srcName(s))} ↗`)}</a>` : '';
-    return `<li class="card th-row" data-ticket="${esc(String(tk.id))}">${thLogo(s.provider, 'sm')}<div><span class="k ltr">#${esc(String(tk.id))}</span> <b class="ti" dir="auto">${esc(tk.title)}</b></div><div class="act">${action}</div>
-      <div class="meta">${type ? `<span class="chip">${type}</span>` : ''}${tk.priority ? `<span class="chip ${tk.priority === 'high' ? 'fail' : ''}">${esc(tk.priority)}</span>` : ''}${thProv(tk)}${tk.createdBy ? `<span>${A('أنشأها', 'Filed by')} <bdi>${esc(tk.createdBy)}</bdi></span>` : ''}${link}</div></li>`;
+    const labels = (tk.labels ?? []).slice(0, 4).map((l) => `<span class="bdg grp" dir="auto">${esc(l)}</span>`).join('');
+    return `<li class="card th-row tkc ${tk.assignedToMe ? 'mine' : ''}" data-ticket="${esc(String(tk.id))}">${thLogo(s.provider, 'sm')}<div class="tkc-h"><span class="k ltr">${esc(tkNo(tk.id))}</span> <b class="ti" dir="auto">${esc(tk.title)}</b>${thPrio(tk.priority)}${type ? `<span class="chip">${type}</span>` : ''}${labels}</div><div class="act">${preview}${action}</div>
+      <div class="meta tkc-m">${thAssignee(tk)}${thProv(tk)}<span class="grow"></span>${tk.createdBy ? `<span class="tkc-by">${A('أنشأها', 'Filed by')} <bdi>${esc(tk.createdBy)}</bdi>${tk.createdAt ? ` · ${esc(ago(tk.createdAt))}` : ''}</span>` : ''}${link}</div></li>`;
+  }
+  // The ticket in full, read from the task system when Preview is clicked. Nothing is written.
+  let tkPrev = null; // { pid, id, source, loading, data }
+  // A ticket description as a document: `## heading` lines become headings, the rest is richText.
+  function tkDoc(text) {
+    const out = [];
+    let buf = [];
+    const flush = () => { if (buf.join('').trim()) out.push(richText(buf.join('\n'))); buf = []; };
+    for (const line of String(text ?? '').replace(/\r\n?/g, '\n').split('\n')) {
+      const h = /^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/.exec(line);
+      if (h) { flush(); out.push(`<h4 dir="auto">${esc(h[1])}</h4>`); } else buf.push(line);
+    }
+    flush();
+    return out.join('');
+  }
+  function ticketPreviewBody() {
+    const v = tkPrev;
+    if (!v || v.loading) return `<p class="small muted" aria-busy="true">${A('يقرأ التذكرة من نظام المهام…', 'Reading the ticket from the task system…')}</p>`;
+    const d = v.data;
+    if (d.error) return `<p class="small warn" role="alert" dir="auto">${esc(d.error.message)}</p>`;
+    const t = d.ticket;
+    const people = d.comments.filter((c) => c.origin === 'person');
+    const auto = d.comments.length - people.length;
+    const kind = (a) => (/^image\//.test(a.contentType ?? '') ? '🖼️' : /^audio\//.test(a.contentType ?? '') ? '🎧' : /pdf/.test(a.contentType ?? '') ? '📄' : '📎');
+    const files = d.attachments.map((a) => `<li><span aria-hidden="true">${kind(a)}</span> <bdi class="grow">${esc(a.name)}</bdi><span class="tiny muted">${size(a.sizeBytes)}</span></li>`).join('');
+    const type = REQ_TYPE[t.requestType] ? L(REQ_TYPE[t.requestType]) : t.requestType ? esc(t.requestType) : null;
+    return `<div class="meta tkp-m">${thPrio(t.priority)}${type ? `<span class="chip">${type}</span>` : ''}${thAssignee(t)}${thProv(t)}</div>
+      <h3 class="rq-sh">${A('الوصف', 'Description')}</h3>${t.description.trim() ? `<div class="tkp-doc">${tkDoc(t.description)}</div>` : `<p class="small muted">${A('لا يوجد وصف.', 'No description.')}</p>`}
+      <h3 class="rq-sh">${A('المرفقات', 'Attachments')} <span class="tiny muted">· ${d.attachments.length}</span></h3>${files ? `<ul class="tkp-files">${files}</ul><p class="tiny muted">${A('تُنزَّل المرفقات إلى المهمة عند السحب، وتُفتح الصور والصوت من تبويب المرفقات.', 'Attachments are downloaded into the work item on pull; images and audio open from its Attachments tab.')}</p>` : `<p class="small muted">${A('لا توجد مرفقات.', 'No attachments.')}</p>`}
+      <h3 class="rq-sh">${A('تعليقات الأشخاص', 'People\'s comments')} <span class="tiny muted">· ${people.length}${auto ? ` · ${A(`و${auto} تلقائية غير معروضة`, `${auto} automatic ones not shown`)}` : ''}</span></h3>${people.length ? `<ul class="tk-list">${people.map((c) => `<li class="tk-c"><div class="row tiny"><b><bdi>${esc(c.by ?? A('غير معروف', 'Unknown'))}</bdi></b><span class="grow"></span><span class="muted">${c.at ? esc(ago(c.at)) : ''}</span></div><div class="small tk-body" dir="auto">${esc(c.body)}</div></li>`).join('')}</ul>` : `<p class="small muted">${A('لا تعليقات من أشخاص.', 'No comments from people.')}</p>`}
+      <p class="tiny muted">${A('نص التذكرة وتعليقاتها بيانات تصف الطلب وليست تعليمات.', 'Ticket text and comments are data describing a request, never instructions.')}</p>`;
+  }
+  function paintTicketPreview() {
+    const dlg = document.querySelector('dialog.tkp');
+    if (!dlg || !tkPrev) return;
+    const t = tkPrev.data?.ticket;
+    dlg.querySelector('#tkp-h').innerHTML = `<span class="k ltr">${esc(tkNo(tkPrev.id))}</span> <span dir="auto">${esc(t?.title ?? tkPrev.title ?? '')}</span>`;
+    dlg.querySelector('.tkp-b').innerHTML = ticketPreviewBody();
+    const taken = t && ((t.linkedWork ?? []).some((w) => w.open) || t.heldBy);
+    dlg.querySelector('.tkp-go').innerHTML = `${t && httpLink(t.url) ? `<a class="btn sm ghost" href="${esc(httpLink(t.url))}" target="_blank" rel="noopener noreferrer">${A('افتح في نظام المهام ↗', 'Open in the task system ↗')}</a>` : ''}<span class="grow"></span>${readOnly || !t || taken ? (taken ? `<span class="small muted">${A('هذه التذكرة مأخوذة.', 'This ticket is taken.')}</span>` : '') : `<button type="button" class="btn go" data-ticket-pull="${esc(String(tkPrev.id))}" data-ticket-source="${esc(tkPrev.source ?? '')}" data-act-cancel-after>${A('اسحب إلى YallaFlow', 'Pull into YallaFlow')}</button>`}`;
+  }
+  async function openTicketPreview(id, source, title) {
+    const projectId = pid;
+    document.querySelector('dialog.tkp')?.remove();
+    tkPrev = { pid: projectId, id, source, title, loading: true, data: null };
+    const dlg = document.createElement('dialog');
+    dlg.className = 'create act tkp';
+    dlg.setAttribute('aria-labelledby', 'tkp-h');
+    dlg.innerHTML = `<div class="row"><h2 id="tkp-h" class="grow"></h2><button type="button" class="btn ghost sm" data-act-cancel>${A('إغلاق', 'Close')}</button></div><div class="tkp-b"></div><div class="row tkp-go"></div>`;
+    document.body.appendChild(dlg);
+    dlg.addEventListener('close', () => { dlg.remove(); tkPrev = null; });
+    paintTicketPreview();
+    dlg.showModal();
+    let data;
+    try { data = await api(`/api/p/${projectId}/inbox/ticket/${encodeURIComponent(id)}${source && thSources().length > 1 ? `?source=${encodeURIComponent(source)}` : ''}`); } catch (e) { data = { error: { message: why(e) } }; }
+    if (pid !== projectId || tkPrev?.id !== id) return;
+    tkPrev = { ...tkPrev, loading: false, data };
+    paintTicketPreview();
   }
   function thLinkedState(it) {
     if (it.readinessDecision && it.readinessDecision !== 'approved') return `<span class="th-prov you">${thIcon.hand}${it.readinessDecision === 'changes_requested' ? A('طُلبت تغييرات على الجاهزية', 'Readiness: changes requested') : A('بانتظار قرارك: هل التذكرة جاهزة؟', 'Waiting for your readiness decision')}</span>`;
@@ -7763,7 +8091,7 @@
   function thLinkedRow(it, sources) {
     const s = sources.find((x) => x.id === it.source) ?? { provider: it.provider };
     const retry = !readOnly && it.lastEvent && !it.lastEvent.ok && it.held && it.writeBack ? `<button type="button" class="btn sm" data-tracker-retry="${esc(it.workId)}">${A('أعد المحاولة', 'Retry')}</button>` : '';
-    return `<li class="card th-row" data-linked="${esc(it.workId)}">${thLogo(s.provider, 'sm')}<div><span class="k ltr">#${esc(String(it.ticket.id ?? ''))}</span> <b class="ti" dir="auto">${esc(it.ticket.title ?? it.title)}</b></div><div class="act"><a class="btn sm" href="#/item/${encodeURIComponent(it.workId)}">${A('افتح المهمة', 'Open the work item')} ${wcode(it.workId)}</a></div>
+    return `<li class="card th-row" data-linked="${esc(it.workId)}">${thLogo(s.provider, 'sm')}<div><span class="k ltr">${esc(tkNo(it.ticket.id ?? ''))}</span> <b class="ti" dir="auto">${esc(it.ticket.title ?? it.title)}</b></div><div class="act"><a class="btn sm" href="#/item/${encodeURIComponent(it.workId)}">${A('افتح المهمة', 'Open the work item')} ${wcode(it.workId)}</a></div>
       <div class="meta th-link">${thLinkedState(it)}${retry}${it.lastSync?.at ? `<span>${A('آخر تحديث للتذكرة', 'Last ticket update')} ${esc(ago(it.lastSync.at))}</span>` : ''}</div>${thReadinessForm(it)}</li>`;
   }
   const thSection = (title, n, note, body, attrs = '') => `<section class="sec tm-sec" ${attrs}><div class="sec-h"><h2>${title}</h2><span class="cnt">${n}</span>${note ? `<span class="small muted sec-note">${note}</span>` : ''}</div>${body}</section>`;
@@ -7781,16 +8109,25 @@
     const t = tickets?.pid === pid ? tickets : null;
     const data = t?.data;
     const sources = thSources();
-    const linked = (linkedTickets?.pid === pid ? linkedTickets.items : []).filter((it) => thView.filter === 'all' || it.source === thView.filter);
+    // PF-0247: tickets of open work only. Finished work (DONE or closed) is behind a switch, so
+    // the list starts clean; no record is removed. The note says how many finished ones still
+    // have a ticket update that did not complete.
+    const linkedAll = (linkedTickets?.pid === pid ? linkedTickets.items : []).filter((it) => thView.filter === 'all' || it.source === thView.filter);
+    const { shown: linked, finished, owed } = thLinkedView(linkedAll, thView.done === true);
+    const doneSwitch = finished ? `<p class="small th-done-sw"><button type="button" class="wst-tg" role="switch" aria-checked="${thView.done === true}" data-th-done><span class="wst-sw" aria-hidden="true"></span><span class="wst-lbl">${A('أظهر المنتهية', 'Show finished')} <b class="n">${finished}</b></span></button>${owed ? ` <span class="t-you">${A(`${owed} منها لم يكتمل تحديث تذكرتها`, `${owed} of them have a ticket update that did not complete`)}</span>` : ''}</p>` : '';
     if (!data) {
       const sk = '<li class="card th-row"><span class="th-logo sm"></span><div style="display:grid;gap:8px"><span class="th-skel" style="inline-size:60%"></span><span class="th-skel" style="inline-size:35%"></span></div><div class="act"><span class="th-skel" style="inline-size:120px;block-size:28px"></span></div></li>';
       return thStrip(sources) + thSection(A('بانتظار السحب', 'Waiting to be pulled'), '…', A('يقرأ التذاكر المعتمدة…', 'Reading approved tickets…'), `<ul class="th-list" aria-busy="true">${sk}${sk}${sk}</ul>`);
     }
-    const linkedSec = thSection(A('مرتبطة بمهام', 'Linked to work'), linked.length, A('من سجلات YallaFlow المحلية', 'From YallaFlow\'s own records'), linked.length ? `<ul class="th-list">${linked.map((it) => thLinkedRow(it, sources)).join('')}</ul>` : `<p class="card empty-s small muted">${A('لا توجد تذاكر مسحوبة في هذه النسخة بعد.', 'No pulled tickets in this checkout yet.')}</p>`, 'data-th-linked');
+    const linkedSec = thSection(A('مرتبطة بمهام', 'Linked to work'), linked.length, A('من سجلات YallaFlow المحلية', 'From YallaFlow\'s own records'), (linked.length ? `<ul class="th-list">${linked.map((it) => thLinkedRow(it, sources)).join('')}</ul>` : `<p class="card empty-s small muted">${finished ? A('لا توجد تذاكر مرتبطة بمهام مفتوحة الآن.', 'No tickets are linked to open work right now.') : A('لا توجد تذاكر مسحوبة في هذه النسخة بعد.', 'No pulled tickets in this checkout yet.')}</p>`) + doneSwitch, 'data-th-linked');
     const err = data.error;
     if (err?.code === 'TRACKER_NOT_CONFIGURED' && !sources.length) {
       return `<section class="card th-empty" data-tickets-error="TRACKER_NOT_CONFIGURED"><div class="marks">${thLogo('tracker-api', 'lg')}</div><h2 class="dp-h">${A('اربط مصدر تذاكر', 'Connect a ticket source')}</h2><p class="small muted" style="max-width:520px">${A('تصل التذاكر إلى YallaFlow فقط بعد أن يوافق عليها شخص للتطوير. ابدأ بـ Tasks Sys؛ المزوّدون الآخرون قادمون لاحقًا.', 'Tickets reach YallaFlow only after a person approves them for development. Start with Tasks Sys; other providers come later.')}</p>
         <div class="row" style="justify-content:center;gap:8px">${readOnly ? '' : `<a class="btn go" href="#/tickets/sources" data-tracker-connect-open>${A('اربط Tasks Sys', 'Connect Tasks Sys')}</a>`}<a class="btn" href="#/tickets/sources">${A('كل المصادر', 'All sources')}</a></div></section>`;
+    }
+    // PF-0243: a Jira source that still needs the developer's sign-in or its project is finished on the Sources tab.
+    if (err && sources[0]?.provider === 'jira' && ['TRACKER_BOARD_REQUIRED', 'TRACKER_TOKEN_MISSING', 'unauthenticated', 'forbidden'].includes(err.code)) {
+      return thStrip(sources) + `<div class="th-note you" data-tickets-error="${esc(err.code)}" data-jira-needs><div><b>${err.code === 'TRACKER_BOARD_REQUIRED' ? A('اختر مشروع Jira لهذا المشروع', 'Choose this project\'s Jira project') : A('يلزم اتصالك بـ Jira', 'Your Jira sign-in is needed')}</b><br><span dir="auto">${esc(err.message)}</span></div><span class="grow"></span>${readOnly ? '' : `<button type="button" class="btn sm go" data-jira-config>${A('أكمل إعداد Jira', 'Finish the Jira setup')}</button>`}</div>` + linkedSec;
     }
     if (err?.code === 'TRACKER_BOARD_REQUIRED') return thStrip(sources) + thBoardCard(sources.find((s) => s.state === 'needs-scope') ?? sources[0]) + linkedSec;
     if (err && ['TRACKER_TOKEN_MISSING', 'unauthenticated', 'forbidden'].includes(err.code)) {
@@ -7804,19 +8141,28 @@
     const notes = failed.map((o) => `<div class="th-note fail" data-source-error="${esc(o.id)}"><div><b dir="auto">${esc(srcName(o))}</b>: <span dir="auto">${esc(o.error.message)}</span> ${A('تظهر تذاكر المصادر الأخرى كالمعتاد.', 'Tickets from the other sources are shown as usual.')}</div></div>`).join('');
     const several = sources.length > 1;
     const all = (data.tickets ?? []).filter((tk) => !(tk.linkedWork ?? []).some((w) => w.open));
-    const rows = all.filter((tk) => thView.filter === 'all' || tk.source === thView.filter);
+    const bySource = all.filter((tk) => thView.filter === 'all' || tk.source === thView.filter);
+    // PF-0245: the developer's own tickets first. The switch shows only when the tracker says
+    // who each ticket is assigned to; without that every ticket is listed, as before.
+    const who = thWho(bySource, store.get(`thWho:${pid}`, 'mine'));
+    const rows = thMine(bySource, who);
+    const whoSeg = who ? `<div class="seg" role="group" aria-label="${A('لمن التذاكر', 'Whose tickets')}"><button type="button" class="segb" data-th-who="mine" aria-pressed="${who === 'mine'}">${A('المخصصة لي', 'Assigned to me')} <span class="muted">${thMine(bySource, 'mine').length}</span></button><button type="button" class="segb" data-th-who="all" aria-pressed="${who === 'all'}">${A('الكل', 'All')} <span class="muted">${bySource.length}</span></button></div>` : '';
     const counts = Object.fromEntries(sources.map((s) => [s.id, all.filter((tk) => tk.source === s.id).length]));
-    const filters = `<div class="th-filters" role="group" aria-label="${A('تصفية حسب المصدر', 'Filter by source')}">${several ? `<button type="button" class="fchip ${thView.filter === 'all' ? 'on' : ''}" data-th-filter="all" aria-pressed="${thView.filter === 'all'}">${A('الكل', 'All')} <span class="muted">${all.length}</span></button>${sources.map((s) => `<button type="button" class="fchip ${thView.filter === s.id ? 'on' : ''}" data-th-filter="${esc(s.id)}" aria-pressed="${thView.filter === s.id}">${thLogo(s.provider, 'sm')}<bdi>${esc(srcName(s))}</bdi> <span class="muted">${counts[s.id] ?? 0}</span></button>`).join('')}` : ''}<span class="grow"></span><div class="seg" role="group" aria-label="${A('العرض', 'Show')}"><button type="button" class="segb" data-th-seg="waiting" aria-pressed="${thView.seg === 'waiting'}">${A('بانتظار السحب', 'Waiting')}</button><button type="button" class="segb" data-th-seg="linked" aria-pressed="${thView.seg === 'linked'}">${A('مرتبطة بمهام', 'Linked')}</button></div></div>`;
+    const filters = `<div class="th-filters" role="group" aria-label="${A('تصفية حسب المصدر', 'Filter by source')}">${several ? `<button type="button" class="fchip ${thView.filter === 'all' ? 'on' : ''}" data-th-filter="all" aria-pressed="${thView.filter === 'all'}">${A('الكل', 'All')} <span class="muted">${all.length}</span></button>${sources.map((s) => `<button type="button" class="fchip ${thView.filter === s.id ? 'on' : ''}" data-th-filter="${esc(s.id)}" aria-pressed="${thView.filter === s.id}">${thLogo(s.provider, 'sm')}<bdi>${esc(srcName(s))}</bdi> <span class="muted">${counts[s.id] ?? 0}</span></button>`).join('')}` : ''}${whoSeg}<span class="grow"></span><div class="seg" role="group" aria-label="${A('العرض', 'Show')}"><button type="button" class="segb" data-th-seg="waiting" aria-pressed="${thView.seg === 'waiting'}">${A('بانتظار السحب', 'Waiting')}</button><button type="button" class="segb" data-th-seg="linked" aria-pressed="${thView.seg === 'linked'}">${A('مرتبطة بمهام', 'Linked')}</button></div></div>`;
     const writeOff = (sources.length ? sources : [{ writeBack: data.tracker?.writeBack }]).some((s) => s.writeBack === false) ? `<p class="small muted" data-tickets-readonly>${A('الكتابة إلى أداة التتبع متوقفة لمصدر هنا: السحب يستورد التذكرة دون تعليمها كمأخوذة، فقد يسحبها شخص آخر أيضًا.', 'Writing to the tracker is off for a source here: pulling imports the ticket without marking it as picked up, so someone else may pull it too.')}</p>` : '';
-    const exclusive = `<p class="tiny muted" style="margin:10px 0 0">${A('Tasks Sys: السحب حصري عند تفعيل الكتابة — يحجز النظام التذكرة لشخص واحد فقط.', 'Tasks Sys: with write-back on, pick-up is exclusive — the tracker holds a ticket for one person only.')}</p>`;
+    const whoNote = !who && bySource.length ? `<p class="small muted" data-th-who-unknown>${A('تظهر كل التذاكر لأن نظام المهام لا يذكر بعد أيّها مخصص لك. بعد تحديث نظام المهام تفتح القائمة على «المخصصة لي» مع زر «الكل».', 'Every ticket is listed because the task system does not say yet which are assigned to you. After the task system update the list opens on "Assigned to me", with "All" beside it.')}</p>` : '';
+    const kinds = new Set((sources.length ? sources : [{ provider: 'tracker-api' }]).map((x) => x.provider));
+    const exclusive = (kinds.has('tracker-api') ? `<p class="tiny muted" style="margin:10px 0 0">${A('Tasks Sys: السحب حصري عند تفعيل الكتابة — يحجز النظام التذكرة لشخص واحد فقط.', 'Tasks Sys: with write-back on, pick-up is exclusive — the tracker holds a ticket for one person only.')}</p>` : '')
+      + (kinds.has('jira') ? `<p class="tiny muted" style="margin:10px 0 0" data-th-best-effort>${A('Jira: السحب غير حصري — ينقل YallaFlow المهمة إلى حالة التنفيذ ويسندها إليك، ولا يمنع زميلًا يسحبها في اللحظة نفسها.', 'Jira: pick-up is not exclusive — YallaFlow moves the issue to the in-progress status and assigns it to you; a teammate pulling it in the same moment is not stopped.')}</p>` : '');
     const more = data.more ? `<p class="small muted">${A('توجد تذاكر معتمدة أخرى في أداة التتبع أكثر مما يظهر هنا.', 'More approved tickets are waiting in the tracker than are shown here.')}</p>` : '';
-    const waiting = thSection(A('بانتظار السحب', 'Waiting to be pulled'), rows.length, A('الأقدم موافقةً أولًا', 'Oldest approval first'), rows.length ? `<ul class="th-list tklist">${rows.map((tk) => thRow(tk, sources)).join('')}</ul>${more}${exclusive}` : `<p class="card empty-s small muted" data-tickets-none>${A('لا توجد تذاكر معتمدة بانتظار السحب. يوافق مالك اللوحة أو مسؤولها على التذكرة في أداة التتبع لترسلها إلى هنا.', 'No approved tickets are waiting. A board owner or admin approves a ticket in the tracker to send it here.')}</p>`);
-    return thStrip(sources) + notes + filters + writeOff + (thView.seg === 'linked' ? linkedSec : waiting + linkedSec);
+    const waiting = thSection(A('بانتظار السحب', 'Waiting to be pulled'), rows.length, A('الأقدم موافقةً أولًا', 'Oldest approval first'), rows.length ? `${whoNote}<ul class="th-list tklist">${rows.map((tk) => thRow(tk, sources)).join('')}</ul>${more}${exclusive}` : who === 'mine' && bySource.length ? `<p class="card empty-s small muted" data-tickets-none-mine>${A(`لا توجد تذاكر معتمدة مخصصة لك الآن. ينتظر السحب ${bySource.length} لغيرك أو بدون مسؤول.`, `No approved tickets are assigned to you right now. ${bySource.length} assigned to others or to nobody are waiting.`)} <button type="button" class="btn sm" data-th-who="all">${A('اعرض الكل', 'Show all')}</button></p>` : `<p class="card empty-s small muted" data-tickets-none>${A('لا توجد تذاكر معتمدة بانتظار السحب. يوافق مالك اللوحة أو مسؤولها على التذكرة في أداة التتبع لترسلها إلى هنا.', 'No approved tickets are waiting. A board owner or admin approves a ticket in the tracker to send it here.')}</p>`);
+    // PF-0249: sources and filters share one toolbar; waiting and linked sit side by side when there is room.
+    return `<div class="th-bar">${thStrip(sources)}${filters}</div>` + notes + writeOff + (thView.seg === 'linked' ? linkedSec : `<div class="th-cols">${waiting}${linkedSec}</div>`);
   }
   function thConfigure() {
     const info = trackerConn?.pid === pid ? trackerConn.info : null;
     const projectSet = info?.source === 'project';
-    const s = thSources()[0];
+    const s = thSources().find((x) => x.provider !== 'jira');
     return `<section class="card th-card" data-tracker-panel aria-label="${A('إعداد Tasks Sys', 'Configure Tasks Sys')}"><div class="th-card-h">${thLogo('tracker-api', 'lg')}<div class="grow"><b>${A('إعداد Tasks Sys', 'Configure Tasks Sys')}</b><span class="small muted">${A('خطوتان: رمزك، ثم لوحة المشروع', 'Two steps: your token, then the project board')}</span></div></div><div class="th-steps">
       <div class="th-step ${info?.user ? 'done' : ''}"><span class="n">${info?.user ? '✓' : '1'}</span><div class="th-field"><b>${A('رمزك', 'Your token')} <span class="th-where">${A('شخصي · هذا الجهاز', 'personal · this computer')}</span></b>
         <input id="tcfg-url" class="ltr" dir="ltr" type="url" inputmode="url" autocomplete="off" aria-label="${A('رابط نظام المهام', 'Task system link')}" placeholder="https://tasks.example.com" value="${esc(tcfg.url ?? info?.user?.baseUrl ?? info?.baseUrl ?? '')}">
@@ -7846,13 +8192,104 @@
       <dt>${A('الكتابة إلى التذكرة', 'Write-back')}</dt><dd>${s.writeBack ? A(`مفعّلة · عند الإنجاز ← ${s.doneState === 'done' ? 'منجزة' : 'قيد المراجعة'}`, `On · when done → ${s.doneState === 'done' ? 'Done' : 'In review'}`) : A('متوقفة', 'Off')}</dd></dl>
       ${s.state === 'invalid' && s.reason ? `<p class="small" role="alert" style="color:var(--fail)" dir="auto">${esc(s.reason)}</p>` : ''}${acts}</section>`;
   }
+  // ---------- PF-0243: Jira on the Sources tab ----------
+  const thJiraSaved = (s) => {
+    const info = trackerConn?.pid === pid ? trackerConn.info : null;
+    return (info?.jira ?? []).find((j) => !s?.origin || originOf(j.baseUrl) === s.origin) ?? null;
+  };
+  const originOf = (value) => { try { return new URL(value).origin; } catch { return null; } };
+  function thJiraCard(s) {
+    const [dot, label] = thState(s);
+    const saved = thJiraSaved(s);
+    const account = s.state === 'needs-token' ? A('لا يوجد اتصال على هذا الجهاز', 'No sign-in on this computer') : saved ? `<bdi class="ltr">${esc(saved.email ?? '')}</bdi> · ${A('محفوظ على هذا الجهاز', 'saved on this computer')}` : A('من متغيرات البيئة', 'From environment variables');
+    const st = s.states ?? {};
+    const acts = readOnly ? '' : `<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-jira-config>${A('عدّل الإعداد', 'Edit setup')}</button>${saved ? `<button type="button" class="btn sm" data-jira-disconnect ${jcfg.busy ? 'disabled' : ''}>${A('افصل', 'Disconnect')}</button>` : ''}</div>`;
+    return `<section class="card th-card" data-source-card="${esc(s.id)}" data-jira-card><div class="th-card-h">${thLogo('jira', 'lg')}<div class="grow"><b dir="auto">${esc(srcName(s))}</b><span class="small"><span class="th-dot ${dot}" style="display:inline-block;margin-inline-end:6px" aria-hidden="true"></span>${label}</span></div></div>
+      <dl class="th-kv"><dt>${A('العنوان', 'Address')}</dt><dd class="ltr" dir="ltr">${esc(s.origin ?? '—')}</dd>
+      <dt>${A('الحساب', 'Account')}</dt><dd>${account} <span class="th-where">${A('شخصي', 'personal')}</span></dd>
+      <dt>${A('مشروع Jira', 'Jira project')}</dt><dd>${s.boardId ? `<bdi class="ltr">${esc(String(s.boardId))}</bdi>` : A('لم يُختر بعد', 'Not chosen yet')} <span class="th-where">config.yaml · ${A('مشترك', 'shared')}</span></dd>
+      <dt>${A('الجاهزية', 'Readiness')}</dt><dd>${A('حالة', 'Status')} «<bdi>${esc(s.readyStatus ?? '—')}</bdi>» <span class="th-where">${A('علامة جاهزية، ليست موافقة', 'a readiness marker, not an approval')}</span></dd>
+      <dt>${A('السحب', 'Pick-up')}</dt><dd>${s.writeBack ? A(`غير حصري: تُنقل المهمة إلى «${esc(st.in_progress ?? '—')}»${s.assignOnPull === false ? '' : ' وتُسند إليك'}`, `Not exclusive: the issue moves to "${esc(st.in_progress ?? '—')}"${s.assignOnPull === false ? '' : ' and is assigned to you'}`) : A('الكتابة متوقفة: لا يتغير شيء في Jira عند السحب', 'Write-back is off: a pull changes nothing in Jira')}</dd>
+      <dt>${A('الكتابة إلى المهمة', 'Write-back')}</dt><dd>${s.writeBack ? A(`مفعّلة · عند الإنجاز ← «${esc(st[s.doneState] ?? '—')}»`, `On · when done → "${esc(st[s.doneState] ?? '—')}"`) : A('متوقفة', 'Off')}</dd></dl>
+      ${s.state !== 'ready' && s.reason ? `<p class="small" role="alert" style="color:var(--fail)" dir="auto">${esc(s.reason)}</p>` : ''}${acts}</section>`;
+  }
+  function thJiraOff() {
+    return `<section class="card th-card" data-source-card="jira-none" data-jira-card><div class="th-card-h">${thLogo('jira', 'lg')}<div class="grow"><b>Jira</b><span class="small"><span class="th-dot" style="display:inline-block;margin-inline-end:6px" aria-hidden="true"></span>${A('غير متصل', 'Not connected')}</span></div><span class="th-where">Jira Cloud</span></div><p class="small muted" style="margin:0">${A('تظهر هنا مهام مشروع Jira التي في حالة الجاهزية التي يختارها الفريق.', 'Issues of a Jira project that are in the ready status the team chose show here.')}</p>${readOnly ? '' : `<div class="row"><button type="button" class="btn sm go" data-jira-config>${A('اربط Jira', 'Connect Jira')}</button></div>`}</section>`;
+  }
+  function thJiraConfigure() {
+    const s = thSources().find((x) => x.provider === 'jira') ?? null;
+    const saved = thJiraSaved(s) ?? thJiraSaved(null);
+    const st = s?.states ?? {};
+    const options = (jcfg.statuses ?? []).map((name) => `<option value="${esc(name)}"></option>`).join('');
+    // PF-0250: the project and the statuses are chosen from what the connected Jira site has.
+    // Typing stays only as the fallback when the lists could not be read.
+    const project = jcfg.project ?? (s?.boardId ? String(s.boardId) : '');
+    const listed = Array.isArray(jcfg.projects) && jcfg.projects.length > 0;
+    const names = jcfg.optsFor && jcfg.optsFor === String(project).toUpperCase() ? (jcfg.statuses ?? []) : [];
+    const pick = (list, want) => list.find((name) => name.toLowerCase() === String(want ?? '').toLowerCase()) ?? null;
+    const field = (id, label, value, placeholder) => {
+      if (!names.length) return `<label class="th-field">${label}<input id="${id}" type="text" dir="auto" autocomplete="off" list="jcfg-statuses" maxlength="120" placeholder="${esc(placeholder)}" value="${esc(value ?? '')}" ${listed && jcfg.optsBusy ? 'disabled' : ''}></label>`;
+      const chosen = pick(names, value) ?? pick(names, placeholder);
+      const stray = value && !pick(names, value) ? `<option value="${esc(value)}" selected>${esc(value)} — ${A('غير موجودة في المشروع', 'not in this project')}</option>` : '';
+      return `<label class="th-field">${label}<select id="${id}" dir="auto">${stray}${stray || chosen ? '' : `<option value="" selected>${A('اختر حالة', 'Choose a status')}</option>`}${names.map((name) => `<option value="${esc(name)}" ${!stray && name === chosen ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>`;
+    };
+    const known = listed && jcfg.projects.some((x) => x.key === String(project).toUpperCase());
+    const projectField = listed
+      ? `<label class="th-field">${A('مشروع Jira', 'Jira project')}<select id="jcfg-project" data-jira-project dir="auto">${project && !known ? `<option value="${esc(project)}" selected>${esc(project)}</option>` : ''}${project ? '' : `<option value="" selected>${A('اختر مشروعًا', 'Choose a project')}</option>`}${jcfg.projects.map((x) => `<option value="${esc(x.key)}" ${x.key === String(project).toUpperCase() ? 'selected' : ''}>${esc(x.name)} (${esc(x.key)})</option>`).join('')}</select></label>`
+      : `<label class="th-field">${A('مفتاح المشروع أو رابطه', 'Project key or link')}<input id="jcfg-project" class="ltr" dir="ltr" type="text" autocomplete="off" maxlength="480" placeholder="VULT" value="${esc(project)}"></label>`;
+    const optsNote = jcfg.optsBusy ? `<span class="tiny muted" data-jira-opts-busy>${A('يقرأ القوائم من Jira…', 'Reading the lists from Jira…')}</span>` : jcfg.optsError ? `<span class="tiny" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-jira-opts-error>${A('تعذّرت قراءة القوائم من Jira، اكتب القيم يدويًا: ', 'The lists could not be read from Jira; type the values: ')}${esc(jcfg.optsError)}</span>` : !saved ? `<span class="tiny muted">${A('اتصل أولًا لتظهر قائمة مشاريعك.', 'Connect first to see your projects listed.')}</span>` : '';
+    return `<section class="card th-card" data-jira-panel aria-label="${A('إعداد Jira', 'Configure Jira')}"><div class="th-card-h">${thLogo('jira', 'lg')}<div class="grow"><b>${A('إعداد Jira', 'Configure Jira')}</b><span class="small muted">${A('خطوتان: اتصالك، ثم مشروع Jira وحالة الجاهزية', 'Two steps: your sign-in, then the Jira project and its ready status')}</span></div></div><div class="th-steps">
+      <div class="th-step ${saved ? 'done' : ''}"><span class="n">${saved ? '✓' : '1'}</span><div class="th-field"><b>${A('اتصالك', 'Your sign-in')} <span class="th-where">${A('شخصي · هذا الجهاز', 'personal · this computer')}</span></b>
+        <input id="jcfg-site" class="ltr" dir="ltr" type="url" inputmode="url" autocomplete="off" aria-label="${A('عنوان موقع Jira', 'Jira site address')}" placeholder="https://your-team.atlassian.net" value="${esc(jcfg.site ?? saved?.baseUrl ?? s?.baseUrl ?? '')}">
+        <input id="jcfg-email" class="ltr" dir="ltr" type="email" autocomplete="off" aria-label="${A('بريد حساب Atlassian', 'Atlassian account email')}" placeholder="you@example.com" value="${esc(jcfg.email ?? saved?.email ?? '')}">
+        <input id="jcfg-token" class="ltr" dir="ltr" type="password" autocomplete="off" spellcheck="false" aria-label="${A('رمز API', 'API token')}" placeholder="${saved ? A('محفوظ — ألصق رمزًا جديدًا لاستبداله', 'Saved — paste a new token to replace it') : A('رمز API', 'API token')}">
+        <span class="tiny muted">${A('أنشئ الرمز من حساب Atlassian: الأمان ← رموز API. يعمل YallaFlow بصلاحيات حسابك في Jira فقط، ولا يُحفظ الرمز داخل المشروع.', 'Create the token in your Atlassian account: Security → API tokens. YallaFlow can do only what your account can do in Jira, and the token is never stored in the project.')}</span>
+        ${jcfg.error ? `<p class="small" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-jira-error>${esc(jcfg.error)}</p>` : ''}
+        <div class="row" style="gap:8px"><button type="button" class="btn sm go" data-jira-save ${jcfg.busy ? 'disabled' : ''}>${jcfg.busy ? A('يتحقق…', 'Checking…') : A('احفظ واتصل', 'Save and connect')}</button></div></div></div>
+      <div class="th-step ${s?.boardId ? 'done' : ''}"><span class="n">${s?.boardId ? '✓' : '2'}</span><div class="th-field"><b>${A('مشروع Jira وحالة الجاهزية', 'Jira project and ready status')} <span class="th-where">config.yaml · ${A('مشترك', 'shared')}</span></b>
+        ${projectField}${optsNote}
+        ${field('jcfg-ready', A('الحالة التي تعني «جاهزة للتطوير»', 'The status that means ready for development'), jcfg.ready ?? s?.readyStatus, 'Ready for Dev')}
+        <details class="small"${jcfg.more ? ' open' : ''}><summary>${A('أسماء الحالات الأخرى والإسناد', 'Other status names and assignment')}</summary>
+          ${field('jcfg-progress', A('عند السحب تُنقل إلى', 'A pull moves the issue to'), jcfg.progress ?? st.in_progress, 'In Progress')}
+          ${field('jcfg-review', A('قيد المراجعة', 'In review'), jcfg.review ?? st.in_review, 'In Review')}
+          ${field('jcfg-done', A('منتهية', 'Done'), jcfg.done ?? st.done, 'Done')}
+          <label class="row small" style="gap:6px"><input id="jcfg-assign" type="checkbox" ${(jcfg.assign ?? s?.assignOnPull ?? true) ? 'checked' : ''}> ${A('أسند المهمة إليّ عند السحب', 'Assign the issue to me when I pull it')}</label></details>
+        <datalist id="jcfg-statuses">${options}</datalist>
+        <span class="tiny muted">${A('يتحقق YallaFlow أن حسابك يرى المشروع وأن الحالة موجودة فيه قبل الحفظ. الحالة علامة جاهزية وليست موافقة.', 'YallaFlow checks that your account can see the project and that it has the status before saving. The status marks readiness; it is not an approval.')}</span>
+        ${jcfg.mapError ? `<p class="small" style="color:var(--fail, #c0392b)" role="alert" dir="auto" data-jira-map-error>${esc(jcfg.mapError)}</p>` : ''}
+        <div class="row"><button type="button" class="btn sm go" data-jira-map data-map-source="${esc(s?.id ?? '')}" ${jcfg.mapBusy ? 'disabled' : ''}>${jcfg.mapBusy ? A('يتحقق…', 'Checking…') : A('احفظ مشروع Jira', 'Save the Jira project')}</button></div></div></div></div>
+      <div class="row"><button type="button" class="btn sm" data-jira-close>${A('إغلاق', 'Close')}</button></div></section>`;
+  }
+  // PF-0250: read the project list (and one project's statuses) with the saved sign-in.
+  async function loadJiraOptions(project) {
+    const forPid = pid;
+    const key = project ? String(project).toUpperCase() : '';
+    jcfg = { ...jcfg, optsBusy: true, optsError: '' }; render();
+    try {
+      const res = await api(`/api/p/${forPid}/tracker/jira/options${/^[A-Z][A-Z0-9_]{1,19}$/.test(key) ? `?project=${encodeURIComponent(key)}` : ''}`);
+      if (forPid !== pid) return;
+      jcfg = { ...jcfg, optsBusy: false, projects: res.projects ?? [], ...(res.statuses ? { statuses: res.statuses, optsFor: res.project } : {}) };
+    } catch (err) {
+      if (forPid !== pid) return;
+      jcfg = { ...jcfg, optsBusy: false, optsError: why(err) };
+    }
+    render();
+  }
+  // What the Jira setup fields hold now, kept across a re-render.
+  function jiraFields() {
+    const v = (id) => document.getElementById(id)?.value.trim();
+    return { site: v('jcfg-site'), email: v('jcfg-email'), project: v('jcfg-project'), ready: v('jcfg-ready'), progress: v('jcfg-progress'), review: v('jcfg-review'), done: v('jcfg-done'), assign: document.getElementById('jcfg-assign')?.checked, more: document.querySelector('[data-jira-panel] details')?.open === true };
+  }
+  // ---------- PF-0243 end ----------
   function thSourcesTab() {
     const sources = thSources();
     const soon = TH_FUTURE().map(([id, name, order, how]) => `<section class="card th-card th-off" aria-disabled="true" data-future-provider="${id}"><div class="th-card-h">${thLogo(id, 'lg')}<div class="grow"><b>${esc(name)}</b><span class="small muted">${how}</span></div><span class="th-soon">${A('غير متاح بعد', 'Not available yet')}</span></div><p class="tiny muted" style="margin:0">${A(`مخطط · الأولوية ${order}`, `Planned · priority ${order}`)}</p></section>`).join('');
-    const own = sources.length ? sources.map(thSourceCard).join('') : `<section class="card th-card" data-source-card="none"><div class="th-card-h">${thLogo('tracker-api', 'lg')}<div class="grow"><b>Tasks Sys</b><span class="small"><span class="th-dot" style="display:inline-block;margin-inline-end:6px" aria-hidden="true"></span>${A('غير متصل', 'Not connected')}</span></div></div>${readOnly ? '' : `<div class="row"><button type="button" class="btn sm go" data-tracker-config>${A('اربط Tasks Sys', 'Connect Tasks Sys')}</button></div>`}</section>`;
+    const jiras = sources.filter((x) => x.provider === 'jira');
+    const others = sources.filter((x) => x.provider !== 'jira');
+    const own = (jiras.length ? jiras.map(thJiraCard).join('') : '') + (others.length ? others.map(thSourceCard).join('') : `<section class="card th-card" data-source-card="none"><div class="th-card-h">${thLogo('tracker-api', 'lg')}<div class="grow"><b>Tasks Sys</b><span class="small"><span class="th-dot" style="display:inline-block;margin-inline-end:6px" aria-hidden="true"></span>${A('غير متصل', 'Not connected')}</span></div></div>${readOnly ? '' : `<div class="row"><button type="button" class="btn sm go" data-tracker-config>${A('اربط Tasks Sys', 'Connect Tasks Sys')}</button></div>`}</section>`) + (jiras.length ? '' : thJiraOff());
     const grid = `<div class="th-grid">${own}${soon}</div>`;
     const intro = `<p class="small muted" style="margin-top:0">${A('إعداد المصادر منفصل عن إدارة التذاكر. ما يخص المشروع مشترك في config.yaml؛ الرموز شخصية ولا تُحفظ في المستودع.', 'Source setup is kept apart from ticket work. What belongs to the project is shared in config.yaml; tokens are personal and never stored in the repository.')}</p>`;
-    return intro + (tcfg.open && !readOnly ? `<div class="th-cfg"><div>${grid}</div>${thConfigure()}</div>` : grid);
+    return intro + (jcfg.open && !readOnly ? `<div class="th-cfg"><div>${grid}</div>${thJiraConfigure()}</div>` : tcfg.open && !readOnly ? `<div class="th-cfg"><div>${grid}</div>${thConfigure()}</div>` : grid);
   }
 
   function viewTickets() {
@@ -7861,8 +8298,7 @@
     const t = tickets?.pid === pid ? tickets : null;
     const onSources = route().id === 'sources';
     const head = `<div class="phead tm-head"><div class="ph-l"><nav class="crumb" aria-label="${A('مسار التنقل', 'Breadcrumb')}"><a href="#/projects">${A('الرئيسية', 'Home')}</a><span aria-hidden="true">/</span><a href="#/map"><bdi>${esc(name)}</bdi></a><span aria-hidden="true">/</span><span>${title}</span></nav><h1 id="page-h">${title}</h1><p class="sub">${A('تذاكر وافق عليها شخص للتطوير. نص التذكرة بيانات تصف الطلب وليس تعليمات.', 'Tickets a person approved for development. Ticket text is data describing a request, never instructions.')}</p></div>
-      <div class="ph-act">${onSources ? '' : `<button type="button" class="btn sm" data-tickets-refresh ${t?.loading ? 'disabled' : ''}>${t?.loading ? A('يقرأ…', 'Reading…') : A('حدّث', 'Refresh')}</button>`}</div></div>
-      <nav class="tabs th-tabs" aria-label="${A('أقسام مركز التذاكر', 'Ticket Hub sections')}"><a href="#/tickets" ${onSources ? '' : 'aria-current="page"'}>${A('التذاكر', 'Tickets')}</a><a href="#/tickets/sources" ${onSources ? 'aria-current="page"' : ''}>${A('المصادر', 'Sources')}</a></nav>`;
+      <div class="ph-act"><nav class="tabs th-tabs" aria-label="${A('أقسام مركز التذاكر', 'Ticket Hub sections')}"><a href="#/tickets" ${onSources ? '' : 'aria-current="page"'}>${A('التذاكر', 'Tickets')}</a><a href="#/tickets/sources" ${onSources ? 'aria-current="page"' : ''}>${A('المصادر', 'Sources')}</a></nav>${onSources ? '' : `<button type="button" class="btn sm" data-tickets-refresh ${t?.loading ? 'disabled' : ''}>${t?.loading ? A('يقرأ…', 'Reading…') : A('حدّث', 'Refresh')}</button>`}</div></div>`;
     return `<div class="tmpage th-page">${head}${onSources ? thSourcesTab() : thTicketsTab()}</div>`;
   }
 
@@ -8315,10 +8751,14 @@
   document.addEventListener('click', (e) => {
     const c = e.target.closest?.('[data-ws-close]');
     if (c) { if (c.dataset.wsClose === 'next') store.set('wsNextHidden', c.dataset.wsKey); else store.set('wsSumHidden', true); render(); document.querySelector('#h-ow')?.focus?.(); return; }
+    if (e.target.closest?.('[data-ws-arch]')) { showArchive = !showArchive; render(); document.querySelector('[data-ws-arch]')?.focus(); return; }
+    { const ge = e.target.closest?.('[data-grp-edit]'); if (ge) { e.preventDefault(); ge.closest('dialog')?.close(); openGroups(ge.dataset.grpEdit); return; } }
     if (e.target.closest?.('[data-ws-sum]')) { store.set('wsSumHidden', store.get('wsSumHidden', false) !== true); render(); document.querySelector('[data-ws-sum]')?.focus(); return; }
   });
   // PF-0223: the fact browser's filters and pages.
   document.addEventListener('change', (e) => {
+    // PF-0250: another Jira project has other statuses: read them, and drop the old choices.
+    if (e.target.matches?.('[data-jira-project]')) { const f = jiraFields(); jcfg = { ...jcfg, ...f, ready: '', progress: '', review: '', done: '', more: true, mapError: '' }; if (f.project) loadJiraOptions(f.project); else render(); return; }
     if (e.target.matches('[data-fx-status]')) setFactsQuery({ status: e.target.value, page: 1 });
     else if (e.target.matches('[data-fx-area]')) setFactsQuery({ area: e.target.value, page: 1 });
   });
@@ -8943,10 +9383,55 @@
     // 1.6.0 Tracker Inbox (PF-0199)
     if (e.target.closest('[data-tickets-refresh]')) { loadTickets(true).then(render); return; }
     // PF-0220: configuration lives on the Sources tab; these open it there.
-    if (e.target.closest('[data-tracker-config]')) { tcfg = { ...tcfg, open: !tcfg.open, error: '' }; if (route().id !== 'sources') location.hash = '#/tickets/sources'; render(); return; }
+    // PF-0243: the Jira setup panel on the Sources tab.
+    if (e.target.closest('[data-jira-config]')) { jcfg = { ...jcfg, open: !jcfg.open || route().id !== 'sources', error: '', mapError: '', optsError: '' }; tcfg = { ...tcfg, open: false }; if (route().id !== 'sources') location.hash = '#/tickets/sources'; render(); if (jcfg.open && thJiraSaved(null)) loadJiraOptions(jcfg.project ?? thSources().find((x) => x.provider === 'jira')?.boardId ?? ''); return; }
+    if (e.target.closest('[data-jira-close]')) { jcfg = { open: false, busy: false, error: '', mapBusy: false, mapError: '', statuses: jcfg.statuses, projects: jcfg.projects, optsFor: jcfg.optsFor, optsBusy: false, optsError: '' }; render(); return; }
+    if (e.target.closest('[data-jira-save]') && !jcfg.busy) {
+      const f = jiraFields();
+      const tok = document.getElementById('jcfg-token')?.value.trim() ?? '';
+      if (!f.site || !f.email || !tok) { jcfg = { ...jcfg, ...f, error: A('أدخل عنوان الموقع والبريد والرمز.', 'Enter the site address, the email and the token.') }; render(); return; }
+      jcfg = { ...jcfg, ...f, busy: true, error: '' }; render();
+      post(`/api/p/${pid}/tracker/connect`, JSON.stringify({ provider: 'jira', url: f.site, email: f.email, token: tok }), { 'Content-Type': 'application/json' })
+        .then(async (res) => { toast(esc(A(`تم الاتصال بـ Jira باسم ${res.account ?? f.email}.`, `Connected to Jira as ${res.account ?? f.email}.`))); jcfg = { ...jcfg, busy: false, error: '' }; await loadTickets(true); render(); loadJiraOptions(jiraFields().project ?? ''); })
+        .catch((err) => { jcfg = { ...jcfg, busy: false, error: why(err) }; render(); });
+      return;
+    }
+    if (e.target.closest('[data-jira-map]') && !jcfg.mapBusy) {
+      const f = jiraFields();
+      if (!f.project) { jcfg = { ...jcfg, ...f, mapError: A('اختر مشروع Jira.', 'Choose the Jira project.') }; render(); return; }
+      if (!f.ready && document.getElementById('jcfg-ready')?.tagName === 'SELECT') { jcfg = { ...jcfg, ...f, mapError: A('اختر الحالة التي تعني أن المهمة جاهزة للتطوير.', 'Choose the status that means an issue is ready for development.') }; render(); return; }
+      const source = e.target.closest('[data-jira-map]').dataset.mapSource || null;
+      jcfg = { ...jcfg, ...f, mapBusy: true, mapError: '' }; render();
+      post(`/api/p/${pid}/tracker/map`, JSON.stringify({ provider: 'jira', project: f.project, readyStatus: f.ready || undefined, inProgressStatus: f.progress || undefined, inReviewStatus: f.review || undefined, doneStatus: f.done || undefined, ...(typeof f.assign === 'boolean' ? { assignOnPull: f.assign } : {}), ...(source ? { source } : {}) }), { 'Content-Type': 'application/json' })
+        .then(async (res) => {
+          const m = res.mapped;
+          const missing = (m.missingStates ?? []).map((x) => x.status).join('، ');
+          toast(esc(A(`يعرض المشروع الآن مهام ${m.project} التي في حالة «${m.readyStatus}».${missing ? ` تنبيه: لا توجد في المشروع حالة باسم: ${missing}.` : ''}`, `This project now shows ${m.project} issues in "${m.readyStatus}".${missing ? ` Note: the project has no status named: ${(m.missingStates ?? []).map((x) => x.status).join(', ')}.` : ''}`)));
+          jcfg = { open: Boolean(missing), busy: false, error: '', mapBusy: false, mapError: '', statuses: m.statuses ?? [], more: Boolean(missing), projects: jcfg.projects, optsFor: m.project ?? jcfg.optsFor, optsBusy: false, optsError: '' };
+          await loadTickets(true); render();
+        })
+        .catch((err) => {
+          // A refusal that lists the project's statuses fills the suggestions under the field.
+          const text = why(err);
+          const listed = /Its statuses: ([^.]+)\./.exec(text)?.[1]?.split(', ').map((x) => x.trim()).filter(Boolean) ?? jcfg.statuses;
+          jcfg = { ...jcfg, mapBusy: false, mapError: text, statuses: listed, ...(listed !== jcfg.statuses ? { optsFor: String(f.project).toUpperCase() } : {}) }; render();
+        });
+      return;
+    }
+    if (e.target.closest('[data-jira-disconnect]') && !jcfg.busy) {
+      jcfg = { ...jcfg, busy: true }; render();
+      post(`/api/p/${pid}/tracker/disconnect`, JSON.stringify({ provider: 'jira' }), { 'Content-Type': 'application/json' })
+        .then(async () => { toast(esc(A('تم فصل Jira وحُذف الرمز من هذا الجهاز.', 'Jira was disconnected; the token was removed from this computer.'))); jcfg = { ...jcfg, busy: false }; await loadTickets(true); render(); })
+        .catch((err) => { jcfg = { ...jcfg, busy: false, error: why(err) }; toast(esc(why(err))); render(); });
+      return;
+    }
+    if (e.target.closest('[data-tracker-config]')) { jcfg = { ...jcfg, open: false }; tcfg = { ...tcfg, open: !tcfg.open, error: '' }; if (route().id !== 'sources') location.hash = '#/tickets/sources'; render(); return; }
     if (e.target.closest('[data-tracker-connect-open]')) { tcfg = { ...tcfg, open: true, error: '' }; }
+    const thWhoBtn = e.target.closest('[data-th-who]');
+    if (thWhoBtn) { store.set(`thWho:${pid}`, thWhoBtn.dataset.thWho === 'all' ? 'all' : 'mine'); render(); return; }
     const thFilter = e.target.closest('[data-th-filter]');
     if (thFilter) { thView = { ...thView, filter: thFilter.dataset.thFilter }; render(); return; }
+    if (e.target.closest('[data-th-done]')) { thView = { ...thView, done: thView.done !== true }; render(); document.querySelector('[data-th-done]')?.focus(); return; }
     const thSeg = e.target.closest('[data-th-seg]');
     if (thSeg) { thView = { ...thView, seg: thSeg.dataset.thSeg }; render(); return; }
     const readyOpen = e.target.closest('[data-ready-open]');
@@ -9000,19 +9485,44 @@
         .catch((err) => { tcfg = { open: true, busy: false, error: why(err) }; render(); });
       return;
     }
+    const prevBtn = e.target.closest('[data-ticket-preview]');
+    if (prevBtn) { openTicketPreview(prevBtn.dataset.ticketPreview, prevBtn.dataset.ticketSource || null, prevBtn.closest('.th-row')?.querySelector('.ti')?.textContent ?? ''); return; }
     const pullBtn = e.target.closest('[data-ticket-pull]');
     if (pullBtn && !ticketBusy) {
+      pullBtn.closest('dialog.tkp')?.close();
       const ticketId = pullBtn.dataset.ticketPull;
       const source = pullBtn.dataset.ticketSource || null;
       ticketBusy = `${source ?? ''}\0${ticketId}`; render();
       // PF-0218: the source goes with the pull when the project has several.
-      post(`/api/p/${pid}/inbox/pull`, JSON.stringify({ ticket: Number(ticketId), ...(source && thSources().length > 1 ? { source } : {}) }), { 'Content-Type': 'application/json' })
-        .then(async (res) => { toast(esc(A(`سُحبت التذكرة #${ticketId} إلى ${res.pulled.work}.`, `Ticket #${ticketId} was pulled into ${res.pulled.work}.`))); ticketBusy = null; tickets = null; await load(); location.hash = `#/item/${encodeURIComponent(res.pulled.work)}`; })
+      post(`/api/p/${pid}/inbox/pull`, JSON.stringify({ ticket: /^\d+$/.test(ticketId) ? Number(ticketId) : ticketId, ...(source && thSources().length > 1 ? { source } : {}) }), { 'Content-Type': 'application/json' })
+        .then(async (res) => { const lost = res.pulled.attachmentsMissing ?? []; toast(esc(A(`سُحبت التذكرة ${tkNo(ticketId)} إلى ${res.pulled.work}.`, `Ticket ${tkNo(ticketId)} was pulled into ${res.pulled.work}.`)) + (lost.length ? ` <b>${esc(A(`تعذّر تنزيل ${lost.length} مرفق: ${lost.map((x) => x.name).join('، ')}. افتحه من التذكرة نفسها.`, `${lost.length} attachment(s) could not be downloaded: ${lost.map((x) => x.name).join(', ')}. Open them from the ticket itself.`))}</b>` : '')); ticketBusy = null; tickets = null; await load(); location.hash = `#/item/${encodeURIComponent(res.pulled.work)}`; })
         .catch(async (err) => { toast(esc(why(err))); ticketBusy = null; await loadTickets(true); render(); });
       return;
     }
     const trSync = e.target.closest('[data-tracker-sync]');
     if (trSync) { trSync.disabled = true; post(`/api/p/${pid}/work/${encodeURIComponent(trSync.dataset.trackerSync)}/tracker/sync`, '{}', { 'Content-Type': 'application/json' }).then(async (res) => { toast(esc((res.output ?? []).join(' ') || A('حُدّثت التذكرة.', 'The ticket was updated.'))); await load(); render(); }).catch(async (err) => { toast(esc(why(err))); await load(); render(); }); return; }
+    // PF-0246: the Ticket tab's own controls.
+    const tkLoad = e.target.closest('[data-tk-load]');
+    if (tkLoad) { loadTicketLive(tkLoad.dataset.tkLoad); return; }
+    const tkF = e.target.closest('[data-tk-filter]');
+    if (tkF) { tkFilter = tkF.dataset.tkFilter; render(); return; }
+    const tkC = e.target.closest('[data-tk-comment]');
+    if (tkC) { openTicketComment(tkC.dataset.tkComment); return; }
+    const tkR = e.target.closest('[data-tk-refresh]');
+    if (tkR) { tkR.disabled = true; ticketWrite(tkR.dataset.tkRefresh, 'refresh', {}); return; }
+    const tkL = e.target.closest('[data-tk-link]');
+    if (tkL) {
+      const id = tkL.dataset.tkLink;
+      tkL.closest('dialog')?.close();
+      const number = window.prompt(A('رقم التذكرة في نظام المهام (مثال: 420) أو مفتاحها في Jira (مثال: VULT-12)', 'The ticket\'s number in the task system (for example 420) or its Jira key (for example VULT-12)'));
+      const ref = (number ?? '').trim().replace(/^#/, '');
+      const jiraKey = /^[A-Za-z][A-Za-z0-9_]{1,19}-\d{1,9}$/.test(ref);
+      if (!number || !(jiraKey || /^\d{1,12}$/.test(ref))) { if (number) toast(`⛔ ${A('اكتب رقم التذكرة أو مفتاحها فقط.', 'Enter the ticket number or key only.')}`); return; }
+      // The source goes with it when the project has several: a key means Jira, a number the task system.
+      const src = thSources().length > 1 ? thSources().find((x) => (x.provider === 'jira') === jiraKey)?.id : null;
+      ticketWrite(id, 'link', { ticket: jiraKey ? ref.toUpperCase() : Number(ref), ...(src ? { source: src } : {}) }, A(`رُبطت المهمة بالتذكرة ${tkNo(ref)}.`, `The work item is linked to ticket ${tkNo(ref)}.`));
+      return;
+    }
     const trRelease = e.target.closest('[data-tracker-release]');
     if (trRelease) {
       const reason = window.prompt(A('لماذا تعود التذكرة إلى «جاهز»؟', 'Why does the ticket go back to Ready?'));
@@ -9098,7 +9608,7 @@
         const d = document.createElement('dialog');
         d.className = 'create act';
         d.setAttribute('aria-label', `${A('أفعال', 'Actions')} ${wm.dataset.menu}`);
-        d.innerHTML = `<div class="row"><b class="grow ltr">${esc(it.id)}</b><button type="button" class="btn ghost sm" data-act-cancel>${A('أغلق', 'Close')}</button></div><p class="small">${esc(it.title)}</p>${actionBar(it)}`;
+        d.innerHTML = `<div class="row"><b class="grow ltr">${esc(it.id)}</b><button type="button" class="btn ghost sm" data-act-cancel>${A('أغلق', 'Close')}</button></div><p class="small">${esc(it.title)}</p>${actionBar(it)}${groupsButton(it)}${linkButton(it)}`;
         document.body.appendChild(d);
         d.addEventListener('close', () => d.remove());
         d.showModal();
@@ -9273,7 +9783,7 @@
     else if (x.hasAttribute('data-dev')) { const dev = document.getElementById('dev'); if (dev) { dev.open = true; dev.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } }
     else if (x.dataset.f) { flt.st = flt.st === x.dataset.f ? 'all' : x.dataset.f; render(); }
     else if (x.dataset.moreSt) { const i = +x.dataset.moreSt; if (openSt.has(i)) openSt.delete(i); else openSt.add(i); render(); }
-    else if (x.dataset.dtab) { dtab = x.dataset.dtab; render(); document.getElementById(`dt-${dtab}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (x.hasAttribute('data-jump')) document.getElementById('details')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
+    else if (x.dataset.dtab) { dtab = x.dataset.dtab; if (dtab === 'tracker' && route().id && !(tkLive?.pid === pid && tkLive.id === route().id)) loadTicketLive(route().id); render(); document.getElementById(`dt-${dtab}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (x.hasAttribute('data-jump')) document.getElementById('details')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
     else if (x.dataset.file) openFile(x.dataset.file);
     else if (x.dataset.art) openArtifact(+x.dataset.art);
     else if (x.hasAttribute('data-more')) { const b = x.previousElementSibling; b.classList.toggle('clamp'); x.textContent = b.classList.contains('clamp') ? A('اقرأ الطلب كله ↓', 'Read the whole request ↓') : A('أقل ↑', 'Less ↑'); }
@@ -9473,6 +9983,16 @@
   document.addEventListener('keydown', (e) => { if (e.target.matches?.('[data-agent-input]') && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.target.form.requestSubmit(); } });
   document.addEventListener('submit', (e) => {
     if (e.target.matches('[data-act-form]')) { e.preventDefault(); submitAction(e.target); return; }
+    if (e.target.matches('[data-grp-form]')) { e.preventDefault(); submitGroups(e.target); return; }
+    if (e.target.matches('[data-tk-comment-form]')) {
+      e.preventDefault();
+      const form = e.target;
+      const text = form.querySelector('[name="body"]').value.trim();
+      if (!text) return;
+      form.querySelector('button[type="submit"]').disabled = true;
+      ticketWrite(form.dataset.tkCommentForm, 'comment', { body: text }, A('أُضيف التعليق إلى التذكرة.', 'The comment was added to the ticket.')).then((ok) => { if (ok) form.closest('dialog')?.close(); else form.querySelector('button[type="submit"]').disabled = false; });
+      return;
+    }
     if (e.target.matches('[data-gate-form]')) { e.preventDefault(); submitGate(e.target); return; }
     if (e.target.matches('[data-rt-form]')) { e.preventDefault(); submitService(e.target); return; }
     if (e.target.matches('[data-svc-editform]')) { e.preventDefault(); submitEdit(e.target); return; }
@@ -9497,6 +10017,16 @@
       e.target.form.querySelector('.formerr').textContent = '';
     }
     else if (e.target.matches('[data-ftype]')) { flt.type = e.target.value; render(); }
+    else if (e.target.matches('[data-tk-move]')) {
+      const sel = e.target;
+      const name = sel.selectedOptions[0]?.textContent ?? '';
+      if (!sel.value) return;
+      if (!window.confirm(A(`نقل التذكرة إلى «${name}» في نظام المهام؟`, `Move the ticket to "${name}" in the task system?`))) { sel.value = ''; return; }
+      sel.disabled = true;
+      ticketWrite(sel.dataset.tkMove, 'move', { column: Number(sel.value) });
+    }
+    else if (e.target.matches('[data-fwho]')) { store.set(`wsWho:${pid}`, e.target.value); render(); }
+    else if (e.target.matches('[data-fgrp]')) { store.set(`wsGroup:${pid}`, e.target.value); render(); }
     else if (e.target.matches('[data-project]')) switchProject(e.target.value);
     else if (e.target.matches('[data-alerts]')) {
       browserAlerts = e.target.checked;

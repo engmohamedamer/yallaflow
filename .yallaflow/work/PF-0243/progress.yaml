@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:25:56.187Z",
+      "completedAt": "2026-12-29T10:25:56.187Z",
+      "summary": "Jira intake adapter, source module contract, configured readiness and the numeric-id, config and credential limits read; design and a draft specification written; four owner questions recorded.",
+      "evidence": [
+        "src/intake/providers/jira.js",
+        "src/tracker/sources/index.js",
+        "src/commands/inbox.js"
+      ]
+    },
+    "requirement-clarification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T10:26:07.494Z",
+      "completedAt": "2026-12-29T15:37:39.587Z",
+      "summary": "The owner answered the four questions on 2026-12-29: Jira Cloud; a status marks readiness (set per project, default Ready for Dev); a pull assigns the issue with a setting to turn it off; he will prepare a real Jira Cloud test project. Seven requirements and eight criteria recorded."
+    },
+    "design-exploration": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:37:39.944Z",
+      "completedAt": "2026-12-29T15:37:39.944Z",
+      "summary": "Chosen: one source module src/tracker/sources/jira.js behind the existing source contract, with best-effort claim and configured readiness, reusing the Jira intake adapter. Rejected: a proxy that makes Jira speak the Engineering Tracker Protocol (a server the team must host) and a Forge/Connect app (far larger, needs an admin install). Both are in the Design section of work.md.",
+      "evidence": [
+        ".yallaflow/work/PF-0243/work.md"
+      ]
+    },
+    "specification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:37:40.294Z",
+      "completedAt": "2026-12-29T15:37:40.294Z",
+      "summary": "Specification in work.md updated to the owner's answers: Jira Cloud only, readiness by status, assign on pull by default, eight acceptance criteria including one real run on the owner's test project. Data Center, labels or free JQL as readiness, OAuth and issue creation are out of this version.",
+      "evidence": [
+        ".yallaflow/work/PF-0243/work.md"
+      ]
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-29T15:55:04.084Z",
+      "completedAt": "2026-12-29T15:55:04.084Z",
+      "summary": "Plan in work.md: Jira Cloud REST v3 endpoints confirmed from Atlassian's published API description (search/jql, issue, changelog, myself, transitions, assignee, comment in ADF, attachment content with a 303, project statuses), then five slices: foundations (config, credential email, non-numeric ticket ids), reading (client and source module, list/show), writing (pull, sync, comment, transition, release, attachments), connecting and the console, and the real run on the owner's test project.",
+      "evidence": [
+        ".yallaflow/work/PF-0243/work.md"
+      ]
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T20:22:48.801Z",
+      "completedAt": "2026-12-29T20:22:48.801Z",
+      "summary": "Jira Cloud is a ticket source. New src/tracker/jira-client.js and src/tracker/sources/jira.js (list by status, read with who set the status, best-effort pull with move, assign and note, comment, transition, release, attachments through the site redirect). config.yaml accepts a jira source; the saved credential takes an email; ticket references are read per source. tracker connect and map take --provider jira; the console has a Jira card and setup panel and shows issue keys. Docs and CHANGELOG updated. Checked against a local stand-in only; the real Jira Cloud run is still owed."
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T20:22:49.239Z",
+      "completedAt": "2026-12-29T20:22:49.239Z",
+      "summary": "V-001 full suite: 1690 of 1693 pass, 2 skipped, 1 failure in the known load-sensitive Queue end to end test; V-002 that file alone passes 7 of 7; V-003 tracker, Jira, ticket hub, board and no-network guard suites pass 120 of 120. Browser check on an isolated console with a stand-in Jira: connect, wrong token, unknown status, map, list, preview, pull, ticket tab. Not checked: real Jira Cloud, mobile, dark mode."
+    },
+    "delivery-convergence": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:22:08.623Z",
+      "completedAt": "2026-12-29T22:22:08.623Z",
+      "summary": "All eight criteria satisfied (CV-002), including the run on the owner's real Jira Cloud test project.",
+      "evidence": [
+        "verification:V-004"
+      ]
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:33:04.511Z",
+      "completedAt": "2026-12-29T22:33:04.511Z",
+      "summary": "Independent read-only review on an isolated copy: no blocking issue; no path leaks the token or the Authorization header; JQL, console HTML and console CLI arguments are safe; the credential file keeps the other provider; no regression to Tasks Sys. Four findings (readiness by display name, rollback message, environment credential not bound to a site, single-page project list) were fixed in PF-0252. Left as known limits: held-by detection reads the comments embedded in the issue, and an attachment answered without a size header is buffered before the size check.",
+      "evidence": [
+        "verification:V-004"
+      ]
+    }
+  },
+  "rulings": [
+    {
+      "decision": "A jira source's baseUrl must be https, except http on 127.0.0.1 or localhost, which is accepted so the tests can run a local stand-in",
+      "reason": "AC-001 refuses a non-https site; a loopback address cannot send a credential to another machine",
+      "costIfWrong": "A developer could point a source at a local http proxy; only their own machine receives the credential",
+      "createdAt": "2026-12-29T20:08:14.912Z"
+    },
+    {
+      "decision": "Two existing test lines were changed: tracker-sources now expects the registry to list tracker-api and jira; the team-board card test gives the row its new tkNo helper. The console's Disconnect and 'tracker disconnect --provider' remove one provider's saved credential instead of the whole file",
+      "reason": "AC-007 asks for the existing suite unchanged; these follow directly from adding a second provider and a keyed ticket id",
+      "costIfWrong": "Low: plain 'tracker disconnect' still removes everything as before",
+      "createdAt": "2026-12-29T20:08:15.144Z"
+    },
+    {
+      "decision": "Release leaves the Jira assignee as it is, and the pull adds one note (not a separate pick-up note): the held reference is read from YallaFlow's newest note on the issue",
+      "reason": "Fewer writes to Jira; the spec asks only to move the issue back",
+      "costIfWrong": "A released issue stays assigned to the developer until someone reassigns it in Jira",
+      "createdAt": "2026-12-29T20:08:15.364Z"
+    }
+  ],
+  "history": [],
+  "updatedAt": "2026-12-29T22:33:04.511Z"
+}

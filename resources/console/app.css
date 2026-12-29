@@ -2854,7 +2854,8 @@ html[lang="ar"] .gcol-h { letter-spacing: 0; text-transform: none; font-size: 12
 .th-step .n { inline-size: 26px; block-size: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px; background: var(--accent-soft); color: var(--accent); }
 .th-step.done .n { background: var(--ok-soft); color: var(--ok); }
 .th-field { display: grid; gap: 4px; font-size: 13px; }
-.th-field input { inline-size: 100%; min-block-size: 36px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
+.th-field input[type="checkbox"] { inline-size: auto; min-block-size: 0; padding: 0; }
+.th-field input:not([type="checkbox"]), .th-field select { inline-size: 100%; min-block-size: 36px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
 
 /* Empty and first-run states. */
 .th-empty { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 36px 20px; }
@@ -3106,3 +3107,98 @@ html[dir="rtl"] .pi-fitem.on, html[dir="rtl"] .pi-mitem.on { box-shadow: inset -
 }
 .pi-stk .pi-h4::first-letter { text-transform: uppercase; }
 .pi-hero > .btn, .pi-empty-note > .btn { justify-self: start; }
+
+/* PF-0242: the team board — ticket number, groups, the creator and the archive switch. */
+/* The ticket number has its own line under the work id, outside the card link. */
+.pchip .pid.has-tix { margin-bottom: 30px; }
+.ptix { position: absolute; inset-block-start: 30px; inset-inline-start: 11px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; line-height: 1.5; padding: 0 8px; border-radius: var(--radius-sm); background: var(--bg-2); color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+a.ptix:hover, a.ptix:focus-visible { background: var(--card); color: var(--ink); text-decoration: underline; }
+.bdg.grp { background: var(--card); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.bdg.who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.w-tix { font-weight: 600; margin-inline-start: 6px; }
+.w-s .bdg.grp, .lines .bdg.grp { margin-inline-start: 6px; }
+.wst-tg .n { font-weight: 600; }
+.grp-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.grp-list { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; }
+.grp-opt { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+
+/* PF-0245: an audio attachment in the file drawer. */
+.pv-audio { display: block; inline-size: 100%; margin: 12px 0 8px; }
+
+/* PF-0246: the live ticket on the work item's Ticket tab. */
+.tk-fail { margin-bottom: 12px; }
+.tk-live { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tk-h { align-items: center; margin-bottom: 8px; }
+.tk-acts { flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+.tk-move select { height: 30px; border: var(--hairline); border-radius: var(--radius); background: var(--card); font: inherit; font-size: 13px; color: inherit; padding: 0 6px; }
+.tk-f { gap: 6px; margin: 8px 0; }
+.tk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-block-size: 420px; overflow: auto; }
+.tk-c { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; background: var(--card); }
+.tk-c.auto { background: var(--bg); }
+.tk-c .row { gap: 6px; align-items: center; margin-bottom: 4px; }
+.tk-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chip.tk-auto { font-size: 11px; padding: 0 7px; }
+
+/* PF-0248: the waiting-ticket card, its preview, and the outcome of finished work. */
+.th-row.tkc { padding: 14px 16px; gap: 8px 12px; }
+.th-row.tkc.mine { border-inline-start: 3px solid var(--you); }
+.tkc-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-inline-size: 0; }
+.tkc-h .ti { font-size: 15px; overflow-wrap: anywhere; }
+.th-row.tkc .act { grid-row: 1; }
+.th-row.tkc .tkc-m { gap: 8px 10px; }
+.th-row.tkc .tkc-f { font-size: 12px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.tkc-who { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.tkc-who.mine { color: var(--you); font-weight: 600; }
+.tkc-who.none { color: var(--muted); }
+.tkc-av { display: inline-grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--panel-2); border: 1px solid var(--line-2); font-size: 10px; font-weight: 700; color: var(--ink-2); }
+.tkc-who.mine .tkc-av { background: var(--you-soft); border-color: var(--you-line); color: var(--you); }
+dialog.tkp { width: min(760px, calc(100vw - 32px)); }
+dialog.tkp #tkp-h { font-size: 18px; overflow-wrap: anywhere; }
+.tkp-b { display: grid; gap: 10px; }
+.tkp-m { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 12.5px; }
+.tkp-doc { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); max-block-size: 320px; overflow: auto; line-height: 1.75; overflow-wrap: anywhere; }
+.tkp-doc p { margin: 0 0 8px; } .tkp-doc p:last-child { margin-bottom: 0; }
+.tkp-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tkp-files li { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 13px; }
+.tkp-go { gap: 8px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); }
+.th-note.ok { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ink); }
+.res { display: grid; gap: 12px; max-inline-size: 860px; }
+.res-top { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--radius); background: var(--ok-soft); border: 1px solid var(--ok-line); }
+.res-top div { display: grid; gap: 2px; } .res-top b { font-size: 16px; }
+.res-ok { display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--ok); color: var(--card); font-weight: 700; }
+.res-ask { margin: 0; font-size: 15.5px; font-weight: 600; overflow-wrap: anywhere; }
+.res-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.res-steps > li { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.res-steps.main > li { border-inline-start: 3px solid var(--ok); }
+.res-steps h4 { margin: 0 0 6px; font-size: 13px; font-weight: 650; color: var(--ink-2); }
+.res-txt { font-size: 14.5px; line-height: 1.8; overflow-wrap: anywhere; }
+.res-txt p { margin: 0 0 8px; } .res-txt p:last-child { margin-bottom: 0; }
+.res-txt ul, .res-txt ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.res-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.res-facts li { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); font-size: 12.5px; color: var(--ink-2); }
+.res-facts b { font-size: 20px; color: var(--ink); } .res-facts li.ok b { color: var(--ok); } .res-facts li.you b { color: var(--you); }
+.res-tk { margin-bottom: 0; align-items: center; }
+.res-kn { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.7; }
+.res-more summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--ink-2); padding: 6px 0; }
+.res-more .res-steps { margin-top: 8px; }
+.tkp-doc h4 { margin: 10px 0 6px; font-size: 14px; font-weight: 700; } .tkp-doc h4:first-child { margin-top: 0; }
+.tkp-doc ul, .tkp-doc ol { margin: 0 0 8px; padding-inline-start: 20px; }
+
+/* PF-0249: the Ticket Hub uses the width — tabs beside the heading, one toolbar row, two columns. */
+.th-page .tm-head { margin-bottom: 10px; }
+.th-page .tm-head .ph-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.th-page .tm-head .th-tabs { margin: 0; }
+.th-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.th-bar .th-strip { margin: 0; }
+.th-bar .th-src { min-block-size: 36px; padding: 4px 10px 4px 6px; border-radius: 10px; }
+.th-bar .th-filters { flex: 1 1 320px; margin: 0; }
+.th-cols { display: grid; gap: 18px 24px; align-items: start; }
+@media (min-width: 1180px) { .th-cols { grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); } }
+.th-cols > .tm-sec { margin: 0; min-inline-size: 0; }
+.th-row.tkc { padding: 12px 14px; }
+.th-row.tkc .tkc-m { align-items: center; }
+.tkc-by { font-size: 12px; }
+.th-cols [data-th-linked] .th-row { grid-template-columns: auto 1fr; }
+.th-cols [data-th-linked] .th-row .act { grid-row: auto; grid-column: 1 / 3; justify-content: flex-start; }
+.th-cols [data-th-linked] .th-row .meta { grid-column: 1 / 3; }
+@media (max-width: 1179px) { .th-cols [data-th-linked] .th-row { grid-template-columns: auto 1fr auto; } .th-cols [data-th-linked] .th-row .act { grid-row: 1 / 3; grid-column: 3; } .th-cols [data-th-linked] .th-row .meta { grid-column: 2 / 4; } }

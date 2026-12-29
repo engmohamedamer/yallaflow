@@ -16,7 +16,9 @@ export const capabilities = Object.freeze({
   attachments: 'same-origin',
   readiness: 'enforced',
   actor: true,
-  cursor: false
+  cursor: false,
+  columns: true,
+  move: true
 });
 // The protocol returns at most 50 tickets per ready list and has no cursor.
 export const readyCap = 50;
@@ -64,7 +66,27 @@ export async function claim(conn, ticketId, ref, actor, options) {
 }
 
 export async function comment(conn, ticketId, body, ref, options) {
-  return client(conn, options).comment(Number(ticketId), body, ref);
+  return client(conn, options).comment(Number(ticketId), body, ref, { person: options?.person === true });
+}
+
+// PF-0246: the board's columns and a move to one of them (Tasks Sys with the 2026-12 update).
+export async function columns(conn, boardId, options) {
+  return client(conn, options).columns(boardId ?? conn.settings.boardId);
+}
+
+export async function move(conn, ticketId, ref, columnId, options) {
+  return client(conn, options).move(Number(ticketId), ref, columnId);
+}
+
+// Where a comment came from: the tracker's own answer when it gives one; otherwise the fixed
+// texts YallaFlow and Tasks Sys write (the same rule the tracker uses for its older comments).
+export function commentOrigin(entry) {
+  if (entry?.origin === 'yallaflow' || entry?.origin === 'system') return entry.origin;
+  if (entry && 'origin' in entry) return 'person';
+  const body = typeof entry?.body === 'string' ? entry.body : '';
+  if (/^Picked up by .+ as yallaflow:/.test(body) || /^Released by .+ \(yallaflow:/.test(body) || /\n\n— yallaflow:\S+\s*$/.test(body)) return 'yallaflow';
+  if (/^Approved for development by /.test(body)) return 'system';
+  return 'person';
 }
 
 export async function transition(conn, ticketId, ref, state, options) {

@@ -98,7 +98,7 @@ export async function findLinkedWork(root, workItems, { origin, ticketId }) {
 // recorded meanwhile (renumbered), and only the fields this command changed are set. Network
 // calls never run under the lock, so two tracker commands can overlap; neither loses the
 // other's events, claim change or sync.
-export async function mergeTrackerUpdate(root, workId, { events = [], claim, lastSync } = {}, label = `yallaflow tracker ${workId}`) {
+export async function mergeTrackerUpdate(root, workId, { events = [], claim, lastSync, pendingSync } = {}, label = `yallaflow tracker ${workId}`) {
   return withWorkspaceLock(root, label, async () => {
     const current = await loadTrackerLink(root, workId);
     if (!current) throw new Error(`${TRACKER_FILE} for ${workId} disappeared while the tracker was being updated.`);
@@ -108,6 +108,10 @@ export async function mergeTrackerUpdate(root, workId, { events = [], claim, las
     }
     if (claim !== undefined) current.claim = claim;
     if (lastSync !== undefined) current.lastSync = lastSync;
+    // PF-0244 (optional field, schemaVersion stays 1): an outcome comment that was posted while
+    // the move after it failed. Present only while that move is still owed.
+    if (pendingSync) current.pendingSync = pendingSync;
+    else if (pendingSync === null) delete current.pendingSync;
     await saveTrackerLink(root, workId, current);
     return current;
   });

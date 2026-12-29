@@ -2,13 +2,14 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { lifecycleOf } from '../core/lifecycle.js';
 import { listVerificationRuns } from '../core/evidence.js';
+import { loadWorkProgress } from '../core/progress.js';
 import { evaluateConvergence } from '../delivery/convergence.js';
 import { redactSecrets } from '../security/redact.js';
 import { SAFE_GIT } from '../utils/git-safety.js';
 
 // What YallaFlow writes on a ticket (1.6.0, PF-0199). Every comment comes from a fixed
 // template filled with YallaFlow's own records (work title, stage, verification counts,
-// convergence, branch); nothing is copied from the ticket, and secret-looking values are
+// convergence, branch, and for DONE work the summaries of the checkpoints that did it); nothing is copied from the ticket, and secret-looking values are
 // redacted before anything leaves the machine.
 const MAX_COMMENT = 4000;
 
@@ -42,7 +43,26 @@ export async function collectSyncFacts(root, meta) {
     branch: currentBranch(root)
   };
   const digest = createHash('sha256').update(JSON.stringify(facts)).digest('hex').slice(0, 16);
-  return { facts, digest };
+  // PF-0248: what was done, for the comment. Deliberately outside the digest: the digest says
+  // whether the outcome changed, and adding text to it would comment again on every ticket
+  // that is already up to date.
+  return { facts, digest, done: facts.stage === 'DONE' ? await doneNotes(root, meta) : [] };
+}
+
+// The recorded summaries of the checkpoints that did the work (not the ones that read,
+// planned, checked or reviewed it). Empty when none is recorded.
+const THE_WORK = new Set(['systematic-debugging', 'implementation', 'data-operation']);
+export async function doneNotes(root, meta) {
+  try {
+    const progress = await loadWorkProgress(root, meta);
+    return progress.contract.skills
+      .filter((skill) => THE_WORK.has(skill))
+      .map((skill) => progress.ledger.skills[skill])
+      .filter((entry) => entry?.status === 'completed' && typeof entry.summary === 'string' && entry.summary.trim())
+      .map((entry) => entry.summary.trim().slice(0, 1200));
+  } catch {
+    return [];
+  }
 }
 
 export function outcomeLine(facts) {
@@ -52,9 +72,10 @@ export function outcomeLine(facts) {
   return `In progress — stage ${facts.stage ?? 'unknown'}.`;
 }
 
-export function syncComment(facts, { project } = {}) {
+export function syncComment(facts, { project, done = [] } = {}) {
   const lines = [`YallaFlow ${facts.workId}${project ? ` (${project})` : ''}: ${outcomeLine(facts)}`, '', `Work: ${facts.title}`];
   if (facts.type) lines.push(`Type: ${facts.type}`);
+  if (done.length) lines.push('', 'What was done:', ...done.map((note) => `- ${note}`), '');
   if (facts.verification.runs) lines.push(`Verification: ${facts.verification.passed} passed${facts.verification.failed ? `, ${facts.verification.failed} failed attempt(s) kept in the ledger` : ''}.`);
   else lines.push('Verification: none recorded yet.');
   if (facts.convergence) lines.push(`Acceptance criteria satisfied: ${facts.convergence.satisfied} of ${facts.convergence.total}.`);

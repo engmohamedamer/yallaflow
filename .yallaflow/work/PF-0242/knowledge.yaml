@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "candidates": [
+    {
+      "id": "K-001",
+      "kind": "architecture",
+      "source": "implementation-runtime",
+      "summary": "Team board (PF-0242): work groups are labels in work/<id>/meta.yaml (src/core/labels.js; at most 10, 40 characters, matched without case), changed only by yallaflow work label at any stage, and seeded from ticket labels by inbox pull. Snapshot items carry additive labels, owner {name, key, mine} (Shared Project memory.yaml createdBy; mine = same clone tag or same Git email; the email is never emitted) and ticket {id, key, url, tracker} from tracker.json. The console filters by person and group (remembered per project in the browser) and leaves done or closed items idle for 7 days out of the Workspace board (a view rule, not a work state; the Work index lists everything).",
+      "evidence": [
+        "src/core/labels.js",
+        "src/flow/snapshot.js#boardFields",
+        "resources/console/app.js",
+        "verification:V-001"
+      ],
+      "confidence": "confirmed",
+      "provenance": "repository",
+      "status": "promoted",
+      "createdAt": "2026-12-29T10:35:37.644Z",
+      "factId": "CTX-0231",
+      "promotedAt": "2026-12-29T10:35:41.424Z",
+      "target": "context/architecture.md"
+    }
+  ],
+  "updatedAt": "2026-12-29T10:35:41.424Z",
+  "reviewedAt": "2026-12-29T10:35:41.424Z"
+}

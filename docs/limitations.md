@@ -151,7 +151,8 @@ Known gaps and deliberate boundaries. Planned work is tracked in [`roadmap.md`](
 
 ## Tracker Inbox (1.6.0)
 
-- Only trackers that implement the Engineering Tracker Protocol v1 are supported for the inbox and write-back (TaskManagment first). GitHub Issues, Jira and Azure DevOps keep read-only import (`intake ticket`).
+- The inbox and write-back support trackers that implement the Engineering Tracker Protocol v1 (TaskManagment first) and, from 1.6.1, Jira Cloud. GitHub Issues and Azure DevOps keep read-only import (`intake ticket`).
+- Jira Cloud only (not Jira Data Center). A Jira pick-up is not exclusive: two developers pulling the same issue in the same moment are not stopped. Readiness is a status name the team chose, not an approval, and the setup card lists up to five hundred projects your account can see.
 - The inbox is read on demand; there are no webhooks and no background polling, so a ticket approved a moment ago appears on the next refresh.
 - Approval lives in the tracker. YallaFlow trusts the tracker's approval and claim answers; it cannot verify who approved a ticket.
 - Write-back is best effort: a failed tracker call is recorded in `tracker.json` and reported, never retried in the background.

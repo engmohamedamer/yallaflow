@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "gates": {
+    "specification": {
+      "status": "approved",
+      "respondedAt": "2026-12-29T15:53:35.112Z",
+      "note": "Approved by the owner in the agent session on 2026-12-29: \"approved\"",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-12-29T15:37:40.469Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-29T15:53:35.112Z",
+          "note": "Approved by the owner in the agent session on 2026-12-29: \"approved\""
+        }
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "respondedAt": "2026-12-29T19:48:25.271Z",
+      "note": "Approved by the owner in the agent session: approved",
+      "history": [
+        {
+          "status": "awaiting_review",
+          "at": "2026-12-29T15:55:04.358Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-29T19:48:25.271Z",
+          "note": "Approved by the owner in the agent session: approved"
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-12-29T19:48:25.271Z"
+}

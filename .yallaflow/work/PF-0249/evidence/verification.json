@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "node --import ./test-support/isolate-user-config.js --test test/console-ticket-hub.test.js test/team-board.test.js test/console-item-page.test.js test/tracker-inbox.test.js",
+      "executionMode": "shell",
+      "executable": "node --import ./test-support/isolate-user-config.js --test test/console-ticket-hub.test.js test/team-board.test.js test/console-item-page.test.js test/tracker-inbox.test.js",
+      "args": [],
+      "displayCommand": "node --import ./test-support/isolate-user-config.js --test test/console-ticket-hub.test.js test/team-board.test.js test/console-item-page.test.js test/tracker-inbox.test.js",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T15:20:51.238Z",
+      "finishedAt": "2026-12-29T15:21:31.223Z",
+      "verifiedAt": "2026-12-29T15:21:31.223Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}
