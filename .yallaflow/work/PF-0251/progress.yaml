@@ -44,7 +44,14 @@
       ]
     }
   },
-  "rulings": [],
+  "rulings": [
+    {
+      "decision": "Published 1.6.1: commits c48edc9 and 3dbf2a4 on main, annotated tag v1.6.1, GitHub Release, npm latest 1.6.1 with shasum 9d064cc50febff3effc50b105eb2880a5afb7e5a equal to the local pack, website deployed",
+      "reason": "The owner asked for the release, the README and the website on 2026-12-30 and chose 1.6.1",
+      "costIfWrong": "A published npm version cannot be replaced; a fix would need 1.6.2",
+      "createdAt": "2026-12-29T23:04:57.705Z"
+    }
+  ],
   "history": [],
-  "updatedAt": "2026-12-29T22:36:31.010Z"
+  "updatedAt": "2026-12-29T23:04:57.705Z"
 }

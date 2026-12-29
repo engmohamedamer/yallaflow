@@ -4,14 +4,14 @@
   "scope": "bounded",
   "routingStatus": "routed",
   "rawRequest": "Release 1.6.1: team board, Tasks Sys ticket work and Jira Cloud as a ticket source",
-  "status": "VERIFICATION",
+  "status": "DONE",
   "readOnly": false,
   "knowledgePolicy": {
     "version": 1,
     "reviewRequired": true
   },
   "createdAt": "2026-12-29T22:22:39.835Z",
-  "updatedAt": "2026-12-29T22:35:32.514Z",
+  "updatedAt": "2026-12-29T23:04:58.054Z",
   "title": "Release 1.6.1: team board, Tasks Sys ticket work and Jira Cloud as a ticket source",
   "routingConfidence": "high",
   "routingReason": "Explicitly classified by the user: `yallaflow release --scope bounded`.",
@@ -33,5 +33,13 @@
       "verification",
       "code-review"
     ]
-  }
+  },
+  "completionHistory": [
+    {
+      "completedAt": "2026-12-29T23:04:58.054Z",
+      "verificationRunIds": [
+        "V-001"
+      ]
+    }
+  ]
 }
