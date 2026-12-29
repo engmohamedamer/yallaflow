@@ -43,7 +43,7 @@
       "description": "An engineering governance layer for AI coding agents: durable project memory, adaptive workflows, and evidence-backed delivery for Claude Code and Codex.",
       "url": "https://engmohamedamer.github.io/yallaflow/",
       "applicationCategory": "DeveloperApplication",
-      "softwareVersion": "1.6.0",
+      "softwareVersion": "1.6.1",
       "operatingSystem": "macOS, Linux",
       "softwareRequirements": "Node.js >= 20.16.0",
       "license": "https://opensource.org/licenses/MIT",
@@ -96,7 +96,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <a class="pill" href="#whats-new"><b>1.6.0</b>كونسول جديد، ومعرفة المشروع قدام عينك ←</a>
+        <a class="pill" href="#whats-new"><b>1.6.1</b>Jira Cloud في مركز التذاكر، ولوحة للفريق ←</a>
         <p class="eyebrow"><svg class="mark" aria-hidden="true"><use href="#yf-mark"/></svg>مفتوح المصدر · لـClaude Code وCodex</p>
         <h1><span class="name">YallaFlow</span><span class="tagline">ادّي الذكاء الاصطناعي <em>مشروعك</em>، مش بس طلبك.</span></h1>
         <p class="lede">YallaFlow بيدّي وكيل البرمجة بتاعك ذاكرة متراجعة للكود بتاعك، وطريقة شغل على قد كل طلب، وأدلة قبل ما أي حاجة تتقال إنها خلصت.</p>
@@ -229,14 +229,14 @@
   <section id="whats-new" class="new-section" aria-labelledby="new-h">
     <div class="wrap new-grid">
       <div>
-        <p class="kicker">الجديد في 1.6.0</p>
+        <p class="kicker">الجديد في 1.6</p>
         <h2 id="new-h">كونسول جديد، ومعرفة المشروع قدام عينك.</h2>
         <p class="section-lede">الكونسول اتبنى من جديد حوالين ٣ أماكن: مساحة العمل، ومركز الوكلاء، والتشغيل والخدمات. ومعرفة المشروع بقت بتعرض المعمارية ومسارات العمل والوحدات والتقنيات، من الكود بتاعك ومن اللي إنت اعتمدته.</p>
         <ol class="new-list">
           <li><span class="n">1</span><span><h3>مساحة العمل وصفحة المهمة</h3><p>كل الطلبات على لوحة واحدة، والقرار الجاي فوق، وصفحة لكل مهمة فيها مراحلها ومتطلباتها والتحقق والذاكرة. ودوّر واتنقل بسرعة بـ<code>Ctrl K</code>.</p></span></li>
           <li><span class="n">2</span><span><h3>معرفة المشروع في ٦ أقسام</h3><p>نظرة عامة، والمعمارية، ومسارات العمل، والوحدات، والتقنيات، وإدارة المعرفة. خريطة المعمارية جاية من أوامر الـimport في الكود. والمسارات والوحدات ووصف المنتج الوكيل بيكتب مسودتها، ومابتتحسبش غير بعد ما تعتمدها.</p></span></li>
           <li><span class="n">3</span><span><h3>راجع المعلومات القديمة مع الوكيل</h3><p>شوف دليل كل معلومة والفرق في Git. واطلب من الوكيل يقترح: لسه صحيحة، أو تتصحّح، أو عليها خلاف، أو تتسحب، وإنت تطبّق أو ترفض كل اقتراح. والاقتراح اللي دليله اتغيّر بعدها بيترفض.</p></span></li>
-          <li><span class="n">4</span><span><h3>مركز التذاكر</h3><p>التذاكر اللي شخص اعتمدها في نظام المتابعة بتاع الفريق، بتتسحب لـYallaFlow لما تطلب. التوكن بيفضل شخصي، ولوحة المشروع مشتركة.</p></span></li>
+          <li><span class="n">4</span><span><h3>مركز التذاكر، ودلوقتي مع Jira Cloud</h3><p>التذاكر الجاهزة في نظام المتابعة بتاع الفريق، Tasks Sys أو Jira Cloud (جديد في 1.6.1)، بتتسحب لـYallaFlow لما تطلب. اقرا التذكرة قبل ما تسحبها، والتذكرة بتتحدّث لما الشغل يخلص. التوكن بيفضل شخصي، ولوحة المشروع مشتركة.</p></span></li>
         </ol>
         <ul class="safe" aria-label="قواعد الأمان">
           <li>الوكيل بيقترح، وإنت اللي بتعتمد</li>
@@ -258,8 +258,8 @@
           <figcaption><b>مراجعة بمساعدة الوكيل</b>الوكيل بيقترح ومعاه السبب والدليل، وإنت تطبّق أو ترفض كل اقتراح.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="/yallaflow/media/tour/17-ticket-hub-ar.webp" alt="مركز التذاكر، المصادر: Tasks Sys جاهز للربط، وGitHub Issues وJira وAzure DevOps Boards وGitLab Issues غير متاحة بعد" width="1600" height="700" loading="lazy" decoding="async">
-          <figcaption><b>مركز التذاكر</b>Tasks Sys هو أول مصدر للتذاكر، والأنظمة التانية ظاهرة ومكتوب عليها إنها غير متاحة بعد.</figcaption>
+          <img src="/yallaflow/media/tour/17-ticket-hub-ar.webp" alt="مركز التذاكر، المصادر: Jira متصل بمشروعه وحالة الجاهزية، وTasks Sys جاهز للربط، وGitHub Issues وAzure DevOps Boards وGitLab Issues غير متاحة بعد" width="1600" height="700" loading="lazy" decoding="async">
+          <figcaption><b>مركز التذاكر</b>Tasks Sys وJira Cloud هما مصادر التذاكر، والأنظمة التانية ظاهرة ومكتوب عليها إنها غير متاحة بعد.</figcaption>
         </figure>
       </div>
     </div>
@@ -384,7 +384,7 @@
         <div class="full">
           <p class="panel-label"><span class="tag">Upgrade</span>لما تنزل نسخة جديدة، إنت اللي بتقرر إمتى تترقّى</p>
           <ol class="pipeline" aria-label="خطوات الترقية"><li>npm install -g yallaflow@latest</li><li>yallaflow upgrade status</li><li>yallaflow agent refresh</li><li>yallaflow doctor</li><li>restart the console · أعد تشغيل الكونسول</li></ol>
-<pre class="code" tabindex="0" aria-label="أوامر الترقية"><code><span class="p">$ </span>npm install -g yallaflow@latest   <span class="c"># or an exact version: yallaflow@1.6.0</span>
+<pre class="code" tabindex="0" aria-label="أوامر الترقية"><code><span class="p">$ </span>npm install -g yallaflow@latest   <span class="c"># or an exact version: yallaflow@1.6.1</span>
 <span class="p">$ </span>yallaflow upgrade status          <span class="c"># read-only: what, if anything, needs attention</span>
 <span class="p">$ </span>yallaflow agent refresh           <span class="c"># only if the agent contract is reported outdated</span>
 <span class="p">$ </span>yallaflow doctor</code></pre>
@@ -413,7 +413,8 @@
         </figure>
       </div>
       <ol class="timeline" aria-label="الإصدارات العامة">
-        <li class="now"><time datetime="2026-12-02">٢ ديسمبر ٢٠٢٦</time><b>1.6.0</b><span>مركز القيادة ومركز التذاكر ومعرفة المشروع: كونسول بتصميم جديد، وتذاكر معتمدة من نظام المتابعة، ومعرفة المشروع في ٦ أقسام</span></li>
+        <li class="now"><time datetime="2026-12-30">٣٠ ديسمبر ٢٠٢٦</time><b>1.6.1</b><span>لوحة الفريق وشغل التذاكر وJira Cloud: Jira كمصدر للتذاكر، وتذاكر تقراها قبل ما تسحبها، ولوحة لكل شخص</span></li>
+        <li><time datetime="2026-12-02">٢ ديسمبر ٢٠٢٦</time><b>1.6.0</b><span>مركز القيادة ومركز التذاكر ومعرفة المشروع: كونسول بتصميم جديد، وتذاكر معتمدة من نظام المتابعة، ومعرفة المشروع في ٦ أقسام</span></li>
         <li><time datetime="2026-11-18">١٨ نوفمبر ٢٠٢٦</time><b>1.5.5</b><span>أول ساعة على Windows، وتحديث آمن بـ<code>yallaflow refresh</code>، وحالة الفروع</span></li>
         <li><time datetime="2026-11-18">١٨ نوفمبر ٢٠٢٦</time><b>1.5.4</b><span>أول ساعة على طريقتك: أنشئ أو أدِر أو تابِع، محادثة بتفضل محفوظة، وصفحة التشغيل وكل المشاريع بقوا أوضح</span></li>
         <li><time datetime="2026-11-15">١٥ نوفمبر ٢٠٢٦</time><b>1.5.3</b><span>بداية أوضح: ملخّص للمشروع، اقتراحات لأول مهام، والموافقة من الكونسول</span></li>

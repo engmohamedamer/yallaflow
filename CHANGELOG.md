@@ -6,6 +6,39 @@ All notable changes to YallaFlow are documented here. The format loosely follows
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-30 — Team board, ticket work and Jira Cloud
+
+### Added
+- **Jira Cloud as a ticket source.** A project can list a Jira project in `requirements.sources` (`provider: jira`). Issues in the status the team chose (default `Ready for Dev`) show in `yallaflow inbox list` and the Ticket Hub with their key; `inbox show` and Preview read one; `inbox pull VULT-12` imports it with comments and attachments, moves it to the in-progress status, assigns it to you (`assignOnPull`, on by default) and notes the work item on the issue. `tracker sync | comment | transition | release` work on the linked issue. A status is readiness, never an approval: who set it is read from the issue history, and the ticket-readiness decision applies when that was your own account or is unknown. Jira has no exclusive pick-up, and the pull says so. Connect with `yallaflow tracker connect <site> --provider jira --email …` or the Jira card in Ticket Hub → Sources (site, email, API token; saved for you only), and choose the project with `yallaflow tracker map <KEY> --provider jira`. Checked against a local stand-in for Jira Cloud; see [Tracker Inbox](docs/tracker-inbox.md#jira-cloud).
+- **The Jira setup card lists your projects and statuses.** After you connect, the console reads the projects your account can see and the chosen project's statuses, so the project and the ready, in-progress, in-review and done statuses are picked from lists. If the lists cannot be read, the fields accept typed values.
+- `yallaflow tracker disconnect --provider tracker-api|jira` removes one saved sign-in and leaves the other. The console's Disconnect does the same for its own card.
+- **Ticket Hub: a waiting ticket is a card you can read before pulling it.** Each card shows the number, title, priority, type and groups, who it is assigned to, and who approved it. **Preview** opens the whole ticket (description, attachments by name, people's comments) with **Pull** beside it; nothing is written. The same from the CLI: `yallaflow inbox show <ticket>`. When the task system does not say who a ticket is assigned to, the page says so instead of hiding the "Assigned to me" switch without a word.
+- **Ticket Hub uses the width.** The Tickets and Sources tabs sit beside the heading, sources and filters share one toolbar, and on a wide screen the waiting tickets and the linked ones are side by side.
+- **Finished work opens on a Result tab.** What was asked, what was done (the recorded checkpoint summaries, in full and as points), the checks that passed, what was saved to project memory, and whether the ticket was updated.
+- **The outcome comment on a ticket says what was done**, from the same recorded summaries. Tickets already up to date are not commented again.
+
+- **Team board.** In a Shared Project the Workspace and the Work index can show one person's work: **Mine** (created from this checkout, or with the same Git email) or a teammate by name. The choice is remembered per project in the browser.
+- **Archive.** Finished or closed work with no activity for 7 days leaves the Workspace board. The **Archive** switch shows it again, and the Work index still lists everything.
+- **Ticket number on cards.** A work item pulled from a tracker ticket shows `#<number>` on its card and in the list, as a link to the ticket. Search finds an item by that number.
+- **Groups.** `yallaflow work label <work-id> --add NAME` / `--remove NAME` puts work items in named groups, at any stage. Cards show their groups, the Workspace filters by one group, and a card's **⋯** menu has **Groups…**. A ticket pulled from the Tracker Inbox starts with its tracker labels as groups.
+- `yallaflow snapshot --json` items carry `labels`, `owner` (`name`, `key`, `mine`; Shared Projects only, never an email) and `ticket` (`id`, `key`, `url`, `tracker`). The fields are additive in `yallaflow.snapshot/1`.
+- **My tickets first.** When the tracker says who a ticket is assigned to, the Ticket Hub opens on **Assigned to me** and offers **All**; each ticket shows its assignee. `yallaflow inbox list --mine` does the same in a terminal. Tasks Sys reports it with `assigned_to_me`; with a tracker that does not, every ticket is listed as before.
+- **Audio attachments play.** A voice note or other audio file attached to a ticket (ogg, opus, mp3, m4a, aac, wav, webm) opens with a player in the console. Before, it was preserved but had no preview.
+- A pull names the attachments that could not be downloaded (`attachmentsMissing` in `inbox pull --json`, a line in the terminal, a notice in the console), and two attachments with the same file name are both kept.
+- **The ticket on the work item.** The Ticket tab reads the ticket from the task system on request and shows its current column, assignee and comments, with **People** apart from **Automatic** (YallaFlow's and the system's). `yallaflow tracker ticket <work-id>` does the same in a terminal.
+- **Comment from YallaFlow.** **Add a comment…** on the Ticket tab, or `yallaflow tracker comment`, files the comment with people's comments, under the developer's name.
+- **Bring new content in.** `yallaflow tracker refresh <work-id>`, or **Bring new content into the work item**, imports the ticket as it is now as a new source revision, with only the attachments the work item does not have. With nothing new it says so.
+- **Link existing work.** `yallaflow tracker link <work-id> <ticket>`, or **Link to a ticket…** in a card's menu, picks an approved ticket up for a work item that already exists, with the same checks as a pull.
+- **Move to a chosen column.** `yallaflow tracker columns <work-id>` lists the board's columns and `yallaflow tracker move <work-id> --column <id|name>` moves the held ticket there. The Ready column is refused: a ticket goes back there by releasing it. The Ticket tab has the same control.
+- **A failed ticket update explains itself.** The Ticket tab says which step failed, the tracker's reason, what fixes it (for a missing column role: who assigns it and where) and offers **Try again**.
+- The newer task-system features (comment origin, columns, move, `assigned_to_me`) need the Tasks Sys update of 2026-12. Against an older one YallaFlow says the feature is missing, and tells automatic comments apart by their fixed texts.
+- **A clean linked list.** In the Ticket Hub, **Linked to work** shows the tickets of open work only. **Show finished** brings the finished ones back and says how many of them still have a ticket update that did not complete. No record is removed.
+
+### Fixed
+
+- **A ticket's outcome comment is posted once.** When `yallaflow tracker sync` added its comment but could not move the ticket (for example the board has no column with the In review role), every later attempt posted the comment again, and the console tries again each time it starts. A retry now repeats only the move. `--force` still posts the outcome again on purpose.
+- The console no longer tries to update a ticket from a computer that has no token for the project's tracker. Before, the attempt could only fail, and the failure was written into the shared work record.
+
 ## [1.6.0] - 2026-12-02 — Command Center, Ticket Hub and Project Intelligence
 
 A redesigned console (Workspace board, work item page, Agent Control Center), approved tracker tickets in the Ticket Hub, and Project knowledge as a Project Intelligence Center: architecture, business flows, modules and technology from your own code, plus knowledge review that agents help with and you decide.

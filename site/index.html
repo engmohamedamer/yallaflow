@@ -43,7 +43,7 @@
       "description": "An engineering governance layer for AI coding agents: durable project memory, adaptive workflows, and evidence-backed delivery for Claude Code and Codex.",
       "url": "https://engmohamedamer.github.io/yallaflow/",
       "applicationCategory": "DeveloperApplication",
-      "softwareVersion": "1.6.0",
+      "softwareVersion": "1.6.1",
       "operatingSystem": "macOS, Linux",
       "softwareRequirements": "Node.js >= 20.16.0",
       "license": "https://opensource.org/licenses/MIT",
@@ -96,7 +96,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <a class="pill" href="#whats-new"><b>1.6.0</b>A new console, and Project knowledge you can see →</a>
+        <a class="pill" href="#whats-new"><b>1.6.1</b>Jira Cloud in the Ticket Hub, and a team board →</a>
         <p class="eyebrow"><svg class="mark" aria-hidden="true"><use href="#yf-mark"/></svg>Open source · for Claude Code and Codex</p>
         <h1><span class="name">YallaFlow</span><span class="tagline">Give AI your <em>project</em>, not just your prompt.</span></h1>
         <p class="lede">YallaFlow gives your coding agent a reviewed memory of your codebase, a workflow sized to each request, and evidence before anything is called done.</p>
@@ -229,14 +229,14 @@
   <section id="whats-new" class="new-section" aria-labelledby="new-h">
     <div class="wrap new-grid">
       <div>
-        <p class="kicker">New in 1.6.0</p>
+        <p class="kicker">New in 1.6</p>
         <h2 id="new-h">A new console. Project knowledge you can see.</h2>
         <p class="section-lede">The console is rebuilt around three places: the Workspace, the Agent Control Center and Runtime &amp; services. Project knowledge now shows your architecture, business flows, modules and technology, from your own code and your approvals.</p>
         <ol class="new-list">
           <li><span class="n">1</span><span><h3>Workspace and the work item page</h3><p>Every request on one board, the next decision on top, and a work item page with its lifecycle, requirements, verification and memory. Search and jump with <code>Ctrl K</code>.</p></span></li>
           <li><span class="n">2</span><span><h3>Project knowledge in six sections</h3><p>Overview, Architecture, Business flows, Modules, Technology stack and Knowledge management. The architecture map comes from your imports. Flows, modules and the product description are drafted by your agent and count only after you approve them.</p></span></li>
           <li><span class="n">3</span><span><h3>Review stale facts with your agent</h3><p>See each fact's evidence and its Git diff. Ask your agent to propose still valid, correct, dispute or retire; you apply or decline each proposal. A proposal whose evidence changed since is refused.</p></span></li>
-          <li><span class="n">4</span><span><h3>Ticket Hub</h3><p>Tickets a person approved in your team's tracker, pulled into YallaFlow when you ask. Tokens stay personal; the project board is shared.</p></span></li>
+          <li><span class="n">4</span><span><h3>Ticket Hub, now with Jira Cloud</h3><p>Tickets that are ready in your team's tracker, Tasks Sys or Jira Cloud (new in 1.6.1), pulled into YallaFlow when you ask. Read a ticket before you pull it; the ticket is updated when the work is done. Tokens stay personal; the project's board is shared.</p></span></li>
         </ol>
         <ul class="safe" aria-label="Safety rules">
           <li>Agents propose, you approve</li>
@@ -258,8 +258,8 @@
           <figcaption><b>Agent-assisted review</b>The agent proposes, with its reasoning and evidence. You apply or decline each proposal.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="/yallaflow/media/tour/17-ticket-hub-en.webp" alt="Ticket Hub, Sources: Tasks Sys ready to connect; GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues not available yet" width="1600" height="700" loading="lazy" decoding="async">
-          <figcaption><b>Ticket Hub</b>Tasks Sys is the first ticket source. Other trackers are listed and marked as not available yet.</figcaption>
+          <img src="/yallaflow/media/tour/17-ticket-hub-en.webp" alt="Ticket Hub, Sources: Jira connected with its project and ready status, Tasks Sys ready to connect; GitHub Issues, Azure DevOps Boards and GitLab Issues not available yet" width="1600" height="700" loading="lazy" decoding="async">
+          <figcaption><b>Ticket Hub</b>Tasks Sys and Jira Cloud are the ticket sources. Other trackers are listed and marked as not available yet.</figcaption>
         </figure>
       </div>
     </div>
@@ -384,7 +384,7 @@
         <div class="full">
           <p class="panel-label"><span class="tag">Upgrade</span>When a new version is out, you decide when to upgrade</p>
           <ol class="pipeline" aria-label="Upgrade steps"><li>npm install -g yallaflow@latest</li><li>yallaflow upgrade status</li><li>yallaflow agent refresh</li><li>yallaflow doctor</li><li>restart the console</li></ol>
-<pre class="code" tabindex="0" aria-label="Upgrade commands"><code><span class="p">$ </span>npm install -g yallaflow@latest   <span class="c"># or an exact version: yallaflow@1.6.0</span>
+<pre class="code" tabindex="0" aria-label="Upgrade commands"><code><span class="p">$ </span>npm install -g yallaflow@latest   <span class="c"># or an exact version: yallaflow@1.6.1</span>
 <span class="p">$ </span>yallaflow upgrade status          <span class="c"># read-only: what, if anything, needs attention</span>
 <span class="p">$ </span>yallaflow agent refresh           <span class="c"># only if the agent contract is reported outdated</span>
 <span class="p">$ </span>yallaflow doctor</code></pre>
@@ -413,7 +413,8 @@
         </figure>
       </div>
       <ol class="timeline" aria-label="Public releases">
-        <li class="now"><time datetime="2026-12-02">2 Dec 2026</time><b>1.6.0</b><span>Command Center, Ticket Hub and Project Intelligence: a redesigned console, approved tracker tickets, and Project knowledge in six sections</span></li>
+        <li class="now"><time datetime="2026-12-30">30 Dec 2026</time><b>1.6.1</b><span>Team board, ticket work and Jira Cloud: Jira as a ticket source, tickets you can read before pulling, and a board per person</span></li>
+        <li><time datetime="2026-12-02">2 Dec 2026</time><b>1.6.0</b><span>Command Center, Ticket Hub and Project Intelligence: a redesigned console, approved tracker tickets, and Project knowledge in six sections</span></li>
         <li><time datetime="2026-11-18">18 Nov 2026</time><b>1.5.5</b><span>Windows first hour, safe updates with <code>yallaflow refresh</code>, and branch health</span></li>
         <li><time datetime="2026-11-18">18 Nov 2026</time><b>1.5.4</b><span>Your first hour, your way: Create, Manage or Monitor, a chat that keeps the conversation, clearer Run and All projects</span></li>
         <li><time datetime="2026-11-15">15 Nov 2026</time><b>1.5.3</b><span>A clearer start: a Project Brief, suggested first tasks, approval from the console</span></li>

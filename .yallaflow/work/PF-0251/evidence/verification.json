@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "runs": [
+    {
+      "id": "V-001",
+      "command": "npm run -s check:syntax && node --import ./test-support/isolate-user-config.js --test test/cli.test.js test/pilot-hardening.test.js && node src/cli.js --version && npm pack --dry-run 2>&1 | tail -3",
+      "executionMode": "shell",
+      "executable": "npm run -s check:syntax && node --import ./test-support/isolate-user-config.js --test test/cli.test.js test/pilot-hardening.test.js && node src/cli.js --version && npm pack --dry-run 2>&1 | tail -3",
+      "args": [],
+      "displayCommand": "npm run -s check:syntax && node --import ./test-support/isolate-user-config.js --test test/cli.test.js test/pilot-hardening.test.js && node src/cli.js --version && npm pack --dry-run 2>&1 | tail -3",
+      "success": true,
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-12-29T22:35:39.273Z",
+      "finishedAt": "2026-12-29T22:36:24.437Z",
+      "verifiedAt": "2026-12-29T22:36:24.437Z",
+      "log": "V-001-verification.log"
+    }
+  ]
+}

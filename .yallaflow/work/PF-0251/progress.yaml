@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "behavior": {
+    "registryVersion": 10
+  },
+  "skills": {
+    "context-discovery": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:22:44.473Z",
+      "completedAt": "2026-12-29T22:22:44.473Z",
+      "summary": "Freeze checks: main, origin/main and HEAD's base are 0deaae9; tag v1.6.0 is on 9df8fa7; package.json and src/version.js say 1.6.0; npm latest is 1.6.0. Branch feature/team-board-and-jira holds PF-0241..PF-0250 uncommitted. The owner chose version 1.6.1 on 2026-12-30 and asked for the release, the README and the website; research/ stays out."
+    },
+    "implementation-planning": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:22:51.062Z",
+      "completedAt": "2026-12-29T22:22:51.062Z",
+      "summary": "1) Version 1.6.1 in package.json, package-lock.json and src/version.js. 2) CHANGELOG section 1.6.1 from Unreleased. 3) README What's new in 1.6.1; docs that list Jira as not available. 4) Website (en and ar): what's new, timeline, version, Ticket Hub caption. 5) Checks: full suite, doctor, audit, pack dry-run and secret scan, diff check, tw.css freshness. 6) Feature commit and release commit on the branch, fast-forward main, annotated tag v1.6.1, push, GitHub Release as engmohamedamer, npm through release.yml, Pages deploy. 7) Record commit."
+    },
+    "implementation": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:35:32.260Z",
+      "completedAt": "2026-12-29T22:35:32.260Z",
+      "summary": "Version 1.6.1 in package.json, package-lock.json and src/version.js; CHANGELOG section 1.6.1; README What's new in 1.6.1; roadmap, tour and limitations updated; website (English and Arabic) shows 1.6.1 with a new Ticket Hub screenshot. Feature commit made on feature/team-board-and-jira. Left out on purpose: research/ and the private board screenshot SRC-0123.",
+      "evidence": [
+        "CHANGELOG.md"
+      ]
+    },
+    "verification": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:36:24.617Z",
+      "completedAt": "2026-12-29T22:36:24.617Z",
+      "summary": "Syntax check, version tests and the pack dry run pass at 1.6.1; the full suite passed on the same tree (PF-0252 V-001: 1692 pass, 2 skipped, 0 fail). npm audit shows only the known moderate file-type advisory through officeparser. tw.css is identical to a fresh build. git diff --check is clean; no token or personal detail in the changed files.",
+      "evidence": [
+        "verification:V-001"
+      ]
+    },
+    "code-review": {
+      "status": "completed",
+      "startedAt": "2026-12-29T22:36:31.010Z",
+      "completedAt": "2026-12-29T22:36:31.010Z",
+      "summary": "Release diff read line by line: version in three places and two tests, CHANGELOG 1.6.1 section, README section and anchors, roadmap, tours, limitations, and both website pages (version, pill, Ticket Hub item, caption and alt text, timeline, sitemap dates). The new screenshots show demo data only. No unrelated change.",
+      "evidence": [
+        "README.md"
+      ]
+    }
+  },
+  "rulings": [],
+  "history": [],
+  "updatedAt": "2026-12-29T22:36:31.010Z"
+}

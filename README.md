@@ -117,7 +117,7 @@ flowchart LR
 YallaFlow never updates itself and never checks the network for versions. You decide when to upgrade:
 
 ```bash
-npm install -g yallaflow@latest     # or an exact version: yallaflow@1.6.0
+npm install -g yallaflow@latest     # or an exact version: yallaflow@1.6.1
 yallaflow --version
 
 # in each project
@@ -172,6 +172,17 @@ flowchart TB
 ```
 
 The depth adapts to the work. A bounded bug fix goes from root-cause analysis straight to the fix, while architectural work gets a reviewed design, specification, or plan. Nothing is called done without fresh verification evidence, and work that carries acceptance criteria is checked against them before it closes. What was learned becomes reviewed project knowledge. [Workflows in detail →](docs/workflows.md)
+
+## What's new in 1.6.1
+
+**Team board, ticket work and Jira Cloud.** [Changelog →](CHANGELOG.md#161---2026-12-30--team-board-ticket-work-and-jira-cloud)
+
+- **Jira Cloud as a ticket source.** Connect with your site address, Atlassian email and API token, choose the Jira project and the status that means ready, and its issues show in the Ticket Hub and `yallaflow inbox list` by key. A pull moves the issue to In Progress, assigns it to you and imports its description, comments and attachments; finishing the work comments the outcome and moves the issue on. The status marks readiness, not approval: when your own account set it, the work waits for your decision. [Tracker Inbox →](docs/tracker-inbox.md)
+- **Read a ticket before you pull it.** Waiting tickets are cards with priority, type, assignee and who approved them. **Preview** opens the whole ticket and writes nothing. The Ticket Hub opens on **Assigned to me**, with **All** beside it.
+- **The ticket stays with the work item.** The Ticket tab shows the ticket as it is now, with people's comments apart from automatic ones. You can comment, bring new content in, move the ticket to a chosen column, or link a ticket to work that already exists.
+- **Team board.** In a Shared Project, show **Mine** or one teammate's work. Finished work leaves the board after 7 days and stays under **Archive**. Cards show the ticket number and their groups (`yallaflow work label`).
+- **Finished work opens on a Result tab:** what was asked, what was done, the checks that passed and whether the ticket was updated. The outcome comment on the ticket says what was done, and is posted once.
+- The newer Tasks Sys features need its update of 2026-12. No project is migrated, and a project without a Jira source behaves as in 1.6.0.
 
 ## What's new in 1.6.0
 
@@ -392,7 +403,7 @@ The YallaFlow website, [engmohamedamer.github.io/yallaflow](https://engmohamedam
 
 ## Status
 
-**1.6.0** redesigns the console around the Workspace, the Agent Control Center and Runtime & services, turns Project knowledge into six sections built from your code and your approvals, and adds the Ticket Hub for approved tracker tickets. Work still runs your way: one task now, or a queue of tasks one after another, with review and manual merge for lanes. Parallel execution and Automated Merge stay disabled. 1.0.0 was the first public, stable release. YallaFlow follows Semantic Versioning and keeps existing workspaces readable ([compatibility promise](docs/releasing.md#semantic-versioning-and-the-10-compatibility-promise)).
+**1.6.1** adds Jira Cloud as a ticket source, a team board and more ticket work in the console. **1.6.0** redesigned the console around the Workspace, the Agent Control Center and Runtime & services, turned Project knowledge into six sections built from your code and your approvals, and added the Ticket Hub for approved tracker tickets. Work still runs your way: one task now, or a queue of tasks one after another, with review and manual merge for lanes. Parallel execution and Automated Merge stay disabled. 1.0.0 was the first public, stable release. YallaFlow follows Semantic Versioning and keeps existing workspaces readable ([compatibility promise](docs/releasing.md#semantic-versioning-and-the-10-compatibility-promise)).
 
 - **Local-first.** There is no YallaFlow server, account, or cloud service.
 - **Agent-agnostic**, with first-party setup for Claude Code and Codex.

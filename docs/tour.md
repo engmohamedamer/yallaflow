@@ -103,7 +103,7 @@ When the code changes, the facts that cite it may no longer be true. **Knowledge
 
 ### 10. Ticket Hub
 
-The **Ticket Hub** holds the tickets a person approved for development in your team's tracker. **Tickets** lists them, ready to pull into YallaFlow; **Sources** keeps the setup apart: the tracker's address, your personal token and the project's board. Tasks Sys is the first source. GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues are listed as not available yet. [Tracker Inbox →](tracker-inbox.md)
+The **Ticket Hub** holds the tickets a person approved for development in your team's tracker. **Tickets** lists them, ready to pull into YallaFlow; **Sources** keeps the setup apart: the tracker's address, your personal token and the project's board. Tasks Sys and Jira Cloud (from 1.6.1) are the sources you can connect. GitHub Issues, Azure DevOps Boards and GitLab Issues are listed as not available yet. [Tracker Inbox →](tracker-inbox.md)
 
 | English | العربية |
 | --- | --- |

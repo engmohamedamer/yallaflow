@@ -261,6 +261,12 @@ Seven milestones, each specified, tested and reviewed on its own. All of them sh
 
 Details per release are in the [changelog](../CHANGELOG.md).
 
+## 1.6.1 — Team board, ticket work and Jira Cloud (2026-12-30)
+
+- **Jira Cloud as a ticket source**, with the same list, preview, pull, comment, transition and release as Tasks Sys, and readiness by a status the team chooses.
+- **Ticket Hub**: ticket cards with Preview, Assigned to me, the live ticket on the work item, comments, refresh, link and move to a column.
+- **Team board**: a person filter, a 7-day archive, ticket numbers and groups on cards. A Result tab on finished work.
+
 ## 1.6.0 — Command Center, Ticket Hub and Project Intelligence (2026-12-01)
 
 - **Console redesign.** A sidebar with three core places (Workspace, Agent Control Center, Runtime & services) and supporting pages (Pending actions, Ticket Hub, Verification, Project knowledge, Analytics, Settings), a status bar with search and jump, a new work item page, and an Agent Control Center that maps agents to sessions to work and worktrees. No server behaviour, approval, trust, queue or merge rule changed.
@@ -276,7 +282,7 @@ Ideas recorded before 1.0. Each would ship as a backward-compatible MINOR releas
 
 - Execution: execution contracts; reviewed/native/multi-agent policies; model-tier routing; reviewer packages and durable rulings
 - Stable plugin API
-- More ticket sources in the Ticket Hub (GitHub Issues, Jira, Azure DevOps Boards and GitLab Issues are listed as not available yet in 1.6.0)
+- More ticket sources in the Ticket Hub (GitHub Issues, Azure DevOps Boards and GitLab Issues are listed as not available yet; Jira Cloud arrived in 1.6.1)
 - Migration system (explicit, documented migrations beyond today's backward-compatible reads)
 - Evaluation harness
 
